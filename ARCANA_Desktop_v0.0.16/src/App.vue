@@ -1,6 +1,6 @@
 <template>
   <ArcanaHeader />
-  <!-- The legacy engine owns these DOM islands until each screen is migrated. -->
+  <!-- The screen outlet coordinates Vue screens and the retained renderer. -->
   <main id="app" class="shell"></main>
   <ArcanaFooter />
   <dialog id="modal" class="dialog"></dialog>

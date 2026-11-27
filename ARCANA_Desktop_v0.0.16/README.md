@@ -23,12 +23,13 @@ npm run desktop
 ### 3. Δημιουργία εγκαταστάτη Windows x64
 Αφού ολοκληρωθεί η δοκιμή εκκίνησης, τρέξε `Build_Windows_Installer.cmd` ή `npm run dist:win`. Ο στόχος είναι αρχείο NSIS `.exe` στον φάκελο `release/`. Δημιουργούνται συντομεύσεις και γίνεται εγκατάσταση ανά χρήστη. Το uninstall έχει ρυθμιστεί να μη διαγράφει τα user data. Για φορητή έκδοση: `Build_Portable.cmd` ή `npm run dist:portable`. Αυτή χρησιμοποιεί τον ίδιο κατάλογο userData, δεν είναι αυτοδύναμο USB backup. Δεν περιλαμβάνεται ήδη παραγμένο ή ψηφιακά υπογεγραμμένο exe. Το πρώτο build χρειάζεται σύνδεση για τις εξαρτήσεις και τα βοηθητικά εργαλεία. Μην παρακάμπτεις προειδοποιήσεις ασφαλείας χωρίς να ελέγξεις το αρχείο που μόλις έχτισες.
 
-### 4. Τι έχει μεταφερθεί πραγματικά σε Vue
+### 4. Οθόνες και components Vue
 - App shell, header, footer, Session Chronometer (από v0.0.15).
+- Αρχική σελίδα, βιβλιοθήκη καμπανιών, εισαγωγή Session Zero, λίστα sessions, εκκίνηση Game Mode και αναφορά session. Τα components βρίσκονται στο `src/screens/`. Οι ενέργειες καμπάνιας, το IndexedDB και οι εξαγωγές χρησιμοποιούν την υπάρχουσα μηχανή.
 - Game Mode navigation, κεντρικός Turn Tracker, Turn Resources, Spell Resources, Spellbook, Mini Audio Player.
 - Πλοήγηση Preparation Mode όπου ταιριάζει η υπάρχουσα δομή και κουμπιά εργαλείων χάρτη.
 - `src/composables/uiBridge.js`: μεταφορά read-only προβολών από τον υπάρχοντα engine σε reactive components. Τα κουμπιά μάχης εξακολουθούν να καλούν τις ίδιες ενέργειες του engine, άρα δεν δημιουργείται δεύτερη βάση δεδομένων ή σειρά μάχης.
-- Ο υπόλοιπος Combat Manager, οι HP bars, τα Conditions, οι φόρμες Preparation Mode, το Campaign Hub, το δεξί Turn Tracker, ο canvas/tabletop renderer, το Player Screen content renderer, ο PDF reader, το Audio Engine, το Journal, τα Reports και το Import/Export συνεχίζουν να χρησιμοποιούν την legacy μηχανή. Δεν έχουν μετατραπεί πλήρως σε Vue.
+- Ο υπόλοιπος Combat Manager, οι HP bars, τα Conditions, οι φόρμες Preparation Mode, το δεξί Turn Tracker, ο canvas/tabletop renderer, το Player Screen content renderer, ο PDF reader, το Audio Engine και το Journal συνεχίζουν να χρησιμοποιούν την υπάρχουσα μηχανή.
 
 ### 5. Desktop σχεδιασμός
 - Electron 45.5.0, ξεχωριστά DM / player popup windows και το υπάρχον manual presentation/blackout. Κάθε παράθυρο μπορεί να μετακινηθεί σε άλλη οθόνη. Πλήρης οθόνη μέσω των υπαρχόντων χειριστηρίων ή F11 στο ενεργό παράθυρο (η πραγματική λειτουργία χρειάζεται δοκιμή).
@@ -37,7 +38,7 @@ npm run desktop
 - Η HTML έκδοση αναφοράς βρίσκεται στο `reference/`, αυτούσια. Browser development: `npm run dev` ή `Start_ARCANA.cmd` (διαφορετική αποθήκευση από Electron).
 
 ### 6. Έλεγχοι και γνωστοί περιορισμοί
-Στο περιβάλλον δημιουργίας το npm registry δεν ήταν προσβάσιμο (`EAI_AGAIN`). Δεν κατέστη δυνατή η εγκατάσταση Vue/Electron, το Vite compilation, η εκτέλεση native παραθύρων ή η δημιουργία exe. Πέρασαν ο έλεγχος σύνταξης των JS αρχείων και των Vue script blocks, τέσσερις έλεγχοι protocol paths και τέσσερις έλεγχοι των πραγματικών καθαρών συναρτήσεων του legacy engine. Αυτοί **δεν** αποτελούν end-to-end δοκιμή της νέας διεπαφής. Δεν περιλαμβάνονται dependencies ή package-lock που δεν μπορούσαν να δημιουργηθούν.
+Πέρασαν τα `npm run check`, `npm test` και `npm run build`. Στο Chromium δοκιμάστηκαν η δημιουργία καμπάνιας, τα φίλτρα, η εκκίνηση session με επιλογή παρουσιών, η εξαγωγή αναφοράς και η επαναφόρτωση από IndexedDB. Εκκρεμεί δοκιμή των native παραθύρων Electron και του εγκαταστάτη Windows.
 
 ### 7. Απαραίτητη δοκιμή αποδοχής πριν από πραγματικό Session
 1. Εκκίνηση desktop, Import backup, επιβεβαίωση χαρακτήρων, σκηνών, χαρτών, ήχων. Κλείσιμο, νέα εκκίνηση και έλεγχος αποθήκευσης.
