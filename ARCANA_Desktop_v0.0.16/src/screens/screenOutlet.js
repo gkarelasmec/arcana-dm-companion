@@ -4,6 +4,7 @@ import CampaignLibrary from './CampaignLibrary.vue'
 import CampaignSessions from './CampaignSessions.vue'
 import GameLaunch from './GameLaunch.vue'
 import SessionReport from './SessionReport.vue'
+import SessionZeroWizard from './SessionZeroWizard.vue'
 import SessionZeroWelcome from './SessionZeroWelcome.vue'
 
 const screens = {
@@ -13,6 +14,7 @@ const screens = {
   launch: GameLaunch,
   report: SessionReport,
   welcome: SessionZeroWelcome,
+  zeroWizard: SessionZeroWizard,
 }
 
 export function createScreenOutlet(element) {
