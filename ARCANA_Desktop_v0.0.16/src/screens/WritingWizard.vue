@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, ref } from 'vue'
+import ArcanaTooltip from '../components/ArcanaTooltip.vue'
 import FocusModeButton from '../components/FocusModeButton.vue'
 import WorldMapAttachment from './WorldMapAttachment.vue'
 
@@ -27,7 +28,6 @@ const navigationGroups = props.preparation
 const focused = ref(props.initialFocus)
 const sidebarDock = ref(null)
 const workspaceDock = ref(null)
-const descriptionDismissed = ref(false)
 
 async function toggleFocus() {
   focused.value = !focused.value
@@ -42,12 +42,12 @@ async function toggleFocus() {
   <div class="wizard">
     <aside class="sidebar">
       <div class="sidebar-head wizard-sidebar-head">
-        <button class="ghost" data-action="exitWizard">← Sessions</button>
-        <div class="eyebrow">{{ campaignName }}</div>
-        <div class="wizard-session-title">
+        <div class="wizard-sidebar-controls">
+          <button class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
           <FocusModeButton ref="sidebarDock" :active="focused" @toggle="toggleFocus" />
-          <h2>{{ sessionLabel }}</h2>
         </div>
+        <div class="eyebrow">{{ campaignName }}</div>
+        <h2 class="wizard-session-title">{{ sessionLabel }}</h2>
         <p class="small wizard-session-mode">{{ preparation ? 'Preparation mode' : 'Campaign Foundation' }}</p>
         <div class="wizard-progress">
           <div class="progress"><div :style="{ width: visitedCount / sections.length * 100 + '%' }"></div></div>
@@ -57,25 +57,28 @@ async function toggleFocus() {
       <nav class="stepnav" data-vue-writing-nav>
         <template v-for="section in sections" :key="section.id">
           <div v-if="navigationGroups[section.id]" class="navgroup10">{{ navigationGroups[section.id] }}</div>
-          <button
-            type="button"
-            :data-step="section.id"
-            :title="section.description"
-            :aria-description="section.description"
-            :class="{ active: activeStep.id === section.id }"
-            :aria-current="activeStep.id === section.id ? 'step' : undefined"
-          >
-            <span class="stepindex">{{ section.number }}</span>
-            <span>{{ section.title }}</span>
-            <span class="stepcheck">{{ section.skipped ? '–' : section.visited ? '✓' : '' }}</span>
-          </button>
+          <ArcanaTooltip v-slot="{ trigger }" :text="section.description">
+            <button
+              type="button"
+              :data-step="section.id"
+              v-bind="trigger"
+              :class="{ active: activeStep.id === section.id }"
+              :aria-current="activeStep.id === section.id ? 'step' : undefined"
+            >
+              <span class="stepindex">{{ section.number }}</span>
+              <span>{{ section.title }}</span>
+              <span class="stepcheck">{{ section.skipped ? '–' : section.visited ? '✓' : '' }}</span>
+            </button>
+          </ArcanaTooltip>
         </template>
       </nav>
       <div class="finalnav">
         <div class="eyebrow">{{ preparation ? 'Session Finalization' : 'Campaign Finalization' }}</div>
-        <button :data-step="finalStepId" :title="finalDescription" :aria-description="finalDescription" :class="{ active: activeStep.id === finalStepId }">
-          <span>◇</span><span>Review &amp; Finalize</span>
-        </button>
+        <ArcanaTooltip v-slot="{ trigger }" :text="finalDescription">
+          <button v-bind="trigger" :data-step="finalStepId" :class="{ active: activeStep.id === finalStepId }">
+            <span>◇</span><span>Review &amp; Finalize</span>
+          </button>
+        </ArcanaTooltip>
       </div>
     </aside>
     <section class="workspace">
@@ -86,15 +89,9 @@ async function toggleFocus() {
         </div>
         <div class="workhead wizard-workhead">
           <div class="eyebrow">{{ activeStep.id === finalStepId ? (preparation ? 'SESSION FINALIZATION' : 'CAMPAIGN FINALIZATION') : `STEP ${activeStep.number} / ${sections.length}` }}</div>
-          <div
-            class="wizard-step-title"
-            :class="{ 'description-dismissed': descriptionDismissed }"
-            @mouseleave="descriptionDismissed = false"
-            @keydown.esc.stop="descriptionDismissed = true"
-          >
-            <h1 tabindex="-1" aria-describedby="wizard-step-description" @blur="descriptionDismissed = false">{{ activeStep.title }}</h1>
-            <span id="wizard-step-description" class="step-description" role="tooltip">{{ activeStep.description }}</span>
-          </div>
+          <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
+            <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
+          </ArcanaTooltip>
         </div>
         <template v-if="parts.length > 1">
           <section v-for="part in parts" :key="part.id" class="sectionpanel">
@@ -137,8 +134,20 @@ async function toggleFocus() {
   margin-bottom: 8px;
 }
 
-.wizard-sidebar-head > button {
-  justify-self: start;
+.wizard-sidebar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wizard .wizard-sidebar-controls .ghost {
+  min-height: 36px;
+  height: 36px;
+}
+
+.wizard-sidebar-controls .wizard-back {
+  padding-inline: 10px;
 }
 
 .wizard .wizard-sidebar-head .eyebrow {
@@ -147,14 +156,13 @@ async function toggleFocus() {
   line-height: 1.4;
 }
 
-.wizard-session-title,
 .wizard-breadcrumb {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.wizard .wizard-session-title h2 {
+.wizard .wizard-sidebar-head .wizard-session-title {
   margin: 0;
   font-size: clamp(20px, 2vw, 24px);
   line-height: 1.2;
@@ -182,30 +190,7 @@ async function toggleFocus() {
 }
 
 .wizard-step-title {
-  position: relative;
   width: fit-content;
   max-width: 100%;
-}
-
-.step-description {
-  position: absolute;
-  z-index: 10;
-  inset-block-start: 100%;
-  inset-inline-start: 0;
-  width: max-content;
-  max-width: min(32rem, 80vw);
-  padding: 8px 12px;
-  color: var(--text);
-  background: var(--input10, #161414);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 14px;
-  line-height: 1.45;
-  visibility: hidden;
-}
-
-.wizard-step-title:not(.description-dismissed):hover .step-description,
-.wizard-step-title:not(.description-dismissed):has(h1:focus-visible) .step-description {
-  visibility: visible;
 }
 </style>
