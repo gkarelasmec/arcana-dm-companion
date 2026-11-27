@@ -1,0 +1,9 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {bundledPath}=require('../desktop/protocol-path.cjs');
+const root=path.resolve('dist');
+test('resolve the bundled entrypoint',()=>{assert.equal(bundledPath(root,'arcana://app/'),path.join(root,'index.html'));assert.equal(bundledPath(root,'arcana://app/assets/a.js'),path.join(root,'assets/a.js'));});
+test('reject external URLs, credentials and ports',()=>{for(const u of ['https://app/index.html','arcana://elsewhere/index.html','arcana://user@app/index.html','arcana://app:123/index.html','file:///etc/passwd'])assert.equal(bundledPath(root,u),null,u);});
+test('reject encoded traversal and Windows paths',()=>{for(const u of ['arcana://app/%2e%2e%2fsecret','arcana://app/%5c..%5csecret','arcana://app/C:%5cUsers','arcana://app/%00','arcana://app/%ZZ'])assert.equal(bundledPath(root,u),null,u);});
+test('normalize plain URL dot segments inside bundled root',()=>assert.equal(bundledPath(root,'arcana://app/a/../index.html'),path.join(root,'index.html')));
