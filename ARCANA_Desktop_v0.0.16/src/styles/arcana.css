@@ -243,3 +243,4 @@ body.game13:has(.tabletop22) .clock13>div{min-width:57px}
 [data-vue-island="audio"] > .mini17[hidden]{display:none!important;}
 body.builder11 .stepnav > [data-vue-island="prepnav"] > button{flex:1 0 auto;align-content:center;max-width:none;width:100%;}
 body.builder11 .stepnav > [data-vue-island="prepnav"] > .navgroup10{flex:0 0 auto;}
+.livenav13 button.is-active{background:#30291f!important;border:1px solid #ba9b65!important;color:#e1cda8!important}

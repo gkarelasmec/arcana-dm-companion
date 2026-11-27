@@ -1,6 +1,17 @@
 <script setup>
-const props=defineProps({model:{type:Object,required:true}})
+defineProps({
+  model: { type: Object, required: true }, // { activeSection: string, sections: [{ id, label }] }
+  dispatch: { type: Function, required: true },
+})
 </script>
+
 <template>
- <button v-for="[key,name] in model.items" :key="key" type="button" :data-section13="key" :class="{chosen13:model.current===key}" :aria-current="model.current===key?'page':'false'">{{name}}</button>
+  <button
+    v-for="section in model.sections"
+    :key="section.id"
+    type="button"
+    :class="{ 'is-active': section.id === model.activeSection }"
+    :aria-current="section.id === model.activeSection ? 'page' : undefined"
+    @click="dispatch('selectSection', section.id)"
+  >{{ section.label }}</button>
 </template>
