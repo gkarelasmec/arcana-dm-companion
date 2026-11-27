@@ -1,9 +1,10 @@
-const {app,BrowserWindow,Menu,protocol,net,session,ipcMain,dialog}=require('electron');
+const {app,BrowserWindow,Menu,protocol,net,session,ipcMain,dialog,shell}=require('electron');
 const path=require('node:path');
 const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const {randomUUID}=require('node:crypto');
 const {bundledPath}=require('./protocol-path.cjs');
+const officialSheetURLs = new Set(Object.values(require('./official-sheets.json')));
 const ROOT=path.join(__dirname,'..');
 const ORIGIN='arcana://app';
 app.setName('ARCANA Dungeon Master Companion');
@@ -22,6 +23,12 @@ function secureContents(contents,child=false){
  contents.on('will-navigate',(e,details)=>{const url=typeof details==='string'?details:details?.url||e.url||'';if(child?!(url==='about:blank'||url.startsWith('blob:arcana://app/')):!localURL(url))e.preventDefault();});
  contents.on('will-redirect',(e,details)=>{const url=typeof details==='string'?details:details?.url||e.url||'';if(child||!localURL(url))e.preventDefault();});
  contents.setWindowOpenHandler(({url})=>{
+  if (!child && officialSheetURLs.has(url)) {
+   void shell.openExternal(url).catch(() => {
+    if (dm && !dm.isDestroyed()) dialog.showErrorBox('ARCANA — Unable to open browser', url);
+   });
+   return {action:'deny'};
+  }
   if(child||!(url==='about:blank'||url===''))return {action:'deny'};
   // Legacy player/print view starts about:blank and is populated only with selected material.
   // It must inherit the DM origin for the existing canvas/image presentation API.
@@ -51,7 +58,7 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
   const s=session.defaultSession;
   s.setPermissionRequestHandler((_wc,permission,callback)=>callback(permission==='fullscreen'));
   s.setPermissionCheckHandler((_wc,permission)=>permission==='fullscreen');
-  // Offline desktop: no remote requests. External rules links are intentionally not opened.
+  // Keep remote requests out of the Electron renderer.
   s.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*']},(_details,callback)=>callback({cancel:true}));
   protocol.handle('arcana',req=>{const f=bundledPath(path.join(ROOT,'dist'),req.url);if(!f||req.method!=='GET')return new Response('Not found',{status:404});return net.fetch(pathToFileURL(f).toString()).catch(()=>new Response('Not found',{status:404}));});
   Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Window',submenu:[{label:'Toggle fullscreen',accelerator:'F11',click:()=>{const w=BrowserWindow.getFocusedWindow();if(w)w.setFullScreen(!w.isFullScreen());}},{role:'minimize'},{role:'close'}]}]));

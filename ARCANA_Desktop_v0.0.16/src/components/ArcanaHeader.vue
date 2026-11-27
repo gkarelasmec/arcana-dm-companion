@@ -1,3 +1,7 @@
+<script setup>
+import ArcanaNotifications from './ArcanaNotifications.vue'
+</script>
+
 <template>
   <header class="top">
     <div class="brand" id="brand">
@@ -10,6 +14,7 @@
     <div class="topright">
       <span class="status" id="saveStatus"><span class="dot"></span>Local mode</span>
       <button class="ghost" id="homeBtn">Campaigns</button>
+      <ArcanaNotifications />
     </div>
   </header>
 </template>

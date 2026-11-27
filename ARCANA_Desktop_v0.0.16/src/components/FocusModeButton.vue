@@ -21,18 +21,21 @@ defineEmits(['toggle'])
 </template>
 
 <style scoped>
-.dock-button {
+.dock-button.ghost {
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 38px;
-  height: 36px;
-  min-height: 36px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
   padding: 0;
 }
 
 .dock-button svg {
-  width: 20px;
-  height: 20px;
+  display: block;
+  width: 24px;
+  height: 24px;
+  max-width: none;
 }
 </style>

@@ -2,6 +2,7 @@
 import { nextTick, ref } from 'vue'
 import ArcanaTooltip from '../components/ArcanaTooltip.vue'
 import FocusModeButton from '../components/FocusModeButton.vue'
+import PlayerPreparationKit from '../components/PlayerPreparationKit.vue'
 import WorldMapAttachment from './WorldMapAttachment.vue'
 
 const props = defineProps({
@@ -17,7 +18,7 @@ const props = defineProps({
   finalStepId: Number,
   finalDescription: String,
   parts: Array,
-  extras: String,
+  playerKit: Object,
   worldMaps: Array,
   uploadWorldMap: Function,
 })
@@ -93,6 +94,7 @@ async function toggleFocus() {
             <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
           </ArcanaTooltip>
         </div>
+        <PlayerPreparationKit v-if="playerKit && activeStep.id === 4" v-bind="playerKit" />
         <template v-if="parts.length > 1">
           <section v-for="part in parts" :key="part.id" class="sectionpanel">
             <h2>{{ part.title }}</h2>
@@ -105,7 +107,7 @@ async function toggleFocus() {
           </section>
         </template>
         <div v-else v-html="parts[0].html"></div>
-        <div v-if="extras" v-html="extras"></div>
+        <PlayerPreparationKit v-if="playerKit && activeStep.id !== 4" v-bind="playerKit" />
       </div>
       <div class="workfoot">
         <div>
@@ -142,8 +144,8 @@ async function toggleFocus() {
 }
 
 .wizard .wizard-sidebar-controls .ghost {
-  min-height: 36px;
-  height: 36px;
+  min-height: 44px;
+  height: 44px;
 }
 
 .wizard-sidebar-controls .wizard-back {
