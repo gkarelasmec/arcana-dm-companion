@@ -16,7 +16,7 @@ const actions = [
     <section class="home10-intro">
       <div>
         <div class="eyebrow">The Dungeon Master's Atelier</div>
-        <h1>The story awaits.</h1>
+        <h1>Your adventure awaits.</h1>
         <p>Build a world, prepare the next chapter, and keep every thread within reach.</p>
       </div>
       <div class="home10-seal" role="img" aria-label="ARCANA official logo">
