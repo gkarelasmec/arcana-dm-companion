@@ -16,7 +16,6 @@ const props = defineProps({
   sections: Array,
   visitedCount: Number,
   finalStepId: Number,
-  finalDescription: String,
   parts: Array,
   playerKit: Object,
   worldMaps: Array,
@@ -41,7 +40,7 @@ async function toggleFocus() {
 
 <template>
   <div class="wizard">
-    <aside class="sidebar">
+    <aside class="sidebar" data-suppress-help>
       <div class="sidebar-head wizard-sidebar-head">
         <div class="wizard-sidebar-controls">
           <button class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
@@ -58,28 +57,23 @@ async function toggleFocus() {
       <nav class="stepnav" data-vue-writing-nav>
         <template v-for="section in sections" :key="section.id">
           <div v-if="navigationGroups[section.id]" class="navgroup10">{{ navigationGroups[section.id] }}</div>
-          <ArcanaTooltip v-slot="{ trigger }" :text="section.description">
-            <button
-              type="button"
-              :data-step="section.id"
-              v-bind="trigger"
-              :class="{ active: activeStep.id === section.id }"
-              :aria-current="activeStep.id === section.id ? 'step' : undefined"
-            >
-              <span class="stepindex">{{ section.number }}</span>
-              <span>{{ section.title }}</span>
-              <span class="stepcheck">{{ section.skipped ? '–' : section.visited ? '✓' : '' }}</span>
-            </button>
-          </ArcanaTooltip>
+          <button
+            type="button"
+            :data-step="section.id"
+            :class="{ active: activeStep.id === section.id }"
+            :aria-current="activeStep.id === section.id ? 'step' : undefined"
+          >
+            <span class="stepindex">{{ section.number }}</span>
+            <span>{{ section.title }}</span>
+            <span class="stepcheck">{{ section.skipped ? '–' : section.visited ? '✓' : '' }}</span>
+          </button>
         </template>
       </nav>
       <div class="finalnav">
         <div class="eyebrow">{{ preparation ? 'Session Finalization' : 'Campaign Finalization' }}</div>
-        <ArcanaTooltip v-slot="{ trigger }" :text="finalDescription">
-          <button v-bind="trigger" :data-step="finalStepId" :class="{ active: activeStep.id === finalStepId }">
-            <span>◇</span><span>Review &amp; Finalize</span>
-          </button>
-        </ArcanaTooltip>
+        <button type="button" :data-step="finalStepId" :class="{ active: activeStep.id === finalStepId }">
+          <span>◇</span><span>Review &amp; Finalize</span>
+        </button>
       </div>
     </aside>
     <section class="workspace">

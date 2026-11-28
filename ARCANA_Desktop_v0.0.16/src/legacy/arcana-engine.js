@@ -168,7 +168,6 @@ const sections = zeroStepIds.slice(0, -1).map(id => ({
   id,
   number: zeroStepNumber(id),
   title: zeroStepTitle(id),
-  description: zeroStepDescription(id),
   visited: visited.has(id),
   skipped: zeroStepSkipped(id, s.data.skipped),
 }));
@@ -176,7 +175,6 @@ screens.show('writingWizard', {
   sessionLabel: 'Session Zero',
   initialFocus: ui10.focus,
   onFocusChange: setWritingFocus,
-  finalDescription: zeroStepDescription(zeroStepIds.at(-1)),
   campaignName: campaign().name,
   activeStep: { id: step, number: zeroStepNumber(step), title: zeroStepTitle(step), description: zeroStepDescription(step) },
   finalStepId: zeroStepIds.at(-1),
@@ -309,8 +307,8 @@ ensurePrep();
 const s = session();
 const finalStepId = prepSteps.length - 1;
 const visited = new Set((s.visited || []).filter(id => id < finalStepId));
-const sections = prepSteps.slice(0, finalStepId).map(([title, description], id) => ({
-  id, title, description,
+const sections = prepSteps.slice(0, finalStepId).map(([title], id) => ({
+  id, title,
   number: String(id + 1).padStart(2, '0'),
   visited: visited.has(id),
   skipped: prep().skipped.includes(id),
@@ -326,7 +324,6 @@ screens.show('writingWizard', {
   campaignName: cp().name,
   activeStep: { id: step, number: String(step + 1).padStart(2, '0'), title, description },
   finalStepId,
-  finalDescription: prepSteps[finalStepId][1],
   sections,
   visitedCount: visited.size,
   parts: [{ id: step, title, html }],
@@ -718,12 +715,12 @@ function helpPlace13(el,host){
  if(best){tip.style.left=best.x+'px';tip.style.top=best.y+'px';tip.dataset.overlap13=String(Math.round(best.overlap))}
 }
 function help6Show(el){if(!help6On||!el?.isConnected||el===help6Toggle||el.closest('#arcanaHelp6'))return;let r=el.getBoundingClientRect();if(!r.width||!r.height)return;let host=el.closest('dialog[open]')||document.body;if(help6Tip.parentNode!==host)host.append(help6Tip);help6Tip.replaceChildren();let title=document.createElement('div');title.className='help6-title';title.textContent='DM GUIDE · '+(el.closest('dialog[open]')?.querySelector('h2')?.textContent.trim()||(route==='wizard'?help6Step()[0]:'ARCANA'));let body=document.createElement('div');body.textContent=help6Text(el);help6Tip.append(title,body);help6Tip.hidden=false;el.setAttribute('aria-describedby',[...new Set((el.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean).concat(help6Tip.id))].join(' '));helpPlace13(el,host);}
-function help6Schedule(el,delay=500){if(!help6On||!el||el.hasAttribute('data-vue-tooltip')||el===help6Toggle||el===help6Target)return;clearTimeout(help7Leave);help6Hide();help6Target=el;help6Timer=setTimeout(()=>help6Show(el),delay)}
+function help6Schedule(el,delay=500){if(!help6On||!el||el.closest('[data-suppress-help],[data-vue-tooltip]')||el===help6Toggle||el===help6Target)return;clearTimeout(help7Leave);help6Hide();help6Target=el;help6Timer=setTimeout(()=>help6Show(el),delay)}
 document.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||e.buttons||document.activeElement?.matches('.help6-marker')&&help6Target?.contains(document.activeElement))return;let el=help6Candidate(e.target);if(el)help6Schedule(el)},true);
 let help7Leave;document.addEventListener('pointerout',e=>{if(!help6Target)return;let to=e.relatedTarget;if(to&&(help6Target.contains(to)||help6Tip.contains(to)))return;clearTimeout(help7Leave);help7Leave=setTimeout(()=>{if(!help6Tip.matches(':hover')&&!help6Target?.matches(':hover')&&!help6Target?.contains(document.activeElement))help6Hide()},180)},true);help6Tip.addEventListener('pointerenter',()=>clearTimeout(help7Leave));
 document.addEventListener('focusin',e=>{if(e.target.matches('.help6-marker'))help6Schedule(e.target.parentElement,0);else if(e.target.matches('button,select,textarea,input'))help6Schedule(e.target,650)},true);
 document.addEventListener('focusout',help6Hide,true);document.addEventListener('pointerdown',help6Hide,true);document.addEventListener('keydown',e=>{if(e.key==='Escape'||(e.key.length===1&&!e.target.matches('.help6-marker')))help6Hide()},true);document.addEventListener('scroll',e=>{if(e.target===help6Tip||help6Tip.contains(e.target))return;help6Hide()},true);window.addEventListener('resize',help6Hide);
-function help6Decorate(){for(let el of document.querySelectorAll('#app .field>label, #app .attach>label:not(.drop), #app summary, #app .workmain h1, #app .sectionpanel h3, dialog .field>label, dialog .sectionpanel h3, dialog>h2')){if(el.hasAttribute('data-vue-tooltip')||el.querySelector(':scope > .help6-marker'))continue;let marker=document.createElement('span');marker.className='help6-marker';marker.tabIndex=0;marker.setAttribute('role','button');marker.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();help6Schedule(el,0)}});marker.setAttribute('aria-label','Βοήθεια: '+help6Label(el));marker.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();help6Schedule(el,0)});el.append(marker)}if(help6Target&&!help6Target.isConnected)help6Hide();}
+function help6Decorate(){for(let el of document.querySelectorAll('#app .field>label, #app .attach>label:not(.drop), #app summary, #app .workmain h1, #app .sectionpanel h3, dialog .field>label, dialog .sectionpanel h3, dialog>h2')){if(el.closest('[data-suppress-help],[data-vue-tooltip]')||el.querySelector(':scope > .help6-marker'))continue;let marker=document.createElement('span');marker.className='help6-marker';marker.tabIndex=0;marker.setAttribute('role','button');marker.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();help6Schedule(el,0)}});marker.setAttribute('aria-label','Βοήθεια: '+help6Label(el));marker.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();help6Schedule(el,0)});el.append(marker)}if(help6Target&&!help6Target.isConnected)help6Hide();}
 let help6Pending=false;new MutationObserver(m=>{if(m.every(x=>x.target===help6Tip||help6Tip.contains(x.target)||x.target.closest?.('.help6-marker')))return;if(help6Pending)return;help6Pending=true;queueMicrotask(()=>{help6Pending=false;help6Decorate()})}).observe(document.body,{childList:true,subtree:true});
 
 const openSession7=openSession;openSession=function(id){let s=cp().sessions.find(x=>x.id===id);if(s?.number>0&&s.status==='Completed'){modal.innerHTML=`<h2>${esc(labelSession5(s))}</h2><p>Recorded gameplay · read-only historical reference</p><p style="white-space:pre-wrap">${esc(s.data.actual5?.recap||s.data.recap||'No recorded recap.')}</p><div class="actions"><button data-action="closeModal">Close</button></div>`;modal.showModal();return}openSession7(id)};
