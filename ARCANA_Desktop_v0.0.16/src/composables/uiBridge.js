@@ -13,7 +13,7 @@ import PreparationNavigation from '../components/PreparationNavigation.vue'
 import MemberCharacterSheet from '../components/MemberCharacterSheet.vue'
 import MapToolButtons from '../components/MapToolButtons.vue'
 import PartyConnections from '../components/connections/PartyConnections.vue'
-const components={connections:PartyConnections,membersheet:MemberCharacterSheet,prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation}
+const components={connections:PartyConnections,membersheet:MemberCharacterSheet,prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation,liveHeader:LiveSessionHeader,liveContext:LiveContextPanel,liveWork:LiveWorkArea,liveFooter:LiveFooter}
 // Each host has a single owner. The legacy domain engine is still the source of truth.
 // Delegated data-tool18 buttons keep all existing journal, undo and persistence rules.
 export function createUIBridge(){
