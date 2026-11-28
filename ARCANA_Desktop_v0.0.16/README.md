@@ -37,6 +37,12 @@ npm run desktop
 - Single-instance, sandbox, context isolation, nodeIntegration off. Απαγορεύεται η εξωτερική πλοήγηση και τα HTTP(S) requests στο desktop. Τα εξωτερικά links δεν ανοίγουν μέσα στο desktop preview. Το Player Screen βασίζεται ακόμη στη συμβατή same-origin αρχιτεκτονική του παλιού renderer: δεν αποτελεί ξεχωριστό όριο ασφαλείας απέναντι σε κακόβουλο τοπικό χρήστη. Οι κρυφές περιοχές παραμένουν στο DM canvas και η παρουσίαση χρησιμοποιεί το υπάρχον public raster.
 - Η HTML έκδοση αναφοράς βρίσκεται στο `reference/`, αυτούσια. Browser development: `npm run dev` ή `Start_ARCANA.cmd` (διαφορετική αποθήκευση από Electron).
 
+### Application language and Windows dialogs
+
+ARCANA uses US English for its interface and generated reports. Dates and times use US English formatting in the user's local time zone. The app preserves multilingual input and the original text in campaign data and exports.
+
+On Windows, the system may display Open and Save As file pickers, system print and printer settings dialogs, and system error dialog controls in the Windows display language. ARCANA sets the Electron/Chromium locale for its own desktop process. The Windows dialog language and a standalone browser's interface language are controlled by their respective environments.
+
 ### 6. Έλεγχοι και γνωστοί περιορισμοί
 Πέρασαν τα `npm run check`, `npm test` και `npm run build`. Στο Chromium δοκιμάστηκαν η δημιουργία καμπάνιας, τα φίλτρα, η εκκίνηση session με επιλογή παρουσιών, η εξαγωγή αναφοράς και η επαναφόρτωση από IndexedDB. Εκκρεμεί δοκιμή των native παραθύρων Electron και του εγκαταστάτη Windows.
 

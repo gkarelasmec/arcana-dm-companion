@@ -7,6 +7,7 @@ const {bundledPath}=require('./protocol-path.cjs');
 const officialSheetURLs = new Set(Object.values(require('./official-sheets.json')));
 const ROOT=path.join(__dirname,'..');
 const ORIGIN='arcana://app';
+app.commandLine.appendSwitch('lang','en-US');
 app.setName('ARCANA Dungeon Master Companion');
 app.setAppUserModelId('studio.arcana.dm');
 const userData=path.join(app.getPath('appData'),'ARCANA Dungeon Master Companion');

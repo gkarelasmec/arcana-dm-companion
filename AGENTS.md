@@ -9,3 +9,29 @@ Use Material Design Icons (`@mdi/js`) for new or updated icons in Vue.
 Apply every change in the local workspace and verify it there before publishing. If a local preview is running, rebuild or refresh it and verify that it serves the updated build.
 
 After completing and verifying a requested change, commit the task changes and push the working branch to GitHub. Verify that the remote branch points to the pushed commit. Merge into the default branch when the user requests a merge.
+
+## Application Language
+
+**English Interface — Multilingual Content.**
+
+- All application-authored user-facing text must use professional US English.
+- Use official D&D 2024 terminology where applicable.
+- Use en-US for application-controlled locale and display formatting.
+- Preserve the user's local time zone.
+- User-authored content must remain language-independent, with full Unicode support.
+- Never automatically translate or restrict user-authored content.
+- Preserve multilingual content during input, storage, search, import and export.
+- Preserve internal identifiers, stored values and backward compatibility.
+- Document platform-controlled language limitations.
+- Follow all existing Vue migration and offline-first architecture rules.
+
+## UI Component Standards
+
+- Use Vuetify components for all new UI implementations and UI improvements.
+- Prefer native Vuetify components over custom HTML controls whenever an appropriate component exists.
+- Maintain a consistent, centralized Vuetify theme aligned with ARCANA's Gothic Fantasy and Modern Dark visual identity.
+- Use Material Design Icons through the existing icon system.
+- Preserve accessibility, responsive layouts, keyboard navigation, and offline functionality.
+- Avoid unnecessary custom components, duplicated CSS, and external UI libraries.
+- Gradually migrate existing legacy controls to Vuetify when their respective features are modified.
+- Do not introduce unrelated UI migrations within narrowly scoped development tasks.

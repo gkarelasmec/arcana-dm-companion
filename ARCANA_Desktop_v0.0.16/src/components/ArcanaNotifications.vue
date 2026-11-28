@@ -7,7 +7,7 @@ const panel = ref(null)
 const isOpen = ref(false)
 const lastRead = ref(0)
 const unread = computed(() => notifications.value.filter(({ id }) => id > lastRead.value).length)
-const timeFormat = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' })
+const timeFormat = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit' })
 
 function openPanel() {
   panel.value.showModal()
