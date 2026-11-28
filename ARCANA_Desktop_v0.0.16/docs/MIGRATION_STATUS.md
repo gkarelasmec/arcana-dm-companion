@@ -18,6 +18,10 @@ the engine's `vueUI.start(...)` handler maps actions to the existing engine func
   New Campaign, Delete Campaign. Components: FormDialog (+FormField), ChoiceDialog, ConditionsDialog, NewCampaignDialog.
   Mechanism: engine `showDialog(component, props, apply, after)` and `formDialog(title, fields, apply, local)`.
   `apply` may return `false` (stay open) or `{ error }` (stay open, show message).
+- Party Connections (Session Zero step 09, `src/components/connections/`): `PartyConnections` (view switcher, tools, zoom/fit),
+  `ConnectionGraph` (SVG, pointer gestures, pan/zoom) and the `ConnectionNodeDialog` / `ConnectionEdgeDialog` dialogs. The engine mounts it as the
+  `connections` island and handles `nx*` actions (`nxAction`); the dossier cards below the graph are still legacy HTML. Verified with
+  `node tests/e2e/party-connections.mjs`.
 - Domain: `src/domain/conditions.js` (unit tested), `src/domain/textSearch.js`.
 - Data: `src/data/documentTemplates.json`, `src/styles/printReport.css` moved out of the engine.
 
