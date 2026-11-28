@@ -15,7 +15,8 @@ the engine's `vueUI.start(...)` handler maps actions to the existing engine func
   rules reference, time & calendar (`src/components/live/`).
 - Dialogs (`src/components/dialogs/`): profile, ruling, in-world date, improvised note, HP/AC, damage/heal,
   temp HP, movement, rest, conditions (with live preview), End Session, Add hero/enemy,
-  New Campaign, Delete Campaign. Components: FormDialog (+FormField), ChoiceDialog, ConditionsDialog, NewCampaignDialog.
+  New Campaign, Delete Campaign, Session run history. Components: FormDialog (+FormField), ChoiceDialog,
+  ConditionsDialog, NewCampaignDialog, RunHistoryDialog.
   Mechanism: engine `showDialog(component, props, apply, after)` and `formDialog(title, fields, apply, local)`.
   `apply` may return `false` (stay open) or `{ error }` (stay open, show message).
 - Party Connections (Session Zero step 09, `src/components/connections/`): `PartyConnections` (view switcher, tools, zoom/fit),
@@ -41,7 +42,10 @@ Needs the dev server on http://127.0.0.1:4173 (`npm run dev`).
 - `tests/e2e/live-interactions.mjs --out file.json` performs ~80 scripted user actions and records what is visible.
   Run it against the original commit (serve it on another port with `ARCANA_URL`) and the current tree, then
   `--compare original.json current.json`. All steps currently behave identically.
-- `tests/e2e/campaign-dialogs.mjs` does the same for New Campaign / Delete Campaign (same --out / --compare usage).
+- `tests/e2e/campaign-dialogs.mjs` and `tests/e2e/session-history.mjs` do the same for New/Delete Campaign and the run
+  history dialog (same --out / --compare usage; serve a git worktree of the commit before your change on another port
+  and pass it as `ARCANA_URL`).
+- `tests/island-registry.test.cjs` fails if the engine emits a Vue island that `uiBridge.js` does not register.
 - `npm test` runs the unit tests (engine regression, protocol path, conditions).
 
 ## Known intentional differences from the original
@@ -52,6 +56,8 @@ Needs the dev server on http://127.0.0.1:4173 (`npm run dev`).
 - Save & Exit has class `saveexit13` (CSS used a `data-l13` selector).
 
 ## Gotchas learned
+- When two people edit the one-line island registry in `uiBridge.js`, a merge can silently drop entries (the islands
+  then render empty). The registry test above guards against that.
 - The engine file uses CRLF line endings.
 - Function declarations inside blocks are block-scoped (the engine is strict mode): put declarations at top level.
 - Vite's dev server can cache an empty module if a file is read mid-write; `touch` the file to refresh it.
