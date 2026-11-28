@@ -6,8 +6,9 @@ import Spellbook from '../components/Spellbook.vue'
 import AudioMiniPlayer from '../components/AudioMiniPlayer.vue'
 import LiveNavigation from '../components/LiveNavigation.vue'
 import PreparationNavigation from '../components/PreparationNavigation.vue'
+import MemberCharacterSheet from '../components/MemberCharacterSheet.vue'
 import MapToolButtons from '../components/MapToolButtons.vue'
-const components={prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation}
+const components={membersheet:MemberCharacterSheet,prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation}
 // Each host has a single owner. The legacy domain engine is still the source of truth.
 // Delegated data-tool18 buttons keep all existing journal, undo and persistence rules.
 export function createUIBridge(){
