@@ -1,0 +1,8646 @@
+{
+ "$": {
+  "kind": "const",
+  "line": 5,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "app": {
+  "kind": "const",
+  "line": 5,
+  "uses": [
+   "$"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "modal": {
+  "kind": "const",
+  "line": 5,
+  "uses": [
+   "$"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "sigil": {
+  "kind": "const",
+  "line": 6,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "esc": {
+  "kind": "const",
+  "line": 7,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "uid": {
+  "kind": "const",
+  "line": 8,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "storageKey": {
+  "kind": "const",
+  "line": 9,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "storageOK": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "db": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "pure": false
+ },
+ "recovery8": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "savedRaw9": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "conflict9": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "metaDB13": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "storageError13": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "pending13": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "saveQueue13": {
+  "kind": "mutable",
+  "line": 11,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "metaOpen13": {
+  "kind": "function",
+  "line": 12,
+  "uses": [],
+  "usesBrowser": [
+   "indexedDB"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "metaRead13": {
+  "kind": "function",
+  "line": 13,
+  "uses": [
+   "metaDB13",
+   "storageKey"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "metaDB13"
+  ],
+  "pure": false
+ },
+ "metaWrite13": {
+  "kind": "function",
+  "line": 14,
+  "uses": [
+   "conflict9",
+   "metaDB13",
+   "savedRaw9",
+   "storageKey"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "conflict9",
+   "metaDB13",
+   "savedRaw9"
+  ],
+  "pure": false
+ },
+ "initialRaw13": {
+  "kind": "mutable",
+  "line": 17,
+  "uses": [
+   "savedRaw9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "savedRaw9"
+  ],
+  "pure": false
+ },
+ "route": {
+  "kind": "mutable",
+  "line": 21,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "cid": {
+  "kind": "mutable",
+  "line": 21,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "sid": {
+  "kind": "mutable",
+  "line": 21,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "step": {
+  "kind": "mutable",
+  "line": 21,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "toastTimer": {
+  "kind": "mutable",
+  "line": 21,
+  "uses": [],
+  "pure": false
+ },
+ "campaign": {
+  "kind": "const",
+  "line": 21,
+  "uses": [
+   "cid",
+   "db"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "cid",
+   "db"
+  ],
+  "pure": false
+ },
+ "session": {
+  "kind": "const",
+  "line": 21,
+  "uses": [
+   "campaign",
+   "sid"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "sid"
+  ],
+  "pure": false
+ },
+ "zero": {
+  "kind": "const",
+  "line": 21,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "ready": {
+  "kind": "const",
+  "line": 21,
+  "uses": [
+   "zero"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "save": {
+  "kind": "function",
+  "line": 22,
+  "uses": [
+   "$",
+   "conflict9",
+   "db",
+   "esc",
+   "metaDB13",
+   "metaWrite13",
+   "pending13",
+   "recovery8",
+   "saveQueue13",
+   "storageError13",
+   "storageOK"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "db",
+   "metaDB13",
+   "pending13",
+   "recovery8",
+   "saveQueue13",
+   "storageError13",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "toast": {
+  "kind": "function",
+  "line": 29,
+  "uses": [
+   "$",
+   "toastTimer"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "toastTimer"
+  ],
+  "pure": false
+ },
+ "go": {
+  "kind": "function",
+  "line": 30,
+  "uses": [
+   "render",
+   "route"
+  ],
+  "usesBrowser": [
+   "window"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "F": {
+  "kind": "const",
+  "line": 31,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "zeroSteps": {
+  "kind": "const",
+  "line": 32,
+  "uses": [
+   "F"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "normalSteps": {
+  "kind": "const",
+  "line": 45,
+  "uses": [
+   "F"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "steps": {
+  "kind": "function",
+  "line": 57,
+  "uses": [
+   "normalSteps",
+   "session",
+   "zeroSteps"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "setCampaign": {
+  "kind": "function",
+  "line": 58,
+  "uses": [
+   "campaign",
+   "cid",
+   "go",
+   "ready",
+   "sid",
+   "step",
+   "zero"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "cid",
+   "sid",
+   "step"
+  ],
+  "pure": false
+ },
+ "campaignScreen": {
+  "kind": "function",
+  "line": 59,
+  "uses": [
+   "db",
+   "ready"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "db"
+  ],
+  "pure": false
+ },
+ "newCampaign": {
+  "kind": "function",
+  "line": 67,
+  "uses": [
+   "$",
+   "cid",
+   "db",
+   "go",
+   "modal",
+   "save",
+   "sid",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "modal"
+  ],
+  "usesMutableState": [
+   "cid",
+   "db",
+   "sid"
+  ],
+  "pure": false
+ },
+ "sessionScreen": {
+  "kind": "function",
+  "line": 68,
+  "uses": [
+   "campaign",
+   "norm8",
+   "ready",
+   "returnPrep4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "returnPrep4"
+  ],
+  "pure": false
+ },
+ "welcomeScreen": {
+  "kind": "function",
+  "line": 73,
+  "uses": [
+   "campaign"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "newSession": {
+  "kind": "function",
+  "line": 74,
+  "uses": [
+   "campaign",
+   "go",
+   "ready",
+   "save",
+   "sid",
+   "step",
+   "toast",
+   "uid"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "sid",
+   "step"
+  ],
+  "pure": false
+ },
+ "openSession": {
+  "kind": "function",
+  "line": 75,
+  "uses": [
+   "go",
+   "session",
+   "sid",
+   "step"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "sid",
+   "step"
+  ],
+  "pure": false
+ },
+ "fieldHTML": {
+  "kind": "function",
+  "line": 76,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "stepState": {
+  "kind": "function",
+  "line": 77,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "reviewHTML": {
+  "kind": "function",
+  "line": 78,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "wizardScreen": {
+  "kind": "function",
+  "line": 79,
+  "uses": [
+   "campaign",
+   "esc",
+   "fieldHTML",
+   "reviewHTML",
+   "session",
+   "step",
+   "stepState",
+   "steps",
+   "zero"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "step"
+  ],
+  "pure": false
+ },
+ "updateField": {
+  "kind": "function",
+  "line": 80,
+  "uses": [
+   "campaign",
+   "save",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "setStep": {
+  "kind": "function",
+  "line": 81,
+  "uses": [
+   "render",
+   "save",
+   "session",
+   "step",
+   "steps"
+  ],
+  "usesBrowser": [
+   "window"
+  ],
+  "usesMutableState": [
+   "step"
+  ],
+  "pure": false
+ },
+ "finalize": {
+  "kind": "function",
+  "line": 82,
+  "uses": [
+   "campaign",
+   "go",
+   "save",
+   "session",
+   "setStep",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "workspaceScreen": {
+  "kind": "function",
+  "line": 83,
+  "uses": [
+   "campaign",
+   "esc",
+   "session",
+   "sigil"
+  ],
+  "usesBrowser": [
+   "esc",
+   "sigil"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "render": {
+  "kind": "function",
+  "line": 84,
+  "uses": [
+   "campaignScreen",
+   "route",
+   "sessionScreen",
+   "welcomeScreen",
+   "wizardScreen",
+   "workspaceScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "opts": {
+  "kind": "const",
+  "line": 89,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "A": {
+  "kind": "const",
+  "line": 89,
+  "uses": [
+   "F",
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "M": {
+  "kind": "const",
+  "line": 89,
+  "uses": [
+   "F",
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "T": {
+  "kind": "const",
+  "line": 89,
+  "uses": [
+   "F"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "X": {
+  "kind": "const",
+  "line": 89,
+  "uses": [
+   "F"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "N": {
+  "kind": "const",
+  "line": 89,
+  "uses": [
+   "F"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "worlds": {
+  "kind": "const",
+  "line": 90,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "genericEras": {
+  "kind": "const",
+  "line": 91,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "rules": {
+  "kind": "const",
+  "line": 92,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "bookGroups": {
+  "kind": "const",
+  "line": 93,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "safetyInfo": {
+  "kind": "const",
+  "line": 94,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "adventures": {
+  "kind": "const",
+  "line": 95,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "relTypes": {
+  "kind": "const",
+  "line": 96,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "visOptions": {
+  "kind": "const",
+  "line": 97,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "knowledgeStates": {
+  "kind": "const",
+  "line": 98,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "data": {
+  "kind": "const",
+  "line": 99,
+  "uses": [
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "get": {
+  "kind": "const",
+  "line": 99,
+  "uses": [
+   "data"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "put": {
+  "kind": "function",
+  "line": 100,
+  "uses": [
+   "data",
+   "save",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "array": {
+  "kind": "const",
+  "line": 101,
+  "uses": [
+   "get"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "initZero": {
+  "kind": "function",
+  "line": 102,
+  "uses": [
+   "bookGroups",
+   "data",
+   "rules",
+   "uid"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "members": {
+  "kind": "const",
+  "line": 103,
+  "uses": [
+   "data"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "cname": {
+  "kind": "const",
+  "line": 103,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "nameFor": {
+  "kind": "const",
+  "line": 103,
+  "uses": [
+   "cname",
+   "members"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "field2": {
+  "kind": "function",
+  "line": 104,
+  "uses": [
+   "esc",
+   "fieldHTML",
+   "get",
+   "session"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "fields": {
+  "kind": "const",
+  "line": 109,
+  "uses": [
+   "field2"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "panel": {
+  "kind": "const",
+  "line": 109,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "opened": {
+  "kind": "mutable",
+  "line": 110,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "memberIndex": {
+  "kind": "mutable",
+  "line": 110,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "viewMode": {
+  "kind": "mutable",
+  "line": 110,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "focusId": {
+  "kind": "mutable",
+  "line": 110,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "zoom": {
+  "kind": "mutable",
+  "line": 110,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "redraw": {
+  "kind": "function",
+  "line": 111,
+  "uses": [
+   "opened",
+   "render"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "opened"
+  ],
+  "pure": false
+ },
+ "rowList": {
+  "kind": "function",
+  "line": 112,
+  "uses": [
+   "array",
+   "esc",
+   "fields",
+   "panel"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "assetDB": {
+  "kind": "mutable",
+  "line": 114,
+  "uses": [],
+  "pure": false
+ },
+ "openAssets": {
+  "kind": "function",
+  "line": 114,
+  "uses": [
+   "assetDB"
+  ],
+  "usesBrowser": [
+   "indexedDB"
+  ],
+  "usesMutableState": [
+   "assetDB"
+  ],
+  "pure": false
+ },
+ "assetOp": {
+  "kind": "function",
+  "line": 115,
+  "uses": [
+   "openAssets"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "attachments": {
+  "kind": "function",
+  "line": 116,
+  "uses": [
+   "array",
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "decodePdfString": {
+  "kind": "function",
+  "line": 117,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "pdfExtract": {
+  "kind": "function",
+  "line": 118,
+  "uses": [
+   "decodePdfString"
+  ],
+  "usesBrowser": [
+   "Blob"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "importFiles": {
+  "kind": "function",
+  "line": 119,
+  "uses": [
+   "array",
+   "assetOp",
+   "pdfExtract",
+   "put",
+   "redraw",
+   "session",
+   "toast",
+   "uid"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "worldFields": {
+  "kind": "function",
+  "line": 120,
+  "uses": [
+   "A",
+   "T",
+   "X",
+   "data",
+   "genericEras",
+   "worlds"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "themeFields": {
+  "kind": "const",
+  "line": 121,
+  "uses": [
+   "M"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "rulesHTML": {
+  "kind": "function",
+  "line": 122,
+  "uses": [
+   "A",
+   "M",
+   "N",
+   "T",
+   "bookGroups",
+   "esc",
+   "fields",
+   "rules"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "partyHTML": {
+  "kind": "function",
+  "line": 123,
+  "uses": [
+   "A",
+   "F",
+   "N",
+   "T",
+   "X",
+   "attachments",
+   "cname",
+   "esc",
+   "fields",
+   "memberIndex",
+   "members"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "memberIndex"
+  ],
+  "pure": false
+ },
+ "agreementFields": {
+  "kind": "const",
+  "line": 124,
+  "uses": [
+   "M",
+   "T",
+   "safetyInfo"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "logisticsFields": {
+  "kind": "function",
+  "line": 125,
+  "uses": [
+   "A",
+   "F",
+   "M",
+   "T",
+   "X",
+   "members"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "storyHTML": {
+  "kind": "function",
+  "line": 126,
+  "uses": [
+   "A",
+   "M",
+   "T",
+   "X",
+   "adventures",
+   "attachments",
+   "data",
+   "fields",
+   "panel",
+   "rowList"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "legacyRelationHTML": {
+  "kind": "function",
+  "line": 127,
+  "uses": [
+   "A",
+   "T",
+   "X",
+   "array",
+   "esc",
+   "fields",
+   "focusId",
+   "members",
+   "nameFor",
+   "relTypes",
+   "rowList",
+   "viewMode",
+   "zoom"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "focusId",
+   "viewMode",
+   "zoom"
+  ],
+  "pure": false
+ },
+ "discussion": {
+  "kind": "const",
+  "line": 128,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "narrative": {
+  "kind": "const",
+  "line": 129,
+  "uses": [
+   "opts"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "checkList": {
+  "kind": "function",
+  "line": 130,
+  "uses": [
+   "array",
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "visibilityFields": {
+  "kind": "const",
+  "line": 131,
+  "uses": [
+   "A",
+   "X",
+   "visOptions"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "audiences": {
+  "kind": "function",
+  "line": 132,
+  "uses": [
+   "esc",
+   "members",
+   "nameFor"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "journalHTML": {
+  "kind": "function",
+  "line": 133,
+  "uses": [
+   "A",
+   "F",
+   "M",
+   "T",
+   "Twrap",
+   "X",
+   "array",
+   "attachments",
+   "audiences",
+   "checkList",
+   "data",
+   "discussion",
+   "esc",
+   "fields",
+   "knowledgeStates",
+   "members",
+   "nameFor",
+   "panel",
+   "reportCenter",
+   "rowList",
+   "visibilityFields",
+   "zeroSteps"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "Twrap": {
+  "kind": "function",
+  "line": 134,
+  "uses": [
+   "T",
+   "fields"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reportCenter": {
+  "kind": "function",
+  "line": 135,
+  "uses": [
+   "esc",
+   "members",
+   "nameFor"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reportContent": {
+  "kind": "function",
+  "line": 136,
+  "uses": [
+   "array",
+   "campaign",
+   "data",
+   "esc",
+   "members",
+   "nameFor"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reportHTML": {
+  "kind": "mutable",
+  "line": 137,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewReport": {
+  "kind": "function",
+  "line": 137,
+  "uses": [
+   "modal",
+   "reportContent",
+   "reportHTML"
+  ],
+  "usesBrowser": [
+   "modal"
+  ],
+  "usesMutableState": [
+   "reportHTML"
+  ],
+  "pure": false
+ },
+ "printReport": {
+  "kind": "function",
+  "line": 138,
+  "uses": [
+   "reportHTML",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast",
+   "window"
+  ],
+  "usesMutableState": [
+   "reportHTML"
+  ],
+  "pure": false
+ },
+ "integrity": {
+  "kind": "function",
+  "line": 143,
+  "uses": [
+   "array",
+   "data",
+   "members"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reviewZero": {
+  "kind": "function",
+  "line": 144,
+  "uses": [
+   "campaign",
+   "checkList",
+   "cname",
+   "data",
+   "esc",
+   "integrity",
+   "members",
+   "narrative",
+   "panel",
+   "reportCenter",
+   "session",
+   "zeroSteps"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "zeroBody": {
+  "kind": "function",
+  "line": 145,
+  "uses": [
+   "agreementFields",
+   "fields",
+   "journalHTML",
+   "logisticsFields",
+   "partyHTML",
+   "relationHTML",
+   "reviewZero",
+   "rulesHTML",
+   "storyHTML",
+   "themeFields",
+   "worldFields",
+   "zeroSteps"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldWizard": {
+  "kind": "const",
+  "line": 146,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldSetStep": {
+  "kind": "const",
+  "line": 147,
+  "uses": [
+   "setStep"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldFinalize": {
+  "kind": "const",
+  "line": 148,
+  "uses": [
+   "finalize"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mainScreen": {
+  "kind": "function",
+  "line": 149,
+  "uses": [
+   "db",
+   "ready",
+   "ui10"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "db"
+  ],
+  "pure": false
+ },
+ "originalRender": {
+  "kind": "const",
+  "line": 156,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "pack": {
+  "kind": "function",
+  "line": 157,
+  "uses": [
+   "assetOp",
+   "assetRefs8",
+   "digestAssets9"
+  ],
+  "usesBrowser": [
+   "FileReader"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "saveSnapshot": {
+  "kind": "function",
+  "line": 158,
+  "uses": [
+   "assetOp",
+   "pack",
+   "zero"
+  ],
+  "usesBrowser": [
+   "Blob"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "downloadBlob": {
+  "kind": "function",
+  "line": 159,
+  "uses": [],
+  "usesBrowser": [
+   "URL",
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "exportCampaign": {
+  "kind": "function",
+  "line": 160,
+  "uses": [
+   "campaign",
+   "clone",
+   "downloadBlob",
+   "pack",
+   "toast"
+  ],
+  "usesBrowser": [
+   "Blob",
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "importing8": {
+  "kind": "mutable",
+  "line": 161,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "importCampaign": {
+  "kind": "function",
+  "line": 162,
+  "uses": [
+   "db",
+   "go",
+   "importing8",
+   "openAssets",
+   "save",
+   "storageOK",
+   "toast",
+   "uid",
+   "validPackage8",
+   "verifyDigests9"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "db",
+   "importing8",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "originalSetCampaign": {
+  "kind": "const",
+  "line": 163,
+  "uses": [
+   "setCampaign"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "defaultsFor": {
+  "kind": "function",
+  "line": 164,
+  "uses": [
+   "bookGroups",
+   "rules"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "pdfKeys": {
+  "kind": "const",
+  "line": 170,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "normalizePDFKey": {
+  "kind": "const",
+  "line": 171,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "bytesText": {
+  "kind": "function",
+  "line": 172,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "pdfValueAt": {
+  "kind": "function",
+  "line": 173,
+  "uses": [
+   "bytesText"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "pdfLatin": {
+  "kind": "const",
+  "line": 174,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "cleanSheet": {
+  "kind": "function",
+  "line": 175,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "sheetFromText": {
+  "kind": "function",
+  "line": 176,
+  "uses": [
+   "cleanSheet"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "parsePDFBetter": {
+  "kind": "function",
+  "line": 177,
+  "uses": [
+   "cleanSheet",
+   "flatSheet11",
+   "normalizePDFKey",
+   "pdfKeys",
+   "pdfLatin",
+   "pdfValueAt"
+  ],
+  "usesBrowser": [
+   "Blob"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "flatSheet11": {
+  "kind": "function",
+  "line": 181,
+  "uses": [
+   "cleanSheet",
+   "num18",
+   "pdfValueAt"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "filenameSuggestion": {
+  "kind": "function",
+  "line": 196,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "sheetReadRun12": {
+  "kind": "const",
+  "line": 197,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "readMemberSheet": {
+  "kind": "function",
+  "line": 198,
+  "uses": [
+   "filenameSuggestion",
+   "parsePDFBetter",
+   "save",
+   "sheetReadRun12"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "activeImports12": {
+  "kind": "const",
+  "line": 199,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "nxTool": {
+  "kind": "mutable",
+  "line": 202,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nxSelected": {
+  "kind": "mutable",
+  "line": 202,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nxGesture": {
+  "kind": "mutable",
+  "line": 202,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nxCamera": {
+  "kind": "mutable",
+  "line": 202,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nxModel": {
+  "kind": "mutable",
+  "line": 202,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nxEntityKind": {
+  "kind": "const",
+  "line": 203,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "nxBuild": {
+  "kind": "function",
+  "line": 204,
+  "uses": [
+   "array",
+   "cname",
+   "data",
+   "focusId",
+   "members",
+   "nxEntityKind",
+   "viewMode"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "focusId",
+   "viewMode"
+  ],
+  "pure": false
+ },
+ "nxLabel": {
+  "kind": "function",
+  "line": 205,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "nxGraphMarkup": {
+  "kind": "function",
+  "line": 206,
+  "uses": [
+   "esc",
+   "members",
+   "nxBuild",
+   "nxCamera",
+   "nxLabel",
+   "nxModel",
+   "nxSelected"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "nxCamera",
+   "nxModel",
+   "nxSelected"
+  ],
+  "pure": false
+ },
+ "relationHTML": {
+  "kind": "function",
+  "line": 207,
+  "uses": [
+   "cname",
+   "esc",
+   "focusId",
+   "legacyRelationHTML",
+   "members",
+   "nxGraphMarkup",
+   "nxModel",
+   "nxTool",
+   "panel",
+   "viewMode"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "focusId",
+   "nxModel",
+   "nxTool",
+   "viewMode"
+  ],
+  "pure": false
+ },
+ "nxRefresh": {
+  "kind": "function",
+  "line": 208,
+  "uses": [
+   "$",
+   "nxGraphMarkup",
+   "nxModel",
+   "nxTool",
+   "route",
+   "session",
+   "step"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "nxModel",
+   "nxTool",
+   "route",
+   "step"
+  ],
+  "pure": false
+ },
+ "nxTransform": {
+  "kind": "function",
+  "line": 209,
+  "uses": [
+   "$",
+   "nxCamera"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "nxCamera"
+  ],
+  "pure": false
+ },
+ "nxFit": {
+  "kind": "function",
+  "line": 210,
+  "uses": [
+   "nxBuild",
+   "nxCamera",
+   "nxTransform"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "nxCamera"
+  ],
+  "pure": false
+ },
+ "nxPt": {
+  "kind": "function",
+  "line": 211,
+  "uses": [
+   "$"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nxNodeDialog": {
+  "kind": "function",
+  "line": 212,
+  "uses": [
+   "$",
+   "array",
+   "data",
+   "esc",
+   "members",
+   "modal",
+   "nxFit",
+   "nxSelected",
+   "redraw",
+   "save",
+   "toast",
+   "uid",
+   "viewMode"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [
+   "nxSelected",
+   "viewMode"
+  ],
+  "pure": false
+ },
+ "nxEdgeDialog": {
+  "kind": "function",
+  "line": 213,
+  "uses": [
+   "$",
+   "array",
+   "data",
+   "esc",
+   "modal",
+   "nxBuild",
+   "nxSelected",
+   "redraw",
+   "relTypes",
+   "save",
+   "toast",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [
+   "nxSelected"
+  ],
+  "pure": false
+ },
+ "nxOriginalWizard": {
+  "kind": "const",
+  "line": 214,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nxPriorSet": {
+  "kind": "const",
+  "line": 215,
+  "uses": [
+   "setCampaign"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "prepSteps": {
+  "kind": "const",
+  "line": 225,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "cp": {
+  "kind": "const",
+  "line": 227,
+  "uses": [
+   "campaign"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "zdata": {
+  "kind": "const",
+  "line": 227,
+  "uses": [
+   "cp",
+   "zero"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "roster": {
+  "kind": "const",
+  "line": 227,
+  "uses": [
+   "zdata"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "prep": {
+  "kind": "const",
+  "line": 227,
+  "uses": [
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "clone": {
+  "kind": "const",
+  "line": 227,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "isPrep": {
+  "kind": "const",
+  "line": 227,
+  "uses": [
+   "route",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "defs4": {
+  "kind": "const",
+  "line": 228,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "prepKinds": {
+  "kind": "const",
+  "line": 229,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "lib4": {
+  "kind": "function",
+  "line": 230,
+  "uses": [
+   "cp"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "all4": {
+  "kind": "function",
+  "line": 231,
+  "uses": [
+   "lib4",
+   "zdata"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "kind4": {
+  "kind": "const",
+  "line": 232,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "label4": {
+  "kind": "const",
+  "line": 232,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "type4": {
+  "kind": "const",
+  "line": 232,
+  "uses": [
+   "defs4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "note4": {
+  "kind": "const",
+  "line": 232,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "find4": {
+  "kind": "const",
+  "line": 232,
+  "uses": [
+   "all4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "ensurePrep": {
+  "kind": "function",
+  "line": 233,
+  "uses": [
+   "clone",
+   "cp",
+   "roster",
+   "save",
+   "session",
+   "zdata"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "select4": {
+  "kind": "function",
+  "line": 234,
+  "uses": [
+   "prep",
+   "save"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "selected4": {
+  "kind": "function",
+  "line": 235,
+  "uses": [
+   "all4",
+   "closure8",
+   "prep"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "add4": {
+  "kind": "function",
+  "line": 236,
+  "uses": [
+   "lib4",
+   "select4",
+   "uid",
+   "zdata"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "opt4": {
+  "kind": "const",
+  "line": 237,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "qinput4": {
+  "kind": "function",
+  "line": 238,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "qtext4": {
+  "kind": "function",
+  "line": 239,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "qchoice4": {
+  "kind": "function",
+  "line": 240,
+  "uses": [
+   "esc",
+   "opt4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "fileRows4": {
+  "kind": "function",
+  "line": 241,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "upload4": {
+  "kind": "function",
+  "line": 242,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "resourceDialog4": {
+  "kind": "function",
+  "line": 243,
+  "uses": [
+   "$",
+   "add4",
+   "all4",
+   "assetOp",
+   "defs4",
+   "esc",
+   "fileRows4",
+   "find4",
+   "kind4",
+   "label4",
+   "modal",
+   "norm8",
+   "note4",
+   "panel",
+   "qchoice4",
+   "qinput4",
+   "qtext4",
+   "redraw",
+   "save",
+   "toast",
+   "type4",
+   "uid",
+   "upload4"
+  ],
+  "usesBrowser": [
+   "$",
+   "document",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "library4": {
+  "kind": "function",
+  "line": 259,
+  "uses": [
+   "all4",
+   "defs4",
+   "esc",
+   "label4",
+   "note4",
+   "panel",
+   "selected4",
+   "type4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "prefields": {
+  "kind": "const",
+  "line": 260,
+  "uses": [
+   "fields"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "qpanel": {
+  "kind": "const",
+  "line": 260,
+  "uses": [
+   "panel"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "identity4": {
+  "kind": "function",
+  "line": 261,
+  "uses": [
+   "A",
+   "F",
+   "M",
+   "T",
+   "X",
+   "attachments",
+   "cp",
+   "esc",
+   "fields",
+   "panel",
+   "prep",
+   "session",
+   "zdata"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "continuity4": {
+  "kind": "function",
+  "line": 262,
+  "uses": [
+   "A",
+   "T",
+   "X",
+   "all4",
+   "cname",
+   "cp",
+   "esc",
+   "fields",
+   "label4",
+   "panel",
+   "roster",
+   "session",
+   "zdata"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "party4": {
+  "kind": "function",
+  "line": 263,
+  "uses": [
+   "A",
+   "T",
+   "X",
+   "cname",
+   "esc",
+   "fields",
+   "panel",
+   "prep",
+   "roster",
+   "zdata"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphMode4": {
+  "kind": "mutable",
+  "line": 264,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphSelected4": {
+  "kind": "mutable",
+  "line": 264,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphCamera4": {
+  "kind": "mutable",
+  "line": 264,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphGesture4": {
+  "kind": "mutable",
+  "line": 264,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "storyView4": {
+  "kind": "mutable",
+  "line": 264,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "edges4": {
+  "kind": "function",
+  "line": 265,
+  "uses": [
+   "all4",
+   "prep",
+   "selected4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphNodes4": {
+  "kind": "function",
+  "line": 266,
+  "uses": [
+   "all4",
+   "prep",
+   "selected4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphMarkup4": {
+  "kind": "function",
+  "line": 267,
+  "uses": [
+   "edges4",
+   "esc",
+   "graphCamera4",
+   "graphNodes4",
+   "graphSelected4",
+   "label4",
+   "note4",
+   "type4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "graphCamera4",
+   "graphSelected4"
+  ],
+  "pure": false
+ },
+ "graph4": {
+  "kind": "function",
+  "line": 268,
+  "uses": [
+   "graphMarkup4",
+   "graphMode4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "graphMode4"
+  ],
+  "pure": false
+ },
+ "story4": {
+  "kind": "function",
+  "line": 269,
+  "uses": [
+   "T",
+   "attachments",
+   "esc",
+   "fields",
+   "graph4",
+   "graphNodes4",
+   "label4",
+   "library4",
+   "panel",
+   "storyView4",
+   "type4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "storyView4"
+  ],
+  "pure": false
+ },
+ "relationPreview4": {
+  "kind": "function",
+  "line": 270,
+  "uses": [
+   "cname",
+   "esc",
+   "roster",
+   "zdata"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "npc4": {
+  "kind": "function",
+  "line": 271,
+  "uses": [
+   "library4",
+   "panel",
+   "relationPreview4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "knowledge4": {
+  "kind": "function",
+  "line": 272,
+  "uses": [
+   "cname",
+   "esc",
+   "roster",
+   "zdata"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "encounter4": {
+  "kind": "function",
+  "line": 273,
+  "uses": [
+   "T",
+   "all4",
+   "esc",
+   "fields",
+   "label4",
+   "library4",
+   "panel",
+   "selected4",
+   "type4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "enemyDialog4": {
+  "kind": "function",
+  "line": 274,
+  "uses": [
+   "$",
+   "all4",
+   "budget8",
+   "esc",
+   "find4",
+   "label4",
+   "modal",
+   "prep",
+   "redraw",
+   "roster",
+   "rules",
+   "save",
+   "zdata"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "map4": {
+  "kind": "function",
+  "line": 275,
+  "uses": [
+   "library4",
+   "panel"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapUrls4": {
+  "kind": "mutable",
+  "line": 276,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapDrag4": {
+  "kind": "mutable",
+  "line": 276,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapDialog4": {
+  "kind": "function",
+  "line": 277,
+  "uses": [
+   "$",
+   "all4",
+   "assetOp",
+   "clone",
+   "cname",
+   "esc",
+   "find4",
+   "label4",
+   "mapDrag4",
+   "mapUrls4",
+   "modal",
+   "opt4",
+   "prep",
+   "redraw",
+   "roster",
+   "save",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "URL",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [
+   "mapDrag4",
+   "mapUrls4"
+  ],
+  "pure": false
+ },
+ "review4": {
+  "kind": "function",
+  "line": 280,
+  "uses": [
+   "all4",
+   "defs4",
+   "esc",
+   "panel",
+   "prep",
+   "prepSteps",
+   "selected4",
+   "session"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "prepBody4": {
+  "kind": "function",
+  "line": 281,
+  "uses": [
+   "T",
+   "continuity4",
+   "encounter4",
+   "fields",
+   "graph4",
+   "identity4",
+   "knowledge4",
+   "library4",
+   "map4",
+   "npc4",
+   "panel",
+   "party4",
+   "review4",
+   "story4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "returnPrep4": {
+  "kind": "mutable",
+  "line": 282,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldZeroBody4": {
+  "kind": "const",
+  "line": 283,
+  "uses": [
+   "zeroBody"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "originalWizard4": {
+  "kind": "const",
+  "line": 284,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "createSession4": {
+  "kind": "function",
+  "line": 285,
+  "uses": [
+   "actual5",
+   "add4",
+   "all4",
+   "cp",
+   "ensurePrep",
+   "go",
+   "modal",
+   "pending9",
+   "save",
+   "sid",
+   "step",
+   "uid",
+   "zdata"
+  ],
+  "usesBrowser": [
+   "modal"
+  ],
+  "usesMutableState": [
+   "sid",
+   "step"
+  ],
+  "pure": false
+ },
+ "baseFinalize4": {
+  "kind": "const",
+  "line": 288,
+  "uses": [
+   "finalize"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "edgeDialog4": {
+  "kind": "function",
+  "line": 289,
+  "uses": [
+   "$",
+   "esc",
+   "find4",
+   "label4",
+   "modal",
+   "prep",
+   "redraw",
+   "save",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphDraw4": {
+  "kind": "function",
+  "line": 290,
+  "uses": [
+   "$",
+   "graphMarkup4"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphPoint4": {
+  "kind": "function",
+  "line": 291,
+  "uses": [
+   "$"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "graphTransform4": {
+  "kind": "function",
+  "line": 292,
+  "uses": [
+   "$",
+   "graphCamera4"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "graphCamera4"
+  ],
+  "pure": false
+ },
+ "graphFit4": {
+  "kind": "function",
+  "line": 293,
+  "uses": [
+   "$",
+   "graphCamera4",
+   "graphNodes4",
+   "graphTransform4"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "graphCamera4"
+  ],
+  "pure": false
+ },
+ "graphZoom4": {
+  "kind": "function",
+  "line": 294,
+  "uses": [
+   "graphCamera4",
+   "graphTransform4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "graphCamera4"
+  ],
+  "pure": false
+ },
+ "planReport4": {
+  "kind": "function",
+  "line": 299,
+  "uses": [
+   "all4",
+   "cp",
+   "defs4",
+   "esc",
+   "kind4",
+   "label4",
+   "modal",
+   "note4",
+   "prep",
+   "reportHTML",
+   "selected4",
+   "session"
+  ],
+  "usesBrowser": [
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [
+   "reportHTML"
+  ],
+  "pure": false
+ },
+ "lastRecorded5": {
+  "kind": "const",
+  "line": 305,
+  "uses": [
+   "cp",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "earlier5": {
+  "kind": "const",
+  "line": 306,
+  "uses": [
+   "cp",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "actual5": {
+  "kind": "const",
+  "line": 307,
+  "uses": [
+   "cp",
+   "merge8",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "record5": {
+  "kind": "const",
+  "line": 308,
+  "uses": [
+   "actual5"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "fmt5": {
+  "kind": "const",
+  "line": 309,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "labelSession5": {
+  "kind": "const",
+  "line": 310,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "previousPlan5": {
+  "kind": "const",
+  "line": 311,
+  "uses": [
+   "earlier5"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "defaultTitle5": {
+  "kind": "const",
+  "line": 312,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "baseEnsure5": {
+  "kind": "const",
+  "line": 313,
+  "uses": [
+   "ensurePrep"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "prevIds5": {
+  "kind": "const",
+  "line": 315,
+  "uses": [
+   "actual5",
+   "all4",
+   "lastRecorded5",
+   "pending9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "planNote5": {
+  "kind": "const",
+  "line": 316,
+  "uses": [
+   "prep"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reuse5": {
+  "kind": "function",
+  "line": 317,
+  "uses": [
+   "actual5",
+   "clone",
+   "find4",
+   "prep",
+   "save",
+   "select4",
+   "uid"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "origCreate5": {
+  "kind": "const",
+  "line": 318,
+  "uses": [
+   "createSession4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldIdentity5": {
+  "kind": "const",
+  "line": 321,
+  "uses": [
+   "identity4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "historyRows5": {
+  "kind": "function",
+  "line": 323,
+  "uses": [
+   "actual5",
+   "earlier5",
+   "esc",
+   "labelSession5"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "resourcePlans5": {
+  "kind": "function",
+  "line": 324,
+  "uses": [
+   "actual5",
+   "all4",
+   "esc",
+   "label4",
+   "planNote5",
+   "selected4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "carry5": {
+  "kind": "function",
+  "line": 325,
+  "uses": [
+   "defs4",
+   "earlier5",
+   "esc",
+   "find4",
+   "kind4",
+   "label4",
+   "lastRecorded5",
+   "panel",
+   "prevIds5",
+   "record5",
+   "selected4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "checks5": {
+  "kind": "function",
+  "line": 326,
+  "uses": [
+   "actual5",
+   "all4",
+   "kind4",
+   "label4",
+   "lastRecorded5",
+   "prep",
+   "previousPlan5",
+   "roster",
+   "selected4",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "checkMarkup5": {
+  "kind": "function",
+  "line": 327,
+  "uses": [
+   "checks5",
+   "esc",
+   "prep"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldContinuity5": {
+  "kind": "const",
+  "line": 328,
+  "uses": [
+   "continuity4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldLibrary5": {
+  "kind": "const",
+  "line": 330,
+  "uses": [
+   "library4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "snapshot5": {
+  "kind": "function",
+  "line": 332,
+  "uses": [
+   "all4",
+   "clone",
+   "cp",
+   "defaultTitle5",
+   "prep",
+   "roster",
+   "selected4",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldFinalize5": {
+  "kind": "const",
+  "line": 333,
+  "uses": [
+   "finalize"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldReview5": {
+  "kind": "const",
+  "line": 335,
+  "uses": [
+   "review4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reports5": {
+  "kind": "const",
+  "line": 337,
+  "uses": [
+   "actual5",
+   "all4",
+   "cname",
+   "defs4",
+   "label4",
+   "lastRecorded5",
+   "note4",
+   "planNote5",
+   "prep",
+   "roster",
+   "selected4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "report5": {
+  "kind": "function",
+  "line": 338,
+  "uses": [
+   "$",
+   "cp",
+   "defaultTitle5",
+   "esc",
+   "modal",
+   "prep",
+   "reportHTML",
+   "reports5",
+   "session"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [
+   "reportHTML"
+  ],
+  "pure": false
+ },
+ "localDialog5": {
+  "kind": "function",
+  "line": 339,
+  "uses": [
+   "$",
+   "cname",
+   "esc",
+   "find4",
+   "kind4",
+   "label4",
+   "modal",
+   "planNote5",
+   "prep",
+   "redraw",
+   "roster",
+   "save",
+   "session"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "readHistory5": {
+  "kind": "function",
+  "line": 340,
+  "uses": [
+   "actual5",
+   "esc",
+   "find4",
+   "label4",
+   "labelSession5",
+   "modal",
+   "note4"
+  ],
+  "usesBrowser": [
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "variation5": {
+  "kind": "function",
+  "line": 341,
+  "uses": [
+   "$",
+   "clone",
+   "esc",
+   "find4",
+   "kind4",
+   "label4",
+   "lib4",
+   "modal",
+   "prep",
+   "redraw",
+   "resourceDialog4",
+   "save",
+   "select4",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldParty5": {
+  "kind": "const",
+  "line": 342,
+  "uses": [
+   "party4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "sheetDialog5": {
+  "kind": "function",
+  "line": 344,
+  "uses": [
+   "$",
+   "assetOp",
+   "clone",
+   "esc",
+   "modal",
+   "panel",
+   "parsePDFBetter",
+   "redraw",
+   "roster",
+   "save",
+   "toast",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldKnowledge5": {
+  "kind": "const",
+  "line": 345,
+  "uses": [
+   "knowledge4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "containers5": {
+  "kind": "function",
+  "line": 347,
+  "uses": [
+   "all4",
+   "esc",
+   "find4",
+   "label4",
+   "prep"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "containerDialog5": {
+  "kind": "function",
+  "line": 348,
+  "uses": [
+   "$",
+   "all4",
+   "esc",
+   "label4",
+   "modal",
+   "prep",
+   "redraw",
+   "save",
+   "select4",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "presets5": {
+  "kind": "function",
+  "line": 349,
+  "uses": [
+   "cp",
+   "esc",
+   "prep"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "audio5": {
+  "kind": "mutable",
+  "line": 350,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "audioEpoch8": {
+  "kind": "mutable",
+  "line": 350,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "stopAudio5": {
+  "kind": "function",
+  "line": 350,
+  "uses": [
+   "audio5",
+   "audioEpoch8"
+  ],
+  "usesBrowser": [
+   "URL"
+  ],
+  "usesMutableState": [
+   "audio5",
+   "audioEpoch8"
+  ],
+  "pure": false
+ },
+ "presetDialog5": {
+  "kind": "function",
+  "line": 351,
+  "uses": [
+   "$",
+   "all4",
+   "assetOp",
+   "audio5",
+   "audioEpoch8",
+   "cp",
+   "esc",
+   "modal",
+   "prep",
+   "redraw",
+   "save",
+   "select4",
+   "stopAudio5",
+   "toast",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "URL",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [
+   "audio5",
+   "audioEpoch8"
+  ],
+  "pure": false
+ },
+ "oldBody5": {
+  "kind": "const",
+  "line": 352,
+  "uses": [
+   "prepBody4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "help6StepsZero": {
+  "kind": "const",
+  "line": 358,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6StepsPrep": {
+  "kind": "const",
+  "line": 370,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6Fields": {
+  "kind": "const",
+  "line": 383,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6Actions": {
+  "kind": "const",
+  "line": 530,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6ButtonText": {
+  "kind": "const",
+  "line": 561,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6Panels": {
+  "kind": "const",
+  "line": 598,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6Norm": {
+  "kind": "const",
+  "line": 621,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6Step": {
+  "kind": "function",
+  "line": 622,
+  "uses": [
+   "help6StepsPrep",
+   "help6StepsZero",
+   "session",
+   "step"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "step"
+  ],
+  "pure": false
+ },
+ "help6Idea": {
+  "kind": "function",
+  "line": 623,
+  "uses": [
+   "help6Step",
+   "route"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "help6Label": {
+  "kind": "function",
+  "line": 624,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "help6Text": {
+  "kind": "function",
+  "line": 625,
+  "uses": [
+   "help6Actions",
+   "help6ButtonText",
+   "help6Fields",
+   "help6Idea",
+   "help6Label",
+   "help6Norm",
+   "help6Panels",
+   "help6Step",
+   "route"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "help6On": {
+  "kind": "mutable",
+  "line": 629,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "help6Toggle": {
+  "kind": "const",
+  "line": 630,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "help6Tip": {
+  "kind": "const",
+  "line": 631,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "help6Timer": {
+  "kind": "mutable",
+  "line": 632,
+  "uses": [],
+  "pure": false
+ },
+ "help6Target": {
+  "kind": "mutable",
+  "line": 632,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "help6Hide": {
+  "kind": "function",
+  "line": 632,
+  "uses": [
+   "help6Target",
+   "help6Timer",
+   "help6Tip"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "help6Target",
+   "help6Timer"
+  ],
+  "pure": false
+ },
+ "help6Sync": {
+  "kind": "function",
+  "line": 633,
+  "uses": [
+   "help6Hide",
+   "help6On",
+   "help6Toggle"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "help6On"
+  ],
+  "pure": false
+ },
+ "help6Selector": {
+  "kind": "const",
+  "line": 635,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "help6Candidate": {
+  "kind": "function",
+  "line": 636,
+  "uses": [
+   "help6Selector"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "helpPlace13": {
+  "kind": "function",
+  "line": 638,
+  "uses": [
+   "help6Tip"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "help6Show": {
+  "kind": "function",
+  "line": 670,
+  "uses": [
+   "help6On",
+   "help6Step",
+   "help6Text",
+   "help6Tip",
+   "help6Toggle",
+   "helpPlace13",
+   "route"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "help6On",
+   "route"
+  ],
+  "pure": false
+ },
+ "help6Schedule": {
+  "kind": "function",
+  "line": 671,
+  "uses": [
+   "help6Hide",
+   "help6On",
+   "help6Show",
+   "help6Target",
+   "help6Timer",
+   "help6Toggle",
+   "help7Leave"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "help6On",
+   "help6Target",
+   "help6Timer",
+   "help7Leave"
+  ],
+  "pure": false
+ },
+ "help7Leave": {
+  "kind": "mutable",
+  "line": 673,
+  "uses": [],
+  "pure": false
+ },
+ "help6Decorate": {
+  "kind": "function",
+  "line": 676,
+  "uses": [
+   "help6Hide",
+   "help6Label",
+   "help6Schedule",
+   "help6Target"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "help6Target"
+  ],
+  "pure": false
+ },
+ "help6Pending": {
+  "kind": "mutable",
+  "line": 677,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "openSession7": {
+  "kind": "const",
+  "line": 679,
+  "uses": [
+   "openSession"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "decorate7Base": {
+  "kind": "const",
+  "line": 680,
+  "uses": [
+   "help6Decorate"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "search7": {
+  "kind": "function",
+  "line": 681,
+  "uses": [
+   "$",
+   "all4",
+   "defs4",
+   "esc",
+   "isPrep",
+   "kind4",
+   "label4",
+   "modal",
+   "note4",
+   "rank8",
+   "resourceDialog4",
+   "selected4",
+   "type4"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "searchButton7": {
+  "kind": "const",
+  "line": 682,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "render7Base": {
+  "kind": "const",
+  "line": 682,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "wizard7Base": {
+  "kind": "const",
+  "line": 683,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "guide7": {
+  "kind": "const",
+  "line": 684,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "object9": {
+  "kind": "function",
+  "line": 773,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "id9": {
+  "kind": "function",
+  "line": 774,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "safeTree9": {
+  "kind": "function",
+  "line": 775,
+  "uses": [
+   "id9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "validCampaign9": {
+  "kind": "function",
+  "line": 776,
+  "uses": [
+   "id9",
+   "object9",
+   "safeTree9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "validDatabase9": {
+  "kind": "function",
+  "line": 777,
+  "uses": [
+   "id9",
+   "object9",
+   "validCampaign9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "base64Size9": {
+  "kind": "function",
+  "line": 778,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "validateAssets9": {
+  "kind": "function",
+  "line": 779,
+  "uses": [
+   "base64Size9",
+   "id9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "pending9": {
+  "kind": "function",
+  "line": 780,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "digestAssets9": {
+  "kind": "function",
+  "line": 781,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "verifyDigests9": {
+  "kind": "function",
+  "line": 782,
+  "uses": [
+   "digestAssets9",
+   "object9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "closure8": {
+  "kind": "function",
+  "line": 786,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "norm8": {
+  "kind": "function",
+  "line": 787,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "rank8": {
+  "kind": "function",
+  "line": 788,
+  "uses": [
+   "norm8"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "merge8": {
+  "kind": "function",
+  "line": 789,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "assetRefs8": {
+  "kind": "function",
+  "line": 790,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "validPackage8": {
+  "kind": "function",
+  "line": 791,
+  "uses": [
+   "assetRefs8",
+   "validCampaign9",
+   "validateAssets9"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "xpTable8": {
+  "kind": "const",
+  "line": 793,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "budget8": {
+  "kind": "function",
+  "line": 794,
+  "uses": [
+   "xpTable8"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "coach8": {
+  "kind": "const",
+  "line": 797,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "wiz8": {
+  "kind": "const",
+  "line": 798,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "guideMode9": {
+  "kind": "mutable",
+  "line": 809,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "guideSelect9": {
+  "kind": "const",
+  "line": 810,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "guideSync9": {
+  "kind": "function",
+  "line": 810,
+  "uses": [
+   "guideMode9",
+   "guideSelect9",
+   "help6On"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "guideMode9",
+   "help6On"
+  ],
+  "pure": false
+ },
+ "helpExamples9": {
+  "kind": "const",
+  "line": 811,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "wizard9Base": {
+  "kind": "const",
+  "line": 812,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "storageHelp9": {
+  "kind": "const",
+  "line": 815,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "ui10": {
+  "kind": "const",
+  "line": 818,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "icon10": {
+  "kind": "const",
+  "line": 819,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "setCampaign10Base": {
+  "kind": "const",
+  "line": 820,
+  "uses": [
+   "setCampaign"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "overview10": {
+  "kind": "function",
+  "line": 821,
+  "uses": [
+   "esc",
+   "modal",
+   "prepSteps",
+   "prevIds5",
+   "route",
+   "selected4",
+   "session",
+   "step",
+   "zeroSteps"
+  ],
+  "usesBrowser": [
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [
+   "route",
+   "step"
+  ],
+  "pure": false
+ },
+ "wizard10Base": {
+  "kind": "const",
+  "line": 822,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "render10Base": {
+  "kind": "const",
+  "line": 823,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "labelControls10": {
+  "kind": "function",
+  "line": 824,
+  "uses": [
+   "modal"
+  ],
+  "usesBrowser": [
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "focusNav10": {
+  "kind": "const",
+  "line": 825,
+  "uses": [
+   "$",
+   "app",
+   "route"
+  ],
+  "usesBrowser": [
+   "$",
+   "app"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "search10Base": {
+  "kind": "const",
+  "line": 829,
+  "uses": [
+   "search7"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "modal10Observer": {
+  "kind": "const",
+  "line": 831,
+  "uses": [
+   "labelControls10",
+   "modal"
+  ],
+  "usesBrowser": [
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "status10": {
+  "kind": "const",
+  "line": 832,
+  "uses": [
+   "$"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "syncStatus10": {
+  "kind": "function",
+  "line": 832,
+  "uses": [
+   "status10",
+   "storageOK"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "skip10": {
+  "kind": "mutable",
+  "line": 833,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "header10": {
+  "kind": "function",
+  "line": 834,
+  "uses": [
+   "$"
+  ],
+  "usesBrowser": [
+   "$",
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "meaning11": {
+  "kind": "const",
+  "line": 837,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "meanings11": {
+  "kind": "function",
+  "line": 838,
+  "uses": [
+   "meaning11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "optionMeaning11": {
+  "kind": "function",
+  "line": 863,
+  "uses": [
+   "locationMeaning12",
+   "meaning11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "smart11": {
+  "kind": "mutable",
+  "line": 864,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "smartSerial11": {
+  "kind": "mutable",
+  "line": 864,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "suppress11": {
+  "kind": "mutable",
+  "line": 864,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "picking11": {
+  "kind": "mutable",
+  "line": 864,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "dropdownField11": {
+  "kind": "function",
+  "line": 866,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "dropdownHelpTarget11": {
+  "kind": "function",
+  "line": 867,
+  "uses": [
+   "dropdownField11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "helpSchedule11": {
+  "kind": "const",
+  "line": 868,
+  "uses": [
+   "help6Schedule"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "helpShow11": {
+  "kind": "const",
+  "line": 869,
+  "uses": [
+   "help6Show"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "openDropdownHelp11": {
+  "kind": "function",
+  "line": 870,
+  "uses": [
+   "dropdownField11",
+   "help6Hide",
+   "help6On",
+   "smart11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "help6On",
+   "smart11"
+  ],
+  "pure": false
+ },
+ "smartClose11": {
+  "kind": "function",
+  "line": 872,
+  "uses": [
+   "help6Hide",
+   "smart11"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "smart11"
+  ],
+  "pure": false
+ },
+ "smartPick11": {
+  "kind": "function",
+  "line": 873,
+  "uses": [
+   "esc",
+   "get",
+   "norm8",
+   "picking11",
+   "put",
+   "smart11",
+   "smartClose11",
+   "smartDraw11"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "picking11",
+   "smart11"
+  ],
+  "pure": false
+ },
+ "smartDraw11": {
+  "kind": "function",
+  "line": 874,
+  "uses": [
+   "esc",
+   "get",
+   "guideMode9",
+   "help6On",
+   "norm8",
+   "optionMeaning11",
+   "smart11"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "guideMode9",
+   "help6On",
+   "smart11"
+  ],
+  "pure": false
+ },
+ "smartOpen11": {
+  "kind": "function",
+  "line": 875,
+  "uses": [
+   "guideMode9",
+   "help6Hide",
+   "help6Label",
+   "help6On",
+   "smart11",
+   "smartClose11",
+   "smartDraw11",
+   "smartPick11",
+   "smartSerial11"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "guideMode9",
+   "help6On",
+   "smart11",
+   "smartSerial11"
+  ],
+  "pure": false
+ },
+ "smartKey11": {
+  "kind": "function",
+  "line": 876,
+  "uses": [
+   "smart11",
+   "smartClose11",
+   "smartDraw11",
+   "smartPick11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "smart11"
+  ],
+  "pure": false
+ },
+ "smartOptions12": {
+  "kind": "const",
+  "line": 877,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "enhanceSmart11": {
+  "kind": "function",
+  "line": 878,
+  "uses": [
+   "esc",
+   "get",
+   "help6Label",
+   "picking11",
+   "put",
+   "smart11",
+   "smartClose11",
+   "smartDraw11",
+   "smartKey11",
+   "smartOpen11",
+   "smartOptions12",
+   "smartPick11"
+  ],
+  "usesBrowser": [
+   "document",
+   "esc"
+  ],
+  "usesMutableState": [
+   "picking11",
+   "smart11"
+  ],
+  "pure": false
+ },
+ "oldRedraw11": {
+  "kind": "const",
+  "line": 884,
+  "uses": [
+   "redraw"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldRender11": {
+  "kind": "const",
+  "line": 885,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "template11": {
+  "kind": "const",
+  "line": 889,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "docxMime11": {
+  "kind": "const",
+  "line": 890,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "downloadTemplate11": {
+  "kind": "function",
+  "line": 891,
+  "uses": [
+   "docxMime11",
+   "downloadBlob",
+   "template11"
+  ],
+  "usesBrowser": [
+   "Blob"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "officialSheet11": {
+  "kind": "const",
+  "line": 892,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "kit11": {
+  "kind": "function",
+  "line": 893,
+  "uses": [
+   "data",
+   "esc",
+   "officialSheet11",
+   "rules"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "studioConfig11": {
+  "kind": "const",
+  "line": 894,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "pathFor11": {
+  "kind": "function",
+  "line": 895,
+  "uses": [
+   "studioConfig11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "studio11": {
+  "kind": "function",
+  "line": 896,
+  "uses": [
+   "T",
+   "attachments",
+   "esc",
+   "fields",
+   "get",
+   "pathFor11",
+   "resourceFields11",
+   "template11"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "worldFields11": {
+  "kind": "const",
+  "line": 898,
+  "uses": [
+   "worldFields"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "rulesHTML11": {
+  "kind": "const",
+  "line": 899,
+  "uses": [
+   "rulesHTML"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "partyHTML11": {
+  "kind": "const",
+  "line": 900,
+  "uses": [
+   "partyHTML"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "storyHTML11": {
+  "kind": "const",
+  "line": 901,
+  "uses": [
+   "storyHTML"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "zeroBody11": {
+  "kind": "const",
+  "line": 903,
+  "uses": [
+   "zeroBody"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "prepWizard11": {
+  "kind": "const",
+  "line": 905,
+  "uses": [
+   "wizardScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "docText11": {
+  "kind": "function",
+  "line": 907,
+  "uses": [],
+  "usesBrowser": [
+   "Blob"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "parseTemplate11": {
+  "kind": "function",
+  "line": 908,
+  "uses": [
+   "template11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "resourceFields11": {
+  "kind": "const",
+  "line": 909,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "candidates11": {
+  "kind": "function",
+  "line": 910,
+  "uses": [
+   "all4",
+   "get",
+   "label4",
+   "norm8",
+   "parseTemplate11",
+   "pathFor11",
+   "resourceFields11",
+   "template11",
+   "zdata"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "addResource11": {
+  "kind": "function",
+  "line": 911,
+  "uses": [
+   "all4",
+   "data",
+   "find4",
+   "isPrep",
+   "label4",
+   "lib4",
+   "norm8",
+   "prep",
+   "uid",
+   "zdata"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reviewImport11": {
+  "kind": "function",
+  "line": 912,
+  "uses": [
+   "$",
+   "addResource11",
+   "array",
+   "assetOp",
+   "candidates11",
+   "clone",
+   "cp",
+   "data",
+   "docText11",
+   "docxMime11",
+   "esc",
+   "get",
+   "modal",
+   "pathFor11",
+   "redraw",
+   "save",
+   "session",
+   "storageOK",
+   "template11",
+   "toast",
+   "uid",
+   "zdata",
+   "zero"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "previewMarkdown11": {
+  "kind": "function",
+  "line": 914,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "editorHistory11": {
+  "kind": "const",
+  "line": 915,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "editorSet11": {
+  "kind": "function",
+  "line": 915,
+  "uses": [
+   "editorHistory11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "editorUpdate11": {
+  "kind": "function",
+  "line": 916,
+  "uses": [
+   "editorHistory11",
+   "previewMarkdown11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "enhanceRender11": {
+  "kind": "const",
+  "line": 917,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "manuscriptLinkPath11": {
+  "kind": "function",
+  "line": 921,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "renderManuscriptLinks11": {
+  "kind": "function",
+  "line": 922,
+  "uses": [
+   "array",
+   "esc",
+   "find4",
+   "label4",
+   "manuscriptLinkPath11",
+   "put"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "linkManuscript11": {
+  "kind": "function",
+  "line": 923,
+  "uses": [
+   "$",
+   "all4",
+   "array",
+   "esc",
+   "find4",
+   "label4",
+   "manuscriptLinkPath11",
+   "modal",
+   "norm8",
+   "put",
+   "renderManuscriptLinks11",
+   "session",
+   "toast",
+   "type4"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "locationMeaning12": {
+  "kind": "const",
+  "line": 927,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "preview12": {
+  "kind": "const",
+  "line": 947,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewURL12": {
+  "kind": "mutable",
+  "line": 948,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewBlob12": {
+  "kind": "mutable",
+  "line": 948,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewOrigin12": {
+  "kind": "mutable",
+  "line": 948,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewRun12": {
+  "kind": "mutable",
+  "line": 948,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewImg12": {
+  "kind": "mutable",
+  "line": 948,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewScale12": {
+  "kind": "mutable",
+  "line": 948,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewBase12": {
+  "kind": "mutable",
+  "line": 948,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "stage12": {
+  "kind": "const",
+  "line": 949,
+  "uses": [
+   "preview12"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "status12": {
+  "kind": "const",
+  "line": 949,
+  "uses": [
+   "preview12"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "name12": {
+  "kind": "const",
+  "line": 949,
+  "uses": [
+   "preview12"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "dl12": {
+  "kind": "const",
+  "line": 949,
+  "uses": [
+   "preview12"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "zoomControls12": {
+  "kind": "const",
+  "line": 950,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "cleanupPreview12": {
+  "kind": "function",
+  "line": 951,
+  "uses": [
+   "dl12",
+   "help6Hide",
+   "previewBlob12",
+   "previewImg12",
+   "previewOrigin12",
+   "previewRun12",
+   "previewURL12",
+   "stage12",
+   "zoomControls12"
+  ],
+  "usesBrowser": [
+   "URL",
+   "document"
+  ],
+  "usesMutableState": [
+   "previewBlob12",
+   "previewImg12",
+   "previewOrigin12",
+   "previewRun12",
+   "previewURL12"
+  ],
+  "pure": false
+ },
+ "setZoom12": {
+  "kind": "function",
+  "line": 953,
+  "uses": [
+   "previewBase12",
+   "previewImg12",
+   "previewScale12"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "previewBase12",
+   "previewImg12",
+   "previewScale12"
+  ],
+  "pure": false
+ },
+ "fitPreview12": {
+  "kind": "function",
+  "line": 954,
+  "uses": [
+   "previewBase12",
+   "previewImg12",
+   "setZoom12",
+   "stage12"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "previewBase12",
+   "previewImg12"
+  ],
+  "pure": false
+ },
+ "openAttachment12": {
+  "kind": "function",
+  "line": 956,
+  "uses": [
+   "assetOp",
+   "dl12",
+   "fitPreview12",
+   "help6Hide",
+   "name12",
+   "preview12",
+   "previewBlob12",
+   "previewImg12",
+   "previewOrigin12",
+   "previewRun12",
+   "previewURL12",
+   "smartClose11",
+   "stage12",
+   "status12",
+   "zoomControls12"
+  ],
+  "usesBrowser": [
+   "Blob",
+   "URL",
+   "document",
+   "navigator"
+  ],
+  "usesMutableState": [
+   "previewBlob12",
+   "previewImg12",
+   "previewOrigin12",
+   "previewRun12",
+   "previewURL12"
+  ],
+  "pure": false
+ },
+ "guideTypes12": {
+  "kind": "const",
+  "line": 963,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "guideFields12": {
+  "kind": "const",
+  "line": 976,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "extraMeaning12": {
+  "kind": "const",
+  "line": 989,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "baseMeaning12": {
+  "kind": "const",
+  "line": 993,
+  "uses": [
+   "optionMeaning11"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "profiles13": {
+  "kind": "const",
+  "line": 997,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "liveKinds13": {
+  "kind": "const",
+  "line": 998,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "oldSnapshot13": {
+  "kind": "const",
+  "line": 999,
+  "uses": [
+   "snapshot5"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "snapshotFor13": {
+  "kind": "function",
+  "line": 1001,
+  "uses": [
+   "clone",
+   "snapshot5"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "scenes13": {
+  "kind": "function",
+  "line": 1002,
+  "uses": [
+   "kind4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "log13": {
+  "kind": "function",
+  "line": 1003,
+  "uses": [
+   "uid"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "newLive13": {
+  "kind": "function",
+  "line": 1004,
+  "uses": [
+   "label4",
+   "log13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "clockTick13": {
+  "kind": "function",
+  "line": 1005,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "timeView13": {
+  "kind": "function",
+  "line": 1006,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "format13": {
+  "kind": "function",
+  "line": 1007,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "mode13": {
+  "kind": "function",
+  "line": 1008,
+  "uses": [
+   "clockTick13",
+   "log13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "chooseScene13": {
+  "kind": "function",
+  "line": 1009,
+  "uses": [
+   "clockTick13",
+   "label4",
+   "log13",
+   "scenes13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "recover13": {
+  "kind": "function",
+  "line": 1010,
+  "uses": [
+   "mode13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "launch13": {
+  "kind": "mutable",
+  "line": 1011,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "player13": {
+  "kind": "mutable",
+  "line": 1011,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "playerOwner13": {
+  "kind": "mutable",
+  "line": 1011,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "liveQuery13": {
+  "kind": "mutable",
+  "line": 1011,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "closePlayer13": {
+  "kind": "function",
+  "line": 1012,
+  "uses": [
+   "player13",
+   "playerOwner13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "player13",
+   "playerOwner13"
+  ],
+  "pure": false
+ },
+ "openPlayer13": {
+  "kind": "function",
+  "line": 1013,
+  "uses": [
+   "closePlayer13",
+   "player13",
+   "playerOwner13",
+   "session",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast",
+   "window"
+  ],
+  "usesMutableState": [
+   "player13",
+   "playerOwner13"
+  ],
+  "pure": false
+ },
+ "liveSave13": {
+  "kind": "function",
+  "line": 1014,
+  "uses": [
+   "save",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "launchScreen13": {
+  "kind": "function",
+  "line": 1015,
+  "uses": [
+   "cp",
+   "label4",
+   "launch13",
+   "profiles13",
+   "scenes13",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "launch13"
+  ],
+  "pure": false
+ },
+ "beginLaunch13": {
+  "kind": "function",
+  "line": 1032,
+  "uses": [
+   "cp",
+   "ensurePrep",
+   "go",
+   "launch13",
+   "profiles13",
+   "scenes13",
+   "session",
+   "sid",
+   "snapshotFor13",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "launch13",
+   "sid"
+  ],
+  "pure": false
+ },
+ "launchBusy13": {
+  "kind": "mutable",
+  "line": 1033,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "archiveRun14": {
+  "kind": "function",
+  "line": 1034,
+  "uses": [
+   "clone",
+   "report13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "laterGuard14": {
+  "kind": "function",
+  "line": 1039,
+  "uses": [
+   "cp",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "replayLaunch14": {
+  "kind": "function",
+  "line": 1045,
+  "uses": [
+   "clone",
+   "go",
+   "laterGuard14",
+   "launch13",
+   "launchBusy13",
+   "profiles13",
+   "scenes13",
+   "session",
+   "sid"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "launch13",
+   "launchBusy13",
+   "sid"
+  ],
+  "pure": false
+ },
+ "launchNow13": {
+  "kind": "function",
+  "line": 1051,
+  "uses": [
+   "archiveRun14",
+   "clone",
+   "closePlayer13",
+   "conflict9",
+   "cp",
+   "go",
+   "launch13",
+   "launchBusy13",
+   "liveQuery13",
+   "liveSave13",
+   "newLive13",
+   "openPlayer13",
+   "session",
+   "storageOK",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "launch13",
+   "launchBusy13",
+   "liveQuery13",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "reopen14": {
+  "kind": "function",
+  "line": 1063,
+  "uses": [
+   "archiveRun14",
+   "clone",
+   "closePlayer13",
+   "conflict9",
+   "go",
+   "laterGuard14",
+   "launchBusy13",
+   "liveQuery13",
+   "liveSave13",
+   "mode13",
+   "openPlayer13",
+   "session",
+   "sid",
+   "storageOK"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "conflict9",
+   "launchBusy13",
+   "liveQuery13",
+   "sid",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "resume13": {
+  "kind": "function",
+  "line": 1073,
+  "uses": [
+   "closePlayer13",
+   "conflict9",
+   "go",
+   "launchBusy13",
+   "liveQuery13",
+   "liveSave13",
+   "mode13",
+   "openPlayer13",
+   "recover13",
+   "session",
+   "sid",
+   "storageOK",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "launchBusy13",
+   "liveQuery13",
+   "sid",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "clockUI13": {
+  "kind": "function",
+  "line": 1074,
+  "uses": [
+   "format13",
+   "route",
+   "session",
+   "timeView13"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "assetButtons13": {
+  "kind": "function",
+  "line": 1075,
+  "uses": [
+   "esc",
+   "id9"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "privateText13": {
+  "kind": "function",
+  "line": 1076,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "details13": {
+  "kind": "function",
+  "line": 1077,
+  "uses": [
+   "assetButtons13",
+   "esc",
+   "note4",
+   "privateText13"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "resources13": {
+  "kind": "function",
+  "line": 1078,
+  "uses": [
+   "kind4",
+   "label4",
+   "liveQuery13",
+   "norm8",
+   "note4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "liveQuery13"
+  ],
+  "pure": false
+ },
+ "card13": {
+  "kind": "function",
+  "line": 1079,
+  "uses": [
+   "details13",
+   "esc",
+   "label4",
+   "type4"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "nav13": {
+  "kind": "const",
+  "line": 1080,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "content13": {
+  "kind": "function",
+  "line": 1081,
+  "uses": [
+   "assetButtons13",
+   "card13",
+   "details13",
+   "esc",
+   "format13",
+   "label4",
+   "liveQuery13",
+   "nav13",
+   "privateText13",
+   "resources13",
+   "scenes13"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "liveQuery13"
+  ],
+  "pure": false
+ },
+ "liveScreen13": {
+  "kind": "function",
+  "line": 1085,
+  "uses": [
+   "$",
+   "content13",
+   "cp",
+   "esc",
+   "format13",
+   "nav13",
+   "privateText13",
+   "session",
+   "timeView13"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "report13": {
+  "kind": "function",
+  "line": 1086,
+  "uses": [
+   "clone",
+   "cp",
+   "label4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "finish13": {
+  "kind": "function",
+  "line": 1087,
+  "uses": [
+   "clone",
+   "closePlayer13",
+   "go",
+   "launchBusy13",
+   "liveSave13",
+   "liveScreen13",
+   "mode13",
+   "report13",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "launchBusy13"
+  ],
+  "pure": false
+ },
+ "reportScreen13": {
+  "kind": "function",
+  "line": 1088,
+  "uses": [
+   "cp",
+   "format13",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousOpenSession13": {
+  "kind": "const",
+  "line": 1097,
+  "uses": [
+   "openSession"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldWorkspace13": {
+  "kind": "const",
+  "line": 1098,
+  "uses": [
+   "workspaceScreen"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousRender13": {
+  "kind": "const",
+  "line": 1099,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousGo13": {
+  "kind": "const",
+  "line": 1100,
+  "uses": [
+   "go"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "suspend14": {
+  "kind": "function",
+  "line": 1112,
+  "uses": [
+   "clone",
+   "closePlayer13",
+   "go",
+   "launchBusy13",
+   "liveSave13",
+   "liveScreen13",
+   "mode13",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "launchBusy13"
+  ],
+  "pure": false
+ },
+ "endDialog14": {
+  "kind": "function",
+  "line": 1117,
+  "uses": [
+   "launchBusy13",
+   "modal"
+  ],
+  "usesBrowser": [
+   "modal"
+  ],
+  "usesMutableState": [
+   "launchBusy13"
+  ],
+  "pure": false
+ },
+ "history14": {
+  "kind": "function",
+  "line": 1118,
+  "uses": [
+   "cp",
+   "esc",
+   "format13",
+   "modal"
+  ],
+  "usesBrowser": [
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "presentMime15": {
+  "kind": "const",
+  "line": 1122,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "kind15": {
+  "kind": "function",
+  "line": 1123,
+  "uses": [
+   "presentMime15"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "catalog15": {
+  "kind": "function",
+  "line": 1124,
+  "uses": [
+   "id9",
+   "kind15",
+   "label4",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "selected15": {
+  "kind": "mutable",
+  "line": 1125,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewURL15": {
+  "kind": "mutable",
+  "line": 1125,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "publicURL15": {
+  "kind": "mutable",
+  "line": 1125,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "publicAsset15": {
+  "kind": "mutable",
+  "line": 1125,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "serial15": {
+  "kind": "mutable",
+  "line": 1125,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previewOwner15": {
+  "kind": "mutable",
+  "line": 1125,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "openingPlayer15": {
+  "kind": "mutable",
+  "line": 1125,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "dialog15": {
+  "kind": "const",
+  "line": 1126,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "sel15": {
+  "kind": "const",
+  "line": 1127,
+  "uses": [
+   "dialog15"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "stage15": {
+  "kind": "const",
+  "line": 1127,
+  "uses": [
+   "dialog15"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "show15": {
+  "kind": "const",
+  "line": 1127,
+  "uses": [
+   "dialog15"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "hint15": {
+  "kind": "const",
+  "line": 1127,
+  "uses": [
+   "dialog15"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "connected15": {
+  "kind": "function",
+  "line": 1128,
+  "uses": [
+   "player13",
+   "playerOwner13",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "player13",
+   "playerOwner13"
+  ],
+  "pure": false
+ },
+ "status15": {
+  "kind": "function",
+  "line": 1129,
+  "uses": [
+   "connected15",
+   "dialog15",
+   "previewOwner15",
+   "publicAsset15",
+   "publicURL15",
+   "route",
+   "selected15",
+   "session",
+   "show15"
+  ],
+  "usesBrowser": [
+   "URL",
+   "document"
+  ],
+  "usesMutableState": [
+   "previewOwner15",
+   "publicAsset15",
+   "publicURL15",
+   "route",
+   "selected15"
+  ],
+  "pure": false
+ },
+ "clearPreview15": {
+  "kind": "function",
+  "line": 1130,
+  "uses": [
+   "hint15",
+   "previewURL15",
+   "selected15",
+   "serial15",
+   "show15",
+   "stage15"
+  ],
+  "usesBrowser": [
+   "URL"
+  ],
+  "usesMutableState": [
+   "previewURL15",
+   "selected15",
+   "serial15"
+  ],
+  "pure": false
+ },
+ "clearPublic15": {
+  "kind": "function",
+  "line": 1131,
+  "uses": [
+   "connected15",
+   "player13",
+   "publicAsset15",
+   "publicURL15",
+   "status15"
+  ],
+  "usesBrowser": [
+   "URL"
+  ],
+  "usesMutableState": [
+   "player13",
+   "publicAsset15",
+   "publicURL15"
+  ],
+  "pure": false
+ },
+ "oldClose15": {
+  "kind": "const",
+  "line": 1132,
+  "uses": [
+   "closePlayer13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldOpen15": {
+  "kind": "const",
+  "line": 1133,
+  "uses": [
+   "openPlayer13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "node15": {
+  "kind": "function",
+  "line": 1134,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "preview15": {
+  "kind": "function",
+  "line": 1135,
+  "uses": [
+   "assetOp",
+   "catalog15",
+   "clearPreview15",
+   "dialog15",
+   "docText11",
+   "hint15",
+   "kind15",
+   "node15",
+   "presentMime15",
+   "previewOwner15",
+   "previewURL15",
+   "selected15",
+   "serial15",
+   "session",
+   "stage15",
+   "status15"
+  ],
+  "usesBrowser": [
+   "Blob",
+   "URL",
+   "document",
+   "navigator"
+  ],
+  "usesMutableState": [
+   "previewOwner15",
+   "previewURL15",
+   "selected15",
+   "serial15"
+  ],
+  "pure": false
+ },
+ "present15": {
+  "kind": "function",
+  "line": 1136,
+  "uses": [
+   "clearPublic15",
+   "connected15",
+   "dialog15",
+   "node15",
+   "openPlayer13",
+   "player13",
+   "previewOwner15",
+   "publicAsset15",
+   "publicURL15",
+   "route",
+   "selected15",
+   "session",
+   "status15",
+   "toast"
+  ],
+  "usesBrowser": [
+   "URL",
+   "toast"
+  ],
+  "usesMutableState": [
+   "player13",
+   "previewOwner15",
+   "publicAsset15",
+   "publicURL15",
+   "route",
+   "selected15"
+  ],
+  "pure": false
+ },
+ "openControl15": {
+  "kind": "function",
+  "line": 1137,
+  "uses": [
+   "catalog15",
+   "clearPreview15",
+   "dialog15",
+   "help6Hide",
+   "preview15",
+   "previewOwner15",
+   "route",
+   "sel15",
+   "session",
+   "smartClose11",
+   "stage15",
+   "status15"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "previewOwner15",
+   "route"
+  ],
+  "pure": false
+ },
+ "oldAssetButtons15": {
+  "kind": "const",
+  "line": 1139,
+  "uses": [
+   "assetButtons13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldLiveScreen15": {
+  "kind": "const",
+  "line": 1140,
+  "uses": [
+   "liveScreen13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "audioTypes16": {
+  "kind": "const",
+  "line": 1145,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "isAudio16": {
+  "kind": "function",
+  "line": 1146,
+  "uses": [
+   "audioTypes16"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "catalog16": {
+  "kind": "function",
+  "line": 1147,
+  "uses": [
+   "id9",
+   "isAudio16",
+   "label4",
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "audioOwner16": {
+  "kind": "mutable",
+  "line": 1148,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "audioEpoch16": {
+  "kind": "mutable",
+  "line": 1148,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "tracks16": {
+  "kind": "const",
+  "line": 1149,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "audioDialog16": {
+  "kind": "const",
+  "line": 1150,
+  "uses": [],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "audioEl16": {
+  "kind": "const",
+  "line": 1151,
+  "uses": [
+   "audioDialog16"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "syncAudio16": {
+  "kind": "function",
+  "line": 1152,
+  "uses": [
+   "audioEl16",
+   "route",
+   "tracks16"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "release16": {
+  "kind": "function",
+  "line": 1153,
+  "uses": [],
+  "usesBrowser": [
+   "URL"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "stopAll16": {
+  "kind": "function",
+  "line": 1154,
+  "uses": [
+   "audioEpoch16",
+   "release16",
+   "syncAudio16",
+   "tracks16"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "audioEpoch16"
+  ],
+  "pure": false
+ },
+ "ensureOwner16": {
+  "kind": "function",
+  "line": 1155,
+  "uses": [
+   "audioDialog16",
+   "audioOwner16",
+   "route",
+   "session",
+   "stopAll16"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "audioOwner16",
+   "route"
+  ],
+  "pure": false
+ },
+ "playAudio16": {
+  "kind": "function",
+  "line": 1156,
+  "uses": [
+   "assetOp",
+   "audioEpoch16",
+   "audioTypes16",
+   "catalog16",
+   "ensureOwner16",
+   "release16",
+   "syncAudio16",
+   "tracks16"
+  ],
+  "usesBrowser": [
+   "Blob",
+   "URL"
+  ],
+  "usesMutableState": [
+   "audioEpoch16"
+  ],
+  "pure": false
+ },
+ "openAudio16": {
+  "kind": "function",
+  "line": 1157,
+  "uses": [
+   "audioDialog16",
+   "audioEl16",
+   "catalog16",
+   "ensureOwner16",
+   "help6Hide",
+   "release16",
+   "smartClose11",
+   "snap18",
+   "syncAudio16",
+   "tracks16",
+   "type4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseAssets16": {
+  "kind": "const",
+  "line": 1160,
+  "uses": [
+   "assetButtons13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseLive16": {
+  "kind": "const",
+  "line": 1161,
+  "uses": [
+   "liveScreen13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseGo16": {
+  "kind": "const",
+  "line": 1162,
+  "uses": [
+   "go"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "miniIcons17": {
+  "kind": "const",
+  "line": 1168,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "miniIcon17": {
+  "kind": "function",
+  "line": 1169,
+  "uses": [
+   "miniIcons17"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "mountMini17": {
+  "kind": "function",
+  "line": 1170,
+  "uses": [
+   "app",
+   "miniIcon17",
+   "openAudio16",
+   "playAudio16",
+   "release16",
+   "stopAll16",
+   "syncAudio16",
+   "tracks16"
+  ],
+  "usesBrowser": [
+   "app",
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "syncMini17": {
+  "kind": "function",
+  "line": 1174,
+  "uses": [
+   "app",
+   "catalog16",
+   "miniIcon17",
+   "route",
+   "tracks16"
+  ],
+  "usesBrowser": [
+   "app"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "baseSync17": {
+  "kind": "const",
+  "line": 1175,
+  "uses": [
+   "syncAudio16"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseLive17": {
+  "kind": "const",
+  "line": 1176,
+  "uses": [
+   "liveScreen13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "phases18": {
+  "kind": "const",
+  "line": 1179,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "statuses18": {
+  "kind": "const",
+  "line": 1180,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "knowledge18": {
+  "kind": "const",
+  "line": 1181,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "conditions18": {
+  "kind": "const",
+  "line": 1182,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "state18": {
+  "kind": "const",
+  "line": 1183,
+  "uses": [
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "snap18": {
+  "kind": "const",
+  "line": 1184,
+  "uses": [
+   "session"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "tools18": {
+  "kind": "function",
+  "line": 1185,
+  "uses": [
+   "state18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "num18": {
+  "kind": "function",
+  "line": 1186,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "pc18": {
+  "kind": "function",
+  "line": 1187,
+  "uses": [
+   "num18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "party18": {
+  "kind": "function",
+  "line": 1188,
+  "uses": [
+   "pc18",
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "record18": {
+  "kind": "function",
+  "line": 1189,
+  "uses": [
+   "clone",
+   "conflict9",
+   "launchBusy13",
+   "liveSave13",
+   "log13",
+   "route",
+   "state18",
+   "storageOK",
+   "toast",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "launchBusy13",
+   "route",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "undo18": {
+  "kind": "function",
+  "line": 1190,
+  "uses": [
+   "clone",
+   "conflict9",
+   "liveSave13",
+   "liveScreen13",
+   "redrawPublicMap18",
+   "state18",
+   "storageOK",
+   "toast",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "btn18": {
+  "kind": "function",
+  "line": 1191,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "stateLabel18": {
+  "kind": "function",
+  "line": 1192,
+  "uses": [
+   "snap18",
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "resourceActions18": {
+  "kind": "function",
+  "line": 1193,
+  "uses": [
+   "btn18",
+   "esc",
+   "kind4",
+   "knowledge18",
+   "opt4",
+   "snap18",
+   "stateLabel18",
+   "statuses18",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldSnapshot18": {
+  "kind": "const",
+  "line": 1200,
+  "uses": [
+   "snapshot5"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldSnapshotFor18": {
+  "kind": "const",
+  "line": 1201,
+  "uses": [
+   "snapshotFor13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldDetails18": {
+  "kind": "const",
+  "line": 1202,
+  "uses": [
+   "details13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "hpHTML18": {
+  "kind": "function",
+  "line": 1203,
+  "uses": [
+   "btn18",
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "combatant18": {
+  "kind": "function",
+  "line": 1204,
+  "uses": [
+   "pc18",
+   "snap18",
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "syncPC18": {
+  "kind": "function",
+  "line": 1205,
+  "uses": [
+   "clone"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "healthChange18": {
+  "kind": "function",
+  "line": 1206,
+  "uses": [
+   "combatant18",
+   "liveScreen13",
+   "record18",
+   "syncPC18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "combatStart18": {
+  "kind": "function",
+  "line": 1207,
+  "uses": [
+   "clone",
+   "label4",
+   "liveScreen13",
+   "num18",
+   "party18",
+   "record18",
+   "snap18",
+   "state18",
+   "tools18",
+   "uid"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "sorted18": {
+  "kind": "function",
+  "line": 1208,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "combatHTML18": {
+  "kind": "function",
+  "line": 1209,
+  "uses": [
+   "btn18",
+   "card13",
+   "esc",
+   "hpHTML18",
+   "kind4",
+   "label4",
+   "oldDetails18",
+   "sorted18",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "rules18": {
+  "kind": "const",
+  "line": 1211,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "attribution18": {
+  "kind": "const",
+  "line": 1212,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "modern18": {
+  "kind": "function",
+  "line": 1213,
+  "uses": [
+   "rules"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "rulesHTML18": {
+  "kind": "function",
+  "line": 1214,
+  "uses": [
+   "assetButtons13",
+   "attribution18",
+   "btn18",
+   "esc",
+   "kind4",
+   "label4",
+   "modern18",
+   "note4",
+   "oldDetails18",
+   "privateText13",
+   "rules18",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "worldHTML18": {
+  "kind": "function",
+  "line": 1215,
+  "uses": [
+   "btn18",
+   "card13",
+   "esc",
+   "kind4",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldContent18": {
+  "kind": "const",
+  "line": 1216,
+  "uses": [
+   "content13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "oldLive18": {
+  "kind": "const",
+  "line": 1218,
+  "uses": [
+   "liveScreen13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "dialog18": {
+  "kind": "function",
+  "line": 1219,
+  "uses": [
+   "$",
+   "esc",
+   "liveScreen13",
+   "modal",
+   "refreshCards23",
+   "route"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "targetOptions18": {
+  "kind": "function",
+  "line": 1220,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "action18": {
+  "kind": "function",
+  "line": 1221,
+  "uses": [
+   "$",
+   "addToken18",
+   "clockTick13",
+   "closePlayer13",
+   "combatStart18",
+   "combatant18",
+   "conditions18",
+   "conflict9",
+   "cp",
+   "dialog18",
+   "esc",
+   "fogAll18",
+   "healthChange18",
+   "kind4",
+   "label4",
+   "liveQuery13",
+   "liveSave13",
+   "liveScreen13",
+   "log13",
+   "mapMode18",
+   "mapZoom18",
+   "modal",
+   "num18",
+   "openPlayer13",
+   "opt4",
+   "presentMap18",
+   "profiles13",
+   "record18",
+   "snap18",
+   "sorted18",
+   "state18",
+   "statuses18",
+   "storageOK",
+   "syncMapControls18",
+   "syncPC18",
+   "toast",
+   "tokenAction18",
+   "tools18",
+   "uid",
+   "undo18"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "liveQuery13",
+   "mapMode18",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "hpDrag18": {
+  "kind": "mutable",
+  "line": 1226,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "hpDraw18": {
+  "kind": "function",
+  "line": 1226,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "hpPosition18": {
+  "kind": "function",
+  "line": 1227,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "mapMode18": {
+  "kind": "mutable",
+  "line": 1230,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapZoomLevel18": {
+  "kind": "mutable",
+  "line": 1230,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapSelected18": {
+  "kind": "mutable",
+  "line": 1230,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapRuntime18": {
+  "kind": "mutable",
+  "line": 1230,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapPublic18": {
+  "kind": "mutable",
+  "line": 1230,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapSerial18": {
+  "kind": "mutable",
+  "line": 1230,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapDraft18": {
+  "kind": "mutable",
+  "line": 1230,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapInfo18": {
+  "kind": "function",
+  "line": 1231,
+  "uses": [
+   "clone",
+   "kind4",
+   "mapDraft18",
+   "session",
+   "snap18",
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "mapDraft18"
+  ],
+  "pure": false
+ },
+ "tokenCatalog18": {
+  "kind": "function",
+  "line": 1232,
+  "uses": [
+   "kind15",
+   "kind4",
+   "label4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "mapHTML18": {
+  "kind": "function",
+  "line": 1233,
+  "uses": [
+   "btn18",
+   "esc",
+   "kind4",
+   "label4",
+   "mapInfo18",
+   "mapMode18",
+   "tokenCatalog18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [
+   "mapMode18"
+  ],
+  "pure": false
+ },
+ "loadImage18": {
+  "kind": "function",
+  "line": 1234,
+  "uses": [
+   "assetOp"
+  ],
+  "usesBrowser": [
+   "Blob",
+   "URL"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mountMap18": {
+  "kind": "function",
+  "line": 1235,
+  "uses": [
+   "$",
+   "drawMap18",
+   "kind15",
+   "loadImage18",
+   "mapDraft18",
+   "mapInfo18",
+   "mapRuntime18",
+   "mapSelected18",
+   "mapSerial18",
+   "mapZoom18",
+   "mapZoomLevel18",
+   "redrawPublicMap18",
+   "route",
+   "session",
+   "syncMapControls18",
+   "tokenCatalog18",
+   "tokenContext18",
+   "wireMap18"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "mapDraft18",
+   "mapRuntime18",
+   "mapSelected18",
+   "mapSerial18",
+   "mapZoomLevel18",
+   "route"
+  ],
+  "pure": false
+ },
+ "mapGrid18": {
+  "kind": "function",
+  "line": 1236,
+  "uses": [
+   "num18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "visibleCell18": {
+  "kind": "function",
+  "line": 1237,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "mapCell18": {
+  "kind": "function",
+  "line": 1238,
+  "uses": [
+   "mapGrid18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "renderMap18": {
+  "kind": "function",
+  "line": 1239,
+  "uses": [
+   "mapCell18",
+   "mapGrid18",
+   "mapSelected18",
+   "visibleCell18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "mapSelected18"
+  ],
+  "pure": false
+ },
+ "unitForToken18": {
+  "kind": "function",
+  "line": 1240,
+  "uses": [
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "tokenContext18": {
+  "kind": "function",
+  "line": 1241,
+  "uses": [
+   "$",
+   "btn18",
+   "esc",
+   "hpHTML18",
+   "mapInfo18",
+   "mapSelected18",
+   "party18",
+   "tokenCatalog18",
+   "unitForToken18"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc"
+  ],
+  "usesMutableState": [
+   "mapSelected18"
+  ],
+  "pure": false
+ },
+ "drawMap18": {
+  "kind": "function",
+  "line": 1242,
+  "uses": [
+   "mapInfo18",
+   "mapRuntime18",
+   "renderMap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "mapRuntime18"
+  ],
+  "pure": false
+ },
+ "redrawPublicMap18": {
+  "kind": "function",
+  "line": 1243,
+  "uses": [
+   "connected15",
+   "mapPublic18",
+   "player13",
+   "publicAsset15",
+   "renderMap18",
+   "session",
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "mapPublic18",
+   "player13",
+   "publicAsset15"
+  ],
+  "pure": false
+ },
+ "presentMap18": {
+  "kind": "function",
+  "line": 1244,
+  "uses": [
+   "clearPublic15",
+   "connected15",
+   "label4",
+   "mapInfo18",
+   "mapPublic18",
+   "mapRuntime18",
+   "openPlayer13",
+   "player13",
+   "publicAsset15",
+   "redrawPublicMap18",
+   "session",
+   "state18",
+   "status15",
+   "toast"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "mapPublic18",
+   "mapRuntime18",
+   "player13",
+   "publicAsset15"
+  ],
+  "pure": false
+ },
+ "syncMapControls18": {
+  "kind": "function",
+  "line": 1245,
+  "uses": [
+   "$",
+   "app",
+   "mapMode18"
+  ],
+  "usesBrowser": [
+   "$",
+   "app"
+  ],
+  "usesMutableState": [
+   "mapMode18"
+  ],
+  "pure": false
+ },
+ "mapZoom18": {
+  "kind": "function",
+  "line": 1246,
+  "uses": [
+   "$",
+   "mapRuntime18",
+   "mapZoomLevel18"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "mapRuntime18",
+   "mapZoomLevel18"
+  ],
+  "pure": false
+ },
+ "wireMap18": {
+  "kind": "function",
+  "line": 1247,
+  "uses": [
+   "$",
+   "clone",
+   "conflict9",
+   "drawMap18",
+   "label4",
+   "mapCell18",
+   "mapDraft18",
+   "mapGrid18",
+   "mapInfo18",
+   "mapMode18",
+   "mapRuntime18",
+   "mapSelected18",
+   "mapZoom18",
+   "record18",
+   "redrawPublicMap18",
+   "session",
+   "storageOK",
+   "syncMapControls18",
+   "tokenContext18"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "mapDraft18",
+   "mapMode18",
+   "mapRuntime18",
+   "mapSelected18",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "addToken18": {
+  "kind": "function",
+  "line": 1248,
+  "uses": [
+   "$",
+   "drawMap18",
+   "mapInfo18",
+   "mapSelected18",
+   "record18",
+   "redrawPublicMap18",
+   "tokenCatalog18",
+   "tokenContext18",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "mapSelected18"
+  ],
+  "pure": false
+ },
+ "tokenAction18": {
+  "kind": "function",
+  "line": 1249,
+  "uses": [
+   "drawMap18",
+   "mapInfo18",
+   "mapSelected18",
+   "record18",
+   "redrawPublicMap18",
+   "toast",
+   "tokenContext18"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [
+   "mapSelected18"
+  ],
+  "pure": false
+ },
+ "fogAll18": {
+  "kind": "function",
+  "line": 1250,
+  "uses": [
+   "drawMap18",
+   "mapInfo18",
+   "record18",
+   "redrawPublicMap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mergeRows18": {
+  "kind": "function",
+  "line": 1252,
+  "uses": [
+   "clone"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "actualTools18": {
+  "kind": "function",
+  "line": 1253,
+  "uses": [
+   "clone",
+   "mergeRows18",
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseReport18": {
+  "kind": "const",
+  "line": 1254,
+  "uses": [
+   "report13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "reportLines18": {
+  "kind": "function",
+  "line": 1256,
+  "uses": [
+   "format13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "zip18": {
+  "kind": "function",
+  "line": 1258,
+  "uses": [
+   "docxMime11"
+  ],
+  "usesBrowser": [
+   "Blob"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "exportWord18": {
+  "kind": "function",
+  "line": 1259,
+  "uses": [
+   "downloadBlob",
+   "esc",
+   "reportLines18",
+   "zip18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "importReport18": {
+  "kind": "function",
+  "line": 1260,
+  "uses": [
+   "$",
+   "all4",
+   "clone",
+   "conflict9",
+   "cp",
+   "id9",
+   "modal",
+   "object9",
+   "render",
+   "roster",
+   "safeTree9",
+   "save",
+   "storageOK",
+   "toast"
+  ],
+  "usesBrowser": [
+   "$",
+   "modal",
+   "toast"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "oldContinuity18": {
+  "kind": "const",
+  "line": 1261,
+  "uses": [
+   "continuity4"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "presetHTML18": {
+  "kind": "function",
+  "line": 1267,
+  "uses": [
+   "btn18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "activatePreset18": {
+  "kind": "function",
+  "line": 1268,
+  "uses": [
+   "catalog16",
+   "ensureOwner16",
+   "num18",
+   "playAudio16",
+   "snap18",
+   "stopAll16",
+   "syncAudio16",
+   "toast",
+   "tracks16",
+   "type4"
+  ],
+  "usesBrowser": [
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "wrapAction18": {
+  "kind": "const",
+  "line": 1269,
+  "uses": [
+   "action18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "wrapContent18": {
+  "kind": "const",
+  "line": 1270,
+  "uses": [
+   "content13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "scrollMemory19": {
+  "kind": "const",
+  "line": 1273,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "renderedKey19": {
+  "kind": "mutable",
+  "line": 1273,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mapView19": {
+  "kind": "mutable",
+  "line": 1273,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "layout19": {
+  "kind": "mutable",
+  "line": 1273,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "screenKey19": {
+  "kind": "function",
+  "line": 1274,
+  "uses": [
+   "cp",
+   "route",
+   "session",
+   "state18",
+   "step"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [
+   "route",
+   "step"
+  ],
+  "pure": false
+ },
+ "panelState19": {
+  "kind": "function",
+  "line": 1275,
+  "uses": [
+   "app"
+  ],
+  "usesBrowser": [
+   "app",
+   "window"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "saveView19": {
+  "kind": "function",
+  "line": 1276,
+  "uses": [
+   "$",
+   "mapRuntime18",
+   "mapView19",
+   "mapZoomLevel18",
+   "panelState19",
+   "renderedKey19",
+   "scrollMemory19"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [
+   "mapRuntime18",
+   "mapView19",
+   "mapZoomLevel18",
+   "renderedKey19"
+  ],
+  "pure": false
+ },
+ "restoreView19": {
+  "kind": "function",
+  "line": 1277,
+  "uses": [
+   "app",
+   "renderedKey19",
+   "screenKey19",
+   "scrollMemory19"
+  ],
+  "usesBrowser": [
+   "app",
+   "window"
+  ],
+  "usesMutableState": [
+   "renderedKey19"
+  ],
+  "pure": false
+ },
+ "renderDepth19": {
+  "kind": "mutable",
+  "line": 1278,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousLive19": {
+  "kind": "const",
+  "line": 1278,
+  "uses": [
+   "liveScreen13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousRender19": {
+  "kind": "const",
+  "line": 1279,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mountSplit19": {
+  "kind": "function",
+  "line": 1280,
+  "uses": [
+   "app",
+   "layout19",
+   "liveSave13",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "app",
+   "document"
+  ],
+  "usesMutableState": [
+   "layout19"
+  ],
+  "pure": false
+ },
+ "baseInfo19": {
+  "kind": "const",
+  "line": 1281,
+  "uses": [
+   "mapInfo18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseGrid19": {
+  "kind": "const",
+  "line": 1282,
+  "uses": [
+   "mapGrid18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "fogGrid19": {
+  "kind": "function",
+  "line": 1283,
+  "uses": [
+   "mapGrid18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "fogCell19": {
+  "kind": "function",
+  "line": 1284,
+  "uses": [
+   "fogGrid19"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "fogVisible19": {
+  "kind": "function",
+  "line": 1285,
+  "uses": [
+   "fogCell19",
+   "visibleCell18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "fogRects19": {
+  "kind": "function",
+  "line": 1286,
+  "uses": [
+   "fogGrid19",
+   "visibleCell18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "snapPoint19": {
+  "kind": "function",
+  "line": 1287,
+  "uses": [
+   "mapGrid18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "gridDraw19": {
+  "kind": "function",
+  "line": 1288,
+  "uses": [
+   "mapGrid18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "rulerValue19": {
+  "kind": "function",
+  "line": 1290,
+  "uses": [
+   "mapGrid18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "ruler19": {
+  "kind": "mutable",
+  "line": 1291,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "paintRuler19": {
+  "kind": "function",
+  "line": 1292,
+  "uses": [
+   "rulerValue19"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "baseDraw19": {
+  "kind": "const",
+  "line": 1293,
+  "uses": [
+   "drawMap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseMapHTML19": {
+  "kind": "const",
+  "line": 1294,
+  "uses": [
+   "mapHTML18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "fogStatus19": {
+  "kind": "function",
+  "line": 1295,
+  "uses": [
+   "$",
+   "mapInfo18"
+  ],
+  "usesBrowser": [
+   "$"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseControls19": {
+  "kind": "const",
+  "line": 1296,
+  "uses": [
+   "syncMapControls18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseMount19": {
+  "kind": "const",
+  "line": 1297,
+  "uses": [
+   "mountMap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "basePresent19": {
+  "kind": "const",
+  "line": 1299,
+  "uses": [
+   "presentMap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseFogAll19": {
+  "kind": "const",
+  "line": 1300,
+  "uses": [
+   "fogAll18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "settings19": {
+  "kind": "function",
+  "line": 1301,
+  "uses": [
+   "$",
+   "dialog18",
+   "drawMap18",
+   "esc",
+   "fogStatus19",
+   "mapInfo18",
+   "opt4",
+   "record18",
+   "redrawPublicMap18",
+   "toast"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "toast"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "baseAction19": {
+  "kind": "const",
+  "line": 1302,
+  "uses": [
+   "action18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "fogMask20": {
+  "kind": "function",
+  "line": 1309,
+  "uses": [
+   "fogGrid19"
+  ],
+  "usesBrowser": [
+   "document"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "fogCoverage20": {
+  "kind": "function",
+  "line": 1310,
+  "uses": [
+   "fogMask20"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "controls20": {
+  "kind": "const",
+  "line": 1312,
+  "uses": [
+   "syncMapControls18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "condText20": {
+  "kind": "const",
+  "line": 1315,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "implied20": {
+  "kind": "const",
+  "line": 1316,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "effective20": {
+  "kind": "function",
+  "line": 1317,
+  "uses": [
+   "implied20"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "conditionCards20": {
+  "kind": "function",
+  "line": 1318,
+  "uses": [
+   "condText20",
+   "effective20",
+   "esc",
+   "modern18",
+   "snap18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "hp20": {
+  "kind": "const",
+  "line": 1319,
+  "uses": [
+   "hpHTML18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "act20": {
+  "kind": "const",
+  "line": 1320,
+  "uses": [
+   "action18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mount20": {
+  "kind": "const",
+  "line": 1323,
+  "uses": [
+   "mountMap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "toolbarObs20": {
+  "kind": "mutable",
+  "line": 1323,
+  "uses": [],
+  "pure": false
+ },
+ "mapConfig21": {
+  "kind": "function",
+  "line": 1326,
+  "uses": [
+   "num18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "nextCombat21": {
+  "kind": "function",
+  "line": 1349,
+  "uses": [
+   "sorted18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "tracker21": {
+  "kind": "function",
+  "line": 1350,
+  "uses": [
+   "btn18",
+   "esc",
+   "sorted18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "addCombat21": {
+  "kind": "function",
+  "line": 1352,
+  "uses": [
+   "$",
+   "clone",
+   "dialog18",
+   "esc",
+   "kind4",
+   "label4",
+   "num18",
+   "pc18",
+   "record18",
+   "snap18",
+   "tools18",
+   "uid"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "action21": {
+  "kind": "const",
+  "line": 1356,
+  "uses": [
+   "action18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "pendingFocus22": {
+  "kind": "mutable",
+  "line": 1364,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "sideRow22": {
+  "kind": "function",
+  "line": 1365,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mountSide22": {
+  "kind": "function",
+  "line": 1366,
+  "uses": [
+   "app",
+   "btn18",
+   "esc",
+   "sideRow22",
+   "sorted18",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "app",
+   "document",
+   "esc",
+   "window"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "tokenMatch22": {
+  "kind": "function",
+  "line": 1371,
+  "uses": [
+   "unitForToken18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "focusToken22": {
+  "kind": "function",
+  "line": 1372,
+  "uses": [
+   "$",
+   "drawMap18",
+   "mapInfo18",
+   "mapRuntime18",
+   "mapSelected18",
+   "session",
+   "toast",
+   "tokenContext18",
+   "tokenMatch22"
+  ],
+  "usesBrowser": [
+   "$",
+   "toast"
+  ],
+  "usesMutableState": [
+   "mapRuntime18",
+   "mapSelected18"
+  ],
+  "pure": false
+ },
+ "syncSideSelection22": {
+  "kind": "function",
+  "line": 1373,
+  "uses": [
+   "app",
+   "mapInfo18",
+   "mapSelected18",
+   "state18",
+   "unitForToken18"
+  ],
+  "usesBrowser": [
+   "app"
+  ],
+  "usesMutableState": [
+   "mapSelected18"
+  ],
+  "pure": false
+ },
+ "context22": {
+  "kind": "const",
+  "line": 1374,
+  "uses": [
+   "tokenContext18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mount22": {
+  "kind": "const",
+  "line": 1375,
+  "uses": [
+   "mountMap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "action22": {
+  "kind": "const",
+  "line": 1376,
+  "uses": [
+   "action18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "hpBase23": {
+  "kind": "const",
+  "line": 1379,
+  "uses": [
+   "hpHTML18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "attr23": {
+  "kind": "function",
+  "line": 1380,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "unitFor23": {
+  "kind": "function",
+  "line": 1381,
+  "uses": [
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "resetTurn23": {
+  "kind": "function",
+  "line": 1382,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "advanceTurn24": {
+  "kind": "function",
+  "line": 1384,
+  "uses": [
+   "resetTurn23"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "magic23": {
+  "kind": "function",
+  "line": 1385,
+  "uses": [
+   "snap18",
+   "tools18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "speed23": {
+  "kind": "function",
+  "line": 1386,
+  "uses": [
+   "magic23",
+   "num18",
+   "snap18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "moveLimit23": {
+  "kind": "function",
+  "line": 1387,
+  "uses": [
+   "effective20",
+   "modern18",
+   "snap18",
+   "speed23"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "economyHTML23": {
+  "kind": "function",
+  "line": 1388,
+  "uses": [
+   "attr23",
+   "btn18",
+   "effective20",
+   "moveLimit23",
+   "tools18",
+   "unitFor23"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "castingHTML23": {
+  "kind": "function",
+  "line": 1389,
+  "uses": [
+   "attr23",
+   "btn18",
+   "esc",
+   "magic23",
+   "sheetStatusHTML25",
+   "snap18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "patch23": {
+  "kind": "function",
+  "line": 1392,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "refreshCards23": {
+  "kind": "function",
+  "line": 1393,
+  "uses": [
+   "app",
+   "combatant18",
+   "hpHTML18",
+   "patch23",
+   "route"
+  ],
+  "usesBrowser": [
+   "app",
+   "document"
+  ],
+  "usesMutableState": [
+   "route"
+  ],
+  "pure": false
+ },
+ "localDialog23": {
+  "kind": "function",
+  "line": 1394,
+  "uses": [
+   "dialog18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "change23": {
+  "kind": "function",
+  "line": 1395,
+  "uses": [
+   "combatant18",
+   "record18",
+   "refreshCards23",
+   "syncPC18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "damageCalc23": {
+  "kind": "function",
+  "line": 1396,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "applyDamage23": {
+  "kind": "function",
+  "line": 1397,
+  "uses": [
+   "change23",
+   "combatant18",
+   "damageCalc23"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "parseSpellRows23": {
+  "kind": "function",
+  "line": 1399,
+  "uses": [
+   "num18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "parseSlotRows23": {
+  "kind": "function",
+  "line": 1400,
+  "uses": [
+   "num18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "spellRows23": {
+  "kind": "function",
+  "line": 1401,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "slotRows23": {
+  "kind": "function",
+  "line": 1402,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "readMagicFields25": {
+  "kind": "function",
+  "line": 1403,
+  "uses": [
+   "num18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "readMagic23": {
+  "kind": "function",
+  "line": 1409,
+  "uses": [
+   "parsePDFBetter",
+   "readMagicFields25"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "magicSetup23": {
+  "kind": "function",
+  "line": 1410,
+  "uses": [
+   "$",
+   "assetOp",
+   "esc",
+   "localDialog23",
+   "magic23",
+   "mergePools25",
+   "num18",
+   "parseSlotRows23",
+   "parseSpellRows23",
+   "readMagic23",
+   "record18",
+   "slotRows23",
+   "snap18",
+   "speed23",
+   "spellRows23"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "spellCards23": {
+  "kind": "function",
+  "line": 1411,
+  "uses": [
+   "$",
+   "attr23",
+   "btn18",
+   "esc",
+   "magic23",
+   "magicSetup23",
+   "modal"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc",
+   "modal"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "cast23": {
+  "kind": "function",
+  "line": 1412,
+  "uses": [
+   "$",
+   "clone",
+   "effective20",
+   "esc",
+   "localDialog23",
+   "magic23",
+   "record18",
+   "unitFor23"
+  ],
+  "usesBrowser": [
+   "$",
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousAction23": {
+  "kind": "const",
+  "line": 1413,
+  "uses": [
+   "action18"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "sheetJobs25": {
+  "kind": "const",
+  "line": 1427,
+  "uses": [],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "sheetStatusHTML25": {
+  "kind": "function",
+  "line": 1428,
+  "uses": [
+   "esc",
+   "snap18",
+   "state18",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "mergePools25": {
+  "kind": "function",
+  "line": 1429,
+  "uses": [
+   "clone"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "mergeSheet25": {
+  "kind": "function",
+  "line": 1430,
+  "uses": [
+   "clone",
+   "mergePools25"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": true
+ },
+ "queueSheets25": {
+  "kind": "function",
+  "line": 1431,
+  "uses": [
+   "assetOp",
+   "conflict9",
+   "liveSave13",
+   "magic23",
+   "mergeSheet25",
+   "modal",
+   "readMagic23",
+   "refreshCards23",
+   "route",
+   "sheetJobs25",
+   "snap18",
+   "state18",
+   "storageOK",
+   "tools18"
+  ],
+  "usesBrowser": [
+   "modal"
+  ],
+  "usesMutableState": [
+   "conflict9",
+   "route",
+   "storageOK"
+  ],
+  "pure": false
+ },
+ "oldLive25": {
+  "kind": "const",
+  "line": 1437,
+  "uses": [
+   "liveScreen13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousVueLive": {
+  "kind": "const",
+  "line": 1439,
+  "uses": [
+   "liveScreen13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousVueRender": {
+  "kind": "const",
+  "line": 1441,
+  "uses": [
+   "render"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "previousVueClockUI": {
+  "kind": "const",
+  "line": 1443,
+  "uses": [
+   "clockUI13"
+  ],
+  "usesBrowser": [],
+  "usesMutableState": [],
+  "pure": false
+ },
+ "island26": {
+  "kind": "function",
+  "line": 1446,
+  "uses": [
+   "esc"
+  ],
+  "usesBrowser": [
+   "esc"
+  ],
+  "usesMutableState": [],
+  "pure": false
+ }
+}

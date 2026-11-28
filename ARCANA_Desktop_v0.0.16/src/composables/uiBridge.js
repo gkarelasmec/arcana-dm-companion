@@ -5,6 +5,10 @@ import SpellResources from '../components/SpellResources.vue'
 import Spellbook from '../components/Spellbook.vue'
 import AudioMiniPlayer from '../components/AudioMiniPlayer.vue'
 import LiveNavigation from '../components/LiveNavigation.vue'
+import LiveSessionHeader from '../components/LiveSessionHeader.vue'
+import LiveContextPanel from '../components/LiveContextPanel.vue'
+import LiveWorkArea from '../components/live/LiveWorkArea.vue'
+import LiveFooter from '../components/live/LiveFooter.vue'
 import PreparationNavigation from '../components/PreparationNavigation.vue'
 import MemberCharacterSheet from '../components/MemberCharacterSheet.vue'
 import MapToolButtons from '../components/MapToolButtons.vue'
@@ -21,7 +25,7 @@ export function createUIBridge(){
    let entry=mounts.get(el);if(entry?.raw===raw)continue
    let data;try{data=JSON.parse(raw)}catch(e){console.error('ARCANA Vue projection',e);continue}
    if(entry){Object.assign(entry.model,data);entry.raw=raw;continue}
-   const model=reactive(data);const app=createApp(components[kind],{model,dispatch:(...args)=>dispatch(...args)})
+   const model=reactive(data),component=components[kind],props={model};if(component.props&&'dispatch' in component.props)props.dispatch=(...args)=>dispatch(...args);const app=createApp(component,props)
    app.mount(el);mounts.set(el,{kind,raw,app,model})
   }
  }
