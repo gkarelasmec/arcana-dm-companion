@@ -76,24 +76,25 @@ The plan records 95 of 100 tests on Linux without a full install. Missing packag
 not confirmed on Linux.
 
 On `migration/step-0-ci` with this pull request's files, `npm ci`, check, test (101 of 101) and build gave the same
-results. The workflow file parses as YAML; GitHub hasn't run or validated it yet.
+results.
 
 ### First CI run
 
 [Run 46311961605](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46311961605), triggered by the
 `pull_request` event for [pull request 4](https://github.com/gkarelasmec/arcana-dm-companion/pull/4) into
-`migration/vue-vuetify`, at `ebe8405`. Read on November 29, 2026 at 21:25 UTC:
+`migration/vue-vuetify`, at `ebe8405`. Completed successfully on November 29, 2026:
 
-| Job              | `npm ci` | check         | test    | build   |
-|------------------|----------|---------------|---------|---------|
-| `ubuntu-latest`  | Passed   | Passed        | Passed  | Passed  |
-| `windows-latest` | Passed   | Still running | Pending | Pending |
+| Job              | `npm ci` | check  | test   | build  |
+|------------------|----------|--------|--------|--------|
+| `ubuntu-latest`  | Passed   | Passed | Passed | Passed |
+| `windows-latest` | Passed   | Passed | Passed | Passed |
+
+This confirms from an actual run that the checks run on a pull request into the integration branch.
 
 ## Not verified
 
-- **CI on Windows:** the first run's Windows job hadn't finished when last read (see below). Step 0's "checks run on
-  every pull request" is only partly confirmed until it passes.
 - The number of tests run in CI; job logs weren't read, only step results.
+- Step 0 isn't done: smoke tests, sample backups, linting and the behavior record are still to come.
 - Linux outside CI.
 - The app running in a browser or in Electron. `npm ci` doesn't fetch the Electron 45.5.0 binary.
 - Windows installer and portable builds.
@@ -118,6 +119,5 @@ November 29, 2026.
 
 ## Next task
 
-1. Confirm the Windows job of the CI run and record the result here.
-2. The owner merges pull request 4.
-3. After the merge, start `migration/step-0-lint`.
+1. The owner merges pull request 4 once the run for its latest commit passes.
+2. After the merge, start `migration/step-0-lint`.
