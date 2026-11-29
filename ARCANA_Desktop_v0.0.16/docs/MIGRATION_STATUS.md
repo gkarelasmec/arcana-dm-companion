@@ -20,7 +20,7 @@ next one starts, and each updates this file.
 | PR | Branch                     | Work                                                                                        | State       |
 |----|----------------------------|---------------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Merged, #4  |
-| 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Pushed      |
+| 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Open, #5    |
 | 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Not started |
 | 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Not started |
 
@@ -30,6 +30,7 @@ Decisions:
 - Ask before the first push in each session.
 - Downloading the Chromium build pinned by Playwright from its CDN is approved.
 - Automated checks run locally on Windows and in CI.
+- The repository owner does the manual Windows checks.
 - Old-format sample backups will be made with made-up data from the reference HTML app and from commit `aa42808`.
 - The Electron smoke test must use the isolated mode in `desktop/main.cjs` (`ARCANA_STAB_ISOLATED`,
   `ARCANA_STAB_DIAGNOSTICS`, `ARCANA_STAB_PROFILE_ID`) so it never opens a real ARCANA profile.
@@ -145,9 +146,15 @@ Temporary probes, removed afterwards, showed that lint fails for an error in a n
 with a baseline entry, and for a stale baseline entry, and that the format check fails for a badly formatted new file.
 The lockfile adds only development packages and changes no existing package version.
 
+### Pull request 2 in CI
+
+[Run 46313351711](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46313351711) for
+[pull request #5](https://github.com/gkarelasmec/arcana-dm-companion/pull/5) at `7eae2bb`, read on November 29, 2026 at
+21:40 UTC: every step, including lint and the format check, passed on Linux. The Windows job was still on `npm ci`.
+
 ## Not verified
 
-- CI for pull request 2; no run exists until the pull request is opened.
+- CI on Windows for pull request #5.
 - The number of tests run in CI; job logs weren't read, only step results.
 - Step 0 isn't done: smoke tests, sample backups and the behavior record are still to come.
 - Linux outside CI.
@@ -164,10 +171,10 @@ The lockfile adds only development packages and changes no existing package vers
 
 ## Open questions
 
-- Who does the manual Windows checks (the plan asks this to be confirmed)?
+None.
 
 ## Next task
 
-1. The owner opens the pull request from `migration/step-0-lint` into `migration/vue-vuetify`.
-2. Read the actual CI run and record it here.
+1. Confirm the Windows job for pull request #5 and record it here.
+2. The owner merges pull request #5.
 3. After the merge, start `migration/step-0-smoke`.
