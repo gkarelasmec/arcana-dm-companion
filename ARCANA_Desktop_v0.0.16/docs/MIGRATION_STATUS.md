@@ -19,7 +19,7 @@ next one starts, and each updates this file.
 
 | PR | Branch                     | Work                                                                                        | State       |
 |----|----------------------------|---------------------------------------------------------------------------------------------|-------------|
-| 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | In progress |
+| 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Pushed      |
 | 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Not started |
 | 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Not started |
 | 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Not started |
@@ -93,26 +93,18 @@ results. The workflow file parses as YAML; GitHub hasn't run or validated it yet
 - A pull request into `main` gets no CI run until the workflow file is on `main` or on that pull request's branch.
 - `main` has no workflow; this migration doesn't push to it.
 
-## Blocked
+## Push history
 
-The first push was approved on November 29, 2026, and refused. Nothing reached the remote.
-
-```
-git push -u gkarelasmec migration/vue-vuetify:migration/vue-vuetify migration/step-0-ci:migration/step-0-ci
-remote: Permission to gkarelasmec/arcana-dm-companion.git denied to TakisRJ.
-fatal: unable to access 'https://github.com/gkarelasmec/arcana-dm-companion.git/': The requested URL returned error: 403
-```
-
-Blocked host: `github.com`. The account Git signed in with needs write access to the repository.
+The first push was refused with a 403 from `github.com` because the signed-in account lacked write access. After
+access was fixed, `migration/vue-vuetify` and `migration/step-0-ci` were confirmed on the remote on
+November 29, 2026.
 
 ## Open questions
 
-- Which account has write access, or can `TakisRJ` be given it?
 - Who does the manual Windows checks (the plan asks this to be confirmed)?
 
 ## Next task
 
-1. After write access is fixed, push `migration/vue-vuetify` and `migration/step-0-ci`.
-2. The owner opens the pull request into `migration/vue-vuetify`.
+1. The owner opens the pull request from `migration/step-0-ci` into `migration/vue-vuetify`.
 3. Read the actual CI run and record the result here.
 4. After the merge, start `migration/step-0-lint`.
