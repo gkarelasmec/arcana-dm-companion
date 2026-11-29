@@ -1,4 +1,12 @@
-import {createApp,reactive} from 'vue'
+import {reactive} from 'vue'
+import {createArcanaApp} from '../designSystem.js'
+import AttachmentProgress from '../components/AttachmentProgress.vue'
+import AdvancementField from '../components/AdvancementField.vue'
+import WeekdayField from '../components/WeekdayField.vue'
+import ScheduleField from '../components/ScheduleField.vue'
+import SessionZeroReportPreview from '../components/SessionZeroReportPreview.vue'
+import CampaignCoverField from '../components/CampaignCoverField.vue'
+import ContentBoundaries from '../components/ContentBoundaries.vue'
 import TurnTracker from '../components/TurnTracker.vue'
 import TurnResources from '../components/TurnResources.vue'
 import SpellResources from '../components/SpellResources.vue'
@@ -6,9 +14,15 @@ import Spellbook from '../components/Spellbook.vue'
 import AudioMiniPlayer from '../components/AudioMiniPlayer.vue'
 import LiveNavigation from '../components/LiveNavigation.vue'
 import PreparationNavigation from '../components/PreparationNavigation.vue'
+import LegacyCharacterDetails from '../components/LegacyCharacterDetails.vue'
+import { defineAsyncComponent } from 'vue'
+import StoryRecordActions from '../components/StoryRecordActions.vue'
+import RelationshipPortrait from '../components/RelationshipPortrait.vue'
+import RelationshipEditor from '../components/RelationshipEditor.vue'
 import MemberCharacterSheet from '../components/MemberCharacterSheet.vue'
 import MapToolButtons from '../components/MapToolButtons.vue'
-const components={membersheet:MemberCharacterSheet,prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation}
+const WritingStudio=defineAsyncComponent(() => import('../components/WritingStudio.vue'))
+const components={attachmentProgress:AttachmentProgress,relationshipEditor:RelationshipEditor,relationshipPortrait:RelationshipPortrait,storyRecord:StoryRecordActions,writingStudio:WritingStudio,advancement:AdvancementField,weekdays:WeekdayField,schedule:ScheduleField,reportPreview:SessionZeroReportPreview,cover:CampaignCoverField,boundaries:ContentBoundaries,membersheet:MemberCharacterSheet,characterdetails:LegacyCharacterDetails,prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation}
 // Each host has a single owner. The legacy domain engine is still the source of truth.
 // Delegated data-tool18 buttons keep all existing journal, undo and persistence rules.
 export function createUIBridge(){
@@ -21,7 +35,7 @@ export function createUIBridge(){
    let entry=mounts.get(el);if(entry?.raw===raw)continue
    let data;try{data=JSON.parse(raw)}catch(e){console.error('ARCANA Vue projection',e);continue}
    if(entry){Object.assign(entry.model,data);entry.raw=raw;continue}
-   const model=reactive(data);const app=createApp(components[kind],{model,dispatch:(...args)=>dispatch(...args)})
+   const model=reactive(data);const app=createArcanaApp(components[kind],{model,dispatch:(...args)=>dispatch(...args)})
    app.mount(el);mounts.set(el,{kind,raw,app,model})
   }
  }

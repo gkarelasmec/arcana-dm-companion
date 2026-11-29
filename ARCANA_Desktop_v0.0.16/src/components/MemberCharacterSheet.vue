@@ -1,7 +1,30 @@
 <script setup>
+import { regionalLocale } from '../composables/regionalLocale.js'
+import { ref } from 'vue'
 import { mdiRefresh } from '@mdi/js'
+import { VBtn } from 'vuetify/components/VBtn'
 
-defineProps({ model: { type: Object, required: true } })
+const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
+const pendingToken = ref(null)
+const savingToken = ref(false)
+const tokenError = ref('')
+
+async function useArtwork() {
+  const id = pendingToken.value
+  if (!id || savingToken.value) return
+  savingToken.value = true
+  tokenError.value = ''
+  try {
+    if (!await props.dispatch('reuseMemberArtwork', props.model.sessionId, { memberId: props.model.memberId, id })) {
+      tokenError.value = 'Could not save the token. The previous token was kept.'
+    }
+  } catch {
+    tokenError.value = 'Could not save the token. The previous token was kept.'
+  } finally {
+    savingToken.value = false
+    pendingToken.value = null
+  }
+}
 
 const fields = {
   name: 'Character Name',
@@ -11,7 +34,6 @@ const fields = {
   level: 'Level',
   background: 'Background',
   alignment: 'Alignment',
-  status: 'Status',
 }
 </script>
 
@@ -24,11 +46,23 @@ const fields = {
       <input :id="'character-sheet-' + model.index" type="file" :data-attach="`members.${model.index}.sheet`" accept=".pdf,application/pdf">
     </label>
     <div v-for="(file, index) in model.files" :key="file.id" class="fileline">
-      <span>{{ file.name }} <small>({{ Math.ceil(file.size / 1024) }} KB)</small></span>
+      <span>{{ file.name }} <small>· Stored locally<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small></span>
       <button type="button" :data-viewasset="file.id" :data-filename="file.name">Open</button>
       <button type="button" class="ghost" :data-delrow="`members.${model.index}.sheet`" :data-index="index" aria-label="Remove character sheet">×</button>
     </div>
   </div>
+  <details v-if="model.tokenArtwork?.length">
+    <summary>Reuse character artwork as a token</summary>
+    <p class="small">Choose existing artwork to use on the tabletop. The original artwork remains available.</p>
+    <VBtn v-for="file in model.tokenArtwork" :key="file.id" :disabled="savingToken"
+      variant="text" @click="pendingToken = file.id">Use {{ file.name }}</VBtn>
+    <div v-if="pendingToken">
+      <p>{{ model.hasToken ? 'Replace the current token with this artwork?' : 'Use this artwork as the character token?' }}</p>
+      <VBtn :disabled="savingToken" variant="tonal" @click="useArtwork">Confirm token</VBtn>
+      <VBtn :disabled="savingToken" variant="text" @click="pendingToken = null">Cancel</VBtn>
+    </div>
+    <p v-if="tokenError" role="alert">{{ tokenError }}</p>
+  </details>
   <div class="sheet-tools">
     <p class="small" role="status">{{ model.parseStatus || 'Upload the completed official D&D 2024 PDF to fill character details.' }}</p>
     <button v-if="model.files.length" type="button" :data-reparse="model.index">
@@ -40,7 +74,7 @@ const fields = {
   <details v-if="Object.keys(model.conflicts).length" class="sheet-suggestion">
     <summary>Review PDF differences</summary>
     <p v-for="(value, field) in model.conflicts" :key="field">
-      {{ fields[field] || field }}: PDF → {{ value || '— empty field —' }}
+      {{ field === 'backstory' ? 'Backstory' : fields[field] || field }}: PDF → {{ value || '— empty field —' }}
       <button type="button" :data-apply-field="model.index" :data-apply-key="field">Use PDF value</button>
     </p>
   </details>
@@ -57,14 +91,9 @@ const fields = {
         :type="field === 'level' ? 'number' : 'text'"
         :min="field === 'level' ? 1 : undefined"
         :max="field === 'level' ? 20 : undefined"
-        :list="field === 'status' ? 'member-sheet-status' : undefined"
-        :placeholder="field === 'status' ? 'Select or type your own…' : undefined"
         :value="model.values[field]"
       >
-      <datalist v-if="field === 'status'" id="member-sheet-status">
-        <option value="Active"></option>
-        <option value="Inactive"></option>
-      </datalist>
     </div>
   </div>
+  <p v-if="model.values.status && model.values.status !== 'Active'" class="small">Saved character status: {{ model.values.status }}</p>
 </template>

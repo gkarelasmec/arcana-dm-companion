@@ -1,0 +1,208 @@
+<script setup>
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { VCombobox } from 'vuetify/components/VCombobox'
+import { VListItem } from 'vuetify/components/VList'
+import { norm8 } from '../composables/optionSearch.js'
+
+const props = defineProps({
+  model: { type: Object, required: true },
+  dispatch: { type: Function, required: true },
+})
+
+const menu = ref(false)
+const search = ref('')
+const value = ref(props.model.value)
+const guide = ref('minimal')
+const activeIndex = ref(-1)
+const optionId = index => `x-progression-option-${index}`
+const items = computed(() => {
+  const custom = search.value.trim()
+  const options = props.model.options
+  if (!custom || options.some(option => norm8(option.value) === norm8(custom))) return options
+  return [...options, { title: custom, value: custom, custom: true, description: 'Add your own option.' }]
+})
+
+function setValue(next) {
+  const text = typeof next === 'string' ? next : ''
+  if (text === value.value) return
+  value.value = text
+  props.dispatch('advancement', props.model.sessionId, text)
+}
+
+function description(option) {
+  if (guide.value === 'minimal') return ''
+  const text = option.description
+  return guide.value === 'focused' && text.length > 95 ? text.split(/[.;·]/)[0] : text
+}
+
+function syncGuide() {
+  guide.value = document.body.classList.contains('help6-off')
+    ? 'minimal'
+    : document.body.dataset.guideMode9 || 'full'
+}
+
+let observer
+onMounted(() => {
+  syncGuide()
+  observer = new MutationObserver(syncGuide)
+  observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-guide-mode9'] })
+})
+onBeforeUnmount(() => observer?.disconnect())
+
+function openOptions(event) {
+  event.target.focus({ preventScroll: true })
+  menu.value = true
+}
+
+watch(menu, open => { if (!open) activeIndex.value = -1 })
+
+function updateSearch(next) {
+  search.value = next
+  activeIndex.value = -1
+}
+
+async function navigateOptions(event) {
+  if (event.isComposing || event.keyCode === 229 || event.target.id !== 'x-progression') return
+  const { key } = event
+  if (key === 'Enter' && menu.value && activeIndex.value >= 0) {
+    const option = document.getElementById(optionId(activeIndex.value))
+    if (option) {
+      event.preventDefault()
+      event.stopPropagation()
+      option.click()
+    }
+    return
+  }
+  if (key !== 'ArrowDown' && key !== 'ArrowUp') return
+  event.preventDefault()
+  event.stopPropagation()
+  menu.value = true
+  await nextTick()
+  const options = document.querySelectorAll('.arcana-dropdown-menu [role="option"]')
+  if (!menu.value || !options.length) return
+  const direction = key === 'ArrowDown' ? 1 : -1
+  activeIndex.value = activeIndex.value < 0
+    ? (direction === 1 ? 0 : options.length - 1)
+    : Math.max(0, Math.min(options.length - 1, activeIndex.value + direction))
+  options[activeIndex.value].scrollIntoView({ block: 'nearest' })
+}
+</script>
+
+<template>
+  <div class="arcana-advancement" data-suppress-help @arcana-open-options="openOptions" @keydown.capture="navigateOptions">
+    <VCombobox
+      id="x-progression"
+      v-model:menu="menu"
+      :model-value="value"
+      :items="items"
+      :return-object="false"
+      :custom-filter="(title, query) => norm8(title).includes(norm8(query))"
+      :menu-props="{ contentClass: 'arcana-dropdown-menu', maxHeight: 300, minWidth: guide === 'full' ? 310 : 190 }"
+      aria-label="Advancement"
+      :aria-activedescendant="menu && activeIndex >= 0 ? optionId(activeIndex) : undefined"
+      :list-props="{ 'aria-labelledby': undefined, 'aria-label': 'Advancement options' }"
+      autocomplete="off"
+      placeholder="Select or type your own…"
+      @update:model-value="setValue"
+      @update:search="updateSearch"
+    >
+      <template #item="{ item, index, props: itemProps }">
+        <VListItem
+          v-bind="itemProps"
+          :id="optionId(index)"
+          :title="undefined"
+          :aria-selected="norm8(value) === norm8(item.value)"
+          role="option"
+          class="arcana-dropdown-option"
+          :class="{ 'arcana-dropdown-option-active': activeIndex === index }"
+        >
+          <template #prepend>
+            <span class="arcana-dropdown-check" aria-hidden="true">{{ norm8(value) === norm8(item.value) ? '✓' : '' }}</span>
+          </template>
+          <strong>{{ item.raw.custom ? 'Use custom: ' + item.title : item.title }}</strong>
+          <div v-if="description(item.raw)" class="arcana-dropdown-description">{{ description(item.raw) }}</div>
+        </VListItem>
+      </template>
+    </VCombobox>
+  </div>
+</template>
+
+<style scoped>
+.arcana-advancement :deep(.v-field.v-field) {
+  background: var(--input10);
+  border: 1px solid var(--input-border10);
+  border-radius: 6px;
+  color: var(--text);
+  font: 15px 'Segoe UI', Arial, sans-serif;
+}
+
+.arcana-advancement :deep(.v-field__outline) { display: none; }
+.arcana-advancement :deep(.v-field--focused) {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(195, 165, 104, .18);
+}
+.arcana-advancement :deep(input.v-field__input) {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+.arcana-advancement :deep(.v-field__append-inner) {
+  width: 42px;
+  justify-content: center;
+  color: var(--gold2);
+  border-left: 1px solid var(--input-border10);
+}
+
+:global(.arcana-dropdown-menu .v-list) {
+  background: rgb(var(--v-theme-surface));
+  color: var(--text);
+  border: 1px solid var(--v-arcana-menu-border);
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .48);
+  padding: 8px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+:global(.arcana-dropdown-option.v-list-item) {
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+:global(.arcana-dropdown-option.v-list-item[aria-selected='true']) {
+  background: var(--v-arcana-menu-selected);
+}
+:global(.arcana-dropdown-option.v-list-item:hover),
+:global(.arcana-dropdown-option-active.v-list-item),
+:global(.arcana-dropdown-option.v-list-item:focus-visible) {
+  background: var(--v-arcana-menu-active);
+  outline: 1px solid var(--v-arcana-menu-active-border);
+  outline-offset: -1px;
+}
+:global(.arcana-dropdown-check) {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border: 1px solid #6f634c;
+  border-radius: 50%;
+  color: #d7f0dc;
+  background: #15181d;
+  font-size: 12px;
+}
+:global(.arcana-dropdown-check:not(:empty)) {
+  border-color: rgba(142, 175, 153, .55);
+  background: rgba(142, 175, 153, .15);
+}
+:global(.arcana-dropdown-description) {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+</style>

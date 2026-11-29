@@ -27,10 +27,32 @@ export function zeroStepNumber(id) {
   return String(zeroStepIds.indexOf(id) + 1).padStart(2, '0')
 }
 
+export function createZeroSubsectionLabel(id) {
+  const section = zeroStepNumber(id)
+  let index = 0
+  return title => `${section}.${++index} — ${title}`
+}
+
 export function zeroStepSkipped(id, skipped = []) {
   return zeroStepMembers(id).every(member => skipped.includes(member))
 }
 
 export function adjacentZeroStep(id, direction) {
   return zeroStepIds[zeroStepIds.indexOf(normalizeZeroStep(id)) + direction] ?? id
+}
+
+const campaignStoryPanels = [
+  ['framework', 'Campaign Framework'],
+  ['manuscript', 'Campaign Manuscript'],
+  ['opening', 'Opening Scenario'],
+  ['antagonists', 'Antagonists & Adversaries'],
+  ['arcs', 'Story Arcs & Milestones'],
+  ['secrets', 'Secrets & Revelations'],
+]
+
+export function campaignStoryHeadings({ framework = true, manuscript = true } = {}) {
+  const label = createZeroSubsectionLabel(7)
+  const visible = campaignStoryPanels.filter(([id]) =>
+    (id !== 'framework' || framework) && (id !== 'manuscript' || manuscript))
+  return Object.fromEntries(visible.map(([id, title]) => [id, label(title)]))
 }

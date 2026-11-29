@@ -1,4 +1,5 @@
 <script setup>
+import { regionalLocale } from '../composables/regionalLocale.js'
 import SessionLifecycleActions from './SessionLifecycleActions.vue'
 
 defineProps({
@@ -47,7 +48,7 @@ function partyChanges(changes) {
       <p v-for="(member, index) in report.attendance" :key="index">{{ member.name }} · {{ member.present ? 'Present' : 'Absent' }}</p>
       <h2>Recorded events</h2>
       <div v-for="(event, index) in report.events" :key="index" class="event13">
-        <time>{{ new Date(event.at).toLocaleTimeString() }}</time><span>{{ event.text }}</span>
+        <time>{{ new Date(event.at).toLocaleTimeString(regionalLocale()) }}</time><span>{{ event.text }}</span>
       </div>
       <h2>Private notes</h2>
       <p class="preserve13">{{ report.notes || 'No notes recorded.' }}</p>
