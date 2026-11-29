@@ -19,7 +19,7 @@ next one starts, and each updates this file.
 
 | PR | Branch                     | Work                                                                                        | State       |
 |----|----------------------------|---------------------------------------------------------------------------------------------|-------------|
-| 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Pushed      |
+| 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Open, #4    |
 | 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Not started |
 | 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Not started |
 | 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Not started |
@@ -78,10 +78,23 @@ not confirmed on Linux.
 On `migration/step-0-ci` with this pull request's files, `npm ci`, check, test (101 of 101) and build gave the same
 results. The workflow file parses as YAML; GitHub hasn't run or validated it yet.
 
+### First CI run
+
+[Run 46311961605](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46311961605), triggered by the
+`pull_request` event for [pull request 4](https://github.com/gkarelasmec/arcana-dm-companion/pull/4) into
+`migration/vue-vuetify`, at `ebe8405`. Read on November 29, 2026 at 21:25 UTC:
+
+| Job              | `npm ci` | check         | test    | build   |
+|------------------|----------|---------------|---------|---------|
+| `ubuntu-latest`  | Passed   | Passed        | Passed  | Passed  |
+| `windows-latest` | Passed   | Still running | Pending | Pending |
+
 ## Not verified
 
-- **CI:** no workflow run has happened yet. Step 0's "checks run on every pull request" is **not verified**.
-- Linux.
+- **CI on Windows:** the first run's Windows job hadn't finished when last read (see below). Step 0's "checks run on
+  every pull request" is only partly confirmed until it passes.
+- The number of tests run in CI; job logs weren't read, only step results.
+- Linux outside CI.
 - The app running in a browser or in Electron. `npm ci` doesn't fetch the Electron 45.5.0 binary.
 - Windows installer and portable builds.
 - Backup import and export in the running app.
@@ -105,6 +118,6 @@ November 29, 2026.
 
 ## Next task
 
-1. The owner opens the pull request from `migration/step-0-ci` into `migration/vue-vuetify`.
-3. Read the actual CI run and record the result here.
-4. After the merge, start `migration/step-0-lint`.
+1. Confirm the Windows job of the CI run and record the result here.
+2. The owner merges pull request 4.
+3. After the merge, start `migration/step-0-lint`.
