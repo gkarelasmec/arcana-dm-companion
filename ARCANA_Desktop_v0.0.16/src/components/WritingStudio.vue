@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { measurePersistence } from '../composables/persistenceDiagnostics.js'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
 import { VFileInput } from 'vuetify/components/VFileInput'
 import { docxWritingDocument, privateWritingDocxEntries, privateWritingHtml } from '../composables/writingExport.js'
@@ -7,7 +8,16 @@ import { writingImageAccept } from '../composables/writingImages.js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VTextField } from 'vuetify/components/VTextField'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelTitle, VExpansionPanelText } from 'vuetify/components/VExpansionPanel'
-import { mdiFormatBold, mdiFormatItalic, mdiFormatUnderline, mdiFormatStrikethrough, mdiUndo, mdiRedo } from '@mdi/js'
+import { VIcon } from 'vuetify/components/VIcon'
+import { VList, VListItem } from 'vuetify/components/VList'
+import { VMenu } from 'vuetify/components/VMenu'
+import { VTooltip } from 'vuetify/components/VTooltip'
+import {
+  mdiFormatBold, mdiFormatItalic, mdiFormatUnderline, mdiFormatStrikethrough, mdiUndo, mdiRedo,
+  mdiFormatAlignLeft, mdiFormatAlignCenter, mdiFormatAlignRight, mdiFormatAlignJustify,
+  mdiFormatListBulleted, mdiFormatListNumbered, mdiFormatListChecks, mdiFormatQuoteClose, mdiMinus,
+  mdiChevronDown, mdiLinkVariant, mdiImageOutline, mdiTable, mdiMagnify, mdiTune, mdiLinkPlus,
+} from '@mdi/js'
 import { openWritingDocument, validateDocumentAttributes, writingExtensions } from '../composables/writingDocument.js'
 
 const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
@@ -28,13 +38,30 @@ const recovery = ref(props.model.record?.recovery)
 const expanded = ref(false)
 const panel = ref(null)
 const reading = ref(Boolean(props.model.readOnly))
-const advanced = ref(false)
+const advanced = ref(null)
+const insertTools = [
+  ['Insert or remove link', mdiLinkVariant, 'link'], ['Connect resource', mdiLinkPlus, 'resource'],
+  ['Insert local image', mdiImageOutline, 'image'], ['Table tools', mdiTable, 'table'],
+  ['Find and replace', mdiMagnify, 'search'], ['Typography and indentation', mdiTune, 'style'],
+]
+async function openFind() {
+  if (locked.value || reading.value || !editor.value) return
+  advanced.value = 'search'
+  await nextTick()
+  panel.value?.querySelector('input[data-studio-find]')?.focus()
+}
+function toggleTools(tool) {
+  advanced.value = advanced.value === tool ? null : tool
+}
 const query = ref('')
 const replacement = ref('')
 const link = ref('')
 const original = ref(props.model.record?.original)
 let lastSave = 0
+let statusTimer
+onBeforeUnmount(() => clearTimeout(statusTimer))
 
+const editorRevision = ref(0)
 const editor = useEditor({
   editable: !props.model.readOnly,
   extensions: writingExtensions(asset => imageDispatch('loadWritingImage', { asset })),
@@ -53,7 +80,9 @@ const editor = useEditor({
     }
     updateCount(editor)
   },
+  onSelectionUpdate() { editorRevision.value++ },
   onUpdate({ editor }) {
+    editorRevision.value++
     updateCount(editor)
     if (!props.model.readOnly) saveDocument(editor)
   },
@@ -62,9 +91,14 @@ const editor = useEditor({
 async function saveDocument(editor) {
     const request = ++lastSave
     status.value = 'Saving locally...'
+    clearTimeout(statusTimer)
+    statusTimer = setTimeout(() => {
+      if (lastSave === request) status.value = 'Save delayed. Awaiting local storage.'
+    }, 5000)
     try {
       const saved = await props.dispatch('saveWritingDocument', props.model.sessionId, {
-        kind: props.model.kind, memberId: props.model.memberId, markdown: editor.getMarkdown(), doc: editor.getJSON(),
+        kind: props.model.kind, memberId: props.model.memberId,         markdown: measurePersistence('writing-markdown', () => editor.getMarkdown()),
+        doc: measurePersistence('writing-json', () => editor.getJSON()),
       })
       if (lastSave === request) {
         status.value = saved ? 'Saved locally' : 'Save failed. Retry before leaving.'
@@ -75,6 +109,8 @@ async function saveDocument(editor) {
       }
     } catch {
       if (lastSave === request) status.value = 'Save failed. Retry before leaving.'
+    } finally {
+      if (lastSave === request) clearTimeout(statusTimer)
     }
 }
 
@@ -153,14 +189,46 @@ function updateCount(instance) {
   count.value = plain ? plain.split(/\s+/u).length : 0
 }
 
-const actions = [
-  ['Bold', 'toggleBold', mdiFormatBold], ['Italic', 'toggleItalic', mdiFormatItalic],
-  ['Underline', 'toggleUnderline', mdiFormatUnderline], ['Strikethrough', 'toggleStrike', mdiFormatStrikethrough],
-  ['Undo', 'undo', mdiUndo], ['Redo', 'redo', mdiRedo],
-  ['Bullets', 'toggleBulletList'], ['Numbered list', 'toggleOrderedList'], ['Checklist', 'toggleTaskList'],
-  ['Quote', 'toggleBlockquote'], ['Divider', 'setHorizontalRule'],
+const formatGroups = [
+  [
+    ['Bold', 'toggleBold', mdiFormatBold, 'bold', 'Control+B'],
+    ['Italic', 'toggleItalic', mdiFormatItalic, 'italic', 'Control+I'],
+    ['Underline', 'toggleUnderline', mdiFormatUnderline, 'underline', 'Control+U'],
+    ['Strikethrough', 'toggleStrike', mdiFormatStrikethrough, 'strike'],
+  ],
+  [
+    ['Align left', 'setTextAlign', mdiFormatAlignLeft, { textAlign: 'left' }, null, 'left'],
+    ['Align center', 'setTextAlign', mdiFormatAlignCenter, { textAlign: 'center' }, null, 'center'],
+    ['Align right', 'setTextAlign', mdiFormatAlignRight, { textAlign: 'right' }, null, 'right'],
+    ['Justify', 'setTextAlign', mdiFormatAlignJustify, { textAlign: 'justify' }, null, 'justify'],
+  ],
+  [
+    ['Bulleted list', 'toggleBulletList', mdiFormatListBulleted, 'bulletList'],
+    ['Numbered list', 'toggleOrderedList', mdiFormatListNumbered, 'orderedList'],
+    ['Checklist', 'toggleTaskList', mdiFormatListChecks, 'taskList'],
+    ['Blockquote', 'toggleBlockquote', mdiFormatQuoteClose, 'blockquote'],
+    ['Divider', 'setHorizontalRule', mdiMinus],
+  ],
+  [
+    ['Undo', 'undo', mdiUndo, null, 'Control+Z'],
+    ['Redo', 'redo', mdiRedo, null, 'Control+Shift+Z'],
+  ],
 ]
+const blockLabel = computed(() => {
+  editorRevision.value
+  const level = editor.value?.getAttributes('heading').level
+  return level ? 'Heading ' + level : 'Paragraph'
+})
 
+function activeFormat(mark) {
+  editorRevision.value
+  return mark ? editor.value.isActive(mark) : undefined
+}
+
+function unavailable(command) {
+  editorRevision.value
+  return ['undo', 'redo'].includes(command) && !editor.value.can()[command]()
+}
 function run(command, value) {
   editor.value?.chain().focus()[command](value).run()
 }
@@ -260,7 +328,7 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
 </script>
 
 <template>
-  <div ref="panel" class="writing-editor" @fullscreenchange="expanded = Boolean(document.fullscreenElement)">
+  <div ref="panel" class="writing-editor" @fullscreenchange="expanded = Boolean(document.fullscreenElement)" @keydown.ctrl.f.prevent="openFind">
     <section v-if="model.readOnly">
       <h3>Session Zero Opening Plan</h3>
       <p>Private reference from Session Zero. Adapt the plan in your Session Manuscript.</p>
@@ -298,41 +366,70 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
         </VExpansionPanelText>
       </VExpansionPanel>
     </VExpansionPanels>
-    <div class="writing-toolbar" role="group" aria-label="Writing Studio">
-      <template v-if="editor && !locked && !reading">
-        <VBtn v-for="[label, command, icon] in actions" :key="command" :aria-label="label" :title="label"
-          :icon="icon || undefined" variant="text" size="small" @mousedown.prevent @click="run(command)">
-          <template v-if="!icon">{{ label }}</template>
-        </VBtn>
-        <VBtn v-if="!model.skipResourcePicker" size="small" variant="text" @mousedown.prevent @click="connectResource">Connect resource</VBtn>
-        <VBtn size="small" variant="text" :aria-expanded="advanced" @click="advanced = !advanced">More tools</VBtn>
-      </template>
+    <div class="writing-toolbar document-actions" role="group" aria-label="Document actions">
       <VBtn v-if="!locked && !model.readOnly" size="small" variant="text" @click="toggleRead">{{ reading ? 'Edit' : 'Read mode' }}</VBtn>
       <VBtn size="small" variant="text" @click="toggleFullscreen">{{ expanded ? 'Exit fullscreen' : 'Fullscreen' }}</VBtn>
-      <VBtn size="small" variant="text" @click="download(locked ? model.text : editor?.getMarkdown() ?? model.text, '.md', 'text/markdown;charset=utf-8')">Export Markdown</VBtn>
-      <VBtn v-if="!locked && editor" size="small" variant="text" @click="exportDocx">Export private DOCX</VBtn>
-      <VBtn v-if="!locked && nativePdf" size="small" variant="text" @click="exportPdf">Export private PDF</VBtn>
-      <VBtn v-if="original !== undefined" size="small" variant="text"
-        @click="download(original, '.original.md', 'text/markdown;charset=utf-8')">Download original Markdown</VBtn>
-      <VBtn v-if="locked && model.record" size="small" variant="text"
-        @click="download(JSON.stringify(model.record.doc, null, 2), '.json', 'application/json')">Download rich document</VBtn>
+      <VMenu>
+        <template #activator="{ props: menuProps }">
+          <VBtn v-bind="menuProps" size="small" variant="tonal">Export <VIcon :icon="mdiChevronDown" size="small" /></VBtn>
+        </template>
+        <VList density="compact">
+          <VListItem title="Markdown" @click="download(locked ? model.text : editor?.getMarkdown() ?? model.text, '.md', 'text/markdown;charset=utf-8')" />
+          <VListItem v-if="!locked && editor" title="Private DOCX" @click="exportDocx" />
+          <VListItem v-if="!locked && nativePdf" title="Private PDF" @click="exportPdf" />
+          <VListItem v-if="original !== undefined" title="Original Markdown" @click="download(original, '.original.md', 'text/markdown;charset=utf-8')" />
+          <VListItem v-if="locked && model.record" title="Rich document JSON" @click="download(JSON.stringify(model.record.doc, null, 2), '.json', 'application/json')" />
+          <VListItem v-if="recovery?.length" title="Recovery versions" @click="download(JSON.stringify(recovery, null, 2), '.recovery.json', 'application/json')" />
+        </VList>
+      </VMenu>
+    </div>
+    <div v-if="editor && !locked && !reading" class="writing-toolbar formatting-bar" role="group" aria-label="Text formatting">
+      <VMenu>
+        <template #activator="{ props: menuProps }">
+          <VBtn v-bind="menuProps" size="small" variant="text" aria-label="Paragraph and heading style">
+            {{ blockLabel }} <VIcon :icon="mdiChevronDown" size="small" />
+          </VBtn>
+        </template>
+        <VList density="compact">
+          <VListItem title="Paragraph" @click="run('setParagraph')" />
+          <VListItem v-for="level in 6" :key="level" :title="'Heading ' + level" @click="run('setHeading', { level })" />
+        </VList>
+      </VMenu>
+      <div v-for="(group, index) in formatGroups" :key="index" class="format-group">
+        <VTooltip v-for="[label, command, icon, mark, shortcut, value] in group" :key="label"
+          :text="shortcut ? label + ' (' + shortcut.replace('Control', 'Ctrl') + ')' : label" location="bottom">
+          <template #activator="{ props: tip }">
+            <VBtn v-bind="tip" :aria-label="label" :aria-keyshortcuts="shortcut" :aria-pressed="activeFormat(mark)"
+              :disabled="unavailable(command)" icon variant="text" size="small" @mousedown.prevent @click="run(command, value)">
+              <VIcon :icon="icon" size="small" />
+            </VBtn>
+          </template>
+        </VTooltip>
+      </div>
+      <div class="format-group">
+        <VTooltip v-for="[label, icon, tool] in insertTools" :key="tool" :text="label" location="bottom">
+          <template #activator="{ props: tip }">
+            <VBtn v-if="tool !== 'resource' || !model.skipResourcePicker" v-bind="tip" :aria-label="label"
+              :aria-expanded="tool === 'resource' ? undefined : advanced === tool"
+              icon variant="text" size="small" @mousedown.prevent @click="tool === 'resource' ? connectResource() : toggleTools(tool)">
+              <VIcon :icon="icon" size="small" />
+            </VBtn>
+          </template>
+        </VTooltip>
+      </div>
     </div>
     <div v-if="conflict" class="writing-toolbar">
       <VBtn :disabled="resolving" variant="outlined" @click="reconcile(false)">Use updated Markdown</VBtn>
       <VBtn :disabled="resolving" variant="outlined" @click="reconcile(true)">Restore saved rich version</VBtn>
     </div>
-    <VBtn v-if="recovery?.length" size="small" variant="text"
-      @click="download(JSON.stringify(recovery, null, 2), '.recovery.json', 'application/json')">Download recovery versions</VBtn>
-    <div v-if="advanced && !locked && !reading" class="writing-toolbar">
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('setParagraph')">Paragraph</VBtn>
-      <VBtn v-for="level in 6" :key="level" :aria-label="'Heading ' + level" size="small" variant="text"
-        @mousedown.prevent @click="run('toggleHeading', { level })">H{{ level }}</VBtn>
-      <VBtn v-for="alignment in ['left', 'center', 'right', 'justify']" :key="alignment" size="small" variant="text"
-        @mousedown.prevent @click="run('setTextAlign', alignment)">{{ alignment }}</VBtn>
+    <div v-if="advanced && editor && !locked && !reading" class="writing-toolbar tool-panel">
+      <template v-if="advanced === 'table'">
       <VBtn size="small" variant="text" @mousedown.prevent @click="run('insertTable', { rows: 3, cols: 3, withHeaderRow: true })">Insert table</VBtn>
       <VBtn size="small" variant="text" @mousedown.prevent @click="run('addRowAfter')">Add table row</VBtn>
       <VBtn size="small" variant="text" @mousedown.prevent @click="run('addColumnAfter')">Add table column</VBtn>
       <VBtn size="small" variant="text" @mousedown.prevent @click="run('deleteTable')">Remove table</VBtn>
+      </template>
+      <template v-if="advanced === 'style'">
       <VBtn size="small" variant="text" @mousedown.prevent @click="run('unsetAllMarks')">Clear inline formatting</VBtn>
       <VBtn size="small" variant="text" @mousedown.prevent @click="indentBy(1)">Increase indent</VBtn>
       <VBtn size="small" variant="text" @mousedown.prevent @click="indentBy(-1)">Decrease indent</VBtn>
@@ -353,41 +450,24 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
           <option v-for="spacing in ['1', '1.25', '1.5', '2']" :key="spacing">{{ spacing }}</option>
         </select>
       </label>
-      <VFileInput label="Insert local image" :accept="writingImageAccept" :model-value="null"
-        :disabled="imagePending" density="compact" hide-details @update:model-value="addImage" />
       <label>Text color <input type="color" @change="run('setColor', $event.target.value)"></label>
       <label>Highlight <input type="color" @change="run('setHighlight', { color: $event.target.value })"></label>
+      </template>
+      <VFileInput v-if="advanced === 'image'" label="Insert local image" :accept="writingImageAccept" :model-value="null"
+        :disabled="imagePending" density="compact" hide-details @update:model-value="addImage" />
+      <template v-if="advanced === 'link'">
       <VTextField v-model="link" label="Link URL" density="compact" hide-details />
       <VBtn size="small" variant="text" @mousedown.prevent @click="applyLink">Apply link</VBtn>
       <VBtn size="small" variant="text" @mousedown.prevent @click="run('unsetLink')">Remove link</VBtn>
-      <VTextField v-model="query" label="Find text" density="compact" hide-details />
+      </template>
+      <template v-if="advanced === 'search'">
+      <VTextField v-model="query" label="Find text" data-studio-find density="compact" hide-details />
       <VTextField v-model="replacement" label="Replacement" density="compact" hide-details />
       <VBtn size="small" variant="text" @mousedown.prevent @click="find()">Find next</VBtn>
       <VBtn size="small" variant="text" @mousedown.prevent @click="find(true)">Replace match</VBtn>
+      </template>
     </div>
     <EditorContent :editor="editor" />
-    <section v-if="model.readOnly">
-      <h3>Session Zero Opening Plan</h3>
-      <p>Private reference from Session Zero. Adapt the plan in your Session Manuscript.</p>
-      <dl v-if="model.details.length">
-        <template v-for="entry in model.details" :key="entry.label">
-          <dt><strong>{{ entry.label }}</strong></dt>
-          <dd style="white-space: pre-wrap">{{ entry.text }}</dd>
-        </template>
-      </dl>
-      <VExpansionPanels v-if="model.formations.length" variant="accordion">
-        <VExpansionPanel v-for="(scene, index) in model.formations" :key="index">
-          <VExpansionPanelTitle>{{ scene.title || 'Starting Scene' }}</VExpansionPanelTitle>
-          <VExpansionPanelText>
-            <p v-if="scene.location">Starting Location: {{ scene.location }}</p>
-            <p v-if="scene.description" style="white-space: pre-wrap">{{ scene.description }}</p>
-            <p v-if="scene.convergence">Potential Meeting Event: {{ scene.convergence }}</p>
-            <p v-if="scene.session">Planned Session: {{ scene.session }}</p>
-          </VExpansionPanelText>
-        </VExpansionPanel>
-      </VExpansionPanels>
-      <h4 v-if="model.text">{{ model.title }}</h4>
-    </section>
     <VExpansionPanels v-if="model.kind === 'campaign' && !reading" variant="accordion">
       <VExpansionPanel>
         <VExpansionPanelTitle>Optional writing guide</VExpansionPanelTitle>
@@ -407,12 +487,20 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
 </template>
 
 <style scoped>
-.writing-editor { background: rgb(var(--v-theme-surface)); padding: 12px; }
+.writing-editor { background: var(--panel, rgb(var(--v-theme-surface))); padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.document-actions { justify-content: flex-end; }
+.formatting-bar, .tool-panel { padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: rgb(var(--v-theme-background)); }
+.format-group { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-inline: 4px; border-inline-start: 1px solid var(--line); }
+.writing-toolbar :deep(.v-btn) { text-transform: none; letter-spacing: normal; }
+.format-group :deep(.v-btn[aria-pressed="true"]), .format-group :deep(.v-btn[aria-expanded="true"]) {
+  color: rgb(var(--v-theme-primary)); background: rgba(var(--v-theme-primary), .14);
+}
+.writing-toolbar :deep(.v-btn:focus-visible) { outline: 2px solid rgb(var(--v-theme-primary)); outline-offset: 1px; }
 .writing-editor:fullscreen { overflow: auto; padding: 24px; }
 .writing-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 8px; }
 .campaign-writing-guide { padding-inline-start: 1.5em; }
 .writing-toolbar :deep(.v-input) { flex: 1 1 11rem; }
-.writing-editor :deep(.tiptap) { min-height: 12rem; padding: 14px; border: 1px solid currentColor; overflow-wrap: anywhere; }
+.writing-editor :deep(.tiptap) { min-height: 12rem; padding: 14px; border: 1px solid var(--input-border10); border-radius: 6px; background: var(--input10); line-height: 1.6; overflow-wrap: anywhere; }
 .writing-editor :deep(.tiptap li) { margin-inline-start: 1.5em; }
 .writing-editor :deep(.tiptap img) { max-width: 100%; height: auto; }
 .writing-editor :deep(.tiptap table) { border-collapse: collapse; width: 100%; }

@@ -1,6 +1,7 @@
 const {contextBridge,ipcRenderer}=require('electron');
 // No filesystem or general IPC exposed to the renderer.
 contextBridge.exposeInMainWorld('arcanaDesktop',{
+ persistenceDiagnostics:ipcRenderer.sendSync('arcana:persistence-diagnostics')===true,
  regionalLocale:ipcRenderer.sendSync('arcana:regional-locale'),
  exportWritingPdf(html){return ipcRenderer.invoke('arcana:export-report-pdf',html,'writing');},
  saveCampaignBackup(name,contents){return ipcRenderer.invoke('arcana:save-campaign-backup',name,contents);},

@@ -198,8 +198,8 @@ test('location lore, journal and briefing writes retain owner identity, links an
     return saveWriting('zero', { kind, memberId, markdown, doc })
   }
   assert.equal(await write('locationLore', 'inn', '**New lore**'), false)
-  assert.equal(location.notes, 'Old lore')
-  assert.equal(location.writingDocuments.notes, undefined)
+  assert.equal(location.notes, '**New lore**')
+  assert.equal(location.writingDocuments.notes.original, 'Old lore')
   persist = true
   await write('locationLore', 'inn', '**New lore**')
   assert.equal(location.notes, '**New lore**')

@@ -11,9 +11,8 @@ defineProps({
 </script>
 
 <template>
-  <section class="kit11">
-    <div class="eyebrow">Player Preparation Kit · Optional</div>
-    <h3>Prepare your players</h3>
+  <details class="kit11">
+    <summary>Player Preparation Kit <span class="small">· Optional</span></summary>
     <p class="small">Send the suggested sheet and Chronicle before Session Zero. Existing sheets are welcome; always review extracted fields.</p>
     <p><b>{{ edition }}</b></p>
     <div class="inline wrapline">
@@ -36,7 +35,7 @@ defineProps({
       <template v-else-if="!modern && !legacy">Choose an edition-appropriate sheet. Automatic extraction depends on the format.</template>
       <template v-else>Fill the sheet digitally where possible. Scanned PDFs may require manual entry.</template>
     </p>
-  </section>
+  </details>
 </template>
 
 <style scoped>

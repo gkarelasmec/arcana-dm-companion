@@ -1,3 +1,5 @@
+import { enablePersistenceDiagnostics, measurePersistence, persistenceEvent } from '../composables/persistenceDiagnostics.js';
+import { createSaveQueue } from '../composables/saveQueue.js';
 import { reviewReferenceIssues } from '../composables/reviewIntegrity.js';
 import { discussionTopics, reviseWorkspaceTask } from '../composables/workspacePlanning.js';
 import { openingImageIsReferenced, sessionOpeningReference } from '../composables/sessionOpening.js';
@@ -28,16 +30,53 @@ import { adjacentZeroStep, campaignStoryHeadings, createZeroSubsectionLabel, nor
 export function bootArcana(vueClock, vueUI, screens) {
   return (async function arcanaBootHF1(){
 'use strict';
+if (window.arcanaDesktop?.persistenceDiagnostics) enablePersistenceDiagnostics();
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal');
 const sigil=`<span class="sigil" aria-hidden="true"></span>`;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const storageKey='arcana.dm.prototype.v002';
 // HF1: metadata uses a separate IndexedDB database; legacy storage is read-only.
-let storageOK=false, db, recovery8=null, savedRaw9=null, conflict9=false, metaDB13=null, storageError13='', pending13=0, saveQueue13=Promise.resolve(false);
+let storageOK=false, db, recovery8=null, savedRaw9=null, conflict9=false, metaDB13=null, storageError13='';
 function metaOpen13(){return new Promise((resolve,reject)=>{let r=indexedDB.open('arcana.dm.metadata.v001',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('metadata'))r.result.createObjectStore('metadata')};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Metadata database blocked by another window'));r.onsuccess=()=>resolve(r.result)})}
 function metaRead13(){return new Promise((resolve,reject)=>{let t=metaDB13.transaction('metadata','readonly'),q=t.objectStore('metadata').get(storageKey);t.oncomplete=()=>resolve(q.result??null);t.onabort=t.onerror=()=>reject(t.error||Error('Metadata read failed'))})}
-function metaWrite13(raw){return new Promise((resolve,reject)=>{let t=metaDB13.transaction('metadata','readwrite'),store=t.objectStore('metadata'),q=store.get(storageKey),collision=false;q.onsuccess=()=>{if((q.result??null)!==savedRaw9){collision=true;t.abort();return}if(raw!==savedRaw9)store.put(raw,storageKey)};t.oncomplete=()=>{savedRaw9=raw;resolve()};t.onabort=t.onerror=()=>{if(collision){conflict9=true;reject(Error('Another editing window changed the metadata'))}else reject(t.error||Error('Metadata write failed'))}})}
+function metaWrite13(raw, revision){
+  return new Promise((resolve, reject) => {
+    const started = performance.now();
+    const tx = metaDB13.transaction('metadata', 'readwrite');
+    persistenceEvent('transaction-start', 0, revision);
+    const store = tx.objectStore('metadata');
+    const request = store.get(storageKey);
+    let collision = false;
+    const abortTimer = setTimeout(() => {
+      persistenceEvent('transaction-abort-requested', performance.now() - started, revision);
+      try {
+        tx.abort();
+      } catch {
+        // A committing transaction may reject abort. Only its terminal event confirms the result.
+      }
+    }, 12000);
+    request.onsuccess = () => {
+      if ((request.result ?? null) !== savedRaw9) {
+        collision = true;
+        tx.abort();
+      } else if (raw !== savedRaw9) store.put(raw, storageKey);
+    };
+    tx.oncomplete = () => {
+      clearTimeout(abortTimer);
+      savedRaw9 = raw;
+      persistenceEvent('transaction-complete', performance.now() - started, revision);
+      resolve();
+    };
+    tx.onerror = () => persistenceEvent('transaction-error', performance.now() - started, revision);
+    tx.onabort = () => {
+      clearTimeout(abortTimer);
+      persistenceEvent('transaction-abort', performance.now() - started, revision);
+      if (collision) conflict9 = true;
+      reject(collision ? Error('Another editing window changed the metadata') : tx.error || Error('Metadata write aborted'));
+    };
+  });
+}
 $('#saveStatus').textContent='Opening local storage…';
 try{metaDB13=await metaOpen13();metaDB13.onversionchange=()=>{metaDB13.close();metaDB13=null;storageOK=false;storageError13='Metadata database closed by version change';$('#saveStatus').textContent=storageError13};savedRaw9=await metaRead13();storageOK=true}catch(e){storageError13=(e?.name||'Error')+': '+(e?.message||'IndexedDB unavailable');storageOK=false;metaDB13=null}
 let initialRaw13=savedRaw9;if(initialRaw13===null){try{initialRaw13=localStorage.getItem(storageKey)}catch(e){if(!metaDB13)storageError13+='; '+e.message}}
@@ -46,13 +85,41 @@ try{db=JSON.parse(initialRaw13||'null');if(initialRaw13&&!validDatabase9(db))thr
 if(!db||!Array.isArray(db.campaigns)){db={campaigns:[]};const demo={id:uid(),name:'Crimson House',description:'Illustrative campaign — explore the interface without affecting any real character data.',demo:true,cover:'',sessions:[]};demo.sessions=[{id:uid(),number:0,title:'Session Zero',status:'Completed',data:{campaignName:demo.name,description:demo.description,edition:'D&D 2024',tone:'Gothic mystery',setting:'Illustrative setting'},step:0,visited:[0],updated:new Date().toISOString()},{id:uid(),number:1,title:'The Arrival',status:'Completed',data:{title:'The Arrival',recap:'Sample session for interface testing.'},step:0,visited:[0]},{id:uid(),number:2,title:'Shadows of the Past',status:'Planned',data:{title:'Shadows of the Past'},step:0,visited:[0]}];db.campaigns.push(demo)}
 let route='campaigns',cid=null,sid=null,step=0,toastTimer;const campaign=()=>db.campaigns.find(c=>c.id===cid), session=()=>campaign()?.sessions.find(s=>s.id===sid), zero=c=>c.sessions.find(s=>s.number===0), ready=c=>zero(c)?.status==='Completed';
 const completionRevision = shallowRef(0);
+const saveQueue13 = createSaveQueue({
+  snapshot() {
+    try {
+      return measurePersistence('metadata-serialization', () => JSON.stringify(db));
+    } catch {
+      storageOK = false;
+      storageError13 = 'Campaign metadata could not be serialized';
+      throw Error(storageError13);
+    }
+  },
+  write: async (raw, revision) => {
+    try {
+      if (conflict9 || !metaDB13 || recovery8 !== null) throw Error('Storage unavailable or conflict');
+      await metaWrite13(raw, revision);
+      storageOK = true;
+      storageError13 = '';
+    } catch (error) {
+      storageOK = false;
+      storageError13 = (error?.name || 'Error') + ': ' + (error?.message || 'Metadata write failed');
+      throw error;
+    }
+  },
+  onEvent: persistenceEvent,
+  onState(state) {
+    const element = $('#saveStatus');
+    if (state === 'saved') element.innerHTML = '<span class="dot"></span>Saved locally · IndexedDB';
+    else if (state === 'delayed') element.textContent = 'Save delayed — awaiting local storage';
+    else if (state === 'saving') element.textContent = 'Saving locally…';
+    else element.textContent = conflict9 ? 'Storage conflict — export before reload'
+      : recovery8 !== null ? 'Recovery mode — old storage preserved' : 'Local save failed — ' + storageError13;
+  },
+});
 function save(){
- completionRevision.value++;
- let raw;try{raw=JSON.stringify(db)}catch(e){storageOK=false;storageError13=e.message;return Promise.resolve(false)}
- if(recovery8!==null||!metaDB13||conflict9){storageOK=false;$('#saveStatus').textContent=recovery8!==null?'Recovery mode — old storage preserved':conflict9?'Storage conflict — export before reload':'Storage unavailable — '+storageError13;return Promise.resolve(false)}
- pending13++;$('#saveStatus').textContent='Saving locally…';
- const job=saveQueue13.then(async()=>{try{if(conflict9||!metaDB13||recovery8!==null)throw Error('Storage unavailable or conflict');await metaWrite13(raw);storageOK=true;storageError13='';return true}catch(e){storageOK=false;storageError13=(e?.name||'Error')+': '+(e?.message||'Metadata write failed');return false}finally{pending13--;if(pending13===0)$('#saveStatus').innerHTML=storageOK?'<span class="dot"></span>Saved locally · IndexedDB':esc(conflict9?'Storage conflict — export before reload':'Storage unavailable — '+storageError13)}});
- saveQueue13=job;return job;
+  completionRevision.value++;
+  return saveQueue13.request();
 }
 function toast(t){recordNotification(t);$('#toast').textContent=t;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),3500)}
 function go(r){route=r;render();window.scrollTo(0,0)}
@@ -524,7 +591,7 @@ step = normalizeZeroStep(step);
 const s = session();
 if (assignMissingStoryIds(s.data, uid)) save();
 const visited = new Set((s.visited || []).map(normalizeZeroStep));
-const fingerprint = id => completionFingerprint(s.data, id);
+const fingerprint = id => measurePersistence('completion-fingerprint', () => completionFingerprint(s.data, id));
 for (const id of zeroStepIds.slice(0, -1)) {
   if (s.data.sectionCompletion?.[id] === true) s.data.sectionCompletion[id] = fingerprint(id);
 }
@@ -572,7 +639,7 @@ screens.show('writingWizard', {
       details: fields(logistics.filter(field => advanced.has(field.k))),
     };
   }),
-  playerKit: [0, 3, 4].includes(step) ? {
+  playerKit: step === 4 ? {
     edition: s.data.edition || rules[0],
     modern: !s.data.edition || s.data.edition === rules[0],
     legacy: s.data.edition === rules[1],
@@ -1486,7 +1553,7 @@ const guideSelect9=document.createElement('select');guideSelect9.id='guideMode9'
 const helpExamples9={Z0:'Example: A city loses its light, and the characters must decide whom to trust.',Z4:'Example: A shared patron connects two different personal stories.',Z7:'Example: The opponent searches for the key even if the characters travel elsewhere.',P1:'Example: A promise is still outstanding, and a planned scene never happened.',P3:'Example: A flooded market gives the characters a situation to respond to and several ways forward.',P5:'Example: The guard wants to protect their family and fears their commander.',P8:'Example: An eyewitness, a merchant’s ledger, and tracks can support the same conclusion.'};
 const wizard9Base=wizardScreen;wizardScreen=function(){wizard9Base();let panel=$('.guide7'),k=(session().number===0?'Z':'P')+step;if(panel&&helpExamples9[k]){let p=document.createElement('p');p.className='small guideexample9';p.textContent=helpExamples9[k];panel.querySelector('.sectionbody').append(p)}};
 // HF1: IndexedDB read/write transactions compare the last committed metadata; legacy storage is not modified.
-window.addEventListener('beforeunload',e=>{if(pending13>0||JSON.stringify(db)!==savedRaw9){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(saveQueue13.isDirty()||JSON.stringify(db)!==savedRaw9){e.preventDefault();e.returnValue=''}});
 
 // v0.0.10 — non-destructive presentation and task navigation; no campaign schema changes.
 const ui10={recent:null,focus:false};try{ui10.recent=localStorage.getItem('arcana.ui10.recent')}catch{}
@@ -1752,7 +1819,7 @@ function saveWritingDocument11(sessionId, value) {
   (owner.writingDocuments ??= {})[field] = record;
   values[field] = value.markdown;
   return save().then(saved => {
-    if (!saved && owner.writingDocuments[field] === record && values[field] === value.markdown) {
+    if (!saved && value.reconcile && owner.writingDocuments[field] === record && values[field] === value.markdown) {
       if (previous === undefined) delete values[field];
       else values[field] = previous;
       if (previousRecord === undefined) delete owner.writingDocuments[field];
@@ -2396,7 +2463,7 @@ if(vueUI){
  vueUI.start((action,i,value)=>{if(action==='relationshipPortrait')return loadRelationshipPortrait11(i,value);if(action==='campaignNarrativeContext')return session()?.id===i&&session().number===0&&step===7?campaignNarrativeContext(data()):[];if(action==='editRelationship')return editRelationship11(i,value);if(action==='storyRecord')return updateStoryRecord11(i,value);if(action==='reportStudioSnapshot'){reportHTML=value;return reportDocument(false)}if(action==='individualReportSnapshots')return session()?.number===0&&session().id===i?individualReportSnapshots(members(),reportContent):[];if(action==='packageIndividualReports')return packageIndividualReports11(value);if(action==='downloadSessionZeroDocx')return downloadBlob(zip18(value),'ARCANA Session Zero Report.docx');if(action==='storeWritingImage'||action==='loadWritingImage')return writingImage11(i,value,action==='storeWritingImage');if(action==='downloadWritingDocx'&&writingTarget11(i,value.kind,value.memberId))return downloadBlob(zip18(value.entries),'ARCANA Private Manuscript.docx');if(action==='saveWritingDocument')return saveWritingDocument11(i,value);if(action==='linkWritingSelection')return linkWritingSelection11(i,value);if(action==='contentBoundary'){const s=session();if(route!=='wizard'||step!==5||s?.number!==0||s.id!==i)return false;const previous=s.data.contentBoundaries,next=updateBoundary(previous??[],value,uid);if(!next)return false;s.data.contentBoundaries=next;return save().then(saved=>{if(saved)return next;if(s.data.contentBoundaries===next){if(previous===undefined)delete s.data.contentBoundaries;else s.data.contentBoundaries=previous}return false})}if(action==='reuseMemberArtwork'){const s=session(),m=s?.data.members?.find(member=>member.id===value?.memberId);if(route!=='wizard'||step!==4||s?.number!==0||s.id!==i||!m)return false;const file=tokenArtwork(m).find(item=>item.id===value.id);if(!file)return false;const index=s.data.members.indexOf(m),path='members.'+index+'.token';let locks=activeImports12.get(s);if(!locks){locks=new Set();activeImports12.set(s,locks)}if(locks.has(path))return false;locks.add(path);return (async()=>{try{if(!await assetOp('readonly',file.id)||session()!==s||s.data.members[index]!==m||!tokenArtwork(m).includes(file))return false;const previous=m.token,next=[{...file}];m.token=next;if(!await save()){if(m.token===next){if(previous===undefined)delete m.token;else m.token=previous}return false}if(session()===s&&route==='wizard'&&step===4)redraw();toast('Artwork linked as character token.');return true}finally{locks.delete(path)}})()}if(action==='campaignCover'){const s=session(),c=campaign();if(route!=='wizard'||step!==0||s?.number!==0||s.id!==i||typeof value!=='string'||(value&&(!/^data:image\/(png|jpeg|webp|gif);base64,/.test(value)||value.length>Math.ceil(coverLimit/3)*4+32)))return false;const previous=s.data.cover,previousCampaign=c.cover;return updateField('cover',value).then(saved=>{if(!saved&&s.data.cover===value&&c.cover===value){if(previous===undefined)delete s.data.cover;else s.data.cover=previous;c.cover=previousCampaign}return saved})}if(action==='schedule'){const s=session();if(route!=='wizard'||!s||s.id!==i||!value||typeof value.path!=='string'||typeof value.value!=='string'||!['date','time'].includes(value.kind)||parseScheduleValue(value.kind,value.value)!==value.value)return false;const field=document.getElementById('x-'+value.path.replaceAll('.','-'));const host=field?.closest('[data-vue-island="schedule"]');if(!host)return false;const model=JSON.parse(host.dataset.vueModel);if(model.sessionId!==i||model.path!==value.path||model.kind!==value.kind)return false;if((get(value.path)??'')!==value.value)put(value.path,value.value);return true}if(action==='toggleWeekday'){const s=session();if(route!=='wizard'||step!==5||s?.number!==0||s.id!==i||!sessionZeroWeekdays.includes(value))return;const stored=get('days'),previous=Array.isArray(stored)?stored:stored?[stored]:[];const matches=day=>norm8(day)===norm8(value);const next=previous.some(matches)?previous.filter(day=>!matches(day)):[...previous,value];put('days',next);return next}if(action==='advancement'){const s=session();if(route==='wizard'&&step===3&&s?.number===0&&s.id===i&&typeof value==='string'&&(get('progression')??'')!==value)put('progression',value);return}if(route!=='live13')return;let t=tracks16[i];switch(action){case 'audioPlay':if(t)playAudio16(i);break;case 'audioLoop':if(t&&i!==2){t.loop=!t.loop;if(t.a)t.a.loop=t.loop;syncAudio16();}break;case 'audioVolume':if(t&&Number.isFinite(value)){t.vol=Math.max(0,Math.min(1,value/100));if(t.a)t.a.volume=t.vol;syncAudio16();}break;case 'audioStop':if(t){release16(t);syncAudio16();}break;case 'audioStopAll':stopAll16();break;case 'audioOpen':openAudio16();break;}});
 }
 // Native window close waits for a real IndexedDB transaction, not pagehide alone.
-window.arcanaDesktop?.onPrepareClose(async()=>{if(launchBusy13)return false;let s=session(),l=route==='live13'?s?.data.live13:null,old=null,oldStatus=s?.status;if(l&&['running','break'].includes(l.clock.mode)){old=clone(l);mode13(l,'suspended');s.status='Paused';}let ok=await save();if(!ok&&old){s.data.live13=old;s.status=oldStatus;liveScreen13();}if(ok){closePlayer13();stopAll16(true);}return ok;});
+window.arcanaDesktop?.onPrepareClose(async()=>{persistenceEvent('close-request');if(launchBusy13)return false;let s=session(),l=route==='live13'?s?.data.live13:null,old=null,oldStatus=s?.status;if(l&&['running','break'].includes(l.clock.mode)){old=clone(l);mode13(l,'suspended');s.status='Paused';}let ok=await save();ok=ok&&!saveQueue13.isDirty();persistenceEvent(ok?'close-ack-confirmed':'close-ack-failed');if(!ok&&old){s.data.live13=old;s.status=oldStatus;liveScreen13();}if(ok){closePlayer13();stopAll16(true);}return ok;});
 await save();render();
 })().catch(e=>{console.error('ARCANA startup:',e);document.getElementById('saveStatus').textContent='Startup error — '+(e?.message||e)});
 }

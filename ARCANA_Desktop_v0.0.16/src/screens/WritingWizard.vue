@@ -427,7 +427,6 @@ async function toggleFocus() {
           <h2>Campaign map references</h2>
           <WorldMapAttachment :files="worldMaps" :locations="mapLocations" :assign="assignMap" readonly />
         </section>
-        <PlayerPreparationKit v-if="playerKit && activeStep.id !== 4" v-bind="playerKit" />
       </div>
       <div class="workfoot">
         <div>
