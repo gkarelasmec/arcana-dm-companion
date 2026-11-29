@@ -149,12 +149,11 @@ The lockfile adds only development packages and changes no existing package vers
 ### Pull request 2 in CI
 
 [Run 46313351711](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46313351711) for
-[pull request #5](https://github.com/gkarelasmec/arcana-dm-companion/pull/5) at `7eae2bb`, read on November 29, 2026 at
-21:40 UTC: every step, including lint and the format check, passed on Linux. The Windows job was still on `npm ci`.
+[pull request #5](https://github.com/gkarelasmec/arcana-dm-companion/pull/5) at `7eae2bb`, completed successfully on
+November 29, 2026: `npm ci`, lint, format check, check, test and build passed on both Linux and Windows.
 
 ## Not verified
 
-- CI on Windows for pull request #5.
 - The number of tests run in CI; job logs weren't read, only step results.
 - Step 0 isn't done: smoke tests, sample backups and the behavior record are still to come.
 - Linux outside CI.
@@ -175,6 +174,5 @@ None.
 
 ## Next task
 
-1. Confirm the Windows job for pull request #5 and record it here.
-2. The owner merges pull request #5.
-3. After the merge, start `migration/step-0-smoke`.
+1. The owner merges pull request #5 once the run for its latest commit passes.
+2. After the merge, start `migration/step-0-smoke`.
