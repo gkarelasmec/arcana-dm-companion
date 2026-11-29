@@ -1,0 +1,77 @@
+{
+  "format": "ARCANA-SESSION",
+  "version": 1,
+  "campaignId": "3449cd6d-a595-4812-8a66-fdc7322ac3b2",
+  "campaignName": "Lantern Coast · Φάρος 🕯",
+  "sessionId": "9d9349c5-e060-48b3-8a4a-4624528fab0e",
+  "number": 1,
+  "title": "The Bell Below",
+  "profile": "Traditional",
+  "started": "2026-11-29T22:32:01.846Z",
+  "ended": "2026-11-29T22:32:03.021Z",
+  "attendance": [
+    {
+      "characterId": "5bb0bd71-b2a6-44ad-94de-93a7ece165b6",
+      "name": "Mira Vale",
+      "present": true
+    },
+    {
+      "characterId": "cfc46533-4329-412b-80de-c668bd59a9fb",
+      "name": "Character 02",
+      "present": true
+    },
+    {
+      "characterId": "5eafa487-54ba-4893-a4dc-9700b6f6236d",
+      "name": "Character 03",
+      "present": true
+    }
+  ],
+  "time": {
+    "totalMs": 1175,
+    "activeMs": 1175,
+    "breakMs": 0,
+    "scenes": [],
+    "breaks": []
+  },
+  "events": [
+    {
+      "id": "d1f7a378-a20a-43ee-a691-ef231dc3ff50",
+      "at": "2026-11-29T22:32:01.846Z",
+      "type": "start",
+      "text": "Session started · Traditional",
+      "ref": ""
+    },
+    {
+      "id": "698b3647-30f1-4ae2-80a8-dad118f91745",
+      "at": "2026-11-29T22:32:03.021Z",
+      "type": "clock",
+      "text": "Session ended",
+      "ref": ""
+    }
+  ],
+  "sceneStates": {},
+  "notes": "Made-up note: the bell rang twice.",
+  "actual": {
+    "resources": {},
+    "knowledge": {},
+    "playerKnowledge": {},
+    "partyState": {},
+    "mapSetups": {},
+    "mapConfig": {},
+    "world": {
+      "date": "",
+      "minutes": 0
+    },
+    "rulings": [],
+    "recap": "Session started · Traditional"
+  },
+  "resourceSummary": [],
+  "openResourceIds": [],
+  "unusedResourceIds": [],
+  "partyNames": {
+    "5bb0bd71-b2a6-44ad-94de-93a7ece165b6": "Mira Vale",
+    "cfc46533-4329-412b-80de-c668bd59a9fb": "Character 02",
+    "5eafa487-54ba-4893-a4dc-9700b6f6236d": "Character 03"
+  },
+  "combat": null
+}

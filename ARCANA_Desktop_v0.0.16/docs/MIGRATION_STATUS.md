@@ -1,46 +1,47 @@
 # Vue migration status
 
 Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN.md); the rules are in
-[CLAUDE.md](../../CLAUDE.md). Paths here are relative to `ARCANA_Desktop_v0.0.16/` unless they start with the
-repository root.
+[CLAUDE.md](../../CLAUDE.md); today's app behavior is in [BASELINE.md](BASELINE.md). Paths here are relative to
+`ARCANA_Desktop_v0.0.16/` unless they start with the repository root.
 
 ## Current position
 
-- **Step:** 0 (Safety net), pull request 3 of 4.
+- **Step:** 0 (Safety net), pull request 4 of 4. Step 0 is complete when it is merged. Step 1 isn't started and needs
+  the owner's approval.
 - **Repository:** `gkarelasmec/arcana-dm-companion`, local remote name `gkarelasmec`.
-- **Integration branch:** `migration/vue-vuetify`, at `e5ba1f9` (merge of pull request #5).
-- **Work branch:** `migration/step-0-smoke`.
-- **`main` check:** still `1a49ce3` on November 29, 2026, the commit the plan reflects.
+- **Integration branch:** `migration/vue-vuetify`, at `ed8b7f6` (merge of pull request #6).
+- **Work branch:** `migration/step-0-backups`.
+- **`main` check:** still `1a49ce3` on November 30, 2026, the commit the plan reflects.
 
 ## Approved step 0 plan
 
 Approved on November 29, 2026. Each branch starts from `migration/vue-vuetify`. Each pull request is merged before the
 next one starts, and each updates this file.
 
-| PR | Branch                     | Work                                                                                        | State       |
-|----|----------------------------|---------------------------------------------------------------------------------------------|-------------|
-| 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Merged, #4  |
-| 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Merged, #5  |
-| 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Open, #6    |
-| 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Not started |
+| PR | Branch                     | Work                                                                                        | State      |
+|----|----------------------------|---------------------------------------------------------------------------------------------|------------|
+| 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Merged, #4 |
+| 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Merged, #5 |
+| 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Merged, #6 |
+| 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Pushed     |
 
 Decisions:
 
 - Pull requests are opened by the repository owner from links; `gh` isn't available in the work environment.
 - Ask before the first push in each session.
+- Commit messages carry no Claude co-author line (requested November 30, 2026; earlier commits stay as they are).
 - Downloading the Chromium build pinned by Playwright from its CDN is approved.
 - Automated checks run locally on Windows and in CI.
 - The repository owner does the manual Windows checks.
-- Old-format sample backups will be made with made-up data from the reference HTML app and from commit `aa42808`.
-- The Electron smoke test must use the isolated mode in `desktop/main.cjs` (`ARCANA_STAB_ISOLATED`,
-  `ARCANA_STAB_DIAGNOSTICS`, `ARCANA_STAB_PROFILE_ID`) so it never opens a real ARCANA profile.
+- The Electron tests must use the isolated mode in `desktop/main.cjs` (`ARCANA_STAB_ISOLATED`,
+  `ARCANA_STAB_DIAGNOSTICS`, `ARCANA_STAB_PROFILE_ID`) so they never open a real ARCANA profile.
 - Existing code that fails lint is recorded, not edited. Existing code isn't reformatted.
 - From `big-bang-migration-BOOOM` (`61ccffe`), reuse test flows and made-up seed data, rewritten for Playwright. Don't
   copy its custom browser client or saved comparison results.
 
-### Approved packages
+## Packages
 
-All are installed at these exact versions.
+All development packages added by step 0, at exact versions.
 
 | Package                                        | Why                                                                          | Alternatives considered                |
 |------------------------------------------------|------------------------------------------------------------------------------|----------------------------------------|
@@ -57,35 +58,25 @@ All are installed at these exact versions.
 - `eslint-plugin-vue` also requires `vue-eslint-parser` as a peer dependency. npm installed 10.4.2 (MIT) and the
   lockfile pins it; it isn't a direct dependency. This plugin can't run without it.
 - `eslint-config-prettier` isn't needed because only the plugin's `essential` rules are on.
-- `npm audit` now reports 9 moderate findings, all in development packages. Six predate the migration
+- `npm audit` reports 9 moderate findings, all in development packages. Six predate the migration
   (`electron-builder`); three more come with `@vue/test-utils` (`js-beautify`, `editorconfig`, `glob`).
 
 ## Done
 
-Pull request 1 (merged):
-
-- Added `CLAUDE.md` (repository root) and the migration plan, unchanged.
-- Added `.github/workflows/ci.yml` (repository root), running for every pull request and for pushes to
-  `migration/vue-vuetify`.
-- Created this file.
-
-Pull request 2 (merged):
-
-- `eslint.config.js`, `eslint-suppressions.json` (baseline), `.prettierrc.json` and `.prettierignore`.
-- Scripts `lint`, `format` and `format:check`, run in CI.
-
-Pull request 3:
-
-- `npm run test:unit`: 12 component tests in `tests/unit/` for the main menu, campaign library, session list, game
-  launch and the Vuetify schedule field.
-- `npm run test:e2e`: 14 browser tests in `tests/e2e/` against the production build on port 4183, in headless Chromium
-  with an empty profile each time. Every test fails on a console error, an uncaught error, a native dialog, an HTTP
-  error or a request outside the local server.
-- `npm run test:electron`: 1 desktop test in `tests/electron/`. It launches with a temporary profile, checks the profile
-  path, the desktop interface and the close-and-save handshake, relaunches and finds the data.
-- CI: `test:unit` joins the check jobs; new browser jobs on Linux and Windows, and a desktop job on Windows. A failed
-  browser job keeps its report for 7 days.
-- No app code and no older test changed.
+- **Pull request 1 (merged):** `CLAUDE.md` (repository root) and the plan, unchanged; CI for every pull request and for
+  pushes to `migration/vue-vuetify`; this file.
+- **Pull request 2 (merged):** ESLint with a baseline of old findings, Prettier for new files, both in CI.
+- **Pull request 3 (merged):** component, browser and desktop smoke tests, with browser and desktop CI jobs.
+- **Pull request 4:**
+  - Sample `.arcana` and `.arcana-session` files with made-up data from Hotfix 7, `aa42808` and `1a49ce3`, in
+    `tests/fixtures/`.
+  - Tests for import, reload, export and re-import, refused packages, session packages, and the desktop save dialog.
+  - Review of the `big-bang` scripts; their seed data and useful flows ported, adding populated live play, combat, run
+    history and Party Connections tests.
+  - `docs/BASELINE.md`: today's behavior, the one known limitation found, the script review and what isn't covered.
+- No app code and no test that existed before the migration changed. Two files added in pull request 3 changed:
+  `tests/e2e/arcana.js` can accept an expected browser dialog, and the desktop launch test now shares
+  `tests/electron/desktop.js`.
 
 Running the tests for the first time on a machine:
 
@@ -93,28 +84,6 @@ Running the tests for the first time on a machine:
 npx playwright install --only-shell chromium
 npx install-electron
 ```
-
-## Behavior observed by the smoke tests
-
-To move into the behavior record in pull request 4.
-
-- A new campaign without a title isn't created; the dialog stays open. No message was seen.
-- Opening a campaign with an unfinished Session Zero shows the welcome screen if it was never started, and the wizard
-  otherwise.
-- New sessions are disabled until Session Zero is complete.
-- The page warns before unloading while changes are unsaved.
-- A Digital session opens a Player Screen that shows only its Fullscreen button; a Traditional session opens none.
-- A break stops active time. Time between Save & Exit and Resume isn't counted.
-
-No failure was found in the flows covered.
-
-## Not covered by tests yet
-
-- Backup and session package import and export (pull request 4).
-- Attachments, character sheet PDF import, Writing Studio exports and imports, report PDF and Word exports.
-- Combat, maps and fog, audio, and content presented on the Player Screen.
-- Screenshot comparison, which the plan lists under Playwright. None exists; step 2 needs it to show that old screens
-  look unchanged.
 
 ## Lint and format rules for later work
 
@@ -157,40 +126,39 @@ CI, from actual runs:
   check, test and build passed on Linux and Windows.
 - Pull request #5, [run 46313351711](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46313351711):
   lint, format check, check, test and build passed on Linux and Windows.
-- Push of the merge `e5ba1f9`,
-  [run 46313676060](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46313676060): passed.
-- [Pull request #6](https://github.com/gkarelasmec/arcana-dm-companion/pull/6) at `f4e6cea`,
-  [run 46315920748](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46315920748): all five jobs passed
-  on the first attempt. These are the check jobs and browser tests on Linux and Windows, and the desktop test on
-  Windows.
+- Pull request #6, [run 46315920748](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46315920748): all
+  five jobs passed (checks and browser tests on Linux and Windows, desktop on Windows). The run for its last commit and
+  the push run for the merge `ed8b7f6`
+  ([run 46317704310](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46317704310)) also passed.
 
-Pull request 3, local, after a clean `npm ci`:
+Pull request 4, local, November 30, 2026, after a clean `npm ci`:
 
-| Check                   | Result                                  |
-|-------------------------|-----------------------------------------|
-| `npm run lint`          | Passed with the baseline                |
-| `npm run format:check`  | Passed                                  |
-| `npm run check`         | Passed: 81 JS/CJS/MJS files, 44 Vue     |
-| `npm test`              | 101 of 101 passed                       |
-| `npm run test:unit`     | 12 of 12 passed                         |
-| `npm run build`         | Passed; same large-chunk warning        |
-| `npm run test:e2e`      | 14 of 14 passed; 140 of 140 over 10 runs |
-| `npm run test:electron` | 1 of 1 passed; 5 of 5 over 5 runs       |
+| Check                   | Result                                            |
+|-------------------------|---------------------------------------------------|
+| `npm run lint`          | Passed with the baseline, after one fix           |
+| `npm run format:check`  | Passed                                            |
+| `npm run check`         | Passed: 90 JS/CJS/MJS files, 44 Vue files         |
+| `npm test`              | 101 of 101 passed                                 |
+| `npm run test:unit`     | 12 of 12 passed                                   |
+| `npm run build`         | Passed; same large-chunk warning                  |
+| `npm run test:e2e`      | 37 of 37 passed; 185 of 185 over an earlier 5 runs |
+| `npm run test:electron` | 2 of 2 passed; 10 of 10 over 5 runs               |
 
-- The first format check failed on one new test file. It was formatted, and format check, lint and browser tests were
-  run again.
-- Temporary probes, removed afterwards, showed that a console error and an outside request fail a browser test.
+- The first lint run failed on an unused assignment in the new desktop backup test. It was fixed, and lint, format
+  check, check and the desktop tests were run again.
 - The real ARCANA profile on this machine had the same number of entries and latest change time before and after the
-  desktop runs. No temporary profile was left behind.
-- Playwright downloaded Chrome Headless Shell 159.0.8154.6, with its FFmpeg and Winldd helpers, from
-  `cdn.playwright.dev`. Electron was unpacked from the existing local cache.
+  desktop runs. During development a failing desktop test left temporary profiles behind; they were deleted and the
+  test's cleanup was fixed.
+- The sample files were searched for email addresses and local paths; none were found.
 
 ## Not verified
 
+- CI for pull request 4; no run exists until it is opened.
 - The number of tests run in CI; job logs weren't read, only step results.
-- Step 0 isn't done: sample backups, the behavior record and the `big-bang` script review are still to come.
 - Linux outside CI.
 - Windows installer and portable builds, and the installed app.
+- Import of backups from real use. The samples are made up.
+- Everything listed under "Not covered" in `BASELINE.md`.
 - Plan figures not rechecked: override counts, HTML tag count, island type count, trial merge conflicts. The other
   figures checked (engine size, line counts, `innerHTML`, `showModal`, Vue files, test files, TipTap packages) match.
 
@@ -201,10 +169,12 @@ Pull request 3, local, after a clean `npm ci`:
 
 ## Open questions
 
-None.
+- A restored campaign refuses its earlier session reports (see `BASELINE.md`). Is that intended, or a bug to fix as
+  separate work? Step 3 moves backup code and must keep or change this knowingly.
 
 ## Next task
 
-1. The owner merges pull request #6 once the run for its latest commit passes.
-2. After the merge, start `migration/step-0-backups`. It includes the review of the `big-bang` test scripts: their
-   source was read in part, none has been run against `main`, and their seed data isn't ported.
+1. The owner opens the pull request from `migration/step-0-backups` into `migration/vue-vuetify`.
+2. Read the actual CI run and record it here.
+3. After the merge, step 0 is done. Step 1 (engine map) starts only with the owner's approval. The plan suggests
+   Opus 5.5 for it.

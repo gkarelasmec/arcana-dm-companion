@@ -5,15 +5,21 @@ import { test as base, expect } from '@playwright/test'
 export const database = { name: 'arcana.dm.metadata.v001', store: 'metadata', key: 'arcana.dm.prototype.v002' }
 
 export const test = base.extend({
-  // Every test fails if any page logs an error, throws, opens a native dialog or reaches outside the local server.
+  // Native dialogs a test expects, matched against the message. A test adds to this list; each one is accepted.
+  // eslint-disable-next-line no-empty-pattern
+  expectedDialogs: async ({}, use) => use([]),
+
+  // Every test fails if any page logs an error, throws, opens an unexpected native dialog or reaches outside the local
+  // server.
   problems: [
-    async ({ context, baseURL }, use) => {
+    async ({ context, baseURL, expectedDialogs }, use) => {
       const problems = []
       context.on('console', message => {
         if (message.type() === 'error') problems.push(`console: ${message.text()}`)
       })
       context.on('weberror', error => problems.push(`uncaught: ${error.error().message}`))
       context.on('dialog', dialog => {
+        if (expectedDialogs.some(expected => expected.test(dialog.message()))) return dialog.accept()
         problems.push(`native dialog: ${dialog.message()}`)
         dialog.dismiss()
       })
