@@ -4,6 +4,8 @@
 # Build output, generated files and documents
 /dist/
 /release/
+/test-results/
+/playwright-report/
 /eslint-suppressions.json
 /package-lock.json
 *.md
