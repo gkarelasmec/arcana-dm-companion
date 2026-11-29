@@ -37,6 +37,8 @@ jobs:
           cache-dependency-path: ARCANA_Desktop_v0.0.16/package-lock.json
 
       - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
       - run: npm run check
       - run: npm test
       - run: npm run build

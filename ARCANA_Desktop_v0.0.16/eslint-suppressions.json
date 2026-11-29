@@ -1,0 +1,84 @@
+{
+  "desktop/campaign-backup.cjs": {
+    "no-control-regex": {
+      "count": 1
+    }
+  },
+  "desktop/preload.cjs": {
+    "no-empty": {
+      "count": 1
+    }
+  },
+  "src/characterSheets/readPDF.js": {
+    "no-control-regex": {
+      "count": 2
+    },
+    "no-empty": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 1
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/components/AudioMiniPlayer.vue": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/LiveNavigation.vue": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/SessionZeroReportPreview.vue": {
+    "no-empty": {
+      "count": 4
+    }
+  },
+  "src/components/SpellResources.vue": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/components/Spellbook.vue": {
+    "vue/multi-word-component-names": {
+      "count": 1
+    }
+  },
+  "src/components/TurnResources.vue": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/composables/individualReports.js": {
+    "no-control-regex": {
+      "count": 1
+    }
+  },
+  "src/composables/writingExport.js": {
+    "no-control-regex": {
+      "count": 1
+    }
+  },
+  "src/screens/WritingWizard.vue": {
+    "no-empty": {
+      "count": 1
+    },
+    "vue/no-template-key": {
+      "count": 1
+    }
+  },
+  "src/screens/sectionCompletion.js": {
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "tests/session-zero-completion.test.cjs": {
+    "no-regex-spaces": {
+      "count": 1
+    }
+  }
+}
