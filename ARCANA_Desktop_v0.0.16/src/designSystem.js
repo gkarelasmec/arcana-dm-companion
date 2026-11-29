@@ -1,3 +1,4 @@
+import { regionalLocale } from './composables/regionalLocale.js'
 import { createApp } from 'vue'
 import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
@@ -5,7 +6,7 @@ import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 const vuetify = createVuetify({
   icons: { defaultSet: 'mdi', aliases, sets: { mdi } },
   locale: { locale: 'en', fallback: 'en' },
-  date: { locale: { en: 'en-US' } },
+  date: { locale: { en: regionalLocale() || new Intl.DateTimeFormat().resolvedOptions().locale } },
   theme: {
     defaultTheme: 'arcana',
     themes: {

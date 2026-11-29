@@ -16,7 +16,7 @@ After completing and verifying a requested change, commit the task changes and p
 
 - All application-authored user-facing text must use professional US English.
 - Use official D&D 2024 terminology where applicable.
-- Use en-US for application-controlled locale and display formatting.
+- Format user-facing dates, times and numbers according to the system region and applicable user preferences. Keep stored and serialized values locale-independent. Document any fixed display locale with its functional reason.
 - Preserve the user's local time zone.
 - User-authored content must remain language-independent, with full Unicode support.
 - Never automatically translate or restrict user-authored content.

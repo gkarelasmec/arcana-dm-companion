@@ -9,6 +9,7 @@ const {registerReportPdf}=require('./report-pdf.cjs');
 const officialSheetURLs = new Set(Object.values(require('./official-sheets.json')));
 const ROOT=path.join(__dirname,'..');
 const ORIGIN='arcana://app';
+// Keep Chromium interface controls in English. Display formatting uses the separate system region.
 app.commandLine.appendSwitch('lang','en-US');
 app.setName('ARCANA Dungeon Master Companion');
 app.setAppUserModelId('studio.arcana.dm');
@@ -50,6 +51,9 @@ async function settleClose(ok){
  if(!ok){let result=await dialog.showMessageBox(dm,{type:'warning',buttons:['Keep ARCANA open','Exit without confirmed save'],defaultId:0,cancelId:0,title:'ARCANA — Local data safety',message:'The last save was not confirmed.',detail:'Keep ARCANA open and export a .arcana backup before exiting. Unsaved changes could be lost.'});if(result.response!==1)return;}
  allowClose=true;for(const child of children)if(!child.isDestroyed())child.close();dm.close();
 }
+ipcMain.on('arcana:regional-locale',(event)=>{
+ event.returnValue=dm&&!dm.isDestroyed()&&event.sender===dm.webContents&&event.senderFrame===dm.webContents.mainFrame&&localURL(event.senderFrame?.url)?app.getSystemLocale():undefined;
+});
 ipcMain.on('arcana:close-result',(event,token,ok)=>{if(!dm||event.sender!==dm.webContents||token!==pendingClose?.token)return;void settleClose(ok===true);});
 function createDM(){
  allowClose=false;

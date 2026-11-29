@@ -1,4 +1,5 @@
 <script setup>
+import { regionalLocale } from '../composables/regionalLocale.js'
 import { ref } from 'vue'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VFileInput } from 'vuetify/components/VFileInput'
@@ -112,7 +113,7 @@ async function selectMaps(files) {
     <div v-for="file in stored" :key="mapKey(file)">
       <div class="fileline">
         <span>{{ file.mapName || file.name }} <small v-if="file.category">· {{ file.category }}</small></span>
-        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString('en-US') }} KB</template></small>
+        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
         <VBtn type="button" variant="text" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
         <VBtn v-if="assign && !/\.pdf$/i.test(file.name)" type="button" variant="text" :disabled="pending" @click="assignMap(file)">Use in This Session</VBtn>
         <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>

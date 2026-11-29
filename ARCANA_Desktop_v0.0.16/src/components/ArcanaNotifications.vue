@@ -1,4 +1,5 @@
 <script setup>
+import { regionalLocale } from '../composables/regionalLocale.js'
 import { mdiBellOutline } from '@mdi/js'
 import { computed, ref, watch } from 'vue'
 import { notifications } from '../composables/notifications.js'
@@ -7,7 +8,7 @@ const panel = ref(null)
 const isOpen = ref(false)
 const lastRead = ref(0)
 const unread = computed(() => notifications.value.filter(({ id }) => id > lastRead.value).length)
-const timeFormat = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit' })
+const timeFormat = new Intl.DateTimeFormat(regionalLocale(), { hour: '2-digit', minute: '2-digit' })
 
 function openPanel() {
   panel.value.showModal()

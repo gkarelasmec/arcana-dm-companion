@@ -256,6 +256,10 @@ Added an explicit fullscreen action to the Relationship Network stage. The brows
 
 Validation: 50 tests, application checks, production build and git diff validation passed. Windows fullscreen, both relationship entry points, knowledge publication independence, and report DOCX links/list rendering remain pending.
 
+### Mission 004 review and regional formats
+
+Reviewed all three inline comments on PR #2 and its review submission. Local checkpoint b2a8cbf preserves the master implementation. The isolated Mission 004 correction is fd0f877. The proposed policy keeps English interface and terminology, uses the OS region for user-facing formatting, and preserves local time zones and locale-independent stored values. Electron keeps Chromium English and obtains the region independently through app.getSystemLocale(). Vue date adapter display uses that region. Typed schedule controls retain the documented ISO/US date and AM/PM/24-hour time input grammar until localized parsing is designed. Day-only formatting uses UTC when displaying an ISO calendar date without converting it into an instant. Backup suffix comparison and file formats are internal. Windows region overrides, picker behavior and collaborator agreement are pending.
+
 ## Continuation
 
 Phase C remains open. Continue shared attachment feedback beyond the current import path, and validate the implemented campaign-map assignment in Electron. Location linking must follow the shared QA-020 contract. Complete image and backup round-trip acceptance with a disposable campaign copy.

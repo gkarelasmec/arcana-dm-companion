@@ -80,7 +80,7 @@ test('Session Zero PDF and print use the same audience-filtered preview snapshot
     { visibility: 'Individual', recipients: ['one'], title: 'Briefing', description: 'PERSONAL_SENTINEL' },
   ] };
   const api = vm.runInNewContext(report + '\n({reportContent, reportDocument, set: html => { reportHTML = html }})', {
-    data: () => data, campaign: () => ({ name: 'Campaign' }),
+    regionalLocale: () => undefined, data: () => data, campaign: () => ({ name: 'Campaign' }),
     members: () => [{ id: 'one' }, { id: 'two' }], nameFor: id => id,
     array: key => data[key] || [], esc: value => String(value),
   });

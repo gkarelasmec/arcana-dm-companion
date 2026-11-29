@@ -1,4 +1,5 @@
 <script setup>
+import { regionalLocale } from '../composables/regionalLocale.js'
 import { ref } from 'vue'
 import { mdiRefresh } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
@@ -45,7 +46,7 @@ const fields = {
       <input :id="'character-sheet-' + model.index" type="file" :data-attach="`members.${model.index}.sheet`" accept=".pdf,application/pdf">
     </label>
     <div v-for="(file, index) in model.files" :key="file.id" class="fileline">
-      <span>{{ file.name }} <small>· Stored locally<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString('en-US') }} KB</template></small></span>
+      <span>{{ file.name }} <small>· Stored locally<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small></span>
       <button type="button" :data-viewasset="file.id" :data-filename="file.name">Open</button>
       <button type="button" class="ghost" :data-delrow="`members.${model.index}.sheet`" :data-index="index" aria-label="Remove character sheet">×</button>
     </div>
