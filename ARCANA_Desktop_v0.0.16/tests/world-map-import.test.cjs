@@ -64,20 +64,25 @@ test('backup import keeps map identity while remapping shared attachment IDs in 
   const engine = readFileSync('src/legacy/arcana-engine.js', 'utf8');
   const implementation = engine.split('\n').find(line => line.startsWith('async function importCampaign'));
   const db = { campaigns: [] };
+  const stored = new Map();
   let id = 0;
   const importer = vm.runInNewContext(implementation + '\nimportCampaign', {
     importing8: false, validPackage8: data => data.campaign, verifyDigests9: async () => {},
     preserveMapKeys, db, uid: () => 'new-' + ++id, save: async () => true, storageOK: true,
     toast(message) { assert.doesNotMatch(message, /^Import failed/); }, go() {},
-    fetch: async () => ({ blob: async () => ({ size: 5 }) }),
+    fetch,
     openAssets: async () => ({ transaction: () => {
-      const transaction = { objectStore: () => ({ put: () => queueMicrotask(() => transaction.oncomplete()) }) };
+      const transaction = { objectStore: () => ({ put: (blob, key) => { stored.set(key, blob); queueMicrotask(() => transaction.oncomplete()); } }) };
       return transaction;
     } }),
   });
   const attachment = { id: 'old-file', name: 'Old Map.png', size: 5 };
   const campaign = { id: 'old-campaign', sessions: [{ id: 'old-session', data: {
-    worldMapFiles: [attachment], members: [{ artwork: [attachment], token: [attachment] }],
+    worldMapFiles: [attachment], members: [{ artwork: [attachment], token: [attachment],
+      writingDocuments: { backstory: { version: 1, doc: { type: 'doc', content: [
+        { type: 'localImage', attrs: { asset: attachment } },
+      ] } } },
+    }],
   } }] };
   await importer({ text: async () => JSON.stringify({ campaign, assets: { 'old-file': 'data:image/png;base64,AAAAAAA=' } }) });
   const { worldMapFiles, members } = db.campaigns[0].sessions[0].data;
@@ -85,6 +90,10 @@ test('backup import keeps map identity while remapping shared attachment IDs in 
   assert.notEqual(worldMapFiles[0].id, 'old-file');
   assert.equal(worldMapFiles[0].id, members[0].artwork[0].id);
   assert.equal(members[0].token[0].id, members[0].artwork[0].id);
+  const inlineAsset = members[0].writingDocuments.backstory.doc.content[0].attrs.asset;
+  assert.equal(inlineAsset.id, members[0].artwork[0].id);
+  assert.equal(inlineAsset.name, 'Old Map.png');
+  assert.deepEqual(new Uint8Array(await stored.get(inlineAsset.id).arrayBuffer()), new Uint8Array(5));
   assert.equal(attachment.mapId, undefined);
 });
 

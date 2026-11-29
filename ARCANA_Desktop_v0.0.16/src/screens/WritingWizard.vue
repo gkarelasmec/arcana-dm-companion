@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
@@ -8,6 +8,8 @@ import FocusModeButton from '../components/FocusModeButton.vue'
 import PlayerPreparationKit from '../components/PlayerPreparationKit.vue'
 import CharacterKnowledgeMatrix from './CharacterKnowledgeMatrix.vue'
 import SessionZeroWorkspace from './SessionZeroWorkspace.vue'
+import RelationshipFilters from './RelationshipFilters.vue'
+import PartyManagement from './PartyManagement.vue'
 import LocationConnections from './LocationConnections.vue'
 import CampaignLocations from './CampaignLocations.vue'
 import WorldMapAttachment from './WorldMapAttachment.vue'
@@ -28,13 +30,18 @@ const props = defineProps({
   parts: Array,
   playerKit: Object,
   worldMaps: Array,
+  mapLocations: Object,
   campaignFramework: Object,
   startingLocation: Object,
   campaignLocations: Object,
   locationConnections: Object,
   relationshipDossiers: Array,
+  relationshipFilters: Object,
   attendanceHandoff: Object,
+  partyManagement: Object,
   zeroWorkspace: Object,
+  preparationKnowledge: Object,
+  openingBriefings: Array,
   reviewDashboard: Object,
   exportBackup: Function,
   uploadWorldMap: Function,
@@ -48,6 +55,37 @@ const navigationGroups = props.preparation
 const sectionStates = ref({})
 const savingCompletion = ref(false)
 const relationshipView = ref(null)
+const reviewReferences = ref(null)
+watch(() => props.reviewDashboard, async (dashboard, _, cleanup) => {
+  reviewReferences.value = null
+  if (!dashboard) return
+  let active = true
+  cleanup(() => { active = false })
+  const result = await dashboard.inspectReferences()
+  if (active) reviewReferences.value = result
+}, { immediate: true })
+const briefingId = ref(null)
+const selectedBriefing = computed(() => briefingId.value && props.zeroWorkspace?.briefing(briefingId.value))
+const briefingPending = ref(false)
+const briefingApproval = ref(null)
+const briefingMessage = ref('')
+function selectBriefing() {
+  briefingApproval.value = null
+  briefingMessage.value = ''
+}
+async function publishBriefing(approved) {
+  briefingPending.value = true
+  try {
+    const saved = await props.zeroWorkspace.saveBriefingPublication(briefingId.value, approved)
+    if (saved) briefingApproval.value = approved
+    briefingMessage.value = saved ? 'Report access saved.' : 'Could not save report access.'
+  } catch {
+    briefingMessage.value = 'Could not save report access.'
+  } finally {
+    briefingPending.value = false
+  }
+}
+const filteredDossiers = ref(null)
 const networkFullscreen = ref(false)
 const networkError = ref('')
 async function toggleNetworkFullscreen() {
@@ -78,6 +116,12 @@ async function applyAttendance() {
 }
 const exportingBackup = ref(false)
 const backupReceipt = ref(null)
+const lastBackup = computed(() => {
+  const last = backupReceipt.value || props.reviewDashboard?.lastBackup()
+  if (!last?.savedAt) return ''
+  const date = new Date(last.savedAt)
+  return Number.isFinite(date.getTime()) ? last.filename + ' · ' + date.toLocaleString() : ''
+})
 const backupMessage = ref('')
 
 async function saveBackup() {
@@ -229,7 +273,18 @@ async function toggleFocus() {
             <span>{{ item.critical ? 'Critical' : 'Attention' }} &middot; {{ item.label }}</span>
             <VBtn variant="text" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
           </div>
-          <p v-if="reviewDashboard.checks.every(item => item.ok)">All current integrity checks passed.</p>
+          <div v-if="reviewReferences?.artwork.length" class="inline wrapline">
+            <img v-for="image in reviewReferences.artwork" :key="image.label" :src="image.src" :alt="image.label"
+              :width="image.portrait ? 72 : 160" style="max-width:100%;max-height:110px;object-fit:contain" />
+          </div>
+          <p v-if="!reviewReferences" role="status">Checking local references…</p>
+          <div v-for="issue in reviewReferences?.issues" :key="issue.label" class="reviewitem">
+            <span>Attention &middot; {{ issue.label }}</span>
+            <VBtn variant="text" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
+          </div>
+          <p v-if="reviewReferences && !reviewReferences.issues.length && reviewDashboard.checks.every(item => item.ok)">
+            All current integrity checks passed.
+          </p>
           <VExpansionPanels variant="accordion">
             <VExpansionPanel>
               <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
@@ -245,12 +300,13 @@ async function toggleFocus() {
         <section v-if="reviewDashboard" class="sectionpanel">
           <h2>Optional campaign backup</h2>
           <p>This private backup includes campaign attachments and DM-only information.</p>
+          <p v-if="lastBackup">Last confirmed backup: {{ lastBackup }}</p>
           <VBtn variant="outlined" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</VBtn>
           <VBtn v-if="backupReceipt" variant="text" @click="revealBackup">Open File Location</VBtn>
           <p v-if="backupReceipt || backupMessage" role="status">{{ backupMessage || ('Saved ' + backupReceipt.filename) }}</p>
         </section>
         <section v-if="campaignFramework" class="sectionpanel">
-          <h2>{{ activeStep.number }}.1 Campaign Framework</h2>
+          <h2>{{ campaignFramework.heading }}</h2>
           <div v-html="campaignFramework.core"></div>
           <VAutocomplete v-if="startingLocation.items.length || locationId"
             label="Starting location (optional)" :items="startingLocation.items" item-title="label" item-value="id"
@@ -264,26 +320,78 @@ async function toggleFocus() {
             </VExpansionPanel>
           </VExpansionPanels>
         </section>
+        <PartyManagement v-if="partyManagement" :model="partyManagement" />
         <section v-if="attendanceHandoff" class="sectionpanel">
           <h2>Session Zero attendance</h2>
           <p>{{ attendanceHandoff.count }} current characters were confirmed present in Session Zero. You can use that roster for planning Session 1.</p>
           <VBtn variant="outlined" :loading="applyingAttendance" :disabled="applyingAttendance" @click="applyAttendance">Use for planned attendance</VBtn>
           <p v-if="attendanceMessage" role="alert">{{ attendanceMessage }}</p>
         </section>
-        <section v-if="relationshipDossiers?.length" class="sectionpanel">
+        <section v-if="(filteredDossiers ?? relationshipDossiers)?.length" class="sectionpanel">
           <h2>Relationship Dossiers</h2>
-          <div v-for="edge in relationshipDossiers" :key="edge.id" class="fileline">
+          <div v-for="edge in (filteredDossiers ?? relationshipDossiers)" :key="edge.id" class="fileline">
             <span>{{ edge.from }} &rarr; {{ edge.to }} &middot; {{ edge.type }}</span>
             <VBtn variant="text" :aria-label="'Edit ' + edge.type + ': ' + edge.from + ' to ' + edge.to" @click="edge.edit">Edit</VBtn>
           </div>
         </section>
+        <CharacterKnowledgeMatrix v-if="preparationKnowledge" :model="preparationKnowledge" />
+        <VExpansionPanels v-if="openingBriefings?.length" variant="accordion">
+          <VExpansionPanel>
+            <VExpansionPanelTitle>Approved Session Zero briefings</VExpansionPanelTitle>
+            <VExpansionPanelText>
+              <section v-for="briefing in openingBriefings" :key="briefing.id" class="sectionpanel">
+                <h3>{{ briefing.label }}</h3>
+                <div v-for="(line, index) in briefing.lines" :key="index">
+                  <strong>{{ line.label }}</strong>
+                  <p class="preserve13">{{ line.text }}</p>
+                </div>
+              </section>
+            </VExpansionPanelText>
+          </VExpansionPanel>
+        </VExpansionPanels>
         <LocationConnections v-if="locationConnections" :model="locationConnections" />
         <SessionZeroWorkspace v-if="zeroWorkspace" :model="zeroWorkspace">
           <section class="sectionpanel" v-html="zeroWorkspace.notes"></section>
         </SessionZeroWorkspace>
         <VExpansionPanels v-if="zeroWorkspace" variant="accordion">
           <VExpansionPanel>
-            <VExpansionPanelTitle>Session details, briefings, knowledge, attachments and reports</VExpansionPanelTitle>
+            <VExpansionPanelTitle>Character Briefings</VExpansionPanelTitle>
+            <VExpansionPanelText>
+              <VAutocomplete v-model="briefingId" :items="zeroWorkspace.roster" item-title="label"
+                item-value="id" label="Character" clearable :disabled="briefingPending" @update:model-value="selectBriefing" />
+              <template v-if="selectedBriefing" :key="briefingId">
+                <div v-html="selectedBriefing.primary"></div>
+                <details>
+                  <summary>Character knowledge</summary>
+                  <ul v-if="selectedBriefing.knowledge.length">
+                    <li v-for="item in selectedBriefing.knowledge" :key="item.id">
+                      {{ item.title || 'Information entry' }} · {{ item.state }}
+                      <p v-if="item.version">{{ item.version }}</p>
+                    </li>
+                  </ul>
+                  <p v-else>No character knowledge recorded.</p>
+                </details>
+                <details>
+                  <summary>Private DM instructions</summary>
+                  <div v-html="selectedBriefing.instructions"></div>
+                </details>
+                <details>
+                  <summary>Starting location and other briefing details</summary>
+                  <div v-html="selectedBriefing.details"></div>
+                </details>
+                <details>
+                  <summary>Individual report access</summary>
+                  <p>Private instructions stay with the DM.</p>
+                  <p>{{ (briefingApproval ?? selectedBriefing.approved) ? 'Approved for this character' : 'Private' }}</p>
+                  <VBtn variant="text" :disabled="briefingPending" @click="publishBriefing(true)">Approve access</VBtn>
+                  <VBtn variant="text" :disabled="briefingPending" @click="publishBriefing(false)">Revoke access</VBtn>
+                  <p v-if="briefingMessage" role="status">{{ briefingMessage }}</p>
+                </details>
+              </template>
+            </VExpansionPanelText>
+          </VExpansionPanel>
+          <VExpansionPanel>
+            <VExpansionPanelTitle>Session details, knowledge, attachments and reports</VExpansionPanelTitle>
             <VExpansionPanelText eager><CharacterKnowledgeMatrix :model="zeroWorkspace.knowledge" /><div v-html="parts[0].html"></div></VExpansionPanelText>
           </VExpansionPanel>
         </VExpansionPanels>
@@ -300,12 +408,14 @@ async function toggleFocus() {
             <WorldMapAttachment
               v-if="part.id === 1"
               :files="worldMaps"
+              :locations="mapLocations"
               :upload="uploadWorldMap"
               :edit="editWorldMap"
             />
           </section>
         </template>
         <div v-else ref="relationshipView" @fullscreenchange="syncNetworkFullscreen">
+          <RelationshipFilters v-if="relationshipFilters" :model="relationshipFilters" @dossiers="filteredDossiers = $event" />
           <VBtn v-if="relationshipDossiers" variant="text" :aria-pressed="networkFullscreen" @click="toggleNetworkFullscreen">
             Fullscreen relationship network
           </VBtn>
@@ -315,7 +425,7 @@ async function toggleFocus() {
         <CampaignLocations v-if="campaignLocations" :model="campaignLocations" />
         <section v-if="preparation && activeStep.id === 4 && worldMaps?.length" class="sectionpanel">
           <h2>Campaign map references</h2>
-          <WorldMapAttachment :files="worldMaps" :assign="assignMap" readonly />
+          <WorldMapAttachment :files="worldMaps" :locations="mapLocations" :assign="assignMap" readonly />
         </section>
         <PlayerPreparationKit v-if="playerKit && activeStep.id !== 4" v-bind="playerKit" />
       </div>

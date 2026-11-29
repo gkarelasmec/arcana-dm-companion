@@ -45,6 +45,15 @@ async function save(remove = false) {
         </li>
       </ul>
     </details>
+    <details v-if="model.legacyHistory?.notes || model.legacyHistory?.timeline.length">
+      <summary>Original dossier history (entity-wide)</summary>
+      <p v-if="model.legacyHistory.notes" style="white-space:pre-wrap">{{ model.legacyHistory.notes }}</p>
+      <ul>
+        <li v-for="(item, index) in model.legacyHistory.timeline" :key="item.id || index">
+          {{ item.title }} {{ item.status }} {{ item.description }}
+        </li>
+      </ul>
+    </details>
     <p v-if="error" role="alert">{{ error }}</p>
     <div class="actions">
       <VBtn data-action="closeModal" variant="text" :disabled="pending">Cancel</VBtn>

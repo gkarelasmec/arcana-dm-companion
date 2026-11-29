@@ -1,5 +1,6 @@
 import {reactive} from 'vue'
 import {createArcanaApp} from '../designSystem.js'
+import AttachmentProgress from '../components/AttachmentProgress.vue'
 import AdvancementField from '../components/AdvancementField.vue'
 import WeekdayField from '../components/WeekdayField.vue'
 import ScheduleField from '../components/ScheduleField.vue'
@@ -16,11 +17,12 @@ import PreparationNavigation from '../components/PreparationNavigation.vue'
 import LegacyCharacterDetails from '../components/LegacyCharacterDetails.vue'
 import { defineAsyncComponent } from 'vue'
 import StoryRecordActions from '../components/StoryRecordActions.vue'
+import RelationshipPortrait from '../components/RelationshipPortrait.vue'
 import RelationshipEditor from '../components/RelationshipEditor.vue'
 import MemberCharacterSheet from '../components/MemberCharacterSheet.vue'
 import MapToolButtons from '../components/MapToolButtons.vue'
 const WritingStudio=defineAsyncComponent(() => import('../components/WritingStudio.vue'))
-const components={relationshipEditor:RelationshipEditor,storyRecord:StoryRecordActions,writingStudio:WritingStudio,advancement:AdvancementField,weekdays:WeekdayField,schedule:ScheduleField,reportPreview:SessionZeroReportPreview,cover:CampaignCoverField,boundaries:ContentBoundaries,membersheet:MemberCharacterSheet,characterdetails:LegacyCharacterDetails,prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation}
+const components={attachmentProgress:AttachmentProgress,relationshipEditor:RelationshipEditor,relationshipPortrait:RelationshipPortrait,storyRecord:StoryRecordActions,writingStudio:WritingStudio,advancement:AdvancementField,weekdays:WeekdayField,schedule:ScheduleField,reportPreview:SessionZeroReportPreview,cover:CampaignCoverField,boundaries:ContentBoundaries,membersheet:MemberCharacterSheet,characterdetails:LegacyCharacterDetails,prepnav:PreparationNavigation,maptools:MapToolButtons,tracker:TurnTracker,economy:TurnResources,magic:SpellResources,spellbook:Spellbook,audio:AudioMiniPlayer,nav:LiveNavigation}
 // Each host has a single owner. The legacy domain engine is still the source of truth.
 // Delegated data-tool18 buttons keep all existing journal, undo and persistence rules.
 export function createUIBridge(){

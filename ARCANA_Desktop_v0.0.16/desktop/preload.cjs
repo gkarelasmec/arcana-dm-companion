@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('arcanaDesktop',{
  exportWritingPdf(html){return ipcRenderer.invoke('arcana:export-report-pdf',html,'writing');},
  saveCampaignBackup(name,contents){return ipcRenderer.invoke('arcana:save-campaign-backup',name,contents);},
  revealCampaignBackup(id){return ipcRenderer.invoke('arcana:reveal-campaign-backup',id);},
+ exportIndividualReports(bytes){return ipcRenderer.invoke('arcana:export-individual-reports',bytes);},
  exportReportPdf(html){return ipcRenderer.invoke('arcana:export-report-pdf',html);},
  revealReportPdf(id,action){return ipcRenderer.invoke('arcana:reveal-report-pdf',id,action);},
  onPrepareClose(handler){

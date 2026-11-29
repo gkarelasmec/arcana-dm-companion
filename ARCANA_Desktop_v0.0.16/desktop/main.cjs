@@ -5,6 +5,7 @@ const {pathToFileURL}=require('node:url');
 const {randomUUID}=require('node:crypto');
 const {bundledPath}=require('./protocol-path.cjs');
 const {registerCampaignBackup}=require('./campaign-backup.cjs');
+const {registerIndividualReportExport}=require('./individual-reports.cjs');
 const {registerReportPdf}=require('./report-pdf.cjs');
 const officialSheetURLs = new Set(Object.values(require('./official-sheets.json')));
 const ROOT=path.join(__dirname,'..');
@@ -27,6 +28,7 @@ function authorizedWindow(event){
   event.senderFrame===dm.webContents.mainFrame&&localURL(event.senderFrame.url)?dm:null;
 }
 registerReportPdf({ipcMain,BrowserWindow,dialog,shell,authorizedWindow});
+registerIndividualReportExport({ipcMain,dialog,authorizedWindow});
 registerCampaignBackup({ipcMain,dialog,shell,authorizedWindow});
 function secureContents(contents,child=false){
  contents.on('will-attach-webview',e=>e.preventDefault());

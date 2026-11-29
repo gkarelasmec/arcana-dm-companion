@@ -40,3 +40,19 @@ export function zeroStepSkipped(id, skipped = []) {
 export function adjacentZeroStep(id, direction) {
   return zeroStepIds[zeroStepIds.indexOf(normalizeZeroStep(id)) + direction] ?? id
 }
+
+const campaignStoryPanels = [
+  ['framework', 'Campaign Framework'],
+  ['manuscript', 'Campaign Manuscript'],
+  ['opening', 'Opening Scenario'],
+  ['antagonists', 'Antagonists & Adversaries'],
+  ['arcs', 'Story Arcs & Milestones'],
+  ['secrets', 'Secrets & Revelations'],
+]
+
+export function campaignStoryHeadings({ framework = true, manuscript = true } = {}) {
+  const label = createZeroSubsectionLabel(7)
+  const visible = campaignStoryPanels.filter(([id]) =>
+    (id !== 'framework' || framework) && (id !== 'manuscript' || manuscript))
+  return Object.fromEntries(visible.map(([id, title]) => [id, label(title)]))
+}

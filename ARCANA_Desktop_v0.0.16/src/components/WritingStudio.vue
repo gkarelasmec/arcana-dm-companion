@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
 import { VFileInput } from 'vuetify/components/VFileInput'
-import { privateWritingDocxEntries, privateWritingHtml } from '../composables/writingExport.js'
+import { docxWritingDocument, privateWritingDocxEntries, privateWritingHtml } from '../composables/writingExport.js'
 import { writingImageAccept } from '../composables/writingImages.js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VTextField } from 'vuetify/components/VTextField'
@@ -11,6 +11,12 @@ import { mdiFormatBold, mdiFormatItalic, mdiFormatUnderline, mdiFormatStrikethro
 import { openWritingDocument, validateDocumentAttributes, writingExtensions } from '../composables/writingDocument.js'
 
 const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
+const narrativeContext = ref([])
+function refreshNarrativeContext(panel) {
+  if (panel === 'framework') {
+    narrativeContext.value = props.dispatch('campaignNarrativeContext', props.model.sessionId) || []
+  }
+}
 const status = ref('')
 const nativePdf = Boolean(window.arcanaDesktop?.exportWritingPdf)
 const count = ref(0)
@@ -21,7 +27,7 @@ const imagePending = ref(false)
 const recovery = ref(props.model.record?.recovery)
 const expanded = ref(false)
 const panel = ref(null)
-const reading = ref(false)
+const reading = ref(Boolean(props.model.readOnly))
 const advanced = ref(false)
 const query = ref('')
 const replacement = ref('')
@@ -30,6 +36,7 @@ const original = ref(props.model.record?.original)
 let lastSave = 0
 
 const editor = useEditor({
+  editable: !props.model.readOnly,
   extensions: writingExtensions(asset => imageDispatch('loadWritingImage', { asset })),
   editorProps: { attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-label': props.model.title } },
   onCreate({ editor }) {
@@ -48,7 +55,7 @@ const editor = useEditor({
   },
   onUpdate({ editor }) {
     updateCount(editor)
-    saveDocument(editor)
+    if (!props.model.readOnly) saveDocument(editor)
   },
 })
 
@@ -216,8 +223,13 @@ function toggleRead() {
   editor.value?.setEditable(!reading.value && !locked.value)
 }
 
-function exportDocx() {
-  imageDispatch('downloadWritingDocx', { entries: privateWritingDocxEntries(editor.value.getJSON()) })
+async function exportDocx() {
+  try {
+    const draft = await docxWritingDocument(editor.value.getJSON(), asset => imageDispatch('loadWritingImage', { asset }))
+    imageDispatch('downloadWritingDocx', { entries: privateWritingDocxEntries(draft) })
+  } catch {
+    status.value = 'The private DOCX could not be exported. Check that local images are available.'
+  }
 }
 
 async function exportPdf() {
@@ -249,6 +261,43 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
 
 <template>
   <div ref="panel" class="writing-editor" @fullscreenchange="expanded = Boolean(document.fullscreenElement)">
+    <section v-if="model.readOnly">
+      <h3>Session Zero Opening Plan</h3>
+      <p>Private reference from Session Zero. Adapt the plan in your Session Manuscript.</p>
+      <dl v-if="model.details.length">
+        <template v-for="entry in model.details" :key="entry.label">
+          <dt><strong>{{ entry.label }}</strong></dt>
+          <dd style="white-space: pre-wrap">{{ entry.text }}</dd>
+        </template>
+      </dl>
+      <VExpansionPanels v-if="model.formations.length" variant="accordion">
+        <VExpansionPanel v-for="(scene, index) in model.formations" :key="index">
+          <VExpansionPanelTitle>{{ scene.title || 'Starting Scene' }}</VExpansionPanelTitle>
+          <VExpansionPanelText>
+            <p v-if="scene.location">Starting Location: {{ scene.location }}</p>
+            <p v-if="scene.description" style="white-space: pre-wrap">{{ scene.description }}</p>
+            <p v-if="scene.convergence">Potential Meeting Event: {{ scene.convergence }}</p>
+            <p v-if="scene.session">Planned Session: {{ scene.session }}</p>
+          </VExpansionPanelText>
+        </VExpansionPanel>
+      </VExpansionPanels>
+      <h4 v-if="model.text">{{ model.title }}</h4>
+    </section>
+    <VExpansionPanels v-if="model.kind === 'campaign'" variant="accordion" @update:model-value="refreshNarrativeContext">
+      <VExpansionPanel value="framework">
+        <VExpansionPanelTitle>Campaign planning context</VExpansionPanelTitle>
+        <VExpansionPanelText>
+          <p>Private reference. Edit these optional details in Campaign Framework.</p>
+          <dl v-if="narrativeContext.length">
+            <template v-for="entry in narrativeContext" :key="entry.key">
+              <dt><strong>{{ entry.label }}</strong></dt>
+              <dd v-for="(value, index) in entry.entries" :key="index" style="white-space: pre-wrap">{{ value }}</dd>
+            </template>
+          </dl>
+          <p v-else>No planning details have been entered.</p>
+        </VExpansionPanelText>
+      </VExpansionPanel>
+    </VExpansionPanels>
     <div class="writing-toolbar" role="group" aria-label="Writing Studio">
       <template v-if="editor && !locked && !reading">
         <VBtn v-for="[label, command, icon] in actions" :key="command" :aria-label="label" :title="label"
@@ -258,7 +307,7 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
         <VBtn v-if="!model.skipResourcePicker" size="small" variant="text" @mousedown.prevent @click="connectResource">Connect resource</VBtn>
         <VBtn size="small" variant="text" :aria-expanded="advanced" @click="advanced = !advanced">More tools</VBtn>
       </template>
-      <VBtn v-if="!locked" size="small" variant="text" @click="toggleRead">{{ reading ? 'Edit' : 'Read mode' }}</VBtn>
+      <VBtn v-if="!locked && !model.readOnly" size="small" variant="text" @click="toggleRead">{{ reading ? 'Edit' : 'Read mode' }}</VBtn>
       <VBtn size="small" variant="text" @click="toggleFullscreen">{{ expanded ? 'Exit fullscreen' : 'Fullscreen' }}</VBtn>
       <VBtn size="small" variant="text" @click="download(locked ? model.text : editor?.getMarkdown() ?? model.text, '.md', 'text/markdown;charset=utf-8')">Export Markdown</VBtn>
       <VBtn v-if="!locked && editor" size="small" variant="text" @click="exportDocx">Export private DOCX</VBtn>
@@ -317,6 +366,28 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
       <VBtn size="small" variant="text" @mousedown.prevent @click="find(true)">Replace match</VBtn>
     </div>
     <EditorContent :editor="editor" />
+    <section v-if="model.readOnly">
+      <h3>Session Zero Opening Plan</h3>
+      <p>Private reference from Session Zero. Adapt the plan in your Session Manuscript.</p>
+      <dl v-if="model.details.length">
+        <template v-for="entry in model.details" :key="entry.label">
+          <dt><strong>{{ entry.label }}</strong></dt>
+          <dd style="white-space: pre-wrap">{{ entry.text }}</dd>
+        </template>
+      </dl>
+      <VExpansionPanels v-if="model.formations.length" variant="accordion">
+        <VExpansionPanel v-for="(scene, index) in model.formations" :key="index">
+          <VExpansionPanelTitle>{{ scene.title || 'Starting Scene' }}</VExpansionPanelTitle>
+          <VExpansionPanelText>
+            <p v-if="scene.location">Starting Location: {{ scene.location }}</p>
+            <p v-if="scene.description" style="white-space: pre-wrap">{{ scene.description }}</p>
+            <p v-if="scene.convergence">Potential Meeting Event: {{ scene.convergence }}</p>
+            <p v-if="scene.session">Planned Session: {{ scene.session }}</p>
+          </VExpansionPanelText>
+        </VExpansionPanel>
+      </VExpansionPanels>
+      <h4 v-if="model.text">{{ model.title }}</h4>
+    </section>
     <VExpansionPanels v-if="model.kind === 'campaign' && !reading" variant="accordion">
       <VExpansionPanel>
         <VExpansionPanelTitle>Optional writing guide</VExpansionPanelTitle>

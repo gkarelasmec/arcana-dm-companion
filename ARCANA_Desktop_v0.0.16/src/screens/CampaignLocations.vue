@@ -16,7 +16,7 @@ const showArchived = ref(false)
 const parents = computed(() => rows.value.filter(row => validLocationParent(rows.value, entry.value?.id, row.id)))
 
 function edit(row) {
-  entry.value = row ? { ...row } : { name: '', notes: '', type: '', parentLocationId: null, mapIds: [], resourceIds: [] }
+  entry.value = row ? { ...row, resourceRoles: { ...row.resourceRoles } } : { name: '', notes: '', type: '', parentLocationId: null, mapIds: [], resourceIds: [], resourceRoles: {} }
   error.value = ''
 }
 
@@ -63,6 +63,8 @@ async function save() {
     <div v-for="row in rows.filter(row => showArchived || !row.archived)" :key="row.id" class="fileline">
       <span>{{ row.name }}<small v-if="row.parentLocationId"> / Parent: {{ rows.find(parent => parent.id === row.parentLocationId)?.name || 'Unavailable' }}</small></span>
       <VBtn variant="text" :disabled="pending" @click="edit(row)">Edit</VBtn>
+      <VBtn variant="text" :disabled="pending || !!entry" @click="lifecycle(row, 'duplicate')">Duplicate</VBtn>
+      <VBtn variant="text" :disabled="pending || !!entry" @click="model.openLore(row.id)">Edit lore</VBtn>
       <VBtn variant="text" :disabled="pending" @click="lifecycle(row, row.archived ? 'restore' : 'archive')">{{ row.archived ? 'Restore' : 'Archive' }}</VBtn>
       <VBtn v-if="row.archived && confirmDelete !== row.id" variant="text" :disabled="pending" @click="confirmDelete = row.id">Delete</VBtn>
       <template v-if="confirmDelete === row.id">
@@ -75,7 +77,7 @@ async function save() {
       <VTextField v-model="entry.type" label="Type (optional)" :disabled="pending" />
       <VAutocomplete v-model="entry.parentLocationId" :items="parents" item-title="name" item-value="id"
         label="Parent location (optional)" clearable :disabled="pending" />
-      <VTextarea v-model="entry.notes" label="Description and lore (DM only)" :disabled="pending" />
+      <VTextarea v-if="!entry.id" v-model="entry.notes" label="Description and lore (DM only)" :disabled="pending" />
       <VAutocomplete v-model="entry.mapIds" :items="model.maps" item-title="label" item-value="id" multiple
         label="Campaign maps (optional)" :disabled="pending" />
       <VAutocomplete v-model="entry.resourceIds" :items="model.resources" item-title="label" item-value="id" multiple
@@ -83,6 +85,10 @@ async function save() {
       <VBtn type="submit" variant="outlined" :disabled="!entry.name.trim() || pending">Save location</VBtn>
       <VBtn variant="text" :disabled="pending" @click="entry = null">Cancel</VBtn>
       <p v-if="error" role="alert">{{ error }}</p>
+      <VAutocomplete v-for="id in entry.resourceIds" :key="id" v-model="entry.resourceRoles[id]"
+        :items="['Current Location', 'Residence', 'Origin', 'Affiliation']"
+        :label="'Location role for ' + (model.resources.find(row => row.id === id)?.label || 'linked resource')"
+        clearable :disabled="pending" />
     </form>
   </section>
 </template>

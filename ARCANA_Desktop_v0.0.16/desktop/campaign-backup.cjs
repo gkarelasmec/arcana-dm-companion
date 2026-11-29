@@ -20,7 +20,7 @@ function registerCampaignBackup({ ipcMain, dialog, shell, authorizedWindow, save
       if (!authorizedWindow(event) || extname(filePath).toLowerCase() !== '.arcana') return { status: 'error' };
       await saveFile(filePath, contents);
       receipt = { id: randomUUID(), sender: event.sender, filePath };
-      return { status: 'saved', id: receipt.id, filename: basename(filePath) };
+      return { status: 'saved', id: receipt.id, filename: basename(filePath), savedAt: new Date().toISOString() };
     } catch {
       return { status: 'error' };
     } finally {

@@ -66,3 +66,42 @@ test('Session Zero attendance handoff requires confirmation and only suggests cu
   assert.deepEqual(attendanceSuggestion({ ...foundation, attendanceConfirmed: true }, roster), ['current'])
   assert.deepEqual(foundation, { attendance: ['former', 'current'] })
 })
+
+test('reverse map editing reuses canonical links, preserves other references and rolls back', async () => {
+  const { saveMapLocations } = await import('../src/composables/campaignLocations.js')
+  const rows = [
+    { id: 'inn', parentLocationId: 'city', mapIds: ['map', 'other'], files: [{ id: 'blob' }] },
+    { id: 'city', mapIds: ['other'] },
+    { id: 'archived', archived: true, mapIds: ['map'] },
+  ]
+  const original = rows[0].mapIds
+  assert.equal(await saveMapLocations(rows, 'map', ['missing'], () => assert.fail('Invalid selection must not save')), false)
+  assert.equal(await saveMapLocations(rows, 'map', ['city', 'archived'], async () => false), false)
+  assert.equal(rows[0].mapIds, original)
+  assert.deepEqual(rows[1].mapIds, ['other'])
+  assert.equal(await saveMapLocations(rows, 'map', ['city', 'city', 'archived'], async () => true), true)
+  assert.deepEqual(rows.map(row => row.mapIds), [['other'], ['other', 'map'], ['map']])
+  assert.equal(rows[0].files[0].id, 'blob')
+  assert.equal(rows[0].parentLocationId, 'city')
+  assert.equal(await saveMapLocations(rows, 'map', ['city', 'archived'], () => assert.fail('No redundant write')), true)
+  assert.equal(await saveMapLocations(rows, 'other', ['archived'], () => assert.fail('Cannot add to archived location')), false)
+})
+
+test('actual logistics are applied explicitly to blanks and survive backup without confirming attendance', async () => {
+  const { applyActualLogistics, attendanceSuggestion, suggestedActualLogistics } = await import('../src/composables/campaignLocations.js')
+  const data = { startTime: '19:30', duration: '3 hours', location: 'Athens', actualDuration: '2 hours', actualLocation: '',
+    attendance: ['former-pc', 'present-pc'], attendanceConfirmed: false }
+  const original = structuredClone(data)
+  assert.deepEqual(suggestedActualLogistics(data), { actualStartTime: '19:30', actualLocation: 'Athens' })
+  assert.equal(await applyActualLogistics(data, async () => false), false)
+  assert.deepEqual(data, original)
+  let serialized
+  assert.equal(await applyActualLogistics(data, async () => {
+    serialized = JSON.stringify({ format: 'ARCANA-DM', version: 2, campaign: { sessions: [{ number: 0, data }] } })
+    return true
+  }), true)
+  const restored = JSON.parse(serialized).campaign.sessions[0].data
+  assert.deepEqual(restored, { ...original, actualStartTime: '19:30', actualLocation: 'Athens' })
+  assert.equal(attendanceSuggestion(restored, [{ id: 'present-pc' }, { id: 'new-pc' }]), null)
+  assert.equal(await applyActualLogistics(restored, async () => assert.fail('No write expected')), true)
+})

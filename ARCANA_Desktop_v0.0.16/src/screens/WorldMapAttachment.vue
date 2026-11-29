@@ -1,6 +1,7 @@
 <script setup>
 import { regionalLocale } from '../composables/regionalLocale.js'
 import { ref } from 'vue'
+import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VFileInput } from 'vuetify/components/VFileInput'
 import { VTextField } from 'vuetify/components/VTextField'
@@ -13,8 +14,10 @@ const props = defineProps({
   edit: Function,
   readonly: Boolean,
   assign: Function,
+  locations: Object,
 })
 const pending = ref(false)
+const uploadRows = ref([])
 const stored = ref(props.files)
 const error = ref('')
 const message = ref('')
@@ -23,6 +26,32 @@ const active = ref(null)
 const name = ref('')
 const category = ref('')
 const removing = ref(null)
+const locationRows = ref(props.locations?.locations || [])
+const editingLocations = ref(null)
+const pickedLocations = ref([])
+const linked = key => locationRows.value.filter(row => row.mapIds.includes(key))
+
+function editLocations(key) {
+  editingLocations.value = key
+  pickedLocations.value = linked(key).map(row => row.id)
+}
+
+async function saveLocations() {
+  pending.value = true
+  error.value = ''
+  message.value = ''
+  try {
+    const rows = await props.locations.update(editingLocations.value, pickedLocations.value)
+    if (!rows) throw Error('Save failed')
+    locationRows.value = rows
+    editingLocations.value = null
+    message.value = 'Linked locations saved.'
+  } catch {
+    error.value = 'Could not save the linked locations.'
+  } finally {
+    pending.value = false
+  }
+}
 
 async function assignMap(file) {
   if (pending.value) return
@@ -51,6 +80,7 @@ async function editMap(key, change, success) {
   pending.value = true
   try {
     const result = await props.edit(key, change)
+    if (result?.blocked) { error.value = 'Unlink this map from its locations before removing it.'; return }
     if (!result) throw Error('Map save failed')
     stored.value = result
     active.value = null
@@ -77,6 +107,7 @@ async function selectMaps(files) {
   selection.value = []
   if (!files?.length || pending.value) return
   const supported = files.filter(isWorldMap)
+  uploadRows.value = supported.map(file => ({ name: file.name, stage: 'Queued' }))
   const rejected = files.filter(file => !supported.includes(file)).map(file => file.name)
   error.value = ''
   message.value = ''
@@ -84,7 +115,7 @@ async function selectMaps(files) {
   if (!supported.length) return
   pending.value = true
   try {
-    const result = await props.upload(supported)
+    const result = await props.upload(supported, (index, stage) => { uploadRows.value[index].stage = stage })
     if (!result) {
       error.value = 'The maps could not be saved. Existing maps were kept.'
       return
@@ -102,6 +133,9 @@ async function selectMaps(files) {
 
 <template>
   <div class="attach">
+    <ul v-if="uploadRows.length" class="small" aria-live="polite">
+      <li v-for="(row, index) in uploadRows" :key="index">{{ row.name }} &middot; {{ row.stage }}</li>
+    </ul>
     <VFileInput v-if="!readonly"
       id="world-map-file" label="Add world maps" hint="PNG, JPEG, WebP, PDF"
       persistent-hint multiple :accept="worldMapAccept" :disabled="pending"
@@ -119,6 +153,14 @@ async function selectMaps(files) {
         <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
         <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="active = null; removing = mapKey(file)">Remove</VBtn>
       </div>
+      <p v-if="linked(mapKey(file)).length" class="small">Locations: {{ linked(mapKey(file)).map(row => row.label).join(', ') }}</p>
+      <VBtn v-if="locations" variant="text" :disabled="pending" @click="editLocations(mapKey(file))">Edit linked locations</VBtn>
+      <form v-if="editingLocations === mapKey(file)" @submit.prevent="saveLocations">
+        <VAutocomplete v-model="pickedLocations" :items="locationRows.filter(row => !row.archived || row.mapIds.includes(mapKey(file)))"
+          item-title="label" item-value="id" label="Linked campaign locations" multiple :disabled="pending" />
+        <VBtn type="submit" variant="outlined" :disabled="pending">Save linked locations</VBtn>
+        <VBtn variant="text" :disabled="pending" @click="editingLocations = null">Cancel</VBtn>
+      </form>
       <div v-if="active === mapKey(file)" class="map-details">
         <VTextField v-model="name" label="Map name" density="compact" variant="outlined" :disabled="pending" />
         <VTextField v-model="category" label="Category (optional)" density="compact" variant="outlined" :disabled="pending" />

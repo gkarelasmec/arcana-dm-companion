@@ -40,7 +40,7 @@ function registerReportPdf({ ipcMain, BrowserWindow, dialog, shell, authorizedWi
       renderer.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
       renderer.webContents.on('will-navigate', navigation => navigation.preventDefault());
       renderer.webContents.on('will-redirect', navigation => navigation.preventDefault());
-      const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src ${writing ? 'data:' : "'none'"}; base-uri 'none'; form-action 'none'">`;
+      const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">`;
       const document = html.replace('<head>', '<head>' + policy);
       if (document === html) return { status: 'error' };
       await renderer.loadURL('data:text/html;charset=utf-8;base64,' + Buffer.from(document).toString('base64'));
