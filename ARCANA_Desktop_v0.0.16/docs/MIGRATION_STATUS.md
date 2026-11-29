@@ -23,11 +23,12 @@ next one starts, and each updates this file.
 | 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Merged, #4 |
 | 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Merged, #5 |
 | 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Merged, #6 |
-| 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Pushed     |
+| 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Open, #7   |
 
 Decisions:
 
-- Pull requests are opened by the repository owner from links; `gh` isn't available in the work environment.
+- Pull requests #4 to #6 were opened by the repository owner from links. `gh` was installed on November 30, 2026, and the
+  owner asked for pull request #7 to be opened with it.
 - Ask before the first push in each session.
 - Commit messages carry no Claude co-author line (requested November 30, 2026; earlier commits stay as they are).
 - Downloading the Chromium build pinned by Playwright from its CDN is approved.
@@ -153,7 +154,9 @@ Pull request 4, local, November 30, 2026, after a clean `npm ci`:
 
 ## Not verified
 
-- CI for pull request 4; no run exists until it is opened.
+- CI for [pull request #7](https://github.com/gkarelasmec/arcana-dm-companion/pull/7):
+  [run 46323795187](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46323795187) at `8547a3f` had all
+  five jobs in progress when last read.
 - The number of tests run in CI; job logs weren't read, only step results.
 - Linux outside CI.
 - Windows installer and portable builds, and the installed app.
@@ -174,7 +177,7 @@ Pull request 4, local, November 30, 2026, after a clean `npm ci`:
 
 ## Next task
 
-1. The owner opens the pull request from `migration/step-0-backups` into `migration/vue-vuetify`.
-2. Read the actual CI run and record it here.
+1. Read the finished CI run for pull request #7 and record it here.
+2. The owner merges pull request #7.
 3. After the merge, step 0 is done. Step 1 (engine map) starts only with the owner's approval. The plan suggests
    Opus 5.5 for it.
