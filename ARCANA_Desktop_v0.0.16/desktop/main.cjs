@@ -4,6 +4,8 @@ const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const {randomUUID}=require('node:crypto');
 const {bundledPath}=require('./protocol-path.cjs');
+const {registerCampaignBackup}=require('./campaign-backup.cjs');
+const {registerReportPdf}=require('./report-pdf.cjs');
 const officialSheetURLs = new Set(Object.values(require('./official-sheets.json')));
 const ROOT=path.join(__dirname,'..');
 const ORIGIN='arcana://app';
@@ -19,6 +21,12 @@ const children=new Set();
 const icon=path.join(ROOT,'build','icon.png');
 const prefs={nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,webviewTag:false};
 function localURL(url){try{const u=new URL(url);return u.protocol==='arcana:'&&u.hostname==='app'&&!u.port&&!u.username&&!u.password;}catch{return false;}}
+function authorizedWindow(event){
+ return dm&&!dm.isDestroyed()&&event.sender===dm.webContents&&event.senderFrame&&
+  event.senderFrame===dm.webContents.mainFrame&&localURL(event.senderFrame.url)?dm:null;
+}
+registerReportPdf({ipcMain,BrowserWindow,dialog,shell,authorizedWindow});
+registerCampaignBackup({ipcMain,dialog,shell,authorizedWindow});
 function secureContents(contents,child=false){
  contents.on('will-attach-webview',e=>e.preventDefault());
  contents.on('will-navigate',(e,details)=>{const url=typeof details==='string'?details:details?.url||e.url||'';if(child?!(url==='about:blank'||url.startsWith('blob:arcana://app/')):!localURL(url))e.preventDefault();});

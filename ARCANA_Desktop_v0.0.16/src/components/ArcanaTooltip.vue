@@ -7,6 +7,7 @@ const tip = ref(null)
 const open = ref(false)
 const positioned = ref(false)
 const position = ref({})
+const portal = ref('body')
 let closeTimer
 
 function hide() {
@@ -35,6 +36,7 @@ async function show(event) {
   if (event.pointerType === 'touch' || (event.type === 'focus' && !event.currentTarget.matches(':focus-visible'))) return
   cancelClose()
   const anchor = event.currentTarget
+  portal.value = anchor.closest('dialog[open]') || 'body'
   open.value = true
   window.addEventListener('resize', hide)
   document.addEventListener('scroll', hide, true)
@@ -67,7 +69,7 @@ onBeforeUnmount(hide)
 
 <template>
   <slot :trigger="trigger" />
-  <Teleport to="body">
+  <Teleport :to="portal">
     <span
       v-show="open"
       :id="id"
@@ -80,3 +82,11 @@ onBeforeUnmount(hide)
     >{{ text }}</span>
   </Teleport>
 </template>
+
+<style scoped>
+.arcana-tooltip {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+}
+</style>

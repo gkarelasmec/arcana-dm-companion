@@ -1,8 +1,15 @@
 <script setup>
-import { nextTick, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
+import { VBtn } from 'vuetify/components/VBtn'
+import { VAutocomplete } from 'vuetify/components/VAutocomplete'
+import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
 import ArcanaTooltip from '../components/ArcanaTooltip.vue'
 import FocusModeButton from '../components/FocusModeButton.vue'
 import PlayerPreparationKit from '../components/PlayerPreparationKit.vue'
+import CharacterKnowledgeMatrix from './CharacterKnowledgeMatrix.vue'
+import SessionZeroWorkspace from './SessionZeroWorkspace.vue'
+import LocationConnections from './LocationConnections.vue'
+import CampaignLocations from './CampaignLocations.vue'
 import WorldMapAttachment from './WorldMapAttachment.vue'
 
 const props = defineProps({
@@ -15,16 +22,115 @@ const props = defineProps({
   activeStep: Object,
   sections: Array,
   visitedCount: Number,
+  updateCompletion: Function,
+  getNeedsReview: Function,
   finalStepId: Number,
   parts: Array,
   playerKit: Object,
   worldMaps: Array,
+  campaignFramework: Object,
+  startingLocation: Object,
+  campaignLocations: Object,
+  locationConnections: Object,
+  relationshipDossiers: Array,
+  attendanceHandoff: Object,
+  zeroWorkspace: Object,
+  reviewDashboard: Object,
+  exportBackup: Function,
   uploadWorldMap: Function,
+  assignMap: Function,
+  editWorldMap: Function,
 })
 
 const navigationGroups = props.preparation
   ? { 0: 'Orientation', 3: 'Story & world', 6: 'Challenges & objectives', 9: 'Rewards & presentation' }
   : { 0: 'Foundation', 4: 'People & table', 7: 'Story & connections' }
+const sectionStates = ref({})
+const savingCompletion = ref(false)
+const relationshipView = ref(null)
+const networkFullscreen = ref(false)
+const networkError = ref('')
+async function toggleNetworkFullscreen() {
+  const stage = relationshipView.value?.querySelector('.nexus-stage')
+  if (!stage) return
+  try {
+    networkError.value = ''
+    if (document.fullscreenElement === stage) await document.exitFullscreen()
+    else await stage.requestFullscreen()
+  } catch {
+    networkError.value = 'Fullscreen is unavailable.'
+  }
+}
+function syncNetworkFullscreen() {
+  networkFullscreen.value = document.fullscreenElement?.classList.contains('nexus-stage') || false
+}
+const attendanceMessage = ref('')
+const applyingAttendance = ref(false)
+async function applyAttendance() {
+  applyingAttendance.value = true
+  try {
+    if (!await props.attendanceHandoff.apply()) attendanceMessage.value = 'Could not update planned attendance.'
+  } catch {
+    attendanceMessage.value = 'Could not update planned attendance.'
+  } finally {
+    applyingAttendance.value = false
+  }
+}
+const exportingBackup = ref(false)
+const backupReceipt = ref(null)
+const backupMessage = ref('')
+
+async function saveBackup() {
+  exportingBackup.value = true
+  backupReceipt.value = null
+  backupMessage.value = ''
+  try {
+    const result = await props.exportBackup()
+    if (result?.status === 'saved') backupReceipt.value = result
+    if (result?.status === 'error') backupMessage.value = 'Could not save the backup.'
+  } finally {
+    exportingBackup.value = false
+  }
+}
+
+async function revealBackup() {
+  try {
+    if (await window.arcanaDesktop.revealCampaignBackup(backupReceipt.value.id)) return
+  } catch {}
+  backupMessage.value = 'Could not open the backup location.'
+}
+const isDone = section => sectionStates.value[section.id] ?? section.done
+const needsReview = section => props.getNeedsReview?.(section.id)
+const progressCount = computed(() => props.updateCompletion
+  ? props.sections.filter(isDone).length
+  : props.visitedCount)
+
+async function updateSection(section, done) {
+  savingCompletion.value = true
+  try {
+    if (await props.updateCompletion(section.id, done)) sectionStates.value[section.id] = done
+  } finally {
+    savingCompletion.value = false
+  }
+}
+
+const locationId = ref(props.startingLocation?.id)
+const savingLocation = ref(false)
+const locationError = ref('')
+async function changeStartingLocation(id) {
+  if (savingLocation.value) return
+  savingLocation.value = true
+  locationError.value = ''
+  try {
+    if (await props.startingLocation.update(id)) locationId.value = id
+    else locationError.value = 'The starting location could not be saved.'
+  } catch {
+    locationError.value = 'The starting location could not be saved.'
+  } finally {
+    savingLocation.value = false
+  }
+}
+
 const focused = ref(props.initialFocus)
 const sidebarDock = ref(null)
 const workspaceDock = ref(null)
@@ -50,8 +156,8 @@ async function toggleFocus() {
         <h2 class="wizard-session-title">{{ sessionLabel }}</h2>
         <p class="small wizard-session-mode">{{ preparation ? 'Preparation mode' : 'Campaign Foundation' }}</p>
         <div class="wizard-progress">
-          <div class="progress"><div :style="{ width: visitedCount / sections.length * 100 + '%' }"></div></div>
-          <p class="small progresscopy12">{{ visitedCount }} of {{ sections.length }} sections reviewed{{ preparation ? ' · optional' : '' }}</p>
+          <div class="progress"><div :style="{ width: progressCount / sections.length * 100 + '%' }"></div></div>
+          <p class="small progresscopy12">{{ progressCount }} of {{ sections.length }} sections {{ updateCompletion ? 'completed' : 'reviewed' }}{{ preparation ? ' · optional' : '' }}</p>
         </div>
       </div>
       <nav class="stepnav" data-vue-writing-nav>
@@ -65,7 +171,8 @@ async function toggleFocus() {
           >
             <span class="stepindex">{{ section.number }}</span>
             <span>{{ section.title }}</span>
-            <span class="stepcheck">{{ section.skipped ? '–' : section.visited ? '✓' : '' }}</span>
+            <span v-if="updateCompletion" class="stepcheck" :aria-label="isDone(section) ? 'Completed' : undefined">{{ isDone(section) ? '\u2713' : '' }}</span>
+            <span v-else class="stepcheck">{{ section.skipped ? '–' : section.visited ? '✓' : '' }}</span>
           </button>
         </template>
       </nav>
@@ -87,20 +194,129 @@ async function toggleFocus() {
           <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
             <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
           </ArcanaTooltip>
+          <template v-if="updateCompletion && activeStep.id !== finalStepId">
+            <div v-for="section in sections.filter(section => section.id === activeStep.id)" :key="section.id" class="completion-actions">
+              <span v-if="isDone(section)">Completed</span>
+              <span v-if="needsReview(section)" class="small muted">Edited since confirmation</span>
+              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</VBtn>
+              <VBtn variant="outlined" :disabled="savingCompletion" @click="updateSection(section, !isDone(section))">
+                {{ isDone(section) ? 'Reopen' : 'Mark as Done' }}
+              </VBtn>
+            </div>
+          </template>
         </div>
+        <section v-if="updateCompletion && activeStep.id === finalStepId" class="sectionpanel">
+          <h2>Section Completion</h2>
+          <div v-for="section in sections" :key="section.id" class="reviewitem">
+            <div>
+              <h3>{{ section.number }} {{ section.title }}</h3>
+              <p>{{ isDone(section) ? 'Completed' : 'Pending confirmation' }}<span v-if="needsReview(section)"> (edited since confirmation)</span></p>
+            </div>
+            <div class="completion-actions">
+              <VBtn variant="text" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
+              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
+              <VBtn variant="outlined" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
+                {{ isDone(section) ? 'Reopen' : 'Confirm' }}
+              </VBtn>
+            </div>
+          </div>
+        </section>
         <PlayerPreparationKit v-if="playerKit && activeStep.id === 4" v-bind="playerKit" />
-        <template v-if="parts.length > 1">
+        <section v-if="reviewDashboard" class="sectionpanel">
+          <h2>Campaign Integrity</h2>
+          <p class="small">Optional preparation and section confirmations do not block finalization.</p>
+          <div v-for="item in reviewDashboard.checks.filter(item => !item.ok)" :key="item.label" class="reviewitem">
+            <span>{{ item.critical ? 'Critical' : 'Attention' }} &middot; {{ item.label }}</span>
+            <VBtn variant="text" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
+          </div>
+          <p v-if="reviewDashboard.checks.every(item => item.ok)">All current integrity checks passed.</p>
+          <VExpansionPanels variant="accordion">
+            <VExpansionPanel>
+              <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
+              <VExpansionPanelText>
+                <div v-for="item in reviewDashboard.readiness" :key="item.label" class="reviewitem">
+                  <span>{{ item.label }} &middot; {{ item.ready ? 'Available' : 'Not recorded' }}</span>
+                  <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
+                </div>
+              </VExpansionPanelText>
+            </VExpansionPanel>
+          </VExpansionPanels>
+        </section>
+        <section v-if="reviewDashboard" class="sectionpanel">
+          <h2>Optional campaign backup</h2>
+          <p>This private backup includes campaign attachments and DM-only information.</p>
+          <VBtn variant="outlined" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</VBtn>
+          <VBtn v-if="backupReceipt" variant="text" @click="revealBackup">Open File Location</VBtn>
+          <p v-if="backupReceipt || backupMessage" role="status">{{ backupMessage || ('Saved ' + backupReceipt.filename) }}</p>
+        </section>
+        <section v-if="campaignFramework" class="sectionpanel">
+          <h2>{{ activeStep.number }}.1 Campaign Framework</h2>
+          <div v-html="campaignFramework.core"></div>
+          <VAutocomplete v-if="startingLocation.items.length || locationId"
+            label="Starting location (optional)" :items="startingLocation.items" item-title="label" item-value="id"
+            :model-value="locationId" :disabled="savingLocation" variant="outlined" clearable
+            @update:model-value="changeStartingLocation" />
+          <p v-if="locationError" role="alert">{{ locationError }}</p>
+          <VExpansionPanels variant="accordion">
+            <VExpansionPanel>
+              <VExpansionPanelTitle>Earlier planning and source details</VExpansionPanelTitle>
+              <VExpansionPanelText eager><div v-html="campaignFramework.earlier"></div></VExpansionPanelText>
+            </VExpansionPanel>
+          </VExpansionPanels>
+        </section>
+        <section v-if="attendanceHandoff" class="sectionpanel">
+          <h2>Session Zero attendance</h2>
+          <p>{{ attendanceHandoff.count }} current characters were confirmed present in Session Zero. You can use that roster for planning Session 1.</p>
+          <VBtn variant="outlined" :loading="applyingAttendance" :disabled="applyingAttendance" @click="applyAttendance">Use for planned attendance</VBtn>
+          <p v-if="attendanceMessage" role="alert">{{ attendanceMessage }}</p>
+        </section>
+        <section v-if="relationshipDossiers?.length" class="sectionpanel">
+          <h2>Relationship Dossiers</h2>
+          <div v-for="edge in relationshipDossiers" :key="edge.id" class="fileline">
+            <span>{{ edge.from }} &rarr; {{ edge.to }} &middot; {{ edge.type }}</span>
+            <VBtn variant="text" :aria-label="'Edit ' + edge.type + ': ' + edge.from + ' to ' + edge.to" @click="edge.edit">Edit</VBtn>
+          </div>
+        </section>
+        <LocationConnections v-if="locationConnections" :model="locationConnections" />
+        <SessionZeroWorkspace v-if="zeroWorkspace" :model="zeroWorkspace">
+          <section class="sectionpanel" v-html="zeroWorkspace.notes"></section>
+        </SessionZeroWorkspace>
+        <VExpansionPanels v-if="zeroWorkspace" variant="accordion">
+          <VExpansionPanel>
+            <VExpansionPanelTitle>Session details, briefings, knowledge, attachments and reports</VExpansionPanelTitle>
+            <VExpansionPanelText eager><CharacterKnowledgeMatrix :model="zeroWorkspace.knowledge" /><div v-html="parts[0].html"></div></VExpansionPanelText>
+          </VExpansionPanel>
+        </VExpansionPanels>
+        <template v-else-if="parts.length > 1">
           <section v-for="part in parts" :key="part.id" class="sectionpanel">
             <h2>{{ part.title }}</h2>
             <div v-html="part.html"></div>
+            <VExpansionPanels v-if="part.details" variant="accordion">
+              <VExpansionPanel>
+                <VExpansionPanelTitle>Optional logistics details</VExpansionPanelTitle>
+                <VExpansionPanelText eager><div v-html="part.details"></div></VExpansionPanelText>
+              </VExpansionPanel>
+            </VExpansionPanels>
             <WorldMapAttachment
               v-if="part.id === 1"
               :files="worldMaps"
               :upload="uploadWorldMap"
+              :edit="editWorldMap"
             />
           </section>
         </template>
-        <div v-else v-html="parts[0].html"></div>
+        <div v-else ref="relationshipView" @fullscreenchange="syncNetworkFullscreen">
+          <VBtn v-if="relationshipDossiers" variant="text" :aria-pressed="networkFullscreen" @click="toggleNetworkFullscreen">
+            Fullscreen relationship network
+          </VBtn>
+          <p v-if="networkError" role="status">{{ networkError }}</p>
+          <div v-html="parts[0].html"></div>
+        </div>
+        <CampaignLocations v-if="campaignLocations" :model="campaignLocations" />
+        <section v-if="preparation && activeStep.id === 4 && worldMaps?.length" class="sectionpanel">
+          <h2>Campaign map references</h2>
+          <WorldMapAttachment :files="worldMaps" :assign="assignMap" readonly />
+        </section>
         <PlayerPreparationKit v-if="playerKit && activeStep.id !== 4" v-bind="playerKit" />
       </div>
       <div class="workfoot">
@@ -123,6 +339,13 @@ async function toggleFocus() {
 </template>
 
 <style scoped>
+:deep(.nexus-stage:fullscreen) { width: 100vw; height: 100vh; max-height: none; }
+.completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 .wizard .sidebar-head.wizard-sidebar-head {
   display: grid;
   gap: 8px;

@@ -27,6 +27,12 @@ export function zeroStepNumber(id) {
   return String(zeroStepIds.indexOf(id) + 1).padStart(2, '0')
 }
 
+export function createZeroSubsectionLabel(id) {
+  const section = zeroStepNumber(id)
+  let index = 0
+  return title => `${section}.${++index} — ${title}`
+}
+
 export function zeroStepSkipped(id, skipped = []) {
   return zeroStepMembers(id).every(member => skipped.includes(member))
 }

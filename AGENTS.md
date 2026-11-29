@@ -35,3 +35,15 @@ After completing and verifying a requested change, commit the task changes and p
 - Avoid unnecessary custom components, duplicated CSS, and external UI libraries.
 - Gradually migrate existing legacy controls to Vuetify when their respective features are modified.
 - Do not introduce unrelated UI migrations within narrowly scoped development tasks.
+
+## Permanent Development Principles
+
+- **Minimum Input — Maximum Utility.** Ask for information only when it helps the DM prepare or run a session. Reuse available information and keep optional work optional.
+- **Single Source of Truth.** Reference shared records by stable IDs. Reuse existing state, operations, and storage through the integration layer.
+- **Progressive Disclosure.** Keep frequent actions visible and make advanced settings and guidance available on demand.
+- **Automation First.** Derive and prefill information where safe. Require explicit confirmation for consent, attendance, completion, and publication.
+- **DM Control.** Keep story decisions, advancement, revelations, and finalization under the DM's control.
+- **Privacy by Default.** Keep DM-only content private unless the DM explicitly authorizes it for the intended audience.
+- **Offline First.** Bundle runtime assets locally, keep desktop workflows available offline, and support physical dice at the table.
+- **Dynamic Section Numbering.** Derive displayed numbers from the actual ordered sections. Preserve stable internal IDs and historical references.
+- **Backward Compatibility.** Preserve existing records, stored values, attachment references, and package formats. Verify migrations on copies and preserve a recovery path.

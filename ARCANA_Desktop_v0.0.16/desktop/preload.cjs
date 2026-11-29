@@ -1,6 +1,11 @@
 const {contextBridge,ipcRenderer}=require('electron');
 // No filesystem or general IPC exposed to the renderer.
 contextBridge.exposeInMainWorld('arcanaDesktop',{
+ exportWritingPdf(html){return ipcRenderer.invoke('arcana:export-report-pdf',html,'writing');},
+ saveCampaignBackup(name,contents){return ipcRenderer.invoke('arcana:save-campaign-backup',name,contents);},
+ revealCampaignBackup(id){return ipcRenderer.invoke('arcana:reveal-campaign-backup',id);},
+ exportReportPdf(html){return ipcRenderer.invoke('arcana:export-report-pdf',html);},
+ revealReportPdf(id,action){return ipcRenderer.invoke('arcana:reveal-report-pdf',id,action);},
  onPrepareClose(handler){
   if(typeof handler!=='function')return;
   ipcRenderer.removeAllListeners('arcana:prepare-close');

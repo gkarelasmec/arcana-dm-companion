@@ -1,4 +1,4 @@
-import { h, render } from 'vue'
+import { createArcanaApp } from '../designSystem.js'
 import CampaignHome from './CampaignHome.vue'
 import CampaignLibrary from './CampaignLibrary.vue'
 import CampaignSessions from './CampaignSessions.vue'
@@ -18,20 +18,20 @@ const screens = {
 }
 
 export function createScreenOutlet(element) {
-  let mounted = false
+  let app
 
   function clear() {
-    if (!mounted) return
-    render(null, element)
-    mounted = false
+    if (!app) return
+    app.unmount()
+    app = null
   }
 
   return {
     show(screen, props) {
       clear()
       element.replaceChildren()
-      render(h(screens[screen], props), element)
-      mounted = true
+      app = createArcanaApp(screens[screen], props)
+      app.mount(element)
     },
     showLegacy(html) {
       clear()
