@@ -5,7 +5,7 @@ import globals from 'globals'
 
 export default defineConfig([
   // Build output, and the old engine until the migration removes it.
-  globalIgnores(['dist/**', 'release/**', 'src/legacy/arcana-engine.js']),
+  globalIgnores(['dist/**', 'release/**', 'test-results/**', 'playwright-report/**', 'src/legacy/arcana-engine.js']),
   js.configs.recommended,
   pluginVue.configs['flat/essential'],
   {
@@ -22,5 +22,11 @@ export default defineConfig([
     name: 'arcana/node-commonjs',
     files: ['desktop/**/*.cjs', 'tests/**/*.cjs'],
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
+  },
+  {
+    // Test files run in Node and also pass functions to the browser.
+    name: 'arcana/tests',
+    files: ['tests/**/*.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ])

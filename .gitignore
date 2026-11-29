@@ -9,6 +9,10 @@ release/
 out/
 .vite/
 
+# Test output
+test-results/
+playwright-report/
+
 # JetBrains IDEs (PyCharm, WebStorm, IntelliJ)
 .idea/
 *.iml
