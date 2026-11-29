@@ -21,7 +21,7 @@ next one starts, and each updates this file.
 |----|----------------------------|---------------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Merged, #4  |
 | 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Merged, #5  |
-| 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Pushed      |
+| 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Open, #6    |
 | 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Not started |
 
 Decisions:
@@ -159,6 +159,10 @@ CI, from actual runs:
   lint, format check, check, test and build passed on Linux and Windows.
 - Push of the merge `e5ba1f9`,
   [run 46313676060](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46313676060): passed.
+- [Pull request #6](https://github.com/gkarelasmec/arcana-dm-companion/pull/6) at `f4e6cea`,
+  [run 46315920748](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46315920748): all five jobs passed
+  on the first attempt. These are the check jobs and browser tests on Linux and Windows, and the desktop test on
+  Windows.
 
 Pull request 3, local, after a clean `npm ci`:
 
@@ -183,7 +187,6 @@ Pull request 3, local, after a clean `npm ci`:
 
 ## Not verified
 
-- CI for pull request 3, including every browser test on Linux and the desktop test on a CI runner.
 - The number of tests run in CI; job logs weren't read, only step results.
 - Step 0 isn't done: sample backups, the behavior record and the `big-bang` script review are still to come.
 - Linux outside CI.
@@ -202,7 +205,6 @@ None.
 
 ## Next task
 
-1. The owner opens the pull request from `migration/step-0-smoke` into `migration/vue-vuetify`.
-2. Read the actual CI run and record it here.
-3. After the merge, start `migration/step-0-backups`. It includes the review of the `big-bang` test scripts: their
+1. The owner merges pull request #6 once the run for its latest commit passes.
+2. After the merge, start `migration/step-0-backups`. It includes the review of the `big-bang` test scripts: their
    source was read in part, none has been run against `main`, and their seed data isn't ported.
