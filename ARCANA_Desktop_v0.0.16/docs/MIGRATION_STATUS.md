@@ -6,15 +6,15 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 3 (Rules and storage), pull request 4 of 4; pull requests 1 (#18), 2 (#19) and 3 (#21) are merged.
-  Pull request 4 is #22: open, reviewed, review findings fixed, waiting for the owner to merge it.
-  Steps 0, 1 and 2 are complete. The owner's Windows check after step 3 was done on pull request 3 and went smoothly.
+- **Step:** 4 (Store pattern), pull request 1 of 6. Steps 0 to 3 are complete: step 3's pull requests #18, #19, #21
+  and #22 and the feature guide's "How to move engine code" (#23) are merged. The owner's Windows check after step 3
+  went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `03ce194` (merge of pull request #21).
-- **Work branch:** `migration/step-3-assets-backup`.
-- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It doesn't include
-  #13 or later; bringing it up to date is the owner's call. It has no commits of its own to bring in.
+- **Integration branch:** `migration/vue-vuetify`, at `03362f8` (merge of pull request #22).
+- **Work branch:** `migration/step-4-shared-helpers`.
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 26 commits
+  behind the integration branch and has none of its own; bringing it up to date is the owner's call.
 
 ## Approved step 0 plan
 
@@ -75,7 +75,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 | PR | Branch                       | Work                                                                                    | State       |
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Merged, #10 |
-| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Open, #13   |
+| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Merged, #13 |
 | 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Merged, #14 |
 
 Decisions:
@@ -125,7 +125,7 @@ next starts; none changes behavior, storage names or formats.
 | 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
 | 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Merged, #19 |
 | 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write; conflict and recovery state deferred to step 4 | Merged, #21 |
-| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Open, #22   |
+| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Merged, #22 |
 
 Decisions:
 
@@ -153,6 +153,59 @@ Decisions:
 - "How to move engine code" in `docs/FEATURE_GUIDE.md` (owner's request, November 30, 2026; deferred during pull
   request 3): the method step 3 used, written down for later steps. It's a docs-only pull request from
   `migration/step-3-move-guide`, independent of pull request 4; checked with Prettier and `map:check` only.
+
+## Approved step 4 plan
+
+Approved on November 30, 2026, with the recommended answers below. Done when library, home and sessions run on stores
+and serve as the template for later features. Each pull request starts from the integration branch and is merged
+before the next starts. None changes stored names or formats.
+
+| PR | Branch                              | Work                                                                                                                         | State    |
+|----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
+| 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Local    |
+| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Planned  |
+| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Planned  |
+| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Planned  |
+| 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
+| 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
+
+Each pull request that moves code (2 to 5) is checked before commit with a one-time script outside the repository that
+runs the base commit's engine lines and the new code side by side on the same stand-ins, plus planted mistakes, as in
+step 3. Pull requests 4 and 5 compare each old `data-*` click with the new store action.
+
+Decisions:
+
+- **Storage owner:** the storage state gets its own `storage` store. The plan starts with `campaigns`, `sessions` and
+  `ui`; storage is kept apart from the library.
+- **`db` (temporary):** the storage store holds the single saved database object, marked raw (no deep reactivity, no
+  copy), and a revision counter tells Vue when to read it again. The engine keeps a second name for the same object,
+  assigned once at boot. Features still in the engine change it in place and save through the store's `save()`. The
+  owner wants this recorded as temporary, with the long-term target now in the plan's "Target architecture"
+  (November 30, 2026, from a side session).
+- **Engine reads of the moved state:** imported names are read-only, so step 3's "import under the old name" can't
+  carry state that changes. About 20 engine lines change to reads from the store under its clear names. No copy of the
+  state stays in the engine.
+- **`sid`, `step`, `route`** stay in the engine during step 4: most of their writers are in preparation and live code,
+  and routes move in step 5. The `sessions` store holds no current session yet.
+- **No `ui` store** in step 4. The last opened campaign goes to the `campaigns` store (storage key
+  `arcana.ui10.recent` unchanged); focus mode and routes are shell work (step 5).
+- **Dialogs:** the New Campaign and Delete Campaign dialogs leave the engine's HTML and become Vuetify, with the same
+  text; the owner approves the changed screenshots. The screens' native search field, filter and buttons stay until
+  step 5 converts controls.
+- **Other features' buttons on the sessions screen** (start, resume, report, return to draft) go through named engine
+  entry points on the adapter, and their engine branches that no other Vue file uses are removed.
+  `SessionLifecycleActions` (live) and the `data-reporttool18` handler (still used by `SessionReport`) stay with their
+  features. The session-creation dialog and the `openSession` layers of preparation and live stay in the engine,
+  called through the adapter.
+- **`setCampaign`'s two preparation layers** (resetting the relationship graph and member views) become one engine hook
+  that the `campaigns` store calls, in the same order.
+- **`// @ts-check`:** not added in step 4. TypeScript isn't installed and nothing runs a type check, so the comment
+  would only help editors. This departs from the plan's tooling table ("from step 3, new modules"); revisit with a
+  type-check step, or in step 14.
+- **Deleting a campaign** removes its metadata but leaves its attachments in `arcana.dm.assets.v002`. Kept unchanged in
+  step 4; whether it is a bug is an open question.
+- **Reviews:** a fresh Opus 5.5 session reviews pull requests 2, 3 and 5 before they are merged. Pull request 4 is
+  optional, pull request 1 is mechanical and pull request 6 is documentation.
 
 ## Review of the `big-bang` engine scripts
 
@@ -288,8 +341,21 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 4 ([#22](https://github.com/gkarelasmec/arcana-dm-companion/pull/22), `migration/step-3-assets-backup`, open, reviewed, all seven CI
-  jobs passed at `4eb1807`):**
+- **Step 4, pull request 1 (`migration/step-4-shared-helpers`, not yet pushed):**
+  - `src/services/ids.js`: `createId` (the engine's `uid`; Web Crypto's `randomUUID` when the page has it, looked up
+    on each call, otherwise a time-and-random ID). `src/domain/campaign.js`: `sessionZeroOf` and `isCampaignReady`
+    (the engine's `zero` and `ready`). Generated from the engine's exact lines with only identifiers renamed, then
+    formatted.
+  - `src/legacy/arcana-engine.js`: the `uid` line and the `zero` and `ready` declarations removed; 2 import lines bring
+    them back under their old names. No other engine change. No engine code assigns to or shadows these names
+    (checked by parsing the engine).
+  - `tests/unit/shared-helpers.spec.js`: 6 tests. No older test changed: none loads these lines, and the older tests
+    that need `uid` pass their own stand-ins, so `moved-engine-code.mjs` doesn't get them.
+  - `docs/VUE_MIGRATION_PLAN.md`: the owner's long-term target for stores and storage, under "Target architecture".
+  - `ENGINE_MAP.md`: the shared helpers item and the library count. Engine map regenerated (687 bindings, 17 shared).
+  - This file: the step 4 plan and decisions, and the stale step 2 and step 3 states.
+- **Step 3, pull request 4 ([#22](https://github.com/gkarelasmec/arcana-dm-companion/pull/22), `migration/step-3-assets-backup`, merged as `03362f8`,
+  reviewed, all seven CI jobs passed at `4eb1807`):**
   - `src/services/attachmentRepository.js`: `openAttachmentDatabase` (the engine's `assetDB` and `openAssets`, with the
     cached connection that is dropped after a failed open or another window's upgrade), `attachmentOperation` (the
     transaction in `assetOp`) and `storeAttachments` (the batch write in `importCampaign`). Database
@@ -614,6 +680,20 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
+- Step 4, pull request 1, local, November 30, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the engine's `uid`, `zero` and `ready` from `03362f8` and the new modules
+    (under the engine's import names) in separate `node:vm` sandboxes with the same stand-ins: 320 cases. `uid`: Web
+    Crypto present, absent, without `randomUUID`, returning `null` or an empty string, or throwing; four clock values,
+    five random sequences, one and three calls. `zero` and `ready`: 20 campaigns (no sessions, no Session Zero, several
+    sessions numbered 0 in either order, `'0'`, `-0` and `null` numbers, status case and spacing, missing or broken
+    session lists, `null` and `undefined`), comparing results, which session was found, and error messages. No
+    difference. 12 planted mistakes (optional chaining dropped, `||` to `??`, another radix or slice, swapped parts,
+    `==`, `findLast`, another status test, extra optional chaining) were all reported. The script lives outside the
+    repository.
+  - Lint, format check, check and `map:check` passed (687 engine bindings, 3 fewer). `npm test` 104 of 104, unit 105
+    of 105 (6 new), build passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `03362f8`,
+    `npm run test:electron` 3 of 3.
+  - Not run: CI (nothing pushed yet).
 - Step 3, pull request 4 (#22), local runs at `4eb1807`, November 30, 2026:
   - Before committing, a one-time script ran the engine code from `03ce194` (`openAssets`, `assetOp`, `pack`,
     `downloadBlob`, `exportCampaign`, `importCampaign`) and the new wrappers plus modules on the same stand-ins, and
@@ -866,15 +946,15 @@ By feature (pull request 2):
   the plan, or is the map's count enough?
 - The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`. Should it be looked
   into (possibly the missing Vuetify base styles), and when?
-- The plan's tooling table lists JSDoc with `// @ts-check` "from step 3, new modules". None of the step 3 modules
-  (pull requests 1 to 4) has `// @ts-check`, and nothing runs a type check. Add it now (editor checking only, which
-  may need some JSDoc types first), add a type-check step, or leave it for step 14?
+- Deleting a campaign removes its metadata but leaves its attachments in `arcana.dm.assets.v002`. Step 4 keeps this.
+  Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
   shared one when Writing Studio is migrated (step 7)?
 
 ## Next task
 
-1. The owner merges #22 (`migration/step-3-assets-backup`) after CI passes on the review follow-up. That completes
-   step 3.
-2. After the owner's approval: step 4 (store pattern), starting with its plan. It must keep the conflict guard,
-   recovery mode and legacy `localStorage` loading (`tests/e2e/storage-protection.spec.js`).
+1. Step 4, pull request 1 (`migration/step-4-shared-helpers`): push after the owner's approval, open the pull request
+   into `migration/vue-vuetify`, read CI, and the owner merges it.
+2. After the owner's approval: step 4, pull request 2 (`migration/step-4-storage-store`), the adapter and the storage
+   store. It must keep the conflict guard, recovery mode and legacy `localStorage` loading
+   (`tests/e2e/storage-protection.spec.js`), and gets a review by a fresh Opus 5.5 session before it is merged.
