@@ -4788,6 +4788,7 @@
     "src/components/PlayerPreparationKit.vue",
     "src/components/RelationshipEditor.vue",
     "src/components/SessionChronometer.vue",
+    "src/components/SessionZeroReportPreview.vue",
     "src/components/SpellResources.vue",
     "src/components/Spellbook.vue",
     "src/components/TurnResources.vue",
@@ -5223,6 +5224,7 @@
    "engineMentions": 18,
    "files": [
     "src/components/ContentBoundaries.vue",
+    "src/components/SessionZeroReportPreview.vue",
     "src/components/WeekdayField.vue",
     "src/components/WritingStudio.vue",
     "src/domain/combat.js",

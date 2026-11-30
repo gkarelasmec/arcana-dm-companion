@@ -27,6 +27,20 @@ watch(chosen, value => {
 })
 const headings = sections.map(section => section.node.querySelector('h3')?.textContent || 'Section')
 const options = ref(false)
+const previewScale = ref(null)
+const previewScales = [75, 100, 125, 150]
+const paperStyle = computed(() => previewScale.value === null
+  ? { width: 'min(100%, 210mm)' }
+  : { width: '210mm', zoom: previewScale.value / 100 })
+
+function followContents(event) {
+  const target = event.target.closest('nav a[href^="#report-section-"]')
+  if (!target) return
+  const destination = event.currentTarget.querySelector(target.hash)
+  if (!destination) return
+  event.preventDefault()
+  destination.scrollIntoView({ block: 'start', inline: 'nearest' })
+}
 const theme = ref('classic')
 const themeKey = 'arcana.reportStudio.theme'
 try { theme.value = localStorage.getItem(themeKey) || theme.value } catch {}
@@ -204,7 +218,16 @@ async function reveal(action) {
     </VRadioGroup>
     <VCheckbox v-for="(label, index) in headings" :key="index" v-model="chosen" :value="index" :label="label" hide-details />
   </div>
-  <div class="reportpreview" v-html="html"></div>
+    <div class="report-preview-controls" role="group" aria-label="Report preview scale">
+    <VBtn size="small" variant="tonal" :color="previewScale === null ? 'primary' : undefined"
+      :aria-pressed="previewScale === null" @click="previewScale = null">Fit width</VBtn>
+    <VBtn v-for="scale in previewScales" :key="scale" size="small" variant="tonal"
+      :color="previewScale === scale ? 'primary' : undefined" :aria-pressed="previewScale === scale"
+      @click="previewScale = scale">{{ scale }}%</VBtn>
+  </div>
+  <div class="reportpreview" tabindex="0" role="region" aria-label="Report document" @click="followContents">
+    <div class="report-paper" :style="paperStyle" v-html="html"></div>
+  </div>
   <p v-if="model.audience !== 'dm' && !sections.length" role="status">No content has been released for this audience. Private material is excluded.</p>
   <p v-if="message" role="status">{{ message }}</p>
   <div class="actions">
@@ -228,6 +251,7 @@ async function reveal(action) {
 }
 .sz-report-shell .reportpreview {
   max-height: min(55vh, 620px);
+  overflow: auto;
   color: #24211d;
   background: #f8f3eb;
 }
@@ -236,6 +260,8 @@ async function reveal(action) {
 .sz-report-shell .reportpreview :deep(h3),
 .sz-report-shell .reportpreview :deep(a) { color: #594325; }
 .sz-report-shell .reportpreview :deep(header h1) { color: inherit; }
+.report-preview-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px; }
+.report-paper { margin-inline: auto; }
 .sz-report-shell .actions { row-gap: 8px; }
 .sz-report-shell .v-btn { background-color: transparent; --v-theme-overlay-multiplier: 1; }
 .reportpreview :deep(main table) { width: 100%; border-collapse: collapse; }

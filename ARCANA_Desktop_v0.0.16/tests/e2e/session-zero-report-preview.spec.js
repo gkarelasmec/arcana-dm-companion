@@ -1,4 +1,4 @@
-﻿import { createCampaign, expect, openApp, test } from './arcana.js'
+import { createCampaign, expect, openApp, test } from './arcana.js'
 
 test('report preview fits narrow windows and explains an empty public edition', async ({ page }, testInfo) => {
   await openApp(page)
@@ -15,6 +15,15 @@ test('report preview fits narrow windows and explains an empty public edition', 
   await dialog.screenshot({ path: testInfo.outputPath('session-zero-report-preview.png') })
   await page.setViewportSize({ width: 720, height: 900 })
   expect((await dialog.boundingBox()).width).toBeLessThan(720)
+  const scale = dialog.getByRole('group', { name: 'Report preview scale' })
+  const paper = dialog.getByRole('region', { name: 'Report document' }).locator('.report-paper')
+  const original = await paper.innerHTML()
+  await scale.getByRole('button', { name: '125%' }).press('Enter')
+  await expect(scale.getByRole('button', { name: '125%' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(paper).toHaveCSS('zoom', '1.25')
+  expect(await paper.innerHTML()).toBe(original)
+  await scale.getByRole('button', { name: 'Fit width' }).click()
+  await expect(scale.getByRole('button', { name: 'Fit width' })).toHaveAttribute('aria-pressed', 'true')
   await dialog.getByRole('button', { name: 'Customize report' }).click()
   await expect(dialog.getByText('Print Friendly', { exact: true })).toBeVisible()
   await dialog.getByRole('button', { name: 'Close' }).click()
