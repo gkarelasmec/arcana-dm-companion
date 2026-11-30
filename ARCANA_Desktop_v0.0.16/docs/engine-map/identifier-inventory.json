@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 94,
-  "testFiles": 62,
+  "testFiles": 63,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -3298,6 +3298,7 @@
    "engineMentions": 44,
    "files": [
     "src/screens/CampaignLibrary.vue",
+    "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -4283,6 +4284,7 @@
     "src/screens/SessionLifecycleActions.vue",
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWelcome.vue",
+    "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -5229,6 +5231,7 @@
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWelcome.vue",
+    "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
