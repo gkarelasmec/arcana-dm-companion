@@ -433,6 +433,20 @@ Extend the existing DM Guide, not a separate help system. Candidate adjustable m
 
 **Acceptance:** beginner can create and finalize a minimal campaign with guidance; experienced DM can complete same task without compulsory walkthrough; switching guidance level preserves all content, permissions and features; help accurately describes the actual field. Confirm exact UI/labels and test with novice and experienced DMs.
 
+### UI standards registry extension
+
+The following IDs are part of the canonical UX registry. Their definitions live in the linked sections of the ARCANA UI Design System.
+
+| ID | Canonical definition |
+| --- | --- |
+| UX-046 | [File uploads](ARCANA_UI_DESIGN_SYSTEM.md#ux-046--file-uploads) |
+| UX-047 | [Buttons](ARCANA_UI_DESIGN_SYSTEM.md#ux-047--buttons) |
+| UX-048 | [Section completion](ARCANA_UI_DESIGN_SYSTEM.md#ux-048--section-completion) |
+| UX-049 | [Dropdowns](ARCANA_UI_DESIGN_SYSTEM.md#ux-049--dropdowns) |
+| UX-050 | [Navigation and sidebar](ARCANA_UI_DESIGN_SYSTEM.md#ux-050--navigation-and-sidebar) |
+| UX-051 | [Contextual DM guidance](ARCANA_UI_DESIGN_SYSTEM.md#ux-051--contextual-dm-guidance) |
+| UX-052 | [Writing Studio toolbar](ARCANA_UI_DESIGN_SYSTEM.md#ux-052--writing-studio-toolbar) |
+
 ## 6. Reconciliation with historical backlog and stabilization
 
 This crosswalk is semantic and provisional until Codex checks the local tracker, current code and original requirement descriptions. It does not replace the historical QA/F/STAB namespaces or close their tests. The older `DEVELOPMENT_BACKLOG.md` describes an earlier baseline; its statements about branch, Vuetify installation and fixed en-US number formatting are historical, not current rules. Follow the latest approved engineering and regional formatting policy.
