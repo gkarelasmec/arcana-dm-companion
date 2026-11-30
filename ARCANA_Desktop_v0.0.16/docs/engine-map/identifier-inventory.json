@@ -10,9 +10,9 @@
  ],
  "readme": "docs/engine-map/README.md",
  "summary": {
-  "vueFiles": 44,
-  "sourceFiles": 94,
-  "testFiles": 63,
+  "vueFiles": 45,
+  "sourceFiles": 95,
+  "testFiles": 64,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -648,6 +648,7 @@
    "src/components/MemberCharacterSheet.vue"
   ],
   "data-attach": [
+   "src/components/AttachmentPicker.vue",
    "src/components/MemberCharacterSheet.vue"
   ],
   "data-combat18": [
@@ -732,6 +733,7 @@
   ],
   "data-suppress-help": [
    "src/components/AdvancementField.vue",
+   "src/components/AttachmentPicker.vue",
    "src/components/ScheduleField.vue",
    "src/components/WeekdayField.vue",
    "src/components/WritingStudio.vue",
@@ -890,6 +892,7 @@
     "wizardScreen"
    ],
    "files": [
+    "src/components/AttachmentPicker.vue",
     "src/components/MemberCharacterSheet.vue"
    ]
   },
@@ -2309,6 +2312,7 @@
    ],
    "files": [
     "src/components/AdvancementField.vue",
+    "src/components/AttachmentPicker.vue",
     "src/components/ScheduleField.vue",
     "src/components/WeekdayField.vue",
     "src/components/WritingStudio.vue",
@@ -2933,6 +2937,7 @@
    ],
    "engineMentions": 16,
    "files": [
+    "src/components/AttachmentPicker.vue",
     "src/components/MemberCharacterSheet.vue"
    ]
   },
@@ -3299,6 +3304,7 @@
    "selectors": 2,
    "engineMentions": 44,
    "files": [
+    "src/components/AttachmentPicker.vue",
     "src/components/WritingStudio.vue",
     "src/screens/CampaignLibrary.vue",
     "src/screens/WritingWizard.vue"
@@ -3424,6 +3430,7 @@
    "files": [
     "src/App.vue",
     "src/components/ArcanaTooltip.vue",
+    "src/components/AttachmentPicker.vue",
     "src/components/AudioMiniPlayer.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/composables/reportPreferences.js",
@@ -4273,6 +4280,7 @@
    ],
    "engineMentions": 42,
    "files": [
+    "src/components/AttachmentPicker.vue",
     "src/components/ContentBoundaries.vue",
     "src/components/ScheduleField.vue",
     "src/components/SessionChronometer.vue",
@@ -4784,6 +4792,7 @@
    ],
    "engineMentions": 167,
    "files": [
+    "src/components/AttachmentPicker.vue",
     "src/components/AttachmentProgress.vue",
     "src/components/ContentBoundaries.vue",
     "src/components/MemberCharacterSheet.vue",
@@ -4927,6 +4936,7 @@
     "desktop/report-pdf.cjs",
     "src/App.vue",
     "src/components/ArcanaHeader.vue",
+    "src/components/AttachmentPicker.vue",
     "src/components/AudioMiniPlayer.vue",
     "src/components/CampaignCoverField.vue",
     "src/components/MemberCharacterSheet.vue",

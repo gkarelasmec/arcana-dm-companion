@@ -1730,6 +1730,7 @@
     ],
     "data-suppress-help": [
      "src/components/AdvancementField.vue",
+     "src/components/AttachmentPicker.vue",
      "src/components/ScheduleField.vue",
      "src/components/WeekdayField.vue",
      "src/components/WritingStudio.vue",
@@ -4553,6 +4554,7 @@
    ],
    "vueDependents": {
     "data-attach": [
+     "src/components/AttachmentPicker.vue",
      "src/components/MemberCharacterSheet.vue"
     ],
     "data-p": [
@@ -5974,6 +5976,7 @@
    ],
    "vueDependents": {
     "data-attach": [
+     "src/components/AttachmentPicker.vue",
      "src/components/MemberCharacterSheet.vue"
     ],
     "data-reporttool18": [
@@ -9304,6 +9307,7 @@
    ],
    "vueDependents": {
     "data-attach": [
+     "src/components/AttachmentPicker.vue",
      "src/components/MemberCharacterSheet.vue"
     ],
     "data-p": [

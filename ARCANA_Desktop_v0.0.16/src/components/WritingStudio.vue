@@ -4,7 +4,7 @@ import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { measurePersistence } from '../composables/persistenceDiagnostics.js'
 import { desktop } from '../services/desktop.js'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
-import { VFileInput } from 'vuetify/components/VFileInput'
+import AttachmentPicker from './AttachmentPicker.vue'
 import { docxWritingDocument, privateWritingDocxEntries, privateWritingHtml } from '../composables/writingExport.js'
 import { writingImageAccept } from '../composables/writingImages.js'
 import { VBtn } from 'vuetify/components/VBtn'
@@ -135,12 +135,19 @@ function imageDispatch(action, contents) {
 async function addImage(selection) {
   const file = Array.isArray(selection) ? selection[0] : selection
   if (!file || imagePending.value) return
+  const instance = editor.value
+  if (!instance || instance.isDestroyed || !instance.isEditable) return
+  const { from, to } = instance.state.selection
+  const document = instance.state.doc
   imagePending.value = true
   status.value = 'Storing image locally...'
   try {
     const asset = await imageDispatch('storeWritingImage', { file })
     if (!asset) throw Error('Unsupported image')
-    const inserted = editor.value?.chain().focus().insertContent({ type: 'localImage', attrs: { asset } }).run()
+    if (instance.isDestroyed || !instance.isEditable) return
+    const insertion = instance.chain().focus()
+    if (instance.state.doc.eq(document)) insertion.setTextSelection({ from, to })
+    const inserted = insertion.insertContent({ type: 'localImage', attrs: { asset } }).run()
     if (!inserted) throw Error('Could not insert image')
   } catch {
     status.value = 'Image could not be added. Choose a readable PNG, JPEG, or WebP up to 12 MB.'
@@ -485,8 +492,8 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
       <label class="studio-format-field">Text color <input type="color" @change="run('setColor', $event.target.value)"></label>
       <label class="studio-format-field">Highlight <input type="color" @change="run('setHighlight', { color: $event.target.value })"></label>
       </template>
-      <VFileInput v-if="advanced === 'image'" label="Insert local image" :accept="writingImageAccept" :model-value="null"
-        :disabled="imagePending" density="compact" hide-details @update:model-value="addImage" />
+      <AttachmentPicker v-if="advanced === 'image'" label="Insert local image" :accept="writingImageAccept"
+        formats="PNG, JPEG, or WebP up to 12 MB" :disabled="imagePending" @select="addImage" />
       <template v-if="advanced === 'link'">
       <VTextField v-model="link" label="Link URL" density="compact" hide-details />
       <VBtn size="small" variant="text" @mousedown.prevent @click="applyLink">Apply link</VBtn>
