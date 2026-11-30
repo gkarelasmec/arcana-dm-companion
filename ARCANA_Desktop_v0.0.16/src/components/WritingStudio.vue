@@ -1,4 +1,5 @@
 <script setup>
+import { VSelect } from 'vuetify/components/VSelect'
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { measurePersistence } from '../composables/persistenceDiagnostics.js'
 import { desktop } from '../services/desktop.js'
@@ -446,23 +447,41 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
       <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" @mousedown.prevent @click="run('unsetAllMarks')">Clear inline formatting</VBtn>
       <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" @mousedown.prevent @click="indentBy(1)">Increase indent</VBtn>
       <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" @mousedown.prevent @click="indentBy(-1)">Decrease indent</VBtn>
-      <label class="studio-format-field">Font
-        <select @change="run('setFontFamily', $event.target.value)">
-          <option value="serif">Serif</option>
-          <option value="sans-serif">Sans serif</option>
-          <option value="monospace">Monospace</option>
-        </select>
-      </label>
-      <label class="studio-format-field">Font size
-        <select @change="run('setFontSize', $event.target.value)">
-          <option v-for="size in [12, 14, 16, 20, 24, 32]" :key="size" :value="size + 'px'">{{ size }} px</option>
-        </select>
-      </label>
-      <label class="studio-format-field">Line height
-        <select @change="run('setLineHeight', $event.target.value)">
-          <option v-for="spacing in ['1', '1.25', '1.5', '2']" :key="spacing">{{ spacing }}</option>
-        </select>
-      </label>
+      <div class="studio-format-field studio-typography">
+        <VSelect
+          aria-label="Font family"
+          placeholder="Font family"
+          :items="[{ title: 'Serif', value: 'serif' }, { title: 'Sans serif', value: 'sans-serif' }, { title: 'Monospace', value: 'monospace' }]"
+          :model-value="editor.getAttributes('textStyle').fontFamily || null"
+          :menu-icon="mdiMenuDown"
+          density="compact"
+          variant="outlined"
+          hide-details
+          @update:model-value="run('setFontFamily', $event)"
+        />
+        <VSelect
+          aria-label="Font size"
+          placeholder="Font size"
+          :items="[12, 14, 16, 20, 24, 32].map(size => ({ title: size + ' px', value: size + 'px' }))"
+          :model-value="editor.getAttributes('textStyle').fontSize || null"
+          :menu-icon="mdiMenuDown"
+          density="compact"
+          variant="outlined"
+          hide-details
+          @update:model-value="run('setFontSize', $event)"
+        />
+        <VSelect
+          aria-label="Line height"
+          placeholder="Line height"
+          :items="['1', '1.25', '1.5', '2']"
+          :model-value="editor.getAttributes('textStyle').lineHeight || null"
+          :menu-icon="mdiMenuDown"
+          density="compact"
+          variant="outlined"
+          hide-details
+          @update:model-value="run('setLineHeight', $event)"
+        />
+      </div>
       <label class="studio-format-field">Text color <input type="color" @change="run('setColor', $event.target.value)"></label>
       <label class="studio-format-field">Highlight <input type="color" @change="run('setHighlight', { color: $event.target.value })"></label>
       </template>
@@ -560,4 +579,22 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
 .writing-editor :deep(.tiptap img) { max-width: 100%; height: auto; }
 .writing-editor :deep(.tiptap table) { border-collapse: collapse; width: 100%; }
 .writing-editor :deep(.tiptap td), .writing-editor :deep(.tiptap th) { border: 1px solid currentColor; padding: 4px 8px; }
+.studio-typography {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio-typography > :deep(.v-input) {
+  flex: 1 1 8rem;
+  min-width: 8rem;
+}
+
+.studio-typography :deep(.v-field) {
+  background: var(--input10);
+}
+
+.studio-typography :deep(.v-field__append-inner) {
+  color: rgb(var(--v-theme-primary));
+}
 </style>
