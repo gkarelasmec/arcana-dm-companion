@@ -101,7 +101,7 @@ export const features = [
     step: 8,
     title: 'Audio and live session: launch, clock, scenes, journal, live tools, end of session',
     names: words(`
-      profiles13 liveKinds13 snapshotFor13 scenes13 log13 newLive13 clockTick13 timeView13 format13 mode13
+      profiles13 liveKinds13 snapshotFor13 scenes13 log13 newLive13 format13 mode13
       chooseScene13 recover13 launch13 liveQuery13 liveSave13 launchScreen13 beginLaunch13 launchBusy13 launchNow13
       resume13 clockUI13 assetButtons13 privateText13 details13 resources13 card13 nav13 content13 liveScreen13
       report13 finish13 reportScreen13
@@ -117,10 +117,10 @@ export const features = [
     step: 9,
     title: 'Combat: initiative, turns, hit points, conditions, resources, spells',
     names: words(`
-      conditions18 hpHTML18 combatant18 syncPC18 healthChange18 combatStart18 sorted18 combatHTML18
+      conditions18 hpHTML18 combatant18 syncPC18 healthChange18 combatStart18 combatHTML18
       resourceActions18 targetOptions18 hpDrag18 hpDraw18 hpPosition18
       condText20 implied20 effective20 conditionCards20
-      nextCombat21 tracker21 addCombat21
+      tracker21 addCombat21
     `),
     patterns: [/23$/, /24$/],
   },

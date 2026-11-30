@@ -111,9 +111,10 @@ ones:
 
 15 test files (`tests/*.test.cjs`) read the engine. Two search by the start of a line:
 
-- [ ] `engine-regression.test.cjs` loads `sorted18`, `nextCombat21`, `resetTurn23`, `advanceTurn24`, `damageCalc23`
+- [x] `engine-regression.test.cjs` loaded `sorted18`, `nextCombat21`, `resetTurn23`, `advanceTurn24`, `damageCalc23`
       (combat), `mergePools25`, `mergeSheet25` (preparation) and `clockTick13`, `timeView13`, `mode13` (live) by
-      their first line. Moving any of them requires pointing the test at the new module.
+      their first line. Step 3 moved all but `mode13` to `src/domain/`; the test now imports them and still loads
+      `mode13` from the engine.
 - [ ] `attachment-workflows.test.cjs` also searches by line start.
 - [ ] The other 13 match text in the engine. Per-feature lists are in `engine-map/FEATURES.md`; they are found by
       name and can include false matches.
@@ -205,8 +206,9 @@ imported from new modules.
       `tracker`, `economy`, `magic` and `spellbook` islands.
 - [ ] Buttons go through `data-tool18` → `action18` (live). `data-combat18` from `SpellResources`, `Spellbook`,
       `TurnResources`.
-- [ ] Rules already loaded by `engine-regression.test.cjs`: `sorted18`, `nextCombat21`, `resetTurn23`,
-      `advanceTurn24`, `damageCalc23`. They are pure and can move to `src/domain` first.
+- [x] Rules already loaded by `engine-regression.test.cjs`: `sorted18`, `nextCombat21`, `resetTurn23`,
+      `advanceTurn24`, `damageCalc23`. Moved to `src/domain/combat.js` in step 3 (`sortByInitiative`,
+      `findNextCombatant`, `resetTurnEconomy`, `advanceTurn`, `applyHitPointChange`); the engine imports them.
 
 ## Step 10: maps and Player Screen
 

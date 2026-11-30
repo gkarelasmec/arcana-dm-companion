@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 44,
-  "sourceFiles": 84,
-  "testFiles": 52,
+  "sourceFiles": 87,
+  "testFiles": 53,
   "testFilesReadingEngine": 15,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -403,6 +403,44 @@
    ],
    "verifyWritingImage": [
     "writingImage11"
+   ]
+  },
+  "../domain/characterSheet.js": {
+   "mergePools25": [
+    "magicSetup23"
+   ],
+   "mergeSheet25": [
+    "queueSheets25"
+   ]
+  },
+  "../domain/combat.js": {
+   "advanceTurn24": [
+    "action18"
+   ],
+   "damageCalc23": [
+    "applyDamage23"
+   ],
+   "nextCombat21": [
+    "action18"
+   ],
+   "resetTurn23": [],
+   "sorted18": [
+    "action18",
+    "combatHTML18",
+    "mountSide22",
+    "tracker21"
+   ]
+  },
+  "../domain/sessionClock.js": {
+   "clockTick13": [
+    "(boot)",
+    "action18",
+    "chooseScene13",
+    "mode13"
+   ],
+   "timeView13": [
+    "clockUI13",
+    "liveScreen13"
    ]
   },
   "../screens/sectionCompletion.js": {
@@ -2830,9 +2868,10 @@
    "engine": [
     "economyHTML23"
    ],
-   "engineMentions": 15,
+   "engineMentions": 14,
    "files": [
-    "src/components/TurnResources.vue"
+    "src/components/TurnResources.vue",
+    "src/domain/combat.js"
    ]
   },
   "economybuttons23": {
@@ -5100,11 +5139,12 @@
     "liveScreen13",
     "workspaceScreen"
    ],
-   "engineMentions": 20,
+   "engineMentions": 18,
    "files": [
     "src/components/ContentBoundaries.vue",
     "src/components/WeekdayField.vue",
     "src/components/WritingStudio.vue",
+    "src/domain/combat.js",
     "src/screens/CampaignLibrary.vue",
     "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
@@ -5420,7 +5460,6 @@
    "beginLaunch13",
    "card13",
    "chooseScene13",
-   "clockTick13",
    "clockUI13",
    "closePlayer13",
    "content13",
@@ -5463,8 +5502,7 @@
    "saveQueue13",
    "scenes13",
    "snapshotFor13",
-   "storageError13",
-   "timeView13"
+   "storageError13"
   ],
   "14": [
    "archiveRun14",
@@ -5593,7 +5631,6 @@
    "rulesHTML18",
    "saveLinkedCharacterKnowledge18",
    "snap18",
-   "sorted18",
    "state18",
    "stateLabel18",
    "statuses18",
@@ -5664,7 +5701,6 @@
    "action21",
    "addCombat21",
    "mapConfig21",
-   "nextCombat21",
    "tracker21"
   ],
   "22": [
@@ -5684,7 +5720,6 @@
    "cast23",
    "castingHTML23",
    "change23",
-   "damageCalc23",
    "economyHTML23",
    "hpBase23",
    "localDialog23",
@@ -5697,19 +5732,13 @@
    "previousAction23",
    "readMagic23",
    "refreshCards23",
-   "resetTurn23",
    "slotRows23",
    "speed23",
    "spellCards23",
    "spellRows23",
    "unitFor23"
   ],
-  "24": [
-   "advanceTurn24"
-  ],
   "25": [
-   "mergePools25",
-   "mergeSheet25",
    "oldLive25",
    "queueSheets25",
    "readMagicFields25",
@@ -5775,16 +5804,7 @@
   "tests/engine-regression.test.cjs": {
    "lineStartLookup": true,
    "names": [
-    "advanceTurn24",
-    "clockTick13",
-    "damageCalc23",
-    "mergePools25",
-    "mergeSheet25",
-    "mode13",
-    "nextCombat21",
-    "resetTurn23",
-    "sorted18",
-    "timeView13"
+    "mode13"
    ]
   },
   "tests/game-revelation-integration.test.cjs": {
