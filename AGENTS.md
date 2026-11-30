@@ -40,6 +40,8 @@ when committing and pushing. Verify that the remote branch points to the pushed 
 
 ## UI Component Standards
 
+See the [ARCANA UI Design System](ARCANA_UI_DESIGN_SYSTEM.md) for UX-046 through UX-052. Adopt these standards progressively within approved Vue interfaces and the existing migration and review boundaries.
+
 - Use Vuetify components for all new UI implementations and UI improvements.
 - Prefer native Vuetify components over custom HTML controls whenever an appropriate component exists.
 - Maintain a consistent, centralized Vuetify theme aligned with ARCANA's Gothic Fantasy and Modern Dark visual identity.
