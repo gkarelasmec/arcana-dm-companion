@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 94,
-  "testFiles": 62,
+  "testFiles": 63,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -733,6 +733,7 @@
   "data-suppress-help": [
    "src/components/AdvancementField.vue",
    "src/components/ScheduleField.vue",
+   "src/components/SessionZeroReportPreview.vue",
    "src/components/WeekdayField.vue",
    "src/screens/WritingWizard.vue"
   ],
@@ -2309,6 +2310,7 @@
    "files": [
     "src/components/AdvancementField.vue",
     "src/components/ScheduleField.vue",
+    "src/components/SessionZeroReportPreview.vue",
     "src/components/WeekdayField.vue",
     "src/screens/WritingWizard.vue"
    ]

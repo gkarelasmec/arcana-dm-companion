@@ -229,7 +229,7 @@ Shell: navigation, rendering, dialogs, help, search, notifications.
 - `data-open-c`: `src/screens/CampaignHome.vue`, `src/screens/CampaignLibrary.vue`
 - `data-open-s`: `src/screens/CampaignSessions.vue`
 - `data-step`: `src/screens/WritingWizard.vue`
-- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/ScheduleField.vue`, `src/components/WeekdayField.vue`, `src/screens/WritingWizard.vue`
+- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/ScheduleField.vue`, `src/components/SessionZeroReportPreview.vue`, `src/components/WeekdayField.vue`, `src/screens/WritingWizard.vue`
 - `data-vue-tooltip`: `src/components/ArcanaTooltip.vue`
 
 **Tests that read its engine code:**
