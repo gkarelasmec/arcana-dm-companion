@@ -35,7 +35,7 @@ test('the sessions hub reuses the saved cover and restores its sigil after remov
   await goToHub()
   await expect(thumbnail).toHaveJSProperty('naturalWidth', 16)
   await resume()
-  await page.getByRole('button', { name: 'Remove cover', exact: true }).click()
+  await page.getByRole('button', { name: /^Remove( cover)?$/ }).click()
   await page.getByRole('button', { name: 'Confirm removal' }).click()
   await expect(page.getByText('Cover removed.', { exact: true })).toBeVisible()
   await goToHub()
