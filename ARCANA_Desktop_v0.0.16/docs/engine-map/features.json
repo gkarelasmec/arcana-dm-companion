@@ -1,0 +1,10074 @@
+{
+ "generatedBy": "scripts/engine-map/run.mjs",
+ "source": "src/legacy/arcana-engine.js",
+ "readme": "docs/engine-map/README.md",
+ "rules": "scripts/engine-map/features.mjs",
+ "summary": {
+  "features": [
+   "storage",
+   "library",
+   "shell",
+   "preparation",
+   "resources",
+   "live",
+   "combat",
+   "maps"
+  ],
+  "bindings": 714,
+  "assignedBy": {
+   "callers": 23,
+   "named": 476,
+   "alias": 74,
+   "pattern": 141
+  },
+  "shared": 19,
+  "sharedByFeatureCount": {
+   "2": 2,
+   "3": 1,
+   "4": 2,
+   "5": 6,
+   "6": 1,
+   "7": 3,
+   "8": 4
+  },
+  "unused": 0,
+  "crossFeatureEffects": 35
+ },
+ "problems": {
+  "unknownNames": [],
+  "duplicateNames": []
+ },
+ "features": {
+  "storage": {
+   "step": 3,
+   "title": "Rules and storage: saving, backups, validation, assets",
+   "counts": {
+    "own": 41,
+    "shared": 15,
+    "functions": 27,
+    "pure": 12,
+    "overrides": 0,
+    "innerHTML": 1,
+    "showModal": 0,
+    "htmlTags": 12,
+    "cssClasses": 5
+   },
+   "entryPoints": {
+    "storageKey": [
+     "(boot)"
+    ],
+    "storageOK": [
+     "(boot)",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell"
+    ],
+    "db": [
+     "(boot)",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell"
+    ],
+    "recovery8": [
+     "(boot)"
+    ],
+    "savedRaw9": [
+     "(boot)"
+    ],
+    "conflict9": [
+     "live",
+     "maps",
+     "preparation",
+     "resources"
+    ],
+    "metaDB13": [
+     "(boot)"
+    ],
+    "storageError13": [
+     "(boot)"
+    ],
+    "metaOpen13": [
+     "(boot)"
+    ],
+    "metaRead13": [
+     "(boot)"
+    ],
+    "initialRaw13": [
+     "(boot)"
+    ],
+    "demo": [
+     "(boot)"
+    ],
+    "completionRevision": [
+     "preparation",
+     "resources"
+    ],
+    "saveQueue13": [
+     "(boot)"
+    ],
+    "save": [
+     "(boot)",
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell"
+    ],
+    "assetOp": [
+     "(boot)",
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources"
+    ],
+    "attachments": [
+     "preparation",
+     "resources"
+    ],
+    "saveSnapshot": [
+     "preparation"
+    ],
+    "downloadBlob": [
+     "(boot)",
+     "resources"
+    ],
+    "exportCampaign": [
+     "(boot)",
+     "preparation"
+    ],
+    "importCampaign": [
+     "(boot)"
+    ],
+    "object9": [
+     "resources"
+    ],
+    "id9": [
+     "live",
+     "maps",
+     "resources"
+    ],
+    "safeTree9": [
+     "resources"
+    ],
+    "validDatabase9": [
+     "(boot)"
+    ],
+    "pending9": [
+     "preparation"
+    ],
+    "closure8": [
+     "resources"
+    ],
+    "rank8": [
+     "shell"
+    ],
+    "merge8": [
+     "preparation"
+    ],
+    "assetRefs8": [
+     "preparation"
+    ]
+   },
+   "dependsOn": {
+    "shell": [
+     "go",
+     "toast"
+    ]
+   },
+   "sharedState": {
+    "metaDB13": [
+     "storage"
+    ],
+    "conflict9": [
+     "storage"
+    ],
+    "savedRaw9": [
+     "storage"
+    ],
+    "db": [
+     "storage"
+    ],
+    "recovery8": [
+     "storage"
+    ],
+    "storageError13": [
+     "storage"
+    ],
+    "storageOK": [
+     "storage"
+    ],
+    "completionRevision": [
+     "storage"
+    ],
+    "assetDB": [
+     "storage"
+    ],
+    "importing8": [
+     "storage"
+    ]
+   },
+   "storage": [
+    "idb.get",
+    "idb.put",
+    "indexedDB.open",
+    "localStorage.setItem"
+   ],
+   "desktop": [
+    "saveCampaignBackup"
+   ],
+   "imports": [
+    "createSaveQueue",
+    "describeAttachmentFormats",
+    "measurePersistence",
+    "norm8",
+    "persistenceEvent",
+    "preserveMapKeys",
+    "shallowRef"
+   ],
+   "listeners": [
+    "a:versionchange",
+    "f:error",
+    "f:load",
+    "r:blocked",
+    "r:error",
+    "r:success",
+    "r:upgradeneeded",
+    "request:success",
+    "t:abort",
+    "t:complete",
+    "t:error",
+    "tx:abort",
+    "tx:complete",
+    "tx:error"
+   ],
+   "effects": [
+    {
+     "line": 81,
+     "kind": "block",
+     "features": [
+      "storage"
+     ],
+     "listeners": [
+      "metaDB13:versionchange"
+     ]
+    },
+    {
+     "line": 82,
+     "kind": "block",
+     "features": [
+      "storage"
+     ]
+    },
+    {
+     "line": 83,
+     "kind": "block",
+     "features": [
+      "storage"
+     ]
+    },
+    {
+     "line": 85,
+     "kind": "assignment",
+     "features": [
+      "storage"
+     ]
+    },
+    {
+     "line": 85,
+     "kind": "assignment",
+     "features": [
+      "storage"
+     ]
+    },
+    {
+     "line": 85,
+     "kind": "call",
+     "features": [
+      "storage"
+     ]
+    },
+    {
+     "line": 189,
+     "kind": "assignment",
+     "features": [
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#homeBtn'):click"
+     ]
+    },
+    {
+     "line": 190,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#confirmDelete'):click",
+      "document:click"
+     ],
+     "handles": [
+      "data-action",
+      "data-clear-image",
+      "data-delete-c",
+      "data-open-c",
+      "data-open-s",
+      "data-step"
+     ]
+    },
+    {
+     "line": 687,
+     "kind": "assignment",
+     "features": [
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#homeBtn'):click"
+     ]
+    },
+    {
+     "line": 720,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-attach",
+      "data-check",
+      "data-p",
+      "data-refresh"
+     ]
+    },
+    {
+     "line": 721,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click",
+      "i:change"
+     ],
+     "handles": [
+      "data-action",
+      "data-addmulti",
+      "data-addrow",
+      "data-bookgroup",
+      "data-clear",
+      "data-delrow",
+      "data-dir",
+      "data-filename",
+      "data-graphview",
+      "data-index",
+      "data-inputid",
+      "data-member",
+      "data-move",
+      "data-remove",
+      "data-report",
+      "data-viewasset",
+      "data-zoom"
+     ]
+    },
+    {
+     "line": 845,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#pasteApply'):click",
+      "document:click"
+     ],
+     "handles": [
+      "data-apply-field",
+      "data-apply-key",
+      "data-nxadd",
+      "data-nxtool",
+      "data-nxview",
+      "data-nxzoom",
+      "data-paste-sheet",
+      "data-reparse",
+      "data-use-suggestion"
+     ]
+    },
+    {
+     "line": 848,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:pointerup"
+     ],
+     "handles": [
+      "data-nxnode"
+     ]
+    },
+    {
+     "line": 1040,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:pointerup"
+     ],
+     "handles": [
+      "data-node4"
+     ]
+    },
+    {
+     "line": 1043,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-create4",
+      "data-enemy4",
+      "data-gmode4",
+      "data-gzoom4",
+      "data-map4",
+      "data-order4",
+      "data-r-add",
+      "data-r-edit",
+      "data-r-on",
+      "data-r-select",
+      "data-storyview4",
+      "data-zero4"
+     ]
+    },
+    {
+     "line": 1044,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:input"
+     ],
+     "handles": [
+      "data-p",
+      "data-search4"
+     ]
+    },
+    {
+     "line": 1045,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-attend4",
+      "data-p"
+     ]
+    },
+    {
+     "line": 1097,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-container5",
+      "data-draft5",
+      "data-hid5",
+      "data-history5",
+      "data-local5",
+      "data-preset5",
+      "data-prevreport5",
+      "data-rhistory5",
+      "data-sheet5",
+      "data-usepreset5",
+      "data-variation5"
+     ]
+    },
+    {
+     "line": 1098,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-ack5",
+      "data-carry5",
+      "data-src5"
+     ]
+    },
+    {
+     "line": 1547,
+     "kind": "assignment",
+     "features": [
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#raw8'):click",
+      "$('#reset8'):click",
+      "btn:click"
+     ]
+    },
+    {
+     "line": 1556,
+     "kind": "listener",
+     "features": [
+      "storage"
+     ],
+     "listeners": [
+      "window:beforeunload"
+     ]
+    },
+    {
+     "line": 1634,
+     "kind": "call",
+     "features": [
+      "storage"
+     ]
+    },
+    {
+     "line": 1872,
+     "kind": "listener",
+     "features": [
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-find11",
+      "data-format11",
+      "data-import11",
+      "data-index11",
+      "data-mode11",
+      "data-reviewimport11",
+      "data-studio11",
+      "data-template11",
+      "data-writing11"
+     ]
+    },
+    {
+     "line": 1912,
+     "kind": "assignment",
+     "features": [
+      "resources",
+      "storage"
+     ],
+     "listeners": [
+      "dl12:click"
+     ]
+    },
+    {
+     "line": 2062,
+     "kind": "listener",
+     "features": [
+      "library",
+      "live",
+      "maps",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-l13",
+      "data-launch13",
+      "data-profile13",
+      "data-report13",
+      "data-resume13",
+      "data-scene13",
+      "data-section13"
+     ]
+    },
+    {
+     "line": 2066,
+     "kind": "call",
+     "features": [
+      "live",
+      "shell",
+      "storage"
+     ]
+    },
+    {
+     "line": 2068,
+     "kind": "listener",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "window:pagehide"
+     ]
+    },
+    {
+     "line": 2079,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-archive14",
+      "data-history14",
+      "data-life14",
+      "data-reopen14",
+      "data-replay14",
+      "data-session14"
+     ]
+    },
+    {
+     "line": 2463,
+     "kind": "call",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "handles": [
+      "data-vue-island",
+      "data-vue-model"
+     ]
+    },
+    {
+     "line": 2466,
+     "kind": "call",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ]
+    },
+    {
+     "line": 2467,
+     "kind": "call",
+     "features": [
+      "storage"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/advancement-regression.test.cjs": [
+     "session",
+     "zero"
+    ],
+    "tests/attachment-workflows.test.cjs": [
+     "data",
+     "members",
+     "save",
+     "zero"
+    ],
+    "tests/campaign-backup.test.cjs": [
+     "campaign",
+     "downloadBlob",
+     "id9",
+     "object9",
+     "safeTree9",
+     "save",
+     "session"
+    ],
+    "tests/game-revelation-integration.test.cjs": [
+     "assetRefs8",
+     "base64Size9",
+     "campaign",
+     "data",
+     "digestAssets9",
+     "exportCampaign",
+     "id9",
+     "importCampaign",
+     "importing8",
+     "object9",
+     "pack",
+     "safeTree9",
+     "step",
+     "validCampaign9",
+     "validPackage8",
+     "validateAssets9",
+     "verifyDigests9",
+     "zero"
+    ],
+    "tests/knowledge-relationships.test.cjs": [
+     "zero"
+    ],
+    "tests/persistence-queue.test.cjs": [
+     "metaWrite13",
+     "save"
+    ],
+    "tests/report-pdf.test.cjs": [
+     "data",
+     "members",
+     "session"
+    ],
+    "tests/stabilization-ui.test.cjs": [
+     "data",
+     "step"
+    ],
+    "tests/story-records.test.cjs": [
+     "zero"
+    ],
+    "tests/workspace-planning.test.cjs": [
+     "campaign",
+     "data",
+     "step"
+    ],
+    "tests/world-map-import.test.cjs": [
+     "attachments",
+     "campaign",
+     "data",
+     "importCampaign",
+     "save",
+     "session"
+    ],
+    "tests/writing-studio.test.cjs": [
+     "data",
+     "zero"
+    ]
+   },
+   "own": [
+    "storageKey",
+    "storageOK",
+    "db",
+    "recovery8",
+    "savedRaw9",
+    "conflict9",
+    "metaDB13",
+    "storageError13",
+    "metaOpen13",
+    "metaRead13",
+    "metaWrite13",
+    "initialRaw13",
+    "demo",
+    "completionRevision",
+    "saveQueue13",
+    "save",
+    "assetDB",
+    "openAssets",
+    "assetOp",
+    "attachments",
+    "pack",
+    "saveSnapshot",
+    "downloadBlob",
+    "exportCampaign",
+    "importing8",
+    "importCampaign",
+    "object9",
+    "id9",
+    "safeTree9",
+    "validCampaign9",
+    "validDatabase9",
+    "base64Size9",
+    "validateAssets9",
+    "pending9",
+    "digestAssets9",
+    "verifyDigests9",
+    "closure8",
+    "rank8",
+    "merge8",
+    "assetRefs8",
+    "validPackage8"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "campaign": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "session": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "zero": [
+     "library",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "data": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "get": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "put": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "array": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "members": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "defaultsFor": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "clone": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ]
+   }
+  },
+  "library": {
+   "step": 4,
+   "title": "Library, home and sessions",
+   "counts": {
+    "own": 15,
+    "shared": 8,
+    "functions": 8,
+    "pure": 0,
+    "overrides": 8,
+    "innerHTML": 4,
+    "showModal": 4,
+    "htmlTags": 37,
+    "cssClasses": 9
+   },
+   "entryPoints": {
+    "cid": [
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "sid": [
+     "(boot)",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "setCampaign": [
+     "(boot)",
+     "preparation"
+    ],
+    "campaignScreen": [
+     "shell"
+    ],
+    "newCampaign": [
+     "(boot)"
+    ],
+    "sessionScreen": [
+     "shell"
+    ],
+    "welcomeScreen": [
+     "shell"
+    ],
+    "newSession": [
+     "(boot)"
+    ],
+    "openSession": [
+     "(boot)"
+    ],
+    "mainScreen": [
+     "shell"
+    ]
+   },
+   "dependsOn": {
+    "shell": [
+     "go",
+     "toast",
+     "ui10"
+    ],
+    "preparation": [
+     "cp",
+     "focusId",
+     "labelSession5",
+     "memberIndex",
+     "nxCamera",
+     "nxPriorSet",
+     "nxSelected",
+     "nxTool",
+     "opened",
+     "returnPrep4"
+    ],
+    "storage": [
+     "db",
+     "save"
+    ],
+    "live": [
+     "resume13"
+    ]
+   },
+   "overrideChains": [
+    {
+     "name": "setCampaign",
+     "versions": 4,
+     "layersReach": {
+      "1": [
+       "preparation"
+      ],
+      "2": [
+       "preparation"
+      ],
+      "3": [
+       "shell",
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "newSession",
+     "versions": 3,
+     "replacedBy": [
+      1,
+      2
+     ],
+     "unreachableVersions": [
+      0,
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "preparation",
+       "shell"
+      ],
+      "2": [
+       "preparation",
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "openSession",
+     "versions": 4,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "preparation",
+       "shell"
+      ],
+      "2": [
+       "preparation"
+      ],
+      "3": [
+       "live",
+       "preparation"
+      ]
+     }
+    }
+   ],
+   "sharedState": {
+    "cid": [
+     "library"
+    ],
+    "sid": [
+     "library"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "focusId": [
+     "preparation"
+    ],
+    "memberIndex": [
+     "preparation"
+    ],
+    "opened": [
+     "preparation"
+    ],
+    "nxCamera": [
+     "preparation"
+    ],
+    "nxSelected": [
+     "preparation"
+    ],
+    "nxTool": [
+     "preparation"
+    ],
+    "db": [
+     "storage"
+    ],
+    "ui10": [
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "returnPrep4": [
+     "preparation"
+    ]
+   },
+   "storage": [
+    "localStorage.setItem"
+   ],
+   "vue": [
+    "screens",
+    "screens.show"
+   ],
+   "imports": [
+    "norm8"
+   ],
+   "listeners": [
+    "$('#createForm'):submit"
+   ],
+   "effects": [
+    {
+     "line": 190,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#confirmDelete'):click",
+      "document:click"
+     ],
+     "handles": [
+      "data-action",
+      "data-clear-image",
+      "data-delete-c",
+      "data-open-c",
+      "data-open-s",
+      "data-step"
+     ]
+    },
+    {
+     "line": 1043,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-create4",
+      "data-enemy4",
+      "data-gmode4",
+      "data-gzoom4",
+      "data-map4",
+      "data-order4",
+      "data-r-add",
+      "data-r-edit",
+      "data-r-on",
+      "data-r-select",
+      "data-storyview4",
+      "data-zero4"
+     ]
+    },
+    {
+     "line": 2062,
+     "kind": "listener",
+     "features": [
+      "library",
+      "live",
+      "maps",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-l13",
+      "data-launch13",
+      "data-profile13",
+      "data-report13",
+      "data-resume13",
+      "data-scene13",
+      "data-section13"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/advancement-regression.test.cjs": [
+     "session",
+     "zero"
+    ],
+    "tests/attachment-workflows.test.cjs": [
+     "ready",
+     "zero"
+    ],
+    "tests/campaign-backup.test.cjs": [
+     "campaign",
+     "session"
+    ],
+    "tests/game-revelation-integration.test.cjs": [
+     "campaign",
+     "step",
+     "zero"
+    ],
+    "tests/knowledge-relationships.test.cjs": [
+     "zero"
+    ],
+    "tests/report-pdf.test.cjs": [
+     "session"
+    ],
+    "tests/stabilization-ui.test.cjs": [
+     "step"
+    ],
+    "tests/story-records.test.cjs": [
+     "zero"
+    ],
+    "tests/workspace-planning.test.cjs": [
+     "campaign",
+     "step"
+    ],
+    "tests/world-map-import.test.cjs": [
+     "campaign",
+     "session"
+    ],
+    "tests/writing-studio.test.cjs": [
+     "zero"
+    ]
+   },
+   "own": [
+    "cid",
+    "sid",
+    "ready",
+    "setCampaign",
+    "campaignScreen",
+    "newCampaign",
+    "sessionScreen",
+    "welcomeScreen",
+    "newSession",
+    "openSession",
+    "mainScreen",
+    "originalSetCampaign",
+    "openSession7",
+    "setCampaign10Base",
+    "previousOpenSession13"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "campaign": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "session": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "zero": [
+     "library",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ]
+   }
+  },
+  "shell": {
+   "step": 5,
+   "title": "Shell: navigation, rendering, dialogs, help, search, notifications",
+   "counts": {
+    "own": 92,
+    "shared": 16,
+    "functions": 35,
+    "pure": 4,
+    "overrides": 16,
+    "innerHTML": 8,
+    "showModal": 1,
+    "htmlTags": 37,
+    "cssClasses": 43
+   },
+   "entryPoints": {
+    "route": [
+     "(boot)",
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources"
+    ],
+    "toast": [
+     "(boot)",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "storage"
+    ],
+    "go": [
+     "(boot)",
+     "library",
+     "live",
+     "preparation",
+     "storage"
+    ],
+    "render": [
+     "(boot)",
+     "preparation",
+     "resources"
+    ],
+    "help6Panels": [
+     "(boot)"
+    ],
+    "help6On": [
+     "(boot)"
+    ],
+    "help6Toggle": [
+     "(boot)"
+    ],
+    "help6Tip": [
+     "(boot)"
+    ],
+    "help6Target": [
+     "(boot)"
+    ],
+    "help6Hide": [
+     "(boot)",
+     "live",
+     "maps",
+     "resources"
+    ],
+    "help6Sync": [
+     "(boot)"
+    ],
+    "help6Candidate": [
+     "(boot)"
+    ],
+    "help6Schedule": [
+     "(boot)"
+    ],
+    "help7Leave": [
+     "(boot)"
+    ],
+    "help6Decorate": [
+     "(boot)"
+    ],
+    "help6Pending": [
+     "(boot)"
+    ],
+    "search7": [
+     "(boot)"
+    ],
+    "searchButton7": [
+     "(boot)"
+    ],
+    "guide7": [
+     "(boot)",
+     "preparation"
+    ],
+    "btn": [
+     "(boot)"
+    ],
+    "guideMode9": [
+     "(boot)"
+    ],
+    "guideSelect9": [
+     "(boot)"
+    ],
+    "guideSync9": [
+     "(boot)"
+    ],
+    "helpExamples9": [
+     "preparation"
+    ],
+    "ui10": [
+     "(boot)",
+     "library",
+     "preparation",
+     "resources"
+    ],
+    "focusNav10": [
+     "(boot)"
+    ],
+    "modal10Observer": [
+     "(boot)"
+    ],
+    "status10": [
+     "(boot)"
+    ],
+    "syncStatus10": [
+     "(boot)"
+    ],
+    "skip10": [
+     "(boot)"
+    ],
+    "header10": [
+     "(boot)"
+    ],
+    "meaning11": [
+     "(boot)"
+    ],
+    "meanings11": [
+     "(boot)"
+    ],
+    "optionMeaning11": [
+     "preparation"
+    ],
+    "smart11": [
+     "(boot)"
+    ],
+    "openDropdownHelp11": [
+     "(boot)"
+    ],
+    "smartClose11": [
+     "(boot)",
+     "live",
+     "maps",
+     "preparation",
+     "resources"
+    ],
+    "enhanceSmart11": [
+     "(boot)"
+    ],
+    "scrollMemory19": [
+     "maps"
+    ],
+    "renderedKey19": [
+     "maps"
+    ],
+    "layout19": [
+     "maps"
+    ],
+    "screenKey19": [
+     "maps"
+    ],
+    "saveView19": [
+     "live"
+    ],
+    "restoreView19": [
+     "live"
+    ],
+    "renderDepth19": [
+     "live"
+    ],
+    "island26": [
+     "combat",
+     "live",
+     "preparation",
+     "resources"
+    ]
+   },
+   "dependsOn": {
+    "maps": [
+     "closePlayer13",
+     "mapRuntime18",
+     "mapView19",
+     "mapZoomLevel18"
+    ],
+    "live": [
+     "audioDialog16",
+     "audioOwner16",
+     "baseGo16",
+     "launchScreen13",
+     "liveSave13",
+     "liveScreen13",
+     "mode13",
+     "reportScreen13",
+     "state18",
+     "stopAll16"
+    ],
+    "library": [
+     "campaignScreen",
+     "mainScreen",
+     "sessionScreen",
+     "welcomeScreen"
+    ],
+    "preparation": [
+     "cp",
+     "isPrep",
+     "redraw",
+     "wizardScreen",
+     "workspaceScreen"
+    ],
+    "storage": [
+     "rank8",
+     "storageOK"
+    ],
+    "resources": [
+     "all4",
+     "defs4",
+     "editorUpdate11",
+     "find4",
+     "kind4",
+     "label4",
+     "note4",
+     "renderManuscriptLinks11",
+     "resourceDialog4",
+     "select4",
+     "selected4",
+     "type4"
+    ]
+   },
+   "overrideChains": [
+    {
+     "name": "go",
+     "versions": 3,
+     "layersReach": {
+      "1": [
+       "live",
+       "maps"
+      ],
+      "2": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "render",
+     "versions": 10,
+     "conditionalVersions": [
+      9
+     ],
+     "layersReach": {
+      "1": [
+       "library"
+      ],
+      "2": [
+       "preparation"
+      ],
+      "4": [
+       "storage"
+      ],
+      "5": [
+       "resources"
+      ],
+      "6": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "help6Show",
+     "versions": 2
+    },
+    {
+     "name": "help6Schedule",
+     "versions": 2
+    },
+    {
+     "name": "help6Decorate",
+     "versions": 2
+    },
+    {
+     "name": "search7",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "preparation",
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "optionMeaning11",
+     "versions": 2
+    }
+   ],
+   "sharedState": {
+    "toastTimer": [
+     "shell"
+    ],
+    "route": [
+     "shell"
+    ],
+    "audioDialog16": [
+     "live"
+    ],
+    "audioOwner16": [
+     "live"
+    ],
+    "searchButton7": [
+     "shell"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "ui10": [
+     "shell"
+    ],
+    "storageOK": [
+     "storage"
+    ],
+    "renderDepth19": [
+     "shell"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "help6Panels": [
+     "shell"
+    ],
+    "help6Target": [
+     "shell"
+    ],
+    "help6Timer": [
+     "shell"
+    ],
+    "help6Tip": [
+     "shell"
+    ],
+    "help6On": [
+     "shell"
+    ],
+    "help6Toggle": [
+     "shell"
+    ],
+    "smart11": [
+     "shell"
+    ],
+    "suppress11": [
+     "shell"
+    ],
+    "help7Leave": [
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "guideMode9": [
+     "shell"
+    ],
+    "guideSelect9": [
+     "shell"
+    ],
+    "meaning11": [
+     "shell"
+    ],
+    "picking11": [
+     "shell"
+    ],
+    "smartSerial11": [
+     "shell"
+    ],
+    "smartOptions12": [
+     "shell"
+    ],
+    "mapRuntime18": [
+     "maps"
+    ],
+    "mapView19": [
+     "maps"
+    ],
+    "mapZoomLevel18": [
+     "maps"
+    ],
+    "renderedKey19": [
+     "shell"
+    ],
+    "scrollMemory19": [
+     "shell"
+    ]
+   },
+   "vue": [
+    "vueClock",
+    "vueClock.dispose",
+    "vueUI",
+    "vueUI.flush"
+   ],
+   "imports": [
+    "norm8",
+    "recordNotification"
+   ],
+   "islands": [
+    "advancement",
+    "prepnav"
+   ],
+   "listeners": [
+    "$('#kind8'):change",
+    "$('#only8'):change",
+    "arrow:click",
+    "chips:click",
+    "el:change",
+    "el:click",
+    "el:input",
+    "el:keydown",
+    "marker:click",
+    "marker:keydown",
+    "menu:click",
+    "menu:pointerdown",
+    "modal:close",
+    "proxy:click",
+    "proxy:keydown",
+    "q:input",
+    "q:keydown",
+    "results:click",
+    "use:click"
+   ],
+   "handles": [
+    "data-action",
+    "data-addmulti",
+    "data-i11",
+    "data-open-c",
+    "data-open-s",
+    "data-open7",
+    "data-rfield",
+    "data-search18",
+    "data-smart-remove11",
+    "data-smart11",
+    "data-step",
+    "data-suppress-help",
+    "data-use10",
+    "data-vue-island",
+    "data-vue-tooltip"
+   ],
+   "vueDependents": {
+    "data-action": [
+     "src/components/RelationshipEditor.vue",
+     "src/components/SessionZeroReportPreview.vue",
+     "src/components/Spellbook.vue",
+     "src/screens/CampaignHome.vue",
+     "src/screens/CampaignLibrary.vue",
+     "src/screens/CampaignSessions.vue",
+     "src/screens/SessionZeroWelcome.vue",
+     "src/screens/WritingWizard.vue"
+    ],
+    "data-open-c": [
+     "src/screens/CampaignHome.vue",
+     "src/screens/CampaignLibrary.vue"
+    ],
+    "data-open-s": [
+     "src/screens/CampaignSessions.vue"
+    ],
+    "data-step": [
+     "src/screens/WritingWizard.vue"
+    ],
+    "data-suppress-help": [
+     "src/components/AdvancementField.vue",
+     "src/components/ScheduleField.vue",
+     "src/components/WeekdayField.vue",
+     "src/screens/WritingWizard.vue"
+    ],
+    "data-vue-tooltip": [
+     "src/components/ArcanaTooltip.vue"
+    ]
+   },
+   "effects": [
+    {
+     "line": 32,
+     "kind": "directive",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 33,
+     "kind": "block",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 80,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 189,
+     "kind": "assignment",
+     "features": [
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#homeBtn'):click"
+     ]
+    },
+    {
+     "line": 190,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#confirmDelete'):click",
+      "document:click"
+     ],
+     "handles": [
+      "data-action",
+      "data-clear-image",
+      "data-delete-c",
+      "data-open-c",
+      "data-open-s",
+      "data-step"
+     ]
+    },
+    {
+     "line": 191,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:change",
+      "reader:load"
+     ],
+     "handles": [
+      "data-image"
+     ]
+    },
+    {
+     "line": 687,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 687,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 687,
+     "kind": "assignment",
+     "features": [
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#homeBtn'):click"
+     ]
+    },
+    {
+     "line": 720,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-attach",
+      "data-check",
+      "data-p",
+      "data-refresh"
+     ]
+    },
+    {
+     "line": 721,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click",
+      "i:change"
+     ],
+     "handles": [
+      "data-action",
+      "data-addmulti",
+      "data-addrow",
+      "data-bookgroup",
+      "data-clear",
+      "data-delrow",
+      "data-dir",
+      "data-filename",
+      "data-graphview",
+      "data-index",
+      "data-inputid",
+      "data-member",
+      "data-move",
+      "data-remove",
+      "data-report",
+      "data-viewasset",
+      "data-zoom"
+     ]
+    },
+    {
+     "line": 845,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#pasteApply'):click",
+      "document:click"
+     ],
+     "handles": [
+      "data-apply-field",
+      "data-apply-key",
+      "data-nxadd",
+      "data-nxtool",
+      "data-nxview",
+      "data-nxzoom",
+      "data-paste-sheet",
+      "data-reparse",
+      "data-use-suggestion"
+     ]
+    },
+    {
+     "line": 851,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-p"
+     ]
+    },
+    {
+     "line": 930,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "modal:click",
+      "modal:close"
+     ]
+    },
+    {
+     "line": 1043,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-create4",
+      "data-enemy4",
+      "data-gmode4",
+      "data-gzoom4",
+      "data-map4",
+      "data-order4",
+      "data-r-add",
+      "data-r-edit",
+      "data-r-on",
+      "data-r-select",
+      "data-storyview4",
+      "data-zero4"
+     ]
+    },
+    {
+     "line": 1097,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-container5",
+      "data-draft5",
+      "data-hid5",
+      "data-history5",
+      "data-local5",
+      "data-preset5",
+      "data-prevreport5",
+      "data-rhistory5",
+      "data-sheet5",
+      "data-usepreset5",
+      "data-variation5"
+     ]
+    },
+    {
+     "line": 1372,
+     "kind": "block",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1373,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1373,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1373,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1373,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1374,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1374,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1374,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1374,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1377,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "help6Toggle:click"
+     ]
+    },
+    {
+     "line": 1377,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1415,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:pointerover"
+     ]
+    },
+    {
+     "line": 1416,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:pointerout"
+     ]
+    },
+    {
+     "line": 1416,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "help6Tip:pointerenter"
+     ]
+    },
+    {
+     "line": 1417,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:focusin"
+     ]
+    },
+    {
+     "line": 1418,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:focusout"
+     ]
+    },
+    {
+     "line": 1418,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:pointerdown"
+     ]
+    },
+    {
+     "line": 1418,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1418,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:scroll"
+     ]
+    },
+    {
+     "line": 1418,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "window:resize"
+     ]
+    },
+    {
+     "line": 1420,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "searchButton7:click"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1428,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1429,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1430,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1431,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1432,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1433,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1434,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1435,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1436,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1437,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1438,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1439,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1440,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1441,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1442,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1443,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1444,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1445,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1446,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1447,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1448,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1449,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1450,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1451,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1452,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1453,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1454,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1455,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1456,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1457,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1458,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1459,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1460,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1461,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1462,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1463,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1464,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1465,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1466,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1467,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1468,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1469,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1470,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1471,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1472,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1473,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1474,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1475,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1476,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1477,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1478,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1479,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1480,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1481,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1482,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1483,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1484,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1485,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1486,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1487,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1488,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1489,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1490,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1491,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1492,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1493,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1494,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1495,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1496,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1497,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1498,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1499,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1500,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1501,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1502,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1503,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1504,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1505,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1506,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1507,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1508,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1509,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1510,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1511,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1544,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1547,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1547,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1547,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1547,
+     "kind": "assignment",
+     "features": [
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#raw8'):click",
+      "$('#reset8'):click",
+      "btn:click"
+     ]
+    },
+    {
+     "line": 1551,
+     "kind": "block",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1551,
+     "kind": "block",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "guideSelect9:change"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "help6Toggle:click"
+     ]
+    },
+    {
+     "line": 1552,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1559,
+     "kind": "block",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1574,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-action",
+      "data-open-c",
+      "data-open-s",
+      "data-step"
+     ]
+    },
+    {
+     "line": 1576,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "searchButton7:click"
+     ]
+    },
+    {
+     "line": 1578,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1579,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1579,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1580,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1580,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1580,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1580,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1580,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1580,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "skip10:click"
+     ]
+    },
+    {
+     "line": 1581,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1581,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1586,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1587,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1588,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1589,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1590,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1591,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1592,
+     "kind": "call",
+     "features": [
+      "preparation",
+      "shell"
+     ]
+    },
+    {
+     "line": 1593,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1594,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1595,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1596,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1597,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1598,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1599,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1600,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1601,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1602,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1603,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1604,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1605,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1606,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1607,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1609,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1618,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:click"
+     ]
+    },
+    {
+     "line": 1618,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1630,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:pointerdown"
+     ]
+    },
+    {
+     "line": 1630,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:focusin"
+     ]
+    },
+    {
+     "line": 1630,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "window:resize"
+     ]
+    },
+    {
+     "line": 1630,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:scroll"
+     ]
+    },
+    {
+     "line": 1633,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1633,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "modal:close"
+     ]
+    },
+    {
+     "line": 1872,
+     "kind": "listener",
+     "features": [
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-find11",
+      "data-format11",
+      "data-import11",
+      "data-index11",
+      "data-mode11",
+      "data-reviewimport11",
+      "data-studio11",
+      "data-template11",
+      "data-writing11"
+     ]
+    },
+    {
+     "line": 1905,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1906,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:scroll"
+     ]
+    },
+    {
+     "line": 2062,
+     "kind": "listener",
+     "features": [
+      "library",
+      "live",
+      "maps",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-l13",
+      "data-launch13",
+      "data-profile13",
+      "data-report13",
+      "data-resume13",
+      "data-scene13",
+      "data-section13"
+     ]
+    },
+    {
+     "line": 2063,
+     "kind": "listener",
+     "features": [
+      "live",
+      "shell"
+     ],
+     "listeners": [
+      "document:input"
+     ]
+    },
+    {
+     "line": 2066,
+     "kind": "call",
+     "features": [
+      "live",
+      "shell",
+      "storage"
+     ]
+    },
+    {
+     "line": 2067,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "window:pageshow"
+     ]
+    },
+    {
+     "line": 2068,
+     "kind": "listener",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "window:pagehide"
+     ]
+    },
+    {
+     "line": 2102,
+     "kind": "call",
+     "features": [
+      "maps",
+      "shell"
+     ]
+    },
+    {
+     "line": 2221,
+     "kind": "listener",
+     "features": [
+      "live",
+      "shell"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-tool18"
+     ]
+    },
+    {
+     "line": 2222,
+     "kind": "listener",
+     "features": [
+      "combat",
+      "live",
+      "resources",
+      "shell"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-index18",
+      "data-init18",
+      "data-know18",
+      "data-objective18",
+      "data-pc18",
+      "data-playerknow18",
+      "data-recipient18"
+     ]
+    },
+    {
+     "line": 2223,
+     "kind": "listener",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "document:input"
+     ],
+     "handles": [
+      "data-search18"
+     ]
+    },
+    {
+     "line": 2267,
+     "kind": "listener",
+     "features": [
+      "live",
+      "maps",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 2440,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "modal:close"
+     ]
+    },
+    {
+     "line": 2463,
+     "kind": "call",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "handles": [
+      "data-vue-island",
+      "data-vue-model"
+     ]
+    },
+    {
+     "line": 2466,
+     "kind": "call",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ]
+    },
+    {
+     "line": 2467,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/advancement-regression.test.cjs": [
+     "session",
+     "zero"
+    ],
+    "tests/attachment-workflows.test.cjs": [
+     "data",
+     "members",
+     "zero"
+    ],
+    "tests/campaign-backup.test.cjs": [
+     "campaign",
+     "session"
+    ],
+    "tests/game-revelation-integration.test.cjs": [
+     "campaign",
+     "data",
+     "route",
+     "step",
+     "zero"
+    ],
+    "tests/knowledge-relationships.test.cjs": [
+     "zero"
+    ],
+    "tests/report-pdf.test.cjs": [
+     "data",
+     "members",
+     "session"
+    ],
+    "tests/stabilization-ui.test.cjs": [
+     "data",
+     "step"
+    ],
+    "tests/story-records.test.cjs": [
+     "zero"
+    ],
+    "tests/workspace-planning.test.cjs": [
+     "campaign",
+     "data",
+     "step"
+    ],
+    "tests/world-map-import.test.cjs": [
+     "campaign",
+     "data",
+     "session"
+    ],
+    "tests/writing-studio.test.cjs": [
+     "data",
+     "zero"
+    ]
+   },
+   "own": [
+    "route",
+    "toastTimer",
+    "toast",
+    "go",
+    "render",
+    "originalRender",
+    "help6StepsZero",
+    "help6StepsPrep",
+    "help6Fields",
+    "help6Actions",
+    "help6ButtonText",
+    "help6Panels",
+    "help6Norm",
+    "help6Step",
+    "help6Idea",
+    "help6Label",
+    "help6Text",
+    "help6On",
+    "help6Toggle",
+    "help6Tip",
+    "help6Timer",
+    "help6Target",
+    "help6Hide",
+    "help6Sync",
+    "help6Selector",
+    "help6Candidate",
+    "helpPlace13",
+    "help6Show",
+    "help6Schedule",
+    "help7Leave",
+    "help6Decorate",
+    "help6Pending",
+    "decorate7Base",
+    "search7",
+    "searchButton7",
+    "render7Base",
+    "guide7",
+    "btn",
+    "guideMode9",
+    "guideSelect9",
+    "guideSync9",
+    "helpExamples9",
+    "ui10",
+    "render10Base",
+    "labelControls10",
+    "focusNav10",
+    "search10Base",
+    "modal10Observer",
+    "status10",
+    "syncStatus10",
+    "skip10",
+    "header10",
+    "meaning11",
+    "meanings11",
+    "optionMeaning11",
+    "smart11",
+    "smartSerial11",
+    "suppress11",
+    "picking11",
+    "dropdownField11",
+    "dropdownHelpTarget11",
+    "helpSchedule11",
+    "helpShow11",
+    "openDropdownHelp11",
+    "smartClose11",
+    "smartPick11",
+    "smartDraw11",
+    "smartOpen11",
+    "smartKey11",
+    "smartOptions12",
+    "enhanceSmart11",
+    "oldRender11",
+    "enhanceRender11",
+    "locationMeaning12",
+    "guideTypes12",
+    "guideFields12",
+    "extraMeaning12",
+    "baseMeaning12",
+    "previousRender13",
+    "previousGo13",
+    "scrollMemory19",
+    "renderedKey19",
+    "layout19",
+    "screenKey19",
+    "panelState19",
+    "saveView19",
+    "restoreView19",
+    "renderDepth19",
+    "previousRender19",
+    "previousVueRender",
+    "island26",
+    "legacyRender26"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "campaign": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "session": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "zero": [
+     "library",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "data": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "get": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "put": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "array": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "members": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "defaultsFor": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "clone": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ]
+   }
+  },
+  "preparation": {
+   "step": 6,
+   "title": "Session Zero and preparation: wizard, workspace, party, relationships, locations, knowledge, story, encounters",
+   "counts": {
+    "own": 211,
+    "shared": 18,
+    "functions": 106,
+    "pure": 11,
+    "overrides": 28,
+    "innerHTML": 26,
+    "showModal": 11,
+    "htmlTags": 637,
+    "cssClasses": 81
+   },
+   "entryPoints": {
+    "moveStep": [
+     "(boot)"
+    ],
+    "normalSteps": [
+     "(boot)"
+    ],
+    "wizardScreen": [
+     "shell"
+    ],
+    "updateField": [
+     "(boot)"
+    ],
+    "setStep": [
+     "(boot)"
+    ],
+    "finalize": [
+     "(boot)"
+    ],
+    "workspaceScreen": [
+     "shell"
+    ],
+    "T": [
+     "resources"
+    ],
+    "rules": [
+     "live",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "bookGroups": [
+     "(boot)",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "safetyInfo": [
+     "(boot)"
+    ],
+    "newPlayerCharacter": [
+     "(boot)"
+    ],
+    "fields": [
+     "resources"
+    ],
+    "panel": [
+     "resources"
+    ],
+    "opened": [
+     "library"
+    ],
+    "memberIndex": [
+     "(boot)",
+     "library",
+     "resources"
+    ],
+    "viewMode": [
+     "(boot)"
+    ],
+    "focusId": [
+     "(boot)",
+     "library"
+    ],
+    "zoom": [
+     "(boot)"
+    ],
+    "redraw": [
+     "(boot)",
+     "live",
+     "resources",
+     "shell"
+    ],
+    "tokenArtwork": [
+     "(boot)"
+    ],
+    "sessionZeroWeekdays": [
+     "(boot)"
+    ],
+    "briefingWritingFields11": [
+     "resources"
+    ],
+    "readMemberSheet": [
+     "(boot)",
+     "resources"
+    ],
+    "activeImports12": [
+     "(boot)",
+     "resources"
+    ],
+    "nxTool": [
+     "(boot)",
+     "library"
+    ],
+    "nxSelected": [
+     "(boot)",
+     "library"
+    ],
+    "nxGesture": [
+     "(boot)"
+    ],
+    "nxCamera": [
+     "(boot)",
+     "library"
+    ],
+    "nxModel": [
+     "(boot)"
+    ],
+    "loadRelationshipPortrait11": [
+     "(boot)"
+    ],
+    "nxRefresh": [
+     "(boot)"
+    ],
+    "nxTransform": [
+     "(boot)"
+    ],
+    "nxFit": [
+     "(boot)"
+    ],
+    "nxPt": [
+     "(boot)"
+    ],
+    "nxNodeDialog": [
+     "(boot)"
+    ],
+    "nxEdgeDialog": [
+     "(boot)"
+    ],
+    "editRelationship11": [
+     "(boot)"
+    ],
+    "nxPriorSet": [
+     "library"
+    ],
+    "prepSteps": [
+     "(boot)"
+    ],
+    "cp": [
+     "(boot)",
+     "library",
+     "live",
+     "resources",
+     "shell"
+    ],
+    "zdata": [
+     "combat",
+     "live",
+     "resources"
+    ],
+    "roster": [
+     "(boot)",
+     "resources"
+    ],
+    "prep": [
+     "(boot)",
+     "live",
+     "resources"
+    ],
+    "isPrep": [
+     "(boot)",
+     "resources",
+     "shell"
+    ],
+    "ensurePrep": [
+     "live"
+    ],
+    "graphMode4": [
+     "(boot)"
+    ],
+    "graphSelected4": [
+     "(boot)"
+    ],
+    "graphCamera4": [
+     "(boot)"
+    ],
+    "graphGesture4": [
+     "(boot)"
+    ],
+    "storyView4": [
+     "(boot)"
+    ],
+    "edges4": [
+     "(boot)"
+    ],
+    "graphNodes4": [
+     "(boot)"
+    ],
+    "enemyDialog4": [
+     "(boot)"
+    ],
+    "mapUrls4": [
+     "(boot)"
+    ],
+    "mapDrag4": [
+     "(boot)"
+    ],
+    "mapDialog4": [
+     "(boot)"
+    ],
+    "returnPrep4": [
+     "(boot)",
+     "library"
+    ],
+    "createSession4": [
+     "(boot)"
+    ],
+    "edgeDialog4": [
+     "(boot)"
+    ],
+    "graphDraw4": [
+     "(boot)"
+    ],
+    "graphPoint4": [
+     "(boot)"
+    ],
+    "graphTransform4": [
+     "(boot)"
+    ],
+    "graphFit4": [
+     "(boot)"
+    ],
+    "graphZoom4": [
+     "(boot)"
+    ],
+    "lastRecorded5": [
+     "(boot)",
+     "resources"
+    ],
+    "actual5": [
+     "(boot)",
+     "live",
+     "resources"
+    ],
+    "labelSession5": [
+     "(boot)",
+     "library"
+    ],
+    "defaultTitle5": [
+     "resources"
+    ],
+    "prevIds5": [
+     "(boot)"
+    ],
+    "planNote5": [
+     "resources"
+    ],
+    "reuse5": [
+     "(boot)"
+    ],
+    "historyRows5": [
+     "(boot)"
+    ],
+    "resourcePlans5": [
+     "resources"
+    ],
+    "snapshot5": [
+     "live"
+    ],
+    "localDialog5": [
+     "(boot)"
+    ],
+    "readHistory5": [
+     "(boot)"
+    ],
+    "variation5": [
+     "(boot)"
+    ],
+    "sheetDialog5": [
+     "(boot)"
+    ],
+    "containerDialog5": [
+     "(boot)"
+    ],
+    "privateStoryFields11": [
+     "resources"
+    ],
+    "updateStoryRecord11": [
+     "(boot)"
+    ],
+    "readMagicFields25": [
+     "combat"
+    ],
+    "sheetStatusHTML25": [
+     "combat"
+    ],
+    "mergePools25": [
+     "combat"
+    ],
+    "queueSheets25": [
+     "(boot)",
+     "live"
+    ],
+    "oldLive25": [
+     "live"
+    ]
+   },
+   "dependsOn": {
+    "storage": [
+     "assetOp",
+     "assetRefs8",
+     "attachments",
+     "completionRevision",
+     "conflict9",
+     "exportCampaign",
+     "merge8",
+     "pending9",
+     "save",
+     "saveSnapshot",
+     "storageOK"
+    ],
+    "resources": [
+     "add4",
+     "all4",
+     "defs4",
+     "find4",
+     "importFiles",
+     "kind4",
+     "label4",
+     "lib4",
+     "library4",
+     "note4",
+     "opt4",
+     "privateReportArtwork11",
+     "privateStoryWriting11",
+     "reportCenter",
+     "resourceDialog4",
+     "select4",
+     "selected4",
+     "setWritingFocus",
+     "singleUploadProgress11",
+     "studio11",
+     "template11",
+     "type4",
+     "writingResources11"
+    ],
+    "shell": [
+     "go",
+     "guide7",
+     "helpExamples9",
+     "island26",
+     "optionMeaning11",
+     "render",
+     "route",
+     "smartClose11",
+     "toast",
+     "ui10"
+    ],
+    "library": [
+     "setCampaign",
+     "sid"
+    ],
+    "live": [
+     "liveSave13",
+     "liveScreen13",
+     "num18",
+     "presets5",
+     "snap18",
+     "state18",
+     "tools18"
+    ],
+    "combat": [
+     "magic23",
+     "readMagic23",
+     "refreshCards23"
+    ]
+   },
+   "overrideChains": [
+    {
+     "name": "wizardScreen",
+     "versions": 9,
+     "layersReach": {
+      "1": [
+       "resources",
+       "shell",
+       "storage"
+      ],
+      "3": [
+       "resources",
+       "shell",
+       "storage"
+      ],
+      "4": [
+       "shell"
+      ],
+      "5": [
+       "storage"
+      ],
+      "6": [
+       "shell"
+      ],
+      "8": [
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "setStep",
+     "versions": 2
+    },
+    {
+     "name": "finalize",
+     "versions": 4,
+     "layersReach": {
+      "1": [
+       "shell",
+       "storage"
+      ],
+      "2": [
+       "shell",
+       "storage"
+      ],
+      "3": [
+       "shell",
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "workspaceScreen",
+     "versions": 2
+    },
+    {
+     "name": "redraw",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "partyHTML",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "resources",
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "zeroBody",
+     "versions": 3,
+     "layersReach": {
+      "1": [
+       "shell",
+       "storage"
+      ],
+      "2": [
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "ensurePrep",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "identity4",
+     "versions": 2
+    },
+    {
+     "name": "continuity4",
+     "versions": 3
+    },
+    {
+     "name": "party4",
+     "versions": 2
+    },
+    {
+     "name": "knowledge4",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "review4",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "prepBody4",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "createSession4",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "snapshot5",
+     "versions": 3
+    }
+   ],
+   "sharedState": {
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "normalSteps": [
+     "preparation"
+    ],
+    "activeImports12": [
+     "preparation"
+    ],
+    "completionRevision": [
+     "storage"
+    ],
+    "opened": [
+     "preparation"
+    ],
+    "ui10": [
+     "shell"
+    ],
+    "returnPrep4": [
+     "preparation"
+    ],
+    "route": [
+     "shell"
+    ],
+    "guide7": [
+     "shell"
+    ],
+    "storageOK": [
+     "storage"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "memberIndex": [
+     "preparation"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "focusId": [
+     "preparation"
+    ],
+    "viewMode": [
+     "preparation"
+    ],
+    "zoom": [
+     "preparation"
+    ],
+    "sheetReadRun12": [
+     "preparation"
+    ],
+    "networkFilters11": [
+     "preparation"
+    ],
+    "nxModel": [
+     "preparation"
+    ],
+    "nxCamera": [
+     "preparation"
+    ],
+    "nxSelected": [
+     "preparation"
+    ],
+    "nxTool": [
+     "preparation"
+    ],
+    "pendingRelationship11": [
+     "preparation"
+    ],
+    "graphCamera4": [
+     "preparation"
+    ],
+    "graphSelected4": [
+     "preparation"
+    ],
+    "graphMode4": [
+     "preparation"
+    ],
+    "storyView4": [
+     "preparation"
+    ],
+    "mapDrag4": [
+     "preparation"
+    ],
+    "mapUrls4": [
+     "preparation"
+    ],
+    "sid": [
+     "library"
+    ],
+    "conflict9": [
+     "storage"
+    ],
+    "sheetJobs25": [
+     "preparation"
+    ]
+   },
+   "storage": [
+    "localStorage.getItem"
+   ],
+   "vue": [
+    "screens",
+    "screens.show",
+    "screens.showLegacy",
+    "vueUI",
+    "vueUI.flush"
+   ],
+   "imports": [
+    "adjacentZeroStep",
+    "applyActualLogistics",
+    "applyLocationHandoff",
+    "assignMissingStoryIds",
+    "assignWorldMap",
+    "attendanceSuggestion",
+    "briefingKnowledge",
+    "campaignStoryHeadings",
+    "completionFingerprint",
+    "createZeroSubsectionLabel",
+    "discussionTopics",
+    "displayScheduleValue",
+    "editKnowledgeState",
+    "editWorldMap",
+    "filterRelationshipGraph",
+    "hasIncomingReference",
+    "linkSecretKnowledge",
+    "locationConnectionRows",
+    "mapKey",
+    "measurePersistence",
+    "norm8",
+    "normalizeZeroStep",
+    "openingBriefings",
+    "parsePDFBetter",
+    "pdfKeys",
+    "regionalLocale",
+    "relationshipHistory",
+    "relationshipPortraitId",
+    "reviewReferenceIssues",
+    "reviseWorkspaceTask",
+    "saveBriefingPublication",
+    "saveMapLocations",
+    "suggestedActualLogistics",
+    "validLocationParent",
+    "validateAttachmentSelection",
+    "zeroStepIds",
+    "zeroStepLabel",
+    "zeroStepMembers",
+    "zeroStepNumber",
+    "zeroStepSkipped"
+   ],
+   "islands": [
+    "advancement",
+    "attachmentProgress",
+    "boundaries",
+    "characterdetails",
+    "cover",
+    "membersheet",
+    "relationshipEditor",
+    "relationshipPortrait",
+    "schedule",
+    "storyRecord",
+    "weekdays"
+   ],
+   "listeners": [
+    "$('#checkAssets8'):click",
+    "$('#contdel5'):click",
+    "$('#contsave5'):click",
+    "$('#edgeDel4'):click",
+    "$('#edgeSave4'):click",
+    "$('#enemySave4'):click",
+    "$('#localSave5'):click",
+    "$('#msave4'):click",
+    "$('#nxdelnode'):click",
+    "$('#nxsaveNode'):click",
+    "$('#sheetSave5'):click",
+    "$('#sheetfile5'):change",
+    "$('#tokenstrip4'):click",
+    "$('#varsave5'):click",
+    "e:input",
+    "el:change",
+    "el:input",
+    "img:load",
+    "modal:input",
+    "stage:dblclick",
+    "stage:pointercancel",
+    "stage:pointerdown",
+    "stage:pointermove",
+    "stage:pointerup"
+   ],
+   "handles": [
+    "data-attach",
+    "data-audience5",
+    "data-contitem5",
+    "data-edge4",
+    "data-enemycount4",
+    "data-field",
+    "data-kind",
+    "data-mpiece4",
+    "data-node4",
+    "data-nxedge",
+    "data-nxnode",
+    "data-nxport",
+    "data-p",
+    "data-port4",
+    "data-sheetfield5",
+    "data-studio11",
+    "data-tokenadd4",
+    "data-vue-island"
+   ],
+   "vueDependents": {
+    "data-attach": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-p": [
+     "src/components/MemberCharacterSheet.vue"
+    ]
+   },
+   "effects": [
+    {
+     "line": 190,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#confirmDelete'):click",
+      "document:click"
+     ],
+     "handles": [
+      "data-action",
+      "data-clear-image",
+      "data-delete-c",
+      "data-open-c",
+      "data-open-s",
+      "data-step"
+     ]
+    },
+    {
+     "line": 191,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:input"
+     ],
+     "handles": [
+      "data-field"
+     ]
+    },
+    {
+     "line": 191,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:change",
+      "reader:load"
+     ],
+     "handles": [
+      "data-image"
+     ]
+    },
+    {
+     "line": 719,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:input"
+     ],
+     "handles": [
+      "data-p"
+     ]
+    },
+    {
+     "line": 720,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-attach",
+      "data-check",
+      "data-p",
+      "data-refresh"
+     ]
+    },
+    {
+     "line": 721,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click",
+      "i:change"
+     ],
+     "handles": [
+      "data-action",
+      "data-addmulti",
+      "data-addrow",
+      "data-bookgroup",
+      "data-clear",
+      "data-delrow",
+      "data-dir",
+      "data-filename",
+      "data-graphview",
+      "data-index",
+      "data-inputid",
+      "data-member",
+      "data-move",
+      "data-remove",
+      "data-report",
+      "data-viewasset",
+      "data-zoom"
+     ]
+    },
+    {
+     "line": 845,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "$('#pasteApply'):click",
+      "document:click"
+     ],
+     "handles": [
+      "data-apply-field",
+      "data-apply-key",
+      "data-nxadd",
+      "data-nxtool",
+      "data-nxview",
+      "data-nxzoom",
+      "data-paste-sheet",
+      "data-reparse",
+      "data-use-suggestion"
+     ]
+    },
+    {
+     "line": 846,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:pointerdown"
+     ],
+     "handles": [
+      "data-nxedge",
+      "data-nxnode",
+      "data-nxport"
+     ]
+    },
+    {
+     "line": 847,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:pointermove"
+     ],
+     "handles": [
+      "data-nxedge",
+      "data-nxnode"
+     ]
+    },
+    {
+     "line": 848,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:pointerup"
+     ],
+     "handles": [
+      "data-nxnode"
+     ]
+    },
+    {
+     "line": 849,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:pointercancel"
+     ]
+    },
+    {
+     "line": 849,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:dblclick"
+     ],
+     "handles": [
+      "data-nxnode"
+     ]
+    },
+    {
+     "line": 849,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:wheel"
+     ]
+    },
+    {
+     "line": 851,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-p"
+     ]
+    },
+    {
+     "line": 855,
+     "kind": "call",
+     "features": [
+      "preparation"
+     ]
+    },
+    {
+     "line": 967,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "modal:close",
+      "modal:input"
+     ]
+    },
+    {
+     "line": 1038,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:pointerdown"
+     ],
+     "handles": [
+      "data-edge4",
+      "data-kind",
+      "data-node4",
+      "data-port4"
+     ]
+    },
+    {
+     "line": 1039,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:pointermove"
+     ],
+     "handles": [
+      "data-edge4",
+      "data-node4"
+     ]
+    },
+    {
+     "line": 1040,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:pointerup"
+     ],
+     "handles": [
+      "data-node4"
+     ]
+    },
+    {
+     "line": 1041,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:pointercancel"
+     ]
+    },
+    {
+     "line": 1041,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources"
+     ],
+     "listeners": [
+      "document:dblclick"
+     ],
+     "handles": [
+      "data-node4"
+     ]
+    },
+    {
+     "line": 1041,
+     "kind": "listener",
+     "features": [
+      "preparation"
+     ],
+     "listeners": [
+      "document:wheel"
+     ]
+    },
+    {
+     "line": 1043,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-create4",
+      "data-enemy4",
+      "data-gmode4",
+      "data-gzoom4",
+      "data-map4",
+      "data-order4",
+      "data-r-add",
+      "data-r-edit",
+      "data-r-on",
+      "data-r-select",
+      "data-storyview4",
+      "data-zero4"
+     ]
+    },
+    {
+     "line": 1044,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:input"
+     ],
+     "handles": [
+      "data-p",
+      "data-search4"
+     ]
+    },
+    {
+     "line": 1045,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-attend4",
+      "data-p"
+     ]
+    },
+    {
+     "line": 1097,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-container5",
+      "data-draft5",
+      "data-hid5",
+      "data-history5",
+      "data-local5",
+      "data-preset5",
+      "data-prevreport5",
+      "data-rhistory5",
+      "data-sheet5",
+      "data-usepreset5",
+      "data-variation5"
+     ]
+    },
+    {
+     "line": 1098,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-ack5",
+      "data-carry5",
+      "data-src5"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1542,
+     "kind": "call",
+     "features": [
+      "preparation",
+      "resources"
+     ]
+    },
+    {
+     "line": 1544,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1592,
+     "kind": "call",
+     "features": [
+      "preparation",
+      "shell"
+     ]
+    },
+    {
+     "line": 2079,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-archive14",
+      "data-history14",
+      "data-life14",
+      "data-reopen14",
+      "data-replay14",
+      "data-session14"
+     ]
+    },
+    {
+     "line": 2440,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "modal:close"
+     ]
+    },
+    {
+     "line": 2463,
+     "kind": "call",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "handles": [
+      "data-vue-island",
+      "data-vue-model"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/advancement-regression.test.cjs": [
+     "prep",
+     "session",
+     "zero"
+    ],
+    "tests/attachment-workflows.test.cjs": [
+     "data",
+     "members",
+     "tokenArtwork",
+     "zero"
+    ],
+    "tests/campaign-backup.test.cjs": [
+     "campaign",
+     "session"
+    ],
+    "tests/character-status.test.cjs": [
+     "initZero",
+     "newPlayerCharacter",
+     "party4",
+     "partyManagement11",
+     "roster"
+    ],
+    "tests/engine-regression.test.cjs": [
+     "mergePools25",
+     "mergeSheet25"
+    ],
+    "tests/game-revelation-integration.test.cjs": [
+     "campaign",
+     "data",
+     "editRelationship11",
+     "loadRelationshipPortrait11",
+     "nxBuild",
+     "nxModel",
+     "nxOriginalWizard",
+     "nxPortraitId",
+     "nxPortraitMarkup",
+     "pendingRelationship11",
+     "relationshipDossiers11",
+     "relationshipFilterModel11",
+     "step",
+     "zero"
+    ],
+    "tests/knowledge-relationships.test.cjs": [
+     "fields",
+     "updateStoryRecord11",
+     "zero"
+    ],
+    "tests/persistence-queue.test.cjs": [
+     "narrative"
+    ],
+    "tests/report-pdf.test.cjs": [
+     "audiences",
+     "data",
+     "fields",
+     "integrity",
+     "members",
+     "session"
+    ],
+    "tests/stabilization-ui.test.cjs": [
+     "data",
+     "step"
+    ],
+    "tests/story-records.test.cjs": [
+     "updateStoryRecord11",
+     "zero"
+    ],
+    "tests/workspace-planning.test.cjs": [
+     "campaign",
+     "data",
+     "discussion",
+     "fields",
+     "integrity",
+     "reviewDashboard11",
+     "reviewZero",
+     "sessionZeroWorkspace11",
+     "setStep",
+     "step"
+    ],
+    "tests/world-map-import.test.cjs": [
+     "campaign",
+     "data",
+     "session"
+    ],
+    "tests/writing-studio.test.cjs": [
+     "data",
+     "zero"
+    ]
+   },
+   "own": [
+    "sigil",
+    "F",
+    "zeroSteps",
+    "moveStep",
+    "zeroStepTitle",
+    "zeroStepDescription",
+    "normalSteps",
+    "steps",
+    "fieldHTML",
+    "stepState",
+    "reviewHTML",
+    "wizardScreen",
+    "updateField",
+    "setStep",
+    "finalize",
+    "workspaceScreen",
+    "opts",
+    "A",
+    "M",
+    "T",
+    "X",
+    "N",
+    "worlds",
+    "genericEras",
+    "rules",
+    "bookGroups",
+    "safetyInfo",
+    "adventures",
+    "relTypes",
+    "visOptions",
+    "knowledgeStates",
+    "newPlayerCharacter",
+    "initZero",
+    "field2",
+    "fields",
+    "panel",
+    "opened",
+    "memberIndex",
+    "viewMode",
+    "focusId",
+    "zoom",
+    "redraw",
+    "rowList",
+    "worldFields",
+    "themeFields",
+    "rulesHTML",
+    "tokenArtwork",
+    "earlierCharacterDetails",
+    "partyHTML",
+    "agreementFields",
+    "sessionZeroWeekdays",
+    "logisticsFields",
+    "knowledgeModel11",
+    "sessionZeroWorkspace11",
+    "mapLocationModel11",
+    "campaignLocations11",
+    "startingLocation11",
+    "campaignFrameworkFields11",
+    "storyHTML",
+    "legacyRelationHTML",
+    "discussion",
+    "narrative",
+    "checkList",
+    "visibilityFields",
+    "audiences",
+    "briefingWritingFields11",
+    "characterBriefingHTML11",
+    "journalHTML",
+    "Twrap",
+    "integrity",
+    "reviewDashboard11",
+    "reviewZero",
+    "zeroBody",
+    "oldWizard",
+    "oldSetStep",
+    "oldFinalize",
+    "filenameSuggestion",
+    "sheetReadRun12",
+    "readMemberSheet",
+    "activeImports12",
+    "nxTool",
+    "nxSelected",
+    "nxGesture",
+    "nxCamera",
+    "nxModel",
+    "nxEntityKind",
+    "networkFilters11",
+    "relationshipDossiers11",
+    "relationshipFilterModel11",
+    "nxBuild",
+    "nxLabel",
+    "nxPortraitId",
+    "loadRelationshipPortrait11",
+    "nxPortraitMarkup",
+    "nxGraphMarkup",
+    "relationHTML",
+    "nxRefresh",
+    "nxTransform",
+    "nxFit",
+    "nxPt",
+    "nxNodeDialog",
+    "pendingRelationship11",
+    "nxEdgeDialog",
+    "editRelationship11",
+    "nxOriginalWizard",
+    "nxPriorSet",
+    "prepSteps",
+    "cp",
+    "zdata",
+    "roster",
+    "prep",
+    "isPrep",
+    "prepKinds",
+    "ensurePrep",
+    "prefields",
+    "qpanel",
+    "identity4",
+    "continuity4",
+    "partyManagement11",
+    "party4",
+    "graphMode4",
+    "graphSelected4",
+    "graphCamera4",
+    "graphGesture4",
+    "storyView4",
+    "edges4",
+    "graphNodes4",
+    "graphMarkup4",
+    "graph4",
+    "story4",
+    "relationPreview4",
+    "npc4",
+    "knowledge4",
+    "encounter4",
+    "enemyDialog4",
+    "map4",
+    "mapUrls4",
+    "mapDrag4",
+    "mapDialog4",
+    "review4",
+    "prepBody4",
+    "returnPrep4",
+    "oldZeroBody4",
+    "originalWizard4",
+    "createSession4",
+    "baseFinalize4",
+    "edgeDialog4",
+    "graphDraw4",
+    "graphPoint4",
+    "graphTransform4",
+    "graphFit4",
+    "graphZoom4",
+    "lastRecorded5",
+    "earlier5",
+    "actual5",
+    "record5",
+    "fmt5",
+    "labelSession5",
+    "previousPlan5",
+    "defaultTitle5",
+    "baseEnsure5",
+    "prevIds5",
+    "planNote5",
+    "reuse5",
+    "origCreate5",
+    "oldIdentity5",
+    "historyRows5",
+    "resourcePlans5",
+    "carry5",
+    "checks5",
+    "checkMarkup5",
+    "oldContinuity5",
+    "snapshot5",
+    "oldFinalize5",
+    "oldReview5",
+    "localDialog5",
+    "readHistory5",
+    "variation5",
+    "oldParty5",
+    "sheetDialog5",
+    "oldKnowledge5",
+    "containers5",
+    "containerDialog5",
+    "oldBody5",
+    "wizard7Base",
+    "xpTable8",
+    "budget8",
+    "coach8",
+    "wiz8",
+    "wizard9Base",
+    "wizard10Base",
+    "oldRedraw11",
+    "privateStoryFields11",
+    "storyListFields11",
+    "antagonistNpcChoices11",
+    "storyRecordActions11",
+    "updateStoryRecord11",
+    "partyHTML11",
+    "zeroBody11",
+    "prepWizard11",
+    "oldSnapshot13",
+    "oldWorkspace13",
+    "oldSnapshot18",
+    "oldContinuity18",
+    "readMagicFields25",
+    "sheetJobs25",
+    "sheetStatusHTML25",
+    "mergePools25",
+    "mergeSheet25",
+    "queueSheets25",
+    "oldLive25"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "campaign": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "session": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "zero": [
+     "library",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "data": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "get": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "put": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "array": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "members": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "cname": [
+     "preparation",
+     "resources"
+    ],
+    "nameFor": [
+     "preparation",
+     "resources"
+    ],
+    "defaultsFor": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "clone": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ]
+   }
+  },
+  "resources": {
+   "step": 7,
+   "title": "Resources, writing and reports: import, templates, Writing Studio, attachments, PDF and Word, reports",
+   "counts": {
+    "own": 87,
+    "shared": 17,
+    "functions": 57,
+    "pure": 11,
+    "overrides": 3,
+    "innerHTML": 15,
+    "showModal": 9,
+    "htmlTags": 209,
+    "cssClasses": 37
+   },
+   "entryPoints": {
+    "importFiles": [
+     "preparation"
+    ],
+    "reportCenter": [
+     "preparation"
+    ],
+    "reportContent": [
+     "(boot)"
+    ],
+    "reportHTML": [
+     "(boot)"
+    ],
+    "privateReportArtwork11": [
+     "preparation"
+    ],
+    "previewReport": [
+     "(boot)"
+    ],
+    "reportDocument": [
+     "(boot)"
+    ],
+    "printReport": [
+     "(boot)"
+    ],
+    "defs4": [
+     "preparation",
+     "shell"
+    ],
+    "lib4": [
+     "preparation"
+    ],
+    "all4": [
+     "live",
+     "preparation",
+     "shell"
+    ],
+    "kind4": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "label4": [
+     "(boot)",
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "type4": [
+     "live",
+     "preparation",
+     "shell"
+    ],
+    "note4": [
+     "live",
+     "preparation",
+     "shell"
+    ],
+    "find4": [
+     "(boot)",
+     "preparation",
+     "shell"
+    ],
+    "select4": [
+     "(boot)",
+     "live",
+     "preparation",
+     "shell"
+    ],
+    "selected4": [
+     "(boot)",
+     "preparation",
+     "shell"
+    ],
+    "add4": [
+     "preparation"
+    ],
+    "opt4": [
+     "combat",
+     "live",
+     "maps",
+     "preparation"
+    ],
+    "uploadAttachmentInput11": [
+     "(boot)"
+    ],
+    "singleUploadProgress11": [
+     "preparation"
+    ],
+    "resourceDialog4": [
+     "(boot)",
+     "preparation",
+     "shell"
+    ],
+    "library4": [
+     "preparation"
+    ],
+    "planReport4": [
+     "(boot)"
+    ],
+    "reports5": [
+     "(boot)"
+    ],
+    "report5": [
+     "(boot)"
+    ],
+    "setWritingFocus": [
+     "preparation"
+    ],
+    "template11": [
+     "(boot)",
+     "preparation"
+    ],
+    "downloadTemplate11": [
+     "(boot)"
+    ],
+    "privateStoryWriting11": [
+     "preparation"
+    ],
+    "writingTarget11": [
+     "(boot)"
+    ],
+    "writingImage11": [
+     "(boot)"
+    ],
+    "linkWritingSelection11": [
+     "(boot)"
+    ],
+    "saveWritingDocument11": [
+     "(boot)"
+    ],
+    "studio11": [
+     "preparation"
+    ],
+    "docText11": [
+     "maps"
+    ],
+    "reviewImport11": [
+     "(boot)"
+    ],
+    "editorHistory11": [
+     "(boot)"
+    ],
+    "editorSet11": [
+     "(boot)"
+    ],
+    "editorUpdate11": [
+     "(boot)",
+     "shell"
+    ],
+    "writingResources11": [
+     "preparation"
+    ],
+    "renderManuscriptLinks11": [
+     "shell"
+    ],
+    "linkManuscript11": [
+     "(boot)"
+    ],
+    "preview12": [
+     "(boot)"
+    ],
+    "previewBlob12": [
+     "(boot)"
+    ],
+    "previewScale12": [
+     "(boot)"
+    ],
+    "name12": [
+     "(boot)"
+    ],
+    "dl12": [
+     "(boot)"
+    ],
+    "zoomControls12": [
+     "(boot)"
+    ],
+    "cleanupPreview12": [
+     "(boot)"
+    ],
+    "setZoom12": [
+     "(boot)"
+    ],
+    "fitPreview12": [
+     "(boot)"
+    ],
+    "openAttachment12": [
+     "(boot)"
+    ],
+    "packageIndividualReports11": [
+     "(boot)"
+    ],
+    "zip18": [
+     "(boot)"
+    ],
+    "exportWord18": [
+     "(boot)"
+    ],
+    "importReport18": [
+     "(boot)"
+    ]
+   },
+   "dependsOn": {
+    "storage": [
+     "assetOp",
+     "attachments",
+     "closure8",
+     "completionRevision",
+     "conflict9",
+     "downloadBlob",
+     "id9",
+     "object9",
+     "safeTree9",
+     "save",
+     "storageOK"
+    ],
+    "preparation": [
+     "T",
+     "activeImports12",
+     "actual5",
+     "briefingWritingFields11",
+     "cp",
+     "defaultTitle5",
+     "fields",
+     "isPrep",
+     "lastRecorded5",
+     "memberIndex",
+     "panel",
+     "planNote5",
+     "prep",
+     "privateStoryFields11",
+     "readMemberSheet",
+     "redraw",
+     "resourcePlans5",
+     "roster",
+     "zdata"
+    ],
+    "shell": [
+     "help6Hide",
+     "island26",
+     "render",
+     "route",
+     "smartClose11",
+     "toast",
+     "ui10"
+    ],
+    "live": [
+     "format13"
+    ]
+   },
+   "overrideChains": [
+    {
+     "name": "importFiles",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "preparation",
+       "shell",
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "library4",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "preparation"
+      ]
+     }
+    },
+    {
+     "name": "studio11",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "shell"
+      ]
+     }
+    }
+   ],
+   "sharedState": {
+    "activeImports12": [
+     "preparation"
+    ],
+    "route": [
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "reportHTML": [
+     "resources"
+    ],
+    "reportRequest11": [
+     "resources"
+    ],
+    "reports5": [
+     "resources"
+    ],
+    "ui10": [
+     "shell"
+    ],
+    "memberIndex": [
+     "preparation"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "completionRevision": [
+     "storage"
+    ],
+    "editorHistory11": [
+     "resources"
+    ],
+    "preview12": [
+     "resources"
+    ],
+    "dl12": [
+     "resources"
+    ],
+    "previewBlob12": [
+     "resources"
+    ],
+    "previewImg12": [
+     "resources"
+    ],
+    "previewOrigin12": [
+     "resources"
+    ],
+    "previewRun12": [
+     "resources"
+    ],
+    "previewURL12": [
+     "resources"
+    ],
+    "stage12": [
+     "resources"
+    ],
+    "zoomControls12": [
+     "resources"
+    ],
+    "previewBase12": [
+     "resources"
+    ],
+    "previewScale12": [
+     "resources"
+    ],
+    "name12": [
+     "resources"
+    ],
+    "status12": [
+     "resources"
+    ],
+    "conflict9": [
+     "storage"
+    ],
+    "storageOK": [
+     "storage"
+    ]
+   },
+   "vue": [
+    "vueUI",
+    "vueUI.flush"
+   ],
+   "imports": [
+    "campaignResourceCatalog",
+    "campaignStoryHeadings",
+    "describeAttachmentFormats",
+    "isWritingImage",
+    "norm8",
+    "openingImageIsReferenced",
+    "optimizePortraitAttachment",
+    "regionalLocale",
+    "sessionOpeningReference",
+    "validateAttachmentSelection",
+    "verifyWritingImage"
+   ],
+   "islands": [
+    "attachmentProgress",
+    "reportPreview",
+    "writingStudio"
+   ],
+   "listeners": [
+    "$('#analyze11'):click",
+    "$('#preview5'):click",
+    "$('#rlsearch4'):input",
+    "$('#rsave4'):click",
+    "apply:click",
+    "drop:dragleave",
+    "drop:dragover",
+    "drop:drop",
+    "fi:change",
+    "file:change",
+    "img:error",
+    "img:load",
+    "input:input",
+    "list:click",
+    "modal:click",
+    "n:input",
+    "reader:error",
+    "reader:load",
+    "root:click",
+    "tx:input"
+   ],
+   "handles": [
+    "data-attach",
+    "data-candidate11",
+    "data-count11",
+    "data-index11",
+    "data-manuscriptlinks11",
+    "data-preview11",
+    "data-reportpart5",
+    "data-reporttool18",
+    "data-rfield",
+    "data-rfiles",
+    "data-rlink",
+    "data-rremove",
+    "data-studio11",
+    "data-textresource11",
+    "data-unlink11",
+    "data-vue-island"
+   ],
+   "vueDependents": {
+    "data-attach": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-reporttool18": [
+     "src/screens/CampaignSessions.vue",
+     "src/screens/SessionReport.vue"
+    ]
+   },
+   "effects": [
+    {
+     "line": 720,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-attach",
+      "data-check",
+      "data-p",
+      "data-refresh"
+     ]
+    },
+    {
+     "line": 721,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click",
+      "i:change"
+     ],
+     "handles": [
+      "data-action",
+      "data-addmulti",
+      "data-addrow",
+      "data-bookgroup",
+      "data-clear",
+      "data-delrow",
+      "data-dir",
+      "data-filename",
+      "data-graphview",
+      "data-index",
+      "data-inputid",
+      "data-member",
+      "data-move",
+      "data-remove",
+      "data-report",
+      "data-viewasset",
+      "data-zoom"
+     ]
+    },
+    {
+     "line": 1041,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources"
+     ],
+     "listeners": [
+      "document:dblclick"
+     ],
+     "handles": [
+      "data-node4"
+     ]
+    },
+    {
+     "line": 1043,
+     "kind": "listener",
+     "features": [
+      "library",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-create4",
+      "data-enemy4",
+      "data-gmode4",
+      "data-gzoom4",
+      "data-map4",
+      "data-order4",
+      "data-r-add",
+      "data-r-edit",
+      "data-r-on",
+      "data-r-select",
+      "data-storyview4",
+      "data-zero4"
+     ]
+    },
+    {
+     "line": 1097,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-container5",
+      "data-draft5",
+      "data-hid5",
+      "data-history5",
+      "data-local5",
+      "data-preset5",
+      "data-prevreport5",
+      "data-rhistory5",
+      "data-sheet5",
+      "data-usepreset5",
+      "data-variation5"
+     ]
+    },
+    {
+     "line": 1098,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "resources",
+      "storage"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-ack5",
+      "data-carry5",
+      "data-src5"
+     ]
+    },
+    {
+     "line": 1542,
+     "kind": "call",
+     "features": [
+      "preparation",
+      "resources"
+     ]
+    },
+    {
+     "line": 1871,
+     "kind": "listener",
+     "features": [
+      "resources"
+     ],
+     "listeners": [
+      "document:input"
+     ]
+    },
+    {
+     "line": 1872,
+     "kind": "listener",
+     "features": [
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-find11",
+      "data-format11",
+      "data-import11",
+      "data-index11",
+      "data-mode11",
+      "data-reviewimport11",
+      "data-studio11",
+      "data-template11",
+      "data-writing11"
+     ]
+    },
+    {
+     "line": 1907,
+     "kind": "assignment",
+     "features": [
+      "resources"
+     ]
+    },
+    {
+     "line": 1907,
+     "kind": "call",
+     "features": [
+      "resources"
+     ]
+    },
+    {
+     "line": 1907,
+     "kind": "assignment",
+     "features": [
+      "resources"
+     ]
+    },
+    {
+     "line": 1907,
+     "kind": "call",
+     "features": [
+      "resources"
+     ]
+    },
+    {
+     "line": 1912,
+     "kind": "listener",
+     "features": [
+      "resources"
+     ],
+     "listeners": [
+      "preview12:close"
+     ]
+    },
+    {
+     "line": 1912,
+     "kind": "assignment",
+     "features": [
+      "resources"
+     ],
+     "listeners": [
+      "preview12.querySelector('#previewClose12'):click"
+     ]
+    },
+    {
+     "line": 1912,
+     "kind": "assignment",
+     "features": [
+      "resources",
+      "storage"
+     ],
+     "listeners": [
+      "dl12:click"
+     ]
+    },
+    {
+     "line": 1915,
+     "kind": "assignment",
+     "features": [
+      "resources"
+     ],
+     "listeners": [
+      "zoomControls12[0]:click"
+     ]
+    },
+    {
+     "line": 1915,
+     "kind": "assignment",
+     "features": [
+      "resources"
+     ],
+     "listeners": [
+      "zoomControls12[2]:click"
+     ]
+    },
+    {
+     "line": 1915,
+     "kind": "assignment",
+     "features": [
+      "resources"
+     ],
+     "listeners": [
+      "zoomControls12[3]:click"
+     ]
+    },
+    {
+     "line": 2062,
+     "kind": "listener",
+     "features": [
+      "library",
+      "live",
+      "maps",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-l13",
+      "data-launch13",
+      "data-profile13",
+      "data-report13",
+      "data-resume13",
+      "data-scene13",
+      "data-section13"
+     ]
+    },
+    {
+     "line": 2222,
+     "kind": "listener",
+     "features": [
+      "combat",
+      "live",
+      "resources",
+      "shell"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-index18",
+      "data-init18",
+      "data-know18",
+      "data-objective18",
+      "data-pc18",
+      "data-playerknow18",
+      "data-recipient18"
+     ]
+    },
+    {
+     "line": 2265,
+     "kind": "listener",
+     "features": [
+      "resources"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-reporttool18"
+     ]
+    },
+    {
+     "line": 2463,
+     "kind": "call",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "handles": [
+      "data-vue-island",
+      "data-vue-model"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/advancement-regression.test.cjs": [
+     "session",
+     "zero"
+    ],
+    "tests/attachment-workflows.test.cjs": [
+     "add4",
+     "data",
+     "importFiles",
+     "members",
+     "select4",
+     "singleUploadProgress11",
+     "uploadAttachmentInput11",
+     "zero"
+    ],
+    "tests/campaign-backup.test.cjs": [
+     "campaign",
+     "importReport18",
+     "session"
+    ],
+    "tests/game-revelation-integration.test.cjs": [
+     "campaign",
+     "data",
+     "step",
+     "zero"
+    ],
+    "tests/knowledge-relationships.test.cjs": [
+     "privateStoryWriting11",
+     "zero"
+    ],
+    "tests/report-pdf.test.cjs": [
+     "data",
+     "members",
+     "previewReport",
+     "privateReportArtwork11",
+     "reportContent",
+     "reportDocument",
+     "reportHTML",
+     "session"
+    ],
+    "tests/stabilization-ui.test.cjs": [
+     "data",
+     "step",
+     "template11"
+    ],
+    "tests/story-records.test.cjs": [
+     "privateStoryWriting11",
+     "zero"
+    ],
+    "tests/workspace-planning.test.cjs": [
+     "campaign",
+     "data",
+     "step"
+    ],
+    "tests/world-map-import.test.cjs": [
+     "campaign",
+     "data",
+     "importFiles",
+     "session"
+    ],
+    "tests/writing-studio.test.cjs": [
+     "data",
+     "saveWritingDocument11",
+     "studio11",
+     "writingImage11",
+     "writingTarget11",
+     "zero"
+    ]
+   },
+   "own": [
+    "decodePdfString",
+    "pdfExtract",
+    "importFiles",
+    "reportCenter",
+    "reportContent",
+    "reportHTML",
+    "reportRequest11",
+    "privateReportArtwork11",
+    "reportWriting11",
+    "previewReport",
+    "reportDocument",
+    "printReport",
+    "defs4",
+    "lib4",
+    "all4",
+    "kind4",
+    "label4",
+    "type4",
+    "note4",
+    "find4",
+    "select4",
+    "selected4",
+    "add4",
+    "opt4",
+    "qinput4",
+    "qtext4",
+    "qchoice4",
+    "fileRows4",
+    "publishUploadProgress11",
+    "uploadAttachmentInput11",
+    "singleUploadProgress11",
+    "upload4",
+    "resourceDialog4",
+    "library4",
+    "planReport4",
+    "oldLibrary5",
+    "reports5",
+    "report5",
+    "setWritingFocus",
+    "template11",
+    "docxMime11",
+    "downloadTemplate11",
+    "studioConfig11",
+    "pathFor11",
+    "privateStoryWriting11",
+    "writingTarget11",
+    "writingImage11",
+    "linkWritingSelection11",
+    "saveWritingDocument11",
+    "studio11",
+    "markdownStudio11",
+    "docText11",
+    "parseTemplate11",
+    "resourceFields11",
+    "candidates11",
+    "addResource11",
+    "reviewImport11",
+    "previewMarkdown11",
+    "editorHistory11",
+    "editorSet11",
+    "editorUpdate11",
+    "manuscriptLinkPath11",
+    "writingResources11",
+    "renderManuscriptLinks11",
+    "linkManuscript11",
+    "preview12",
+    "previewURL12",
+    "previewBlob12",
+    "previewOrigin12",
+    "previewRun12",
+    "previewImg12",
+    "previewScale12",
+    "previewBase12",
+    "stage12",
+    "status12",
+    "name12",
+    "dl12",
+    "zoomControls12",
+    "cleanupPreview12",
+    "setZoom12",
+    "fitPreview12",
+    "openAttachment12",
+    "reportLines18",
+    "packageIndividualReports11",
+    "zip18",
+    "exportWord18",
+    "importReport18"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "campaign": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "session": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "zero": [
+     "library",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "data": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "get": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "put": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "array": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "members": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "cname": [
+     "preparation",
+     "resources"
+    ],
+    "nameFor": [
+     "preparation",
+     "resources"
+    ],
+    "defaultsFor": [
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "clone": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ]
+   }
+  },
+  "live": {
+   "step": 8,
+   "title": "Audio and live session: launch, clock, scenes, journal, live tools, end of session",
+   "counts": {
+    "own": 107,
+    "shared": 14,
+    "functions": 65,
+    "pure": 12,
+    "overrides": 26,
+    "innerHTML": 8,
+    "showModal": 5,
+    "htmlTags": 287,
+    "cssClasses": 47
+   },
+   "entryPoints": {
+    "presets5": [
+     "preparation"
+    ],
+    "stopAudio5": [
+     "(boot)"
+    ],
+    "presetDialog5": [
+     "(boot)"
+    ],
+    "log13": [
+     "(boot)"
+    ],
+    "clockTick13": [
+     "(boot)"
+    ],
+    "format13": [
+     "resources"
+    ],
+    "mode13": [
+     "(boot)",
+     "shell"
+    ],
+    "chooseScene13": [
+     "(boot)"
+    ],
+    "launch13": [
+     "(boot)"
+    ],
+    "liveQuery13": [
+     "(boot)"
+    ],
+    "liveSave13": [
+     "(boot)",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "launchScreen13": [
+     "(boot)",
+     "shell"
+    ],
+    "beginLaunch13": [
+     "(boot)"
+    ],
+    "launchBusy13": [
+     "(boot)"
+    ],
+    "replayLaunch14": [
+     "(boot)"
+    ],
+    "launchNow13": [
+     "(boot)"
+    ],
+    "reopen14": [
+     "(boot)"
+    ],
+    "resume13": [
+     "(boot)",
+     "library"
+    ],
+    "clockUI13": [
+     "(boot)"
+    ],
+    "assetButtons13": [
+     "maps"
+    ],
+    "resources13": [
+     "(boot)"
+    ],
+    "card13": [
+     "(boot)",
+     "combat"
+    ],
+    "nav13": [
+     "(boot)"
+    ],
+    "liveScreen13": [
+     "(boot)",
+     "combat",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "finish13": [
+     "(boot)"
+    ],
+    "reportScreen13": [
+     "shell"
+    ],
+    "suspend14": [
+     "(boot)"
+    ],
+    "endDialog14": [
+     "(boot)"
+    ],
+    "history14": [
+     "(boot)"
+    ],
+    "audioOwner16": [
+     "shell"
+    ],
+    "tracks16": [
+     "(boot)"
+    ],
+    "audioDialog16": [
+     "(boot)",
+     "shell"
+    ],
+    "audioEl16": [
+     "(boot)"
+    ],
+    "syncAudio16": [
+     "(boot)"
+    ],
+    "release16": [
+     "(boot)"
+    ],
+    "stopAll16": [
+     "(boot)",
+     "shell"
+    ],
+    "playAudio16": [
+     "(boot)"
+    ],
+    "openAudio16": [
+     "(boot)"
+    ],
+    "baseGo16": [
+     "shell"
+    ],
+    "statuses18": [
+     "combat"
+    ],
+    "knowledge18": [
+     "combat"
+    ],
+    "state18": [
+     "(boot)",
+     "combat",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "snap18": [
+     "(boot)",
+     "combat",
+     "maps",
+     "preparation"
+    ],
+    "tools18": [
+     "(boot)",
+     "combat",
+     "maps",
+     "preparation"
+    ],
+    "num18": [
+     "(boot)",
+     "combat",
+     "maps",
+     "preparation"
+    ],
+    "pc18": [
+     "combat"
+    ],
+    "party18": [
+     "combat",
+     "maps"
+    ],
+    "record18": [
+     "(boot)",
+     "combat",
+     "maps"
+    ],
+    "stateLabel18": [
+     "combat"
+    ],
+    "oldDetails18": [
+     "combat"
+    ],
+    "modern18": [
+     "combat"
+    ],
+    "dialog18": [
+     "combat",
+     "maps"
+    ],
+    "saveLinkedCharacterKnowledge18": [
+     "(boot)"
+    ],
+    "action18": [
+     "(boot)",
+     "combat",
+     "maps"
+    ]
+   },
+   "dependsOn": {
+    "preparation": [
+     "actual5",
+     "cp",
+     "ensurePrep",
+     "oldLive25",
+     "prep",
+     "queueSheets25",
+     "redraw",
+     "rules",
+     "snapshot5",
+     "zdata"
+    ],
+    "resources": [
+     "all4",
+     "kind4",
+     "label4",
+     "note4",
+     "opt4",
+     "select4",
+     "type4"
+    ],
+    "storage": [
+     "assetOp",
+     "conflict9",
+     "id9",
+     "save",
+     "storageOK"
+    ],
+    "shell": [
+     "go",
+     "help6Hide",
+     "island26",
+     "renderDepth19",
+     "restoreView19",
+     "route",
+     "saveView19",
+     "smartClose11",
+     "toast"
+    ],
+    "library": [
+     "sid"
+    ],
+    "maps": [
+     "action22",
+     "addToken18",
+     "closePlayer13",
+     "drawMap18",
+     "focusToken22",
+     "fogAll18",
+     "kind15",
+     "mapHTML18",
+     "mapMode18",
+     "mapRuntime18",
+     "mapZoom18",
+     "mapZoomLevel18",
+     "migrateMapTools26",
+     "mountMap18",
+     "mountSide22",
+     "mountSplit19",
+     "oldAssetButtons15",
+     "oldLiveScreen15",
+     "openPlayer13",
+     "pendingFocus22",
+     "presentMap18",
+     "redrawPublicMap18",
+     "ruler19",
+     "settings19",
+     "status15",
+     "syncMapControls18",
+     "tokenAction18"
+    ],
+    "combat": [
+     "addCombat21",
+     "advanceTurn24",
+     "applyDamage23",
+     "cast23",
+     "change23",
+     "combatHTML18",
+     "combatStart18",
+     "combatant18",
+     "conditionCards20",
+     "conditions18",
+     "effective20",
+     "healthChange18",
+     "hpHTML18",
+     "localDialog23",
+     "magic23",
+     "magicSetup23",
+     "nextCombat21",
+     "previousAction23",
+     "refreshCards23",
+     "resourceActions18",
+     "sorted18",
+     "speed23",
+     "spellCards23",
+     "syncPC18",
+     "unitFor23"
+    ]
+   },
+   "overrideChains": [
+    {
+     "name": "snapshotFor13",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "preparation"
+      ]
+     }
+    },
+    {
+     "name": "clockUI13",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "assetButtons13",
+     "versions": 3,
+     "layersReach": {
+      "1": [
+       "maps",
+       "storage"
+      ],
+      "2": [
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "details13",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "combat"
+      ]
+     }
+    },
+    {
+     "name": "content13",
+     "versions": 3,
+     "layersReach": {
+      "1": [
+       "combat",
+       "maps",
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "liveScreen13",
+     "versions": 9,
+     "conditionalVersions": [
+      8
+     ],
+     "layersReach": {
+      "1": [
+       "maps"
+      ],
+      "4": [
+       "maps"
+      ],
+      "5": [
+       "maps",
+       "shell"
+      ],
+      "6": [
+       "preparation"
+      ],
+      "8": [
+       "maps",
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "report13",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "finish13",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "maps",
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "syncAudio16",
+     "versions": 2
+    },
+    {
+     "name": "mountMini17",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "conditionalVersions": [
+      1
+     ]
+    },
+    {
+     "name": "syncMini17",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "conditionalVersions": [
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "action18",
+     "versions": 7,
+     "layersReach": {
+      "2": [
+       "maps"
+      ],
+      "3": [
+       "combat",
+       "shell"
+      ],
+      "4": [
+       "combat"
+      ],
+      "5": [
+       "maps",
+       "resources",
+       "shell"
+      ],
+      "6": [
+       "combat",
+       "shell"
+      ]
+     }
+    }
+   ],
+   "sharedState": {
+    "audio5": [
+     "live"
+    ],
+    "audioEpoch8": [
+     "live"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "launch13": [
+     "live"
+    ],
+    "sid": [
+     "library"
+    ],
+    "launchBusy13": [
+     "live"
+    ],
+    "conflict9": [
+     "storage"
+    ],
+    "liveQuery13": [
+     "live"
+    ],
+    "storageOK": [
+     "storage"
+    ],
+    "route": [
+     "shell"
+    ],
+    "nav13": [
+     "live"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "renderDepth19": [
+     "shell"
+    ],
+    "audioDialog16": [
+     "live"
+    ],
+    "audioEpoch16": [
+     "live"
+    ],
+    "audioOwner16": [
+     "live"
+    ],
+    "pendingRevelations18": [
+     "live"
+    ],
+    "mapMode18": [
+     "maps"
+    ],
+    "mapZoomLevel18": [
+     "maps"
+    ],
+    "ruler19": [
+     "maps"
+    ],
+    "mapRuntime18": [
+     "maps"
+    ],
+    "pendingFocus22": [
+     "maps"
+    ]
+   },
+   "vue": [
+    "screens",
+    "screens.show",
+    "screens.showLegacy",
+    "vueClock",
+    "vueClock.dispose",
+    "vueClock.mount",
+    "vueClock.update",
+    "vueUI",
+    "vueUI.flush"
+   ],
+   "imports": [
+    "editKnowledgeState",
+    "norm8",
+    "recordRevelation",
+    "regionalLocale"
+   ],
+   "islands": [
+    "audio",
+    "nav"
+   ],
+   "listeners": [
+    "$('#apply18'):click",
+    "$('#audition5'):click",
+    "$('#presetsave5'):click",
+    "$('#stopaudio5'):click",
+    "a:?",
+    "a:error",
+    "el:change",
+    "el:click",
+    "el:input"
+   ],
+   "handles": [
+    "data-audio16",
+    "data-audiofile16",
+    "data-cond18",
+    "data-icon",
+    "data-l13",
+    "data-layer5",
+    "data-media5",
+    "data-miniloop17",
+    "data-miniplay17",
+    "data-ministop17",
+    "data-minivol17",
+    "data-section13",
+    "data-vue-island"
+   ],
+   "vueDependents": {
+    "data-l13": [
+     "src/components/SessionChronometer.vue",
+     "src/screens/GameLaunch.vue",
+     "src/screens/SessionReport.vue"
+    ],
+    "data-section13": [
+     "src/components/LiveNavigation.vue"
+    ]
+   },
+   "effects": [
+    {
+     "line": 1093,
+     "kind": "listener",
+     "features": [
+      "live"
+     ],
+     "listeners": [
+      "modal:close"
+     ]
+    },
+    {
+     "line": 1097,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-container5",
+      "data-draft5",
+      "data-hid5",
+      "data-history5",
+      "data-local5",
+      "data-preset5",
+      "data-prevreport5",
+      "data-rhistory5",
+      "data-sheet5",
+      "data-usepreset5",
+      "data-variation5"
+     ]
+    },
+    {
+     "line": 2062,
+     "kind": "listener",
+     "features": [
+      "library",
+      "live",
+      "maps",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-l13",
+      "data-launch13",
+      "data-profile13",
+      "data-report13",
+      "data-resume13",
+      "data-scene13",
+      "data-section13"
+     ]
+    },
+    {
+     "line": 2063,
+     "kind": "listener",
+     "features": [
+      "live",
+      "shell"
+     ],
+     "listeners": [
+      "document:input"
+     ]
+    },
+    {
+     "line": 2066,
+     "kind": "call",
+     "features": [
+      "live",
+      "shell",
+      "storage"
+     ]
+    },
+    {
+     "line": 2068,
+     "kind": "listener",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "window:pagehide"
+     ]
+    },
+    {
+     "line": 2079,
+     "kind": "listener",
+     "features": [
+      "live",
+      "preparation",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-archive14",
+      "data-history14",
+      "data-life14",
+      "data-reopen14",
+      "data-replay14",
+      "data-session14"
+     ]
+    },
+    {
+     "line": 2110,
+     "kind": "assignment",
+     "features": [
+      "live"
+     ]
+    },
+    {
+     "line": 2110,
+     "kind": "assignment",
+     "features": [
+      "live"
+     ]
+    },
+    {
+     "line": 2110,
+     "kind": "assignment",
+     "features": [
+      "live"
+     ]
+    },
+    {
+     "line": 2110,
+     "kind": "call",
+     "features": [
+      "live"
+     ]
+    },
+    {
+     "line": 2118,
+     "kind": "block",
+     "features": [
+      "live"
+     ],
+     "listeners": [
+      "audioEl16('audioChoice16_'+i):change",
+      "audioEl16('audioLoop16_'+i):change",
+      "audioEl16('audioPlay16_'+i):click",
+      "audioEl16('audioVol16_'+i):input"
+     ]
+    },
+    {
+     "line": 2119,
+     "kind": "assignment",
+     "features": [
+      "live"
+     ],
+     "listeners": [
+      "audioEl16('audioStop16'):click"
+     ]
+    },
+    {
+     "line": 2119,
+     "kind": "assignment",
+     "features": [
+      "live"
+     ],
+     "listeners": [
+      "audioEl16('audioClose16'):click"
+     ]
+    },
+    {
+     "line": 2123,
+     "kind": "listener",
+     "features": [
+      "live"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-audiofile16"
+     ]
+    },
+    {
+     "line": 2124,
+     "kind": "listener",
+     "features": [
+      "live"
+     ],
+     "listeners": [
+      "window:pagehide"
+     ]
+    },
+    {
+     "line": 2177,
+     "kind": "call",
+     "features": [
+      "live"
+     ]
+    },
+    {
+     "line": 2177,
+     "kind": "call",
+     "features": [
+      "live"
+     ]
+    },
+    {
+     "line": 2177,
+     "kind": "call",
+     "features": [
+      "live"
+     ]
+    },
+    {
+     "line": 2221,
+     "kind": "listener",
+     "features": [
+      "live",
+      "shell"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-tool18"
+     ]
+    },
+    {
+     "line": 2222,
+     "kind": "listener",
+     "features": [
+      "combat",
+      "live",
+      "resources",
+      "shell"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-index18",
+      "data-init18",
+      "data-know18",
+      "data-objective18",
+      "data-pc18",
+      "data-playerknow18",
+      "data-recipient18"
+     ]
+    },
+    {
+     "line": 2267,
+     "kind": "listener",
+     "features": [
+      "live",
+      "maps",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 2463,
+     "kind": "call",
+     "features": [
+      "live",
+      "preparation",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "handles": [
+      "data-vue-island",
+      "data-vue-model"
+     ]
+    },
+    {
+     "line": 2466,
+     "kind": "call",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/advancement-regression.test.cjs": [
+     "session"
+    ],
+    "tests/attachment-workflows.test.cjs": [
+     "data",
+     "members"
+    ],
+    "tests/campaign-backup.test.cjs": [
+     "campaign",
+     "session"
+    ],
+    "tests/engine-regression.test.cjs": [
+     "clockTick13",
+     "mode13",
+     "timeView13"
+    ],
+    "tests/game-revelation-integration.test.cjs": [
+     "action18",
+     "campaign",
+     "data",
+     "log13",
+     "pendingRevelations18",
+     "step",
+     "tools18"
+    ],
+    "tests/report-pdf.test.cjs": [
+     "data",
+     "members",
+     "session"
+    ],
+    "tests/stabilization-ui.test.cjs": [
+     "data",
+     "step"
+    ],
+    "tests/workspace-planning.test.cjs": [
+     "campaign",
+     "data",
+     "step"
+    ],
+    "tests/world-map-import.test.cjs": [
+     "campaign",
+     "data",
+     "session"
+    ],
+    "tests/writing-studio.test.cjs": [
+     "data"
+    ]
+   },
+   "own": [
+    "presets5",
+    "audio5",
+    "audioEpoch8",
+    "stopAudio5",
+    "presetDialog5",
+    "profiles13",
+    "liveKinds13",
+    "snapshotFor13",
+    "scenes13",
+    "log13",
+    "newLive13",
+    "clockTick13",
+    "timeView13",
+    "format13",
+    "mode13",
+    "chooseScene13",
+    "recover13",
+    "launch13",
+    "liveQuery13",
+    "liveSave13",
+    "launchScreen13",
+    "beginLaunch13",
+    "launchBusy13",
+    "archiveRun14",
+    "laterGuard14",
+    "replayLaunch14",
+    "launchNow13",
+    "reopen14",
+    "resume13",
+    "clockUI13",
+    "assetButtons13",
+    "privateText13",
+    "details13",
+    "resources13",
+    "card13",
+    "nav13",
+    "content13",
+    "liveScreen13",
+    "report13",
+    "finish13",
+    "reportScreen13",
+    "suspend14",
+    "endDialog14",
+    "history14",
+    "audioTypes16",
+    "isAudio16",
+    "catalog16",
+    "audioOwner16",
+    "audioEpoch16",
+    "tracks16",
+    "audioDialog16",
+    "audioEl16",
+    "syncAudio16",
+    "release16",
+    "stopAll16",
+    "ensureOwner16",
+    "playAudio16",
+    "openAudio16",
+    "baseAssets16",
+    "baseLive16",
+    "baseGo16",
+    "miniIcons17",
+    "miniIcon17",
+    "mountMini17",
+    "syncMini17",
+    "baseSync17",
+    "baseLive17",
+    "phases18",
+    "statuses18",
+    "knowledge18",
+    "state18",
+    "snap18",
+    "tools18",
+    "num18",
+    "pc18",
+    "party18",
+    "record18",
+    "undo18",
+    "stateLabel18",
+    "oldSnapshotFor18",
+    "oldDetails18",
+    "rules18",
+    "attribution18",
+    "modern18",
+    "rulesHTML18",
+    "worldHTML18",
+    "oldContent18",
+    "oldLive18",
+    "dialog18",
+    "pendingRevelations18",
+    "revealLinkedSecret18",
+    "saveLinkedCharacterKnowledge18",
+    "action18",
+    "mergeRows18",
+    "actualTools18",
+    "baseReport18",
+    "presetHTML18",
+    "activatePreset18",
+    "wrapAction18",
+    "wrapContent18",
+    "previousLive19",
+    "baseAction19",
+    "act20",
+    "action21",
+    "previousVueLive",
+    "previousVueClockUI",
+    "existingLive26"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "step": [
+     "library",
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "campaign": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "session": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "data": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "get": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "put": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "members": [
+     "live",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "clone": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "btn18": [
+     "combat",
+     "live",
+     "maps"
+    ]
+   }
+  },
+  "combat": {
+   "step": 9,
+   "title": "Combat: initiative, turns, hit points, conditions, resources, spells",
+   "counts": {
+    "own": 46,
+    "shared": 7,
+    "functions": 39,
+    "pure": 17,
+    "overrides": 8,
+    "innerHTML": 3,
+    "showModal": 2,
+    "htmlTags": 148,
+    "cssClasses": 34
+   },
+   "entryPoints": {
+    "conditions18": [
+     "live"
+    ],
+    "resourceActions18": [
+     "live"
+    ],
+    "hpHTML18": [
+     "live",
+     "maps"
+    ],
+    "combatant18": [
+     "(boot)",
+     "live"
+    ],
+    "syncPC18": [
+     "live"
+    ],
+    "healthChange18": [
+     "(boot)",
+     "live"
+    ],
+    "combatStart18": [
+     "live"
+    ],
+    "sorted18": [
+     "live",
+     "maps"
+    ],
+    "combatHTML18": [
+     "live"
+    ],
+    "hpDrag18": [
+     "(boot)"
+    ],
+    "hpDraw18": [
+     "(boot)"
+    ],
+    "hpPosition18": [
+     "(boot)"
+    ],
+    "effective20": [
+     "live"
+    ],
+    "conditionCards20": [
+     "live"
+    ],
+    "nextCombat21": [
+     "live"
+    ],
+    "addCombat21": [
+     "live"
+    ],
+    "unitFor23": [
+     "live"
+    ],
+    "advanceTurn24": [
+     "live"
+    ],
+    "magic23": [
+     "live",
+     "preparation"
+    ],
+    "speed23": [
+     "live"
+    ],
+    "refreshCards23": [
+     "live",
+     "preparation"
+    ],
+    "localDialog23": [
+     "live"
+    ],
+    "change23": [
+     "live"
+    ],
+    "applyDamage23": [
+     "live"
+    ],
+    "readMagic23": [
+     "preparation"
+    ],
+    "magicSetup23": [
+     "live"
+    ],
+    "spellCards23": [
+     "live"
+    ],
+    "cast23": [
+     "live"
+    ],
+    "previousAction23": [
+     "live"
+    ]
+   },
+   "dependsOn": {
+    "resources": [
+     "kind4",
+     "label4",
+     "opt4"
+    ],
+    "live": [
+     "action18",
+     "card13",
+     "dialog18",
+     "knowledge18",
+     "liveScreen13",
+     "modern18",
+     "num18",
+     "oldDetails18",
+     "party18",
+     "pc18",
+     "record18",
+     "snap18",
+     "state18",
+     "stateLabel18",
+     "statuses18",
+     "tools18"
+    ],
+    "preparation": [
+     "mergePools25",
+     "readMagicFields25",
+     "sheetStatusHTML25",
+     "zdata"
+    ],
+    "shell": [
+     "island26",
+     "route"
+    ],
+    "storage": [
+     "assetOp"
+    ]
+   },
+   "overrideChains": [
+    {
+     "name": "hpHTML18",
+     "versions": 3
+    },
+    {
+     "name": "healthChange18",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ]
+    },
+    {
+     "name": "combatHTML18",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "live",
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "tracker21",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "conditionalVersions": [
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "economyHTML23",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "conditionalVersions": [
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "live",
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "castingHTML23",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "conditionalVersions": [
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "live",
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "spellCards23",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "conditionalVersions": [
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "shell"
+      ]
+     }
+    }
+   ],
+   "sharedState": {
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "route": [
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ]
+   },
+   "vue": [
+    "vueUI",
+    "vueUI.flush"
+   ],
+   "imports": [
+    "parsePDFBetter"
+   ],
+   "islands": [
+    "economy",
+    "magic",
+    "spellbook",
+    "tracker"
+   ],
+   "listeners": [
+    "$('#spellSearch23'):input",
+    "read:click"
+   ],
+   "handles": [
+    "data-card23",
+    "data-cardcombat23",
+    "data-combat18",
+    "data-hp18",
+    "data-spellname23",
+    "data-vue-island",
+    "data-vue-model"
+   ],
+   "vueDependents": {
+    "data-combat18": [
+     "src/components/SpellResources.vue",
+     "src/components/Spellbook.vue",
+     "src/components/TurnResources.vue"
+    ]
+   },
+   "effects": [
+    {
+     "line": 2222,
+     "kind": "listener",
+     "features": [
+      "combat",
+      "live",
+      "resources",
+      "shell"
+     ],
+     "listeners": [
+      "document:change"
+     ],
+     "handles": [
+      "data-index18",
+      "data-init18",
+      "data-know18",
+      "data-objective18",
+      "data-pc18",
+      "data-playerknow18",
+      "data-recipient18"
+     ]
+    },
+    {
+     "line": 2226,
+     "kind": "listener",
+     "features": [
+      "combat"
+     ],
+     "listeners": [
+      "app:pointerdown"
+     ],
+     "handles": [
+      "data-hp18"
+     ]
+    },
+    {
+     "line": 2226,
+     "kind": "listener",
+     "features": [
+      "combat"
+     ],
+     "listeners": [
+      "app:pointermove"
+     ]
+    },
+    {
+     "line": 2226,
+     "kind": "listener",
+     "features": [
+      "combat"
+     ],
+     "listeners": [
+      "app:pointerup"
+     ],
+     "handles": [
+      "data-combat18",
+      "data-hp18"
+     ]
+    },
+    {
+     "line": 2226,
+     "kind": "listener",
+     "features": [
+      "combat"
+     ],
+     "listeners": [
+      "app:pointercancel"
+     ]
+    },
+    {
+     "line": 2226,
+     "kind": "listener",
+     "features": [
+      "combat"
+     ],
+     "listeners": [
+      "app:keydown"
+     ],
+     "handles": [
+      "data-combat18",
+      "data-hp18"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/engine-regression.test.cjs": [
+     "advanceTurn24",
+     "damageCalc23",
+     "nextCombat21",
+     "resetTurn23",
+     "sorted18"
+    ]
+   },
+   "own": [
+    "conditions18",
+    "resourceActions18",
+    "hpHTML18",
+    "combatant18",
+    "syncPC18",
+    "healthChange18",
+    "combatStart18",
+    "sorted18",
+    "combatHTML18",
+    "targetOptions18",
+    "hpDrag18",
+    "hpDraw18",
+    "hpPosition18",
+    "condText20",
+    "implied20",
+    "effective20",
+    "conditionCards20",
+    "hp20",
+    "nextCombat21",
+    "tracker21",
+    "addCombat21",
+    "hpBase23",
+    "attr23",
+    "unitFor23",
+    "resetTurn23",
+    "advanceTurn24",
+    "magic23",
+    "speed23",
+    "moveLimit23",
+    "economyHTML23",
+    "castingHTML23",
+    "patch23",
+    "refreshCards23",
+    "localDialog23",
+    "change23",
+    "damageCalc23",
+    "applyDamage23",
+    "parseSpellRows23",
+    "parseSlotRows23",
+    "spellRows23",
+    "slotRows23",
+    "readMagic23",
+    "magicSetup23",
+    "spellCards23",
+    "cast23",
+    "previousAction23"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "clone": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "btn18": [
+     "combat",
+     "live",
+     "maps"
+    ]
+   }
+  },
+  "maps": {
+   "step": 10,
+   "title": "Maps and Player Screen: canvas, fog, grid, tokens, ruler, presentation",
+   "counts": {
+    "own": 96,
+    "shared": 9,
+    "functions": 52,
+    "pure": 16,
+    "overrides": 24,
+    "innerHTML": 5,
+    "showModal": 3,
+    "htmlTags": 130,
+    "cssClasses": 35
+   },
+   "entryPoints": {
+    "closePlayer13": [
+     "(boot)",
+     "live",
+     "shell"
+    ],
+    "openPlayer13": [
+     "(boot)",
+     "live"
+    ],
+    "kind15": [
+     "live"
+    ],
+    "publicAsset15": [
+     "(boot)"
+    ],
+    "previewOwner15": [
+     "(boot)"
+    ],
+    "dialog15": [
+     "(boot)"
+    ],
+    "sel15": [
+     "(boot)"
+    ],
+    "show15": [
+     "(boot)"
+    ],
+    "status15": [
+     "(boot)",
+     "live"
+    ],
+    "clearPreview15": [
+     "(boot)"
+    ],
+    "clearPublic15": [
+     "(boot)"
+    ],
+    "preview15": [
+     "(boot)"
+    ],
+    "present15": [
+     "(boot)"
+    ],
+    "openControl15": [
+     "(boot)"
+    ],
+    "oldAssetButtons15": [
+     "live"
+    ],
+    "oldLiveScreen15": [
+     "live"
+    ],
+    "mapMode18": [
+     "live"
+    ],
+    "mapZoomLevel18": [
+     "live",
+     "shell"
+    ],
+    "mapRuntime18": [
+     "live",
+     "shell"
+    ],
+    "mapHTML18": [
+     "live"
+    ],
+    "mountMap18": [
+     "live"
+    ],
+    "drawMap18": [
+     "live"
+    ],
+    "redrawPublicMap18": [
+     "live"
+    ],
+    "presentMap18": [
+     "live"
+    ],
+    "syncMapControls18": [
+     "live"
+    ],
+    "mapZoom18": [
+     "live"
+    ],
+    "addToken18": [
+     "live"
+    ],
+    "tokenAction18": [
+     "live"
+    ],
+    "fogAll18": [
+     "live"
+    ],
+    "mapView19": [
+     "shell"
+    ],
+    "mountSplit19": [
+     "live"
+    ],
+    "ruler19": [
+     "live"
+    ],
+    "settings19": [
+     "live"
+    ],
+    "pendingFocus22": [
+     "live"
+    ],
+    "mountSide22": [
+     "live"
+    ],
+    "focusToken22": [
+     "live"
+    ],
+    "action22": [
+     "live"
+    ],
+    "migrateMapTools26": [
+     "live"
+    ]
+   },
+   "dependsOn": {
+    "shell": [
+     "help6Hide",
+     "layout19",
+     "renderedKey19",
+     "route",
+     "screenKey19",
+     "scrollMemory19",
+     "smartClose11",
+     "toast"
+    ],
+    "storage": [
+     "assetOp",
+     "conflict9",
+     "id9",
+     "storageOK"
+    ],
+    "resources": [
+     "docText11",
+     "kind4",
+     "label4",
+     "opt4"
+    ],
+    "live": [
+     "action18",
+     "assetButtons13",
+     "dialog18",
+     "liveSave13",
+     "liveScreen13",
+     "num18",
+     "party18",
+     "record18",
+     "snap18",
+     "state18",
+     "tools18"
+    ],
+    "combat": [
+     "hpHTML18",
+     "sorted18"
+    ]
+   },
+   "overrideChains": [
+    {
+     "name": "closePlayer13",
+     "versions": 2
+    },
+    {
+     "name": "openPlayer13",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "mapInfo18",
+     "versions": 3,
+     "replacedBy": [
+      2
+     ],
+     "unreachableVersions": [
+      1
+     ],
+     "layersReach": {
+      "2": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "mapHTML18",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "resources"
+      ]
+     }
+    },
+    {
+     "name": "mountMap18",
+     "versions": 4,
+     "layersReach": {
+      "1": [
+       "shell"
+      ],
+      "3": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "mapGrid18",
+     "versions": 2
+    },
+    {
+     "name": "renderMap18",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ]
+    },
+    {
+     "name": "tokenContext18",
+     "versions": 2
+    },
+    {
+     "name": "drawMap18",
+     "versions": 2
+    },
+    {
+     "name": "redrawPublicMap18",
+     "versions": 3,
+     "replacedBy": [
+      1,
+      2
+     ],
+     "unreachableVersions": [
+      0,
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "live"
+      ],
+      "2": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "presentMap18",
+     "versions": 3,
+     "replacedBy": [
+      2
+     ],
+     "unreachableVersions": [
+      1
+     ],
+     "layersReach": {
+      "1": [
+       "live",
+       "shell"
+      ],
+      "2": [
+       "live",
+       "shell"
+      ]
+     }
+    },
+    {
+     "name": "syncMapControls18",
+     "versions": 4,
+     "conditionalVersions": [
+      3
+     ]
+    },
+    {
+     "name": "wireMap18",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "live",
+       "resources",
+       "shell",
+       "storage"
+      ]
+     }
+    },
+    {
+     "name": "addToken18",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "fogAll18",
+     "versions": 2,
+     "layersReach": {
+      "1": [
+       "live"
+      ]
+     }
+    },
+    {
+     "name": "fogStatus19",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ]
+    },
+    {
+     "name": "settings19",
+     "versions": 2,
+     "replacedBy": [
+      1
+     ],
+     "unreachableVersions": [
+      0
+     ],
+     "layersReach": {
+      "1": [
+       "live",
+       "resources",
+       "shell"
+      ]
+     }
+    }
+   ],
+   "sharedState": {
+    "player13": [
+     "maps"
+    ],
+    "playerOwner13": [
+     "maps"
+    ],
+    "dialog15": [
+     "maps"
+    ],
+    "openingPlayer15": [
+     "maps"
+    ],
+    "previewOwner15": [
+     "maps"
+    ],
+    "publicAsset15": [
+     "maps"
+    ],
+    "publicURL15": [
+     "maps"
+    ],
+    "route": [
+     "shell"
+    ],
+    "selected15": [
+     "maps"
+    ],
+    "show15": [
+     "maps"
+    ],
+    "hint15": [
+     "maps"
+    ],
+    "previewURL15": [
+     "maps"
+    ],
+    "serial15": [
+     "maps"
+    ],
+    "stage15": [
+     "maps"
+    ],
+    "sel15": [
+     "maps"
+    ],
+    "mapDraft18": [
+     "maps"
+    ],
+    "mapMode18": [
+     "maps"
+    ],
+    "mapRuntime18": [
+     "maps"
+    ],
+    "mapSelected18": [
+     "maps"
+    ],
+    "mapSerial18": [
+     "maps"
+    ],
+    "mapZoomLevel18": [
+     "maps"
+    ],
+    "mapPublic18": [
+     "maps"
+    ],
+    "mapView19": [
+     "maps"
+    ],
+    "renderedKey19": [
+     "shell"
+    ],
+    "scrollMemory19": [
+     "shell"
+    ],
+    "toolbarObs20": [
+     "maps"
+    ],
+    "pendingFocus22": [
+     "maps"
+    ],
+    "ruler19": [
+     "maps"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "conflict9": [
+     "storage"
+    ],
+    "storageOK": [
+     "storage"
+    ],
+    "layout19": [
+     "shell"
+    ]
+   },
+   "islands": [
+    "maptools"
+   ],
+   "listeners": [
+    "$('#fogOpacity19'):input",
+    "$('#hiddenPresent19'):click",
+    "$('#opacity19'):input",
+    "$('#revealPresent19'):click",
+    "c:contextmenu",
+    "c:pointercancel",
+    "c:pointerdown",
+    "c:pointermove",
+    "c:pointerup",
+    "c:wheel",
+    "h:keydown",
+    "h:pointercancel",
+    "h:pointerdown",
+    "h:pointermove",
+    "h:pointerup",
+    "w.document.getElementById('full'):click"
+   ],
+   "handles": [
+    "data-black15",
+    "data-preview15",
+    "data-publicmap18",
+    "data-ref18",
+    "data-tool18",
+    "data-value18",
+    "data-vue-island",
+    "data-vue-model"
+   ],
+   "vueDependents": {
+    "data-ref18": [
+     "src/components/MapToolButtons.vue",
+     "src/components/SpellResources.vue",
+     "src/components/Spellbook.vue",
+     "src/components/TurnResources.vue",
+     "src/components/TurnTracker.vue"
+    ],
+    "data-tool18": [
+     "src/components/MapToolButtons.vue",
+     "src/components/SpellResources.vue",
+     "src/components/Spellbook.vue",
+     "src/components/TurnResources.vue",
+     "src/components/TurnTracker.vue"
+    ],
+    "data-value18": [
+     "src/components/SpellResources.vue",
+     "src/components/Spellbook.vue",
+     "src/components/TurnResources.vue"
+    ]
+   },
+   "effects": [
+    {
+     "line": 2062,
+     "kind": "listener",
+     "features": [
+      "library",
+      "live",
+      "maps",
+      "resources",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-l13",
+      "data-launch13",
+      "data-profile13",
+      "data-report13",
+      "data-resume13",
+      "data-scene13",
+      "data-section13"
+     ]
+    },
+    {
+     "line": 2068,
+     "kind": "listener",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ],
+     "listeners": [
+      "window:pagehide"
+     ]
+    },
+    {
+     "line": 2086,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ]
+    },
+    {
+     "line": 2086,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ]
+    },
+    {
+     "line": 2086,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ]
+    },
+    {
+     "line": 2086,
+     "kind": "call",
+     "features": [
+      "maps"
+     ]
+    },
+    {
+     "line": 2098,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ],
+     "listeners": [
+      "sel15:change"
+     ]
+    },
+    {
+     "line": 2098,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ],
+     "listeners": [
+      "dialog15.querySelector('#close15'):click"
+     ]
+    },
+    {
+     "line": 2098,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ],
+     "listeners": [
+      "dialog15.querySelector('#reopen15'):click"
+     ]
+    },
+    {
+     "line": 2098,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ],
+     "listeners": [
+      "dialog15.querySelector('#black15'):click"
+     ]
+    },
+    {
+     "line": 2098,
+     "kind": "assignment",
+     "features": [
+      "maps"
+     ],
+     "listeners": [
+      "show15:click"
+     ]
+    },
+    {
+     "line": 2098,
+     "kind": "listener",
+     "features": [
+      "maps"
+     ],
+     "listeners": [
+      "dialog15:close"
+     ]
+    },
+    {
+     "line": 2101,
+     "kind": "listener",
+     "features": [
+      "maps"
+     ],
+     "listeners": [
+      "document:click"
+     ],
+     "handles": [
+      "data-preview15"
+     ]
+    },
+    {
+     "line": 2102,
+     "kind": "call",
+     "features": [
+      "maps",
+      "shell"
+     ]
+    },
+    {
+     "line": 2267,
+     "kind": "listener",
+     "features": [
+      "live",
+      "maps",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 2466,
+     "kind": "call",
+     "features": [
+      "live",
+      "maps",
+      "shell",
+      "storage"
+     ]
+    }
+   ],
+   "tests": {
+    "tests/advancement-regression.test.cjs": [
+     "session"
+    ],
+    "tests/campaign-backup.test.cjs": [
+     "campaign",
+     "session"
+    ],
+    "tests/game-revelation-integration.test.cjs": [
+     "campaign"
+    ],
+    "tests/report-pdf.test.cjs": [
+     "session"
+    ],
+    "tests/workspace-planning.test.cjs": [
+     "campaign"
+    ],
+    "tests/world-map-import.test.cjs": [
+     "campaign",
+     "session"
+    ]
+   },
+   "own": [
+    "player13",
+    "playerOwner13",
+    "closePlayer13",
+    "openPlayer13",
+    "presentMime15",
+    "kind15",
+    "catalog15",
+    "selected15",
+    "previewURL15",
+    "publicURL15",
+    "publicAsset15",
+    "serial15",
+    "previewOwner15",
+    "openingPlayer15",
+    "dialog15",
+    "sel15",
+    "stage15",
+    "show15",
+    "hint15",
+    "connected15",
+    "status15",
+    "clearPreview15",
+    "clearPublic15",
+    "oldClose15",
+    "oldOpen15",
+    "node15",
+    "preview15",
+    "present15",
+    "openControl15",
+    "oldAssetButtons15",
+    "oldLiveScreen15",
+    "mapMode18",
+    "mapZoomLevel18",
+    "mapSelected18",
+    "mapRuntime18",
+    "mapPublic18",
+    "mapSerial18",
+    "mapDraft18",
+    "mapInfo18",
+    "tokenCatalog18",
+    "mapHTML18",
+    "loadImage18",
+    "mountMap18",
+    "mapGrid18",
+    "visibleCell18",
+    "mapCell18",
+    "renderMap18",
+    "unitForToken18",
+    "tokenContext18",
+    "drawMap18",
+    "redrawPublicMap18",
+    "presentMap18",
+    "syncMapControls18",
+    "mapZoom18",
+    "wireMap18",
+    "addToken18",
+    "tokenAction18",
+    "fogAll18",
+    "mapView19",
+    "mountSplit19",
+    "baseInfo19",
+    "baseGrid19",
+    "fogGrid19",
+    "fogCell19",
+    "fogVisible19",
+    "fogRects19",
+    "snapPoint19",
+    "gridDraw19",
+    "rulerValue19",
+    "ruler19",
+    "paintRuler19",
+    "baseDraw19",
+    "baseMapHTML19",
+    "fogStatus19",
+    "baseControls19",
+    "baseMount19",
+    "basePresent19",
+    "baseFogAll19",
+    "settings19",
+    "fogMask20",
+    "fogCoverage20",
+    "controls20",
+    "mount20",
+    "toolbarObs20",
+    "mapConfig21",
+    "pendingFocus22",
+    "sideRow22",
+    "mountSide22",
+    "tokenMatch22",
+    "focusToken22",
+    "syncSideSelection22",
+    "context22",
+    "mount22",
+    "action22",
+    "legacyMapControls26",
+    "migrateMapTools26"
+   ],
+   "shared": {
+    "$": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "app": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "shell"
+    ],
+    "modal": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "esc": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "uid": [
+     "combat",
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "campaign": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "session": [
+     "library",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "clone": [
+     "combat",
+     "live",
+     "maps",
+     "preparation",
+     "resources",
+     "shell",
+     "storage"
+    ],
+    "btn18": [
+     "combat",
+     "live",
+     "maps"
+    ]
+   }
+  }
+ },
+ "crossFeatureEffects": [
+  {
+   "line": 189,
+   "kind": "assignment",
+   "features": [
+    "shell",
+    "storage"
+   ],
+   "summary": "$('#homeBtn').onclick=()=>{save();go('campaigns')};",
+   "listeners": [
+    "$('#homeBtn'):click"
+   ]
+  },
+  {
+   "line": 190,
+   "kind": "listener",
+   "features": [
+    "library",
+    "preparation",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.",
+   "listeners": [
+    "$('#confirmDelete'):click",
+    "document:click"
+   ],
+   "handles": [
+    "data-action",
+    "data-clear-image",
+    "data-delete-c",
+    "data-open-c",
+    "data-open-s",
+    "data-step"
+   ],
+   "vueDependents": {
+    "data-action": [
+     "src/components/RelationshipEditor.vue",
+     "src/components/SessionZeroReportPreview.vue",
+     "src/components/Spellbook.vue",
+     "src/screens/CampaignHome.vue",
+     "src/screens/CampaignLibrary.vue",
+     "src/screens/CampaignSessions.vue",
+     "src/screens/SessionZeroWelcome.vue",
+     "src/screens/WritingWizard.vue"
+    ],
+    "data-delete-c": [
+     "src/screens/CampaignLibrary.vue"
+    ],
+    "data-open-c": [
+     "src/screens/CampaignHome.vue",
+     "src/screens/CampaignLibrary.vue"
+    ],
+    "data-open-s": [
+     "src/screens/CampaignSessions.vue"
+    ],
+    "data-step": [
+     "src/screens/WritingWizard.vue"
+    ]
+   }
+  },
+  {
+   "line": 191,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "shell"
+   ],
+   "summary": "document.addEventListener('change',e=>{let k=e.target.dataset.image;if(!k)return",
+   "listeners": [
+    "document:change",
+    "reader:load"
+   ],
+   "handles": [
+    "data-image"
+   ]
+  },
+  {
+   "line": 687,
+   "kind": "assignment",
+   "features": [
+    "shell",
+    "storage"
+   ],
+   "summary": "$('#homeBtn').onclick=()=>{save();go('main')};",
+   "listeners": [
+    "$('#homeBtn'):click"
+   ]
+  },
+  {
+   "line": 720,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "resources",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('change',async e=>{let t=e.target,p=t.dataset.p;if(t.i",
+   "listeners": [
+    "document:change"
+   ],
+   "handles": [
+    "data-attach",
+    "data-check",
+    "data-p",
+    "data-refresh"
+   ],
+   "vueDependents": {
+    "data-attach": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-p": [
+     "src/components/MemberCharacterSheet.vue"
+    ]
+   }
+  },
+  {
+   "line": 721,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "resources",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.",
+   "listeners": [
+    "document:click",
+    "i:change"
+   ],
+   "handles": [
+    "data-action",
+    "data-addmulti",
+    "data-addrow",
+    "data-bookgroup",
+    "data-clear",
+    "data-delrow",
+    "data-dir",
+    "data-filename",
+    "data-graphview",
+    "data-index",
+    "data-inputid",
+    "data-member",
+    "data-move",
+    "data-remove",
+    "data-report",
+    "data-viewasset",
+    "data-zoom"
+   ],
+   "vueDependents": {
+    "data-action": [
+     "src/components/RelationshipEditor.vue",
+     "src/components/SessionZeroReportPreview.vue",
+     "src/components/Spellbook.vue",
+     "src/screens/CampaignHome.vue",
+     "src/screens/CampaignLibrary.vue",
+     "src/screens/CampaignSessions.vue",
+     "src/screens/SessionZeroWelcome.vue",
+     "src/screens/WritingWizard.vue"
+    ],
+    "data-delrow": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-filename": [
+     "src/components/MemberCharacterSheet.vue",
+     "src/screens/WorldMapAttachment.vue"
+    ],
+    "data-index": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-viewasset": [
+     "src/components/MemberCharacterSheet.vue",
+     "src/screens/WorldMapAttachment.vue"
+    ]
+   }
+  },
+  {
+   "line": 845,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',async e=>{let b=e.target.closest('button');if(",
+   "listeners": [
+    "$('#pasteApply'):click",
+    "document:click"
+   ],
+   "handles": [
+    "data-apply-field",
+    "data-apply-key",
+    "data-nxadd",
+    "data-nxtool",
+    "data-nxview",
+    "data-nxzoom",
+    "data-paste-sheet",
+    "data-reparse",
+    "data-use-suggestion"
+   ],
+   "vueDependents": {
+    "data-apply-field": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-apply-key": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-paste-sheet": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-reparse": [
+     "src/components/MemberCharacterSheet.vue"
+    ],
+    "data-use-suggestion": [
+     "src/components/MemberCharacterSheet.vue"
+    ]
+   }
+  },
+  {
+   "line": 848,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "storage"
+   ],
+   "summary": "document.addEventListener('pointerup',e=>{if(!nxGesture)return;let g=nxGesture;n",
+   "listeners": [
+    "document:pointerup"
+   ],
+   "handles": [
+    "data-nxnode"
+   ]
+  },
+  {
+   "line": 851,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "shell"
+   ],
+   "summary": "document.addEventListener('change',e=>{if(e.target.dataset.p?.startsWith('relati",
+   "listeners": [
+    "document:change"
+   ],
+   "handles": [
+    "data-p"
+   ],
+   "vueDependents": {
+    "data-p": [
+     "src/components/MemberCharacterSheet.vue"
+    ]
+   }
+  },
+  {
+   "line": 1040,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "storage"
+   ],
+   "summary": "document.addEventListener('pointerup',e=>{let g=graphGesture4;if(!g)return;graph",
+   "listeners": [
+    "document:pointerup"
+   ],
+   "handles": [
+    "data-node4"
+   ]
+  },
+  {
+   "line": 1041,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "resources"
+   ],
+   "summary": "document.addEventListener('dblclick',e=>{let n=e.target.closest('[data-node4]');",
+   "listeners": [
+    "document:dblclick"
+   ],
+   "handles": [
+    "data-node4"
+   ]
+  },
+  {
+   "line": 1043,
+   "kind": "listener",
+   "features": [
+    "library",
+    "preparation",
+    "resources",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.",
+   "listeners": [
+    "document:click"
+   ],
+   "handles": [
+    "data-create4",
+    "data-enemy4",
+    "data-gmode4",
+    "data-gzoom4",
+    "data-map4",
+    "data-order4",
+    "data-r-add",
+    "data-r-edit",
+    "data-r-on",
+    "data-r-select",
+    "data-storyview4",
+    "data-zero4"
+   ]
+  },
+  {
+   "line": 1044,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "storage"
+   ],
+   "summary": "document.addEventListener('input',e=>{if(!isPrep())return;let t=e.target;if('lib",
+   "listeners": [
+    "document:input"
+   ],
+   "handles": [
+    "data-p",
+    "data-search4"
+   ],
+   "vueDependents": {
+    "data-p": [
+     "src/components/MemberCharacterSheet.vue"
+    ]
+   }
+  },
+  {
+   "line": 1045,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "storage"
+   ],
+   "summary": "document.addEventListener('change',e=>{if(!isPrep())return;let t=e.target;if('at",
+   "listeners": [
+    "document:change"
+   ],
+   "handles": [
+    "data-attend4",
+    "data-p"
+   ],
+   "vueDependents": {
+    "data-p": [
+     "src/components/MemberCharacterSheet.vue"
+    ]
+   }
+  },
+  {
+   "line": 1097,
+   "kind": "listener",
+   "features": [
+    "live",
+    "preparation",
+    "resources",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.",
+   "listeners": [
+    "document:click"
+   ],
+   "handles": [
+    "data-container5",
+    "data-draft5",
+    "data-hid5",
+    "data-history5",
+    "data-local5",
+    "data-preset5",
+    "data-prevreport5",
+    "data-rhistory5",
+    "data-sheet5",
+    "data-usepreset5",
+    "data-variation5"
+   ],
+   "vueDependents": {
+    "data-draft5": [
+     "src/screens/CampaignSessions.vue"
+    ]
+   }
+  },
+  {
+   "line": 1098,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "resources",
+    "storage"
+   ],
+   "summary": "document.addEventListener('change',e=>{if(!isPrep())return;let t=e.target,d=t.da",
+   "listeners": [
+    "document:change"
+   ],
+   "handles": [
+    "data-ack5",
+    "data-carry5",
+    "data-src5"
+   ]
+  },
+  {
+   "line": 1425,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "shell"
+   ],
+   "summary": "document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower",
+   "listeners": [
+    "document:keydown"
+   ]
+  },
+  {
+   "line": 1542,
+   "kind": "call",
+   "features": [
+    "preparation",
+    "resources"
+   ],
+   "summary": "reports5.push(['Flexible preparation',()=>[['Opening',prep().opening8],['Possibl"
+  },
+  {
+   "line": 1544,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "shell"
+   ],
+   "summary": "document.addEventListener('keydown',e=>{if(!e.altKey||e.ctrlKey||e.metaKey||moda",
+   "listeners": [
+    "document:keydown"
+   ]
+  },
+  {
+   "line": 1547,
+   "kind": "assignment",
+   "features": [
+    "shell",
+    "storage"
+   ],
+   "summary": "btn.onclick=()=>{if(modal.open)return;modal.innerHTML='<h2>Saved data recovery</",
+   "listeners": [
+    "$('#raw8'):click",
+    "$('#reset8'):click",
+    "btn:click"
+   ]
+  },
+  {
+   "line": 1592,
+   "kind": "call",
+   "features": [
+    "preparation",
+    "shell"
+   ],
+   "summary": "Object.assign(meaning11,safetyInfo,{'Dungeons & Dragons 5e — 2024':'The revised "
+  },
+  {
+   "line": 1872,
+   "kind": "listener",
+   "features": [
+    "resources",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret",
+   "listeners": [
+    "document:click"
+   ],
+   "handles": [
+    "data-find11",
+    "data-format11",
+    "data-import11",
+    "data-index11",
+    "data-mode11",
+    "data-reviewimport11",
+    "data-studio11",
+    "data-template11",
+    "data-writing11"
+   ],
+   "vueDependents": {
+    "data-template11": [
+     "src/components/PlayerPreparationKit.vue"
+    ]
+   }
+  },
+  {
+   "line": 1912,
+   "kind": "assignment",
+   "features": [
+    "resources",
+    "storage"
+   ],
+   "summary": "dl12.onclick=()=>{if(previewBlob12)downloadBlob(previewBlob12,name12.textContent",
+   "listeners": [
+    "dl12:click"
+   ]
+  },
+  {
+   "line": 2062,
+   "kind": "listener",
+   "features": [
+    "library",
+    "live",
+    "maps",
+    "resources",
+    "shell",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.",
+   "listeners": [
+    "document:click"
+   ],
+   "handles": [
+    "data-l13",
+    "data-launch13",
+    "data-profile13",
+    "data-report13",
+    "data-resume13",
+    "data-scene13",
+    "data-section13"
+   ],
+   "vueDependents": {
+    "data-l13": [
+     "src/components/SessionChronometer.vue",
+     "src/screens/GameLaunch.vue",
+     "src/screens/SessionReport.vue"
+    ],
+    "data-launch13": [
+     "src/screens/CampaignSessions.vue"
+    ],
+    "data-profile13": [
+     "src/screens/GameLaunch.vue"
+    ],
+    "data-report13": [
+     "src/screens/CampaignSessions.vue"
+    ],
+    "data-resume13": [
+     "src/screens/CampaignSessions.vue"
+    ],
+    "data-section13": [
+     "src/components/LiveNavigation.vue"
+    ]
+   }
+  },
+  {
+   "line": 2063,
+   "kind": "listener",
+   "features": [
+    "live",
+    "shell"
+   ],
+   "summary": "document.addEventListener('input',e=>{if(route!=='live13')return;let x=e.target,",
+   "listeners": [
+    "document:input"
+   ]
+  },
+  {
+   "line": 2066,
+   "kind": "call",
+   "features": [
+    "live",
+    "shell",
+    "storage"
+   ],
+   "summary": "setInterval(()=>{if(route!=='live13')return;clockUI13();let l=session()?.data.li"
+  },
+  {
+   "line": 2068,
+   "kind": "listener",
+   "features": [
+    "live",
+    "maps",
+    "shell",
+    "storage"
+   ],
+   "summary": "window.addEventListener('pagehide',()=>{if(route==='live13'){let s=session(),l=s",
+   "listeners": [
+    "window:pagehide"
+   ]
+  },
+  {
+   "line": 2079,
+   "kind": "listener",
+   "features": [
+    "live",
+    "preparation",
+    "storage"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b||b.",
+   "listeners": [
+    "document:click"
+   ],
+   "handles": [
+    "data-archive14",
+    "data-history14",
+    "data-life14",
+    "data-reopen14",
+    "data-replay14",
+    "data-session14"
+   ],
+   "vueDependents": {
+    "data-history14": [
+     "src/screens/SessionLifecycleActions.vue"
+    ],
+    "data-reopen14": [
+     "src/screens/SessionLifecycleActions.vue"
+    ],
+    "data-replay14": [
+     "src/screens/SessionLifecycleActions.vue"
+    ]
+   }
+  },
+  {
+   "line": 2102,
+   "kind": "call",
+   "features": [
+    "maps",
+    "shell"
+   ],
+   "summary": "setInterval(()=>{if(route==='live13'||dialog15.open||publicAsset15)status15()},6"
+  },
+  {
+   "line": 2221,
+   "kind": "listener",
+   "features": [
+    "live",
+    "shell"
+   ],
+   "summary": "document.addEventListener('click',e=>{let b=e.target.closest('[data-tool18]');if",
+   "listeners": [
+    "document:click"
+   ],
+   "handles": [
+    "data-tool18"
+   ],
+   "vueDependents": {
+    "data-tool18": [
+     "src/components/MapToolButtons.vue",
+     "src/components/SpellResources.vue",
+     "src/components/Spellbook.vue",
+     "src/components/TurnResources.vue",
+     "src/components/TurnTracker.vue"
+    ]
+   }
+  },
+  {
+   "line": 2222,
+   "kind": "listener",
+   "features": [
+    "combat",
+    "live",
+    "resources",
+    "shell"
+   ],
+   "summary": "document.addEventListener('change',e=>{if(route!=='live13')return;let x=e.target",
+   "listeners": [
+    "document:change"
+   ],
+   "handles": [
+    "data-index18",
+    "data-init18",
+    "data-know18",
+    "data-objective18",
+    "data-pc18",
+    "data-playerknow18",
+    "data-recipient18"
+   ]
+  },
+  {
+   "line": 2267,
+   "kind": "listener",
+   "features": [
+    "live",
+    "maps",
+    "shell"
+   ],
+   "summary": "document.addEventListener('keydown',e=>{if(route==='live13'&&(e.ctrlKey||e.metaK",
+   "listeners": [
+    "document:keydown"
+   ]
+  },
+  {
+   "line": 2440,
+   "kind": "listener",
+   "features": [
+    "preparation",
+    "shell"
+   ],
+   "summary": "modal.addEventListener('close',()=>{if(route==='live13')queueSheets25()});",
+   "listeners": [
+    "modal:close"
+   ]
+  },
+  {
+   "line": 2463,
+   "kind": "call",
+   "features": [
+    "live",
+    "preparation",
+    "resources",
+    "shell",
+    "storage"
+   ],
+   "summary": "vueUI.start((action,i,value)=>{if(action==='relationshipPortrait')return loadRel",
+   "handles": [
+    "data-vue-island",
+    "data-vue-model"
+   ]
+  },
+  {
+   "line": 2466,
+   "kind": "call",
+   "features": [
+    "live",
+    "maps",
+    "shell",
+    "storage"
+   ],
+   "summary": "window.arcanaDesktop?.onPrepareClose(async()=>{persistenceEvent('close-request')"
+  }
+ ],
+ "unused": []
+}

@@ -13,7 +13,7 @@
   "vueFiles": 44,
   "sourceFiles": 84,
   "testFiles": 48,
-  "testFilesReadingEngine": 16,
+  "testFilesReadingEngine": 15,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
   "dataAttributes": 183,
@@ -5876,18 +5876,6 @@
     "privateStoryWriting11",
     "updateStoryRecord11",
     "zero"
-   ]
-  },
-  "tests/unit/engine-map.spec.js": {
-   "lineStartLookup": false,
-   "names": [
-    "app",
-    "btn",
-    "data",
-    "opts",
-    "render",
-    "route",
-    "storageKey"
    ]
   },
   "tests/workspace-planning.test.cjs": {

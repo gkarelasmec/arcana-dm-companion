@@ -2,9 +2,14 @@
 import { describe, expect, it } from 'vitest'
 import { analyzeEngine, freeReferences, normalize } from '../../scripts/engine-map/analyze.mjs'
 import { bridgeIslands, cssSelectors, inventoryIdentifiers } from '../../scripts/engine-map/inventory.mjs'
+import { assignFeatures } from '../../scripts/engine-map/assign.mjs'
+import { featuresMarkdown } from '../../scripts/engine-map/report.mjs'
 import { parseAst } from 'vite'
 
-// A made-up engine with the same layout as src/legacy/arcana-engine.js.
+// The engine path is built in two parts so the inventory doesn't list this file as a test that reads the engine.
+const ENGINE_PATH = 'src/legacy/arcana' + '-engine.js'
+
+// A made-up engine with the same layout as the real one.
 const engine = `import { createSaveQueue } from '../composables/saveQueue.js';
 export function bootArcana(vueClock, vueUI, screens) {
   return (async function boot(){
@@ -148,7 +153,7 @@ const components = { nav: Nav, studio: Studio }`
       bridge: "import Nav from './Nav.vue'\nconst components = { nav: Nav }",
       files: {
         'src/components/Opener.vue': '<template><v-btn data-open-c="1" class="card" /></template>',
-        'tests/engine.test.cjs': "const s = readFileSync('src/legacy/arcana-engine.js'); s.includes('function total(')",
+        'tests/engine.test.cjs': `const s = readFileSync('${ENGINE_PATH}'); s.includes('function total(')`,
       },
     })
     expect(inventory.vueUsesEngineHandled).toEqual({ 'data-open-c': ['src/components/Opener.vue'] })
@@ -159,8 +164,74 @@ const components = { nav: Nav, studio: Studio }`
     })
     expect(inventory.cssClassesNotFoundInCode).toEqual(['unused'])
     expect(inventory.islands.nav).toMatchObject({ component: 'Nav', engine: ['render'] })
-    expect(inventory.storageKeys).toEqual({ 'arcana.test.v001': ['src/legacy/arcana-engine.js'] })
+    expect(inventory.storageKeys).toEqual({ 'arcana.test.v001': [ENGINE_PATH] })
     expect(inventory.engineTests['tests/engine.test.cjs'].names).toEqual(['total'])
     expect(inventory.modules['../composables/saveQueue.js']).toEqual({ createSaveQueue: [] })
+  })
+})
+
+describe('assignFeatures', () => {
+  const map = analyzeEngine(engine, { cssClasses: new Set(['card']) })
+  const inventory = inventoryIdentifiers(map, {
+    engine,
+    css: '.card{}',
+    bridge: "import Nav from './Nav.vue'\nconst components = { nav: Nav }",
+    files: { 'src/components/Opener.vue': '<template><v-btn data-open-c="1" /></template>' },
+  })
+  const rules = [
+    { id: 'storage', step: 3, title: 'Storage', names: ['persist', 'storageKey'] },
+    { id: 'library', step: 4, title: 'Library', names: ['view', 'missing', 'storageKey'] },
+    { id: 'shell', step: 5, title: 'Shell', names: ['render', 'route'] },
+    { id: 'ui', step: 6, title: 'Islands', names: [], patterns: [/^isl/] },
+  ]
+  const result = assignFeatures(map, inventory, rules)
+  const f = result.features
+
+  it('reports rule names that are missing or listed twice', () => {
+    expect(result.problems).toEqual({ unknownNames: ['missing'], duplicateNames: ['storageKey: storage, library'] })
+  })
+
+  it('assigns by name, pattern, alias and callers, and flags shared and unused code', () => {
+    expect(f.shell.own).toEqual(expect.arrayContaining(['render', 'firstRender', 'secondRender', 'ui']))
+    expect(f.ui.own).toEqual(['island'])
+    // `app` is used by `view` (library) and by a `render` layer (shell); `$` only by `app`.
+    expect(f.shell.shared).toEqual({ $: ['library', 'shell'], app: ['library', 'shell'] })
+    expect(result.unused).toEqual(['table', 'add', 'total'])
+    expect(result.summary.assignedBy).toEqual({ named: 5, pattern: 1, alias: 2, callers: 3, unused: 3 })
+  })
+
+  it('collects entry points, dependencies and override chains per feature', () => {
+    expect(f.storage.entryPoints).toEqual({ persist: ['(boot)'] })
+    expect(f.library.entryPoints).toEqual({ view: ['shell'] })
+    expect(f.shell.dependsOn).toEqual({ library: ['view'], ui: ['island'] })
+    expect(f.shell.overrideChains).toEqual([
+      {
+        name: 'render',
+        versions: 4,
+        replacedBy: [2],
+        unreachableVersions: [0, 1],
+        conditionalVersions: [3],
+        layersReach: { 2: ['ui'] },
+      },
+    ])
+    expect(f.storage.storage).toEqual(['localStorage.setItem'])
+    expect(f.storage.desktop).toEqual(['saveCampaignBackup'])
+  })
+
+  it('credits a boot-time handler to the one feature it reaches, with the Vue files that use it', () => {
+    expect(f.shell.effects).toEqual(
+      expect.arrayContaining([
+        { line: 18, kind: 'listener', features: ['shell'], listeners: ['document:click'], handles: ['data-open-c'] },
+      ]),
+    )
+    expect(f.shell.vueDependents).toEqual({ 'data-open-c': ['src/components/Opener.vue'] })
+    expect(result.crossFeatureEffects).toEqual([])
+  })
+
+  it('renders a section per feature', () => {
+    const markdown = featuresMarkdown(result, map)
+    expect(markdown).toContain('## shell (step 5)')
+    expect(markdown).toContain('**Rule problems:**')
+    expect(markdown).toContain('| `render` | 4 | 2 | 0, 1 | 3 | v2: ui |')
   })
 })

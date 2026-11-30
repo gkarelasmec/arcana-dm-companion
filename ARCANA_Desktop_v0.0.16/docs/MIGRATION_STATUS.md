@@ -6,11 +6,12 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 1 (Engine map), pull request 1 of 2. Step 0 is complete: pull request #7 was merged on November 29, 2026.
+- **Step:** 1 (Engine map), pull request 2 of 2. Step 1 is complete when it is merged. Step 0 is complete: pull
+  request #7 was merged on November 29, 2026.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `4e5ff7f` (merge of pull request #7).
-- **Work branch:** `migration/step-1-engine-map`.
+- **Integration branch:** `migration/vue-vuetify`, at `a0eb81d` (merge of pull request #8).
+- **Work branch:** `migration/step-1-checklist`.
 - **`main` check:** still `1a49ce3` on November 30, 2026, the commit the plan reflects. App code (`src/`, `desktop/`) on
   the integration branch is unchanged from it.
 
@@ -47,8 +48,8 @@ Approved on November 30, 2026, with the additions below. Done when the migration
 
 | PR | Branch                        | Work                                                                                     | State      |
 |----|-------------------------------|------------------------------------------------------------------------------------------|------------|
-| 1  | `migration/step-1-engine-map` | Engine map scripts, generated map, unit tests, `map:check` in CI, plan figures rechecked | Open, #8   |
-| 2  | to be named                   | `docs/ENGINE_MAP.md`: the migration checklist, one section per feature                   | Not started |
+| 1  | `migration/step-1-engine-map` | Engine map scripts, generated map, unit tests, `map:check` in CI, plan figures rechecked | Merged, #8 |
+| 2  | `migration/step-1-checklist`  | Feature rules and assignment; `docs/ENGINE_MAP.md`, the migration checklist              | Local      |
 
 Decisions:
 
@@ -119,12 +120,24 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
 - No app code and no test that existed before the migration changed. Two files added in pull request 3 changed:
   `tests/e2e/arcana.js` can accept an expected browser dialog, and the desktop launch test now shares
   `tests/electron/desktop.js`.
-- **Step 1, pull request 1 ([#8](https://github.com/gkarelasmec/arcana-dm-companion/pull/8), open):**
+- **Step 1, pull request 1 ([#8](https://github.com/gkarelasmec/arcana-dm-companion/pull/8), merged):**
   - `scripts/engine-map/` (`analyze.mjs`, `inventory.mjs`, `run.mjs`) and `npm run map:engine` / `map:check`.
   - `docs/engine-map/`: `engine-analysis.json`, `identifier-inventory.json` and a `README.md` explaining every field and
     its limits.
   - `tests/unit/engine-map.spec.js`: 11 tests on a made-up engine snippet.
   - `map:check` added to the CI checks job; the generated JSON added to `.prettierignore`.
+  - No app code changed.
+- **Step 1, pull request 2 (local, not pushed):**
+  - `scripts/engine-map/features.mjs`: hand-written rules that assign engine names to the eight plan features
+    (storage, library, shell, preparation, resources, live, combat, maps). **Needs the owner's review.**
+  - `scripts/engine-map/assign.mjs` and `report.mjs`: derive the rest of the assignment and, per feature, entry
+    points, dependencies, override chains, shared state, storage and desktop use, islands, Vue dependents and tests.
+  - `docs/engine-map/features.json` and `FEATURES.md`, generated; `map:check` now also fails when a rule names code
+    that doesn't exist or puts a name in two features.
+  - `docs/ENGINE_MAP.md`: the migration checklist, with cross-cutting items and one section per step from 3 to 10.
+  - 5 more unit tests (16 in `engine-map.spec.js`).
+  - The unit test builds the engine path from two parts. In pull request 1 the inventory had counted it as a test
+    that reads the engine (16 files instead of 15); the generated inventory is corrected.
   - No app code changed.
 
 Running the tests for the first time on a machine:
@@ -221,6 +234,34 @@ Step 1, pull request 1, local, November 30, 2026:
 - One new test expectation was wrong while writing it (it expected a handler that only assigns `route` to list it as
   read); the test was corrected, not the code. A second failure found that `await f()` at boot was classed as "other";
   the code was fixed to class it as a call.
+- CI for [pull request #8](https://github.com/gkarelasmec/arcana-dm-companion/pull/8):
+  [run 46327883175](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46327883175) at `2d690f1` passed all
+  five jobs, including `map:check` on Linux and Windows. The run for `acbb772` was cancelled by the next push. The push
+  run for the merge `a0eb81d`
+  ([run 46328482982](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46328482982)) passed.
+
+Step 1, pull request 2, local, November 30, 2026:
+
+| Check                  | Result                                                    |
+|------------------------|-----------------------------------------------------------|
+| `npm run lint`         | Passed with the baseline                                  |
+| `npm run format:check` | Passed                                                    |
+| `npm run check`        | Passed: 97 JS/CJS/MJS files, 44 Vue files                 |
+| `npm run map:check`    | Passed                                                    |
+| `npm test`             | 101 of 101 passed                                         |
+| `npm run test:unit`    | 28 of 28 passed, 5 of them new                            |
+| `npm run build`        | Passed; same large-chunk warning                          |
+
+- `map:check` was seen to fail when a rule named a binding that doesn't exist, and to pass again after the rule was
+  restored.
+- The browser and desktop tests weren't run, because no app code changed.
+- While writing the new tests, one fixture listed `route` in two features to test duplicate detection, which also
+  moved `route` and broke the other expectations. The fixture was changed to use another name; the code wasn't.
+- Two problems were found and fixed in the new code before commit: after propagation every binding counted as
+  assigned by rule, so shared helpers made each override layer seem to reach every feature; and the facts of big
+  delegated handlers were credited to every feature they touch. Such handlers are now listed separately.
+- The checklist's statements were checked against the generated data; four were corrected before commit (`render`
+  version numbers, which Vue-block layers replace their predecessor, handler descriptions, `uid` not being pure).
 
 ## Step 1 findings
 
@@ -236,10 +277,10 @@ Plan figures rechecked on the current code (app code identical to `1a49ce3`):
 | `uiBridge.js` registers 21 island types           | 21, and the engine creates or looks up all 21                                                           |
 | No Pinia, no central `vuetify/styles`, no Vite plugin | Match                                                                                              |
 | `arcana.css` about 160 KB, no layers, heavy `!important` | 160,490 bytes, no `@layer`, 135 `!important`                                                    |
-| 15 of 26 test files mention the engine            | Match (26 `tests/*.test.cjs`); none of the newer tests read it                                         |
+| 15 of 26 test files mention the engine            | Match (26 `tests/*.test.cjs`); none of the newer tests read it (pull request 1's inventory showed 16 by counting its own unit test; corrected in pull request 2) |
 | `big-bang` 6 ahead, 8 behind; trial merge conflicts in six files | Match: `package.json`, `package-lock.json`, `chronometerBridge.js` (deleted there, changed on `main`), `uiBridge.js`, `arcana-engine.js`, `main.js` |
 
-What the map shows that the checklist (pull request 2) must account for:
+What the map shows (now items in `docs/ENGINE_MAP.md`):
 
 - 23 of the 113 overrides don't call the version before them, so they replace it. 21 names have versions that can no
   longer run once boot finishes, many of them in maps and the Player Screen (`renderMap18`, `redrawPublicMap18`,
@@ -253,11 +294,22 @@ What the map shows that the checklist (pull request 2) must account for:
 - The engine uses three desktop members directly: `saveCampaignBackup`, `persistenceDiagnostics`, `onPrepareClose`.
 - 11 stylesheet classes weren't found by name in any code. Some may be built at run time; none is confirmed unused.
 
+By feature (pull request 2):
+
+- 714 bindings: 476 assigned by name, 141 by pattern, 74 as aliases, 23 by the code that uses them; 19 shared, none
+  unused. Preparation is the largest feature (211 own bindings, 637 HTML tags written as text).
+- 35 boot-time handlers reach several features and must be split. The live-session click handler (line 2062) reaches
+  six; the main click handler (line 190) four.
+- `vueUI.start` takes 19 actions from Vue islands; each has to become a store action or service call in its slice.
+- The Player Screen is a popup the DM window writes into. The public map is drawn by the same function as the DM map,
+  with a flag deciding what players see, and receives the whole map state. Step 10 must replace this with an explicit
+  list of public data.
+
 ## Not verified
 
 - The number of tests run in CI; job logs weren't read, only step results.
-- CI for [pull request #8](https://github.com/gkarelasmec/arcana-dm-companion/pull/8). It was opened on November 30,
-  2026, after the owner approved the push; its result hasn't been read yet.
+- CI for step 1, pull request 2. Nothing is pushed yet.
+- The feature rules are judgment calls and haven't been reviewed by the owner.
 - The engine map is static analysis. Its limits are listed in `docs/engine-map/README.md`; results were spot-checked
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
   verified line by line.
@@ -277,9 +329,14 @@ What the map shows that the checklist (pull request 2) must account for:
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
+- Are the feature rules in `scripts/engine-map/features.mjs` right? Judgment calls: character sheet import (`*25`)
+  under preparation, audio presets (`presets5`, `presetHTML18`) under live, prep world map (`map4`) under preparation
+  rather than maps.
+- Should step 2 move the 19 `vueUI.start` actions behind the adapter, or leave each for its feature's slice?
 
 ## Next task
 
-1. Read the CI run for pull request #8 and record it here.
-2. The owner merges pull request #8.
-3. Pull request 2 of step 1, after approval: `docs/ENGINE_MAP.md`, the feature checklist built from the map.
+1. Push `migration/step-1-checklist`, open its pull request into `migration/vue-vuetify`, read its CI run and record
+   it here.
+2. The owner reviews the feature rules and merges the pull request. Step 1 is then complete.
+3. Step 2 (foundation) starts only with the owner's approval. The plan suggests Opus 5.5 for it.
