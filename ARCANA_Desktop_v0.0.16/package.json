@@ -18,6 +18,7 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:visual": "node scripts/visual/run.mjs",
+    "audit:css": "playwright test --config playwright.audit.config.js",
     "test:electron": "npm run build && playwright test --config playwright.electron.config.js",
     "lint": "eslint .",
     "format": "prettier --write .",
