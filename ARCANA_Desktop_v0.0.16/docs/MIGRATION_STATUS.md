@@ -47,7 +47,7 @@ Approved on November 30, 2026, with the additions below. Done when the migration
 
 | PR | Branch                        | Work                                                                                     | State      |
 |----|-------------------------------|------------------------------------------------------------------------------------------|------------|
-| 1  | `migration/step-1-engine-map` | Engine map scripts, generated map, unit tests, `map:check` in CI, plan figures rechecked | Local      |
+| 1  | `migration/step-1-engine-map` | Engine map scripts, generated map, unit tests, `map:check` in CI, plan figures rechecked | Open, #8   |
 | 2  | to be named                   | `docs/ENGINE_MAP.md`: the migration checklist, one section per feature                   | Not started |
 
 Decisions:
@@ -119,7 +119,7 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
 - No app code and no test that existed before the migration changed. Two files added in pull request 3 changed:
   `tests/e2e/arcana.js` can accept an expected browser dialog, and the desktop launch test now shares
   `tests/electron/desktop.js`.
-- **Step 1, pull request 1 (local, not pushed):**
+- **Step 1, pull request 1 ([#8](https://github.com/gkarelasmec/arcana-dm-companion/pull/8), open):**
   - `scripts/engine-map/` (`analyze.mjs`, `inventory.mjs`, `run.mjs`) and `npm run map:engine` / `map:check`.
   - `docs/engine-map/`: `engine-analysis.json`, `identifier-inventory.json` and a `README.md` explaining every field and
     its limits.
@@ -256,7 +256,8 @@ What the map shows that the checklist (pull request 2) must account for:
 ## Not verified
 
 - The number of tests run in CI; job logs weren't read, only step results.
-- CI for step 1. Nothing is pushed yet.
+- CI for [pull request #8](https://github.com/gkarelasmec/arcana-dm-companion/pull/8). It was opened on November 30,
+  2026, after the owner approved the push; its result hasn't been read yet.
 - The engine map is static analysis. Its limits are listed in `docs/engine-map/README.md`; results were spot-checked
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
   verified line by line.
@@ -279,7 +280,6 @@ What the map shows that the checklist (pull request 2) must account for:
 
 ## Next task
 
-1. The owner approves the first push of this session; push `migration/step-1-engine-map` and open its pull request into
-   `migration/vue-vuetify`. Read its CI run and record it here.
-2. The owner merges it.
+1. Read the CI run for pull request #8 and record it here.
+2. The owner merges pull request #8.
 3. Pull request 2 of step 1, after approval: `docs/ENGINE_MAP.md`, the feature checklist built from the map.
