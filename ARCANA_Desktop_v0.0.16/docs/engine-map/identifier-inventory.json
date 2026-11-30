@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 94,
-  "testFiles": 62,
+  "testFiles": 63,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -734,6 +734,7 @@
    "src/components/AdvancementField.vue",
    "src/components/ScheduleField.vue",
    "src/components/WeekdayField.vue",
+   "src/components/WritingStudio.vue",
    "src/screens/WritingWizard.vue"
   ],
   "data-template11": [
@@ -2310,6 +2311,7 @@
     "src/components/AdvancementField.vue",
     "src/components/ScheduleField.vue",
     "src/components/WeekdayField.vue",
+    "src/components/WritingStudio.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -3297,6 +3299,7 @@
    "selectors": 2,
    "engineMentions": 44,
    "files": [
+    "src/components/WritingStudio.vue",
     "src/screens/CampaignLibrary.vue",
     "src/screens/WritingWizard.vue"
    ]
@@ -4275,6 +4278,7 @@
     "src/components/SessionChronometer.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/components/WeekdayField.vue",
+    "src/components/WritingStudio.vue",
     "src/designSystem.js",
     "src/screens/CampaignHome.vue",
     "src/screens/CampaignLibrary.vue",
