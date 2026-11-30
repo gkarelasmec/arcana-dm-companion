@@ -36,4 +36,14 @@ test('adds world maps through the keyboard picker and a multi-file drop', async 
   for (const name of ['Coast.png', 'Bay.png', 'Harbor.png']) {
     await expect(page.locator('.fileline').filter({ hasText: name })).toBeVisible()
   }
+  const coast = page.locator('.fileline').filter({ hasText: 'Coast.png' })
+  await expect(coast).not.toContainText('KB')
+  await coast.getByRole('button', { name: 'Manage' }).click()
+  const details = page.locator('.map-details')
+  await expect(details).toContainText('Coast.png')
+  await expect(details).toContainText('KB')
+  await details.getByRole('textbox', { name: 'Map name' }).fill('Lantern Coast')
+  await details.getByRole('button', { name: 'Save details' }).click()
+  await expect(page.locator('.fileline').filter({ hasText: 'Lantern Coast' })).toBeVisible()
+  await expectStored(page, 'Lantern Coast')
 })

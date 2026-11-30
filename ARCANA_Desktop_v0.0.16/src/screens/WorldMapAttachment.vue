@@ -192,11 +192,11 @@ async function selectMaps(files) {
     <div v-for="file in stored" :key="mapKey(file)">
       <div class="fileline">
         <span>{{ file.mapName || file.name }} <small v-if="file.category">· {{ file.category }}</small></span>
-        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
-        <VBtn type="button" variant="text" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
+
+        <VBtn type="button" size="small" variant="tonal" color="primary" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
         <VBtn v-if="assign && !/\.pdf$/i.test(file.name)" type="button" variant="text" :disabled="pending" @click="assignMap(file)">Use in This Session</VBtn>
-        <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
-        <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="active = null; removing = mapKey(file)">Remove</VBtn>
+        <VBtn v-if="!readonly" type="button" size="small" variant="tonal" color="grey-lighten-1" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
+        <VBtn v-if="!readonly" type="button" size="small" variant="tonal" color="#bd777b" :disabled="pending" @click="active = null; removing = mapKey(file)">Remove</VBtn>
       </div>
       <p v-if="linked(mapKey(file)).length" class="small">Locations: {{ linked(mapKey(file)).map(row => row.label).join(', ') }}</p>
       <VBtn v-if="locations" variant="text" :disabled="pending" @click="editLocations(mapKey(file))">Edit linked locations</VBtn>
@@ -207,6 +207,7 @@ async function selectMaps(files) {
         <VBtn variant="text" :disabled="pending" @click="editingLocations = null">Cancel</VBtn>
       </form>
       <div v-if="active === mapKey(file)" class="map-details">
+        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
         <VTextField v-model="name" label="Map name" density="compact" variant="outlined" :disabled="pending" />
         <VTextField v-model="category" label="Category (optional)" density="compact" variant="outlined" :disabled="pending" />
         <VBtn :disabled="pending || !name.trim()" @click="editMap(mapKey(file), { type: 'details', name, category }, 'Map details saved.')">Save details</VBtn>
@@ -218,7 +219,7 @@ async function selectMaps(files) {
       <div v-if="removing === mapKey(file)">
         <p>Remove {{ file.mapName || file.name }} from the map library?</p>
         <VBtn variant="text" :disabled="pending" @click="removing = null">Cancel</VBtn>
-        <VBtn variant="tonal" :disabled="pending" @click="editMap(mapKey(file), { type: 'remove' }, 'Map removed.')">Remove map</VBtn>
+        <VBtn variant="tonal" color="#bd777b" :disabled="pending" @click="editMap(mapKey(file), { type: 'remove' }, 'Map removed.')">Remove map</VBtn>
       </div>
     </div>
   </div>
