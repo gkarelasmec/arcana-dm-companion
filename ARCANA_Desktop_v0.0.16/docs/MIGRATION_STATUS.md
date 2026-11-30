@@ -6,14 +6,14 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 3 (Rules and storage), pull request 2 of 4 (#19, open, reviewed); pull request 1 (#18) is merged. Steps
-  0, 1 and 2 are complete. The owner's Windows check is planned once, after step 3.
+- **Step:** 3 (Rules and storage), pull request 3 of 4; pull requests 1 (#18) and 2 (#19) are merged. Steps 0, 1
+  and 2 are complete. The owner's Windows check after step 3 is done and went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `0c63502` (merge of pull request #18).
-- **Work branch:** `migration/step-3-validation`.
+- **Integration branch:** `migration/vue-vuetify`, at `84f3582` (merge of pull request #19).
+- **Work branch:** `migration/step-3-repository`.
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It doesn't include
-  #13, #14, #17 or #18; bringing it up to date is the owner's call. It has no commits of its own to bring in.
+  #13 or later; bringing it up to date is the owner's call. It has no commits of its own to bring in.
 
 ## Approved step 0 plan
 
@@ -122,8 +122,8 @@ next starts; none changes behavior, storage names or formats.
 | PR | Branch                            | Work                                                                                 | State       |
 |----|-----------------------------------|--------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
-| 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Open, #19   |
-| 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write, save queue, conflicts, recovery              | Not started |
+| 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Merged, #19 |
+| 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write; conflict and recovery state deferred to step 4 | Open, #21  |
 | 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Not started |
 
 Decisions:
@@ -135,6 +135,10 @@ Decisions:
   any fix is separate work.
 - The owner does one Windows check, after step 3 (the plan asks for one after steps 2 and 3).
 - No new packages: repository tests use a small hand-written IndexedDB stand-in and the existing browser tests.
+- Scope change confirmed by the owner (November 30, 2026, after the review of #21): the storage state (`db`, `storageOK`,
+  `savedRaw9`, `conflict9`, `recovery8`, `storageError13`) and the boot lines that decide recovery mode stay in the
+  engine; they move to a store in step 4, which must keep the conflict guard, recovery mode and legacy `localStorage`
+  loading. `tests/e2e/storage-protection.spec.js` protects all three.
 - **Naming rule:**
   - Code moving out of the engine gets clear names in its new module. The engine imports it under the old name
     (`import { sortByInitiative as sorted18 }`).
@@ -280,7 +284,27 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 2 ([#19](https://github.com/gkarelasmec/arcana-dm-companion/pull/19), open):**
+- **Step 3, pull request 3 ([#21](https://github.com/gkarelasmec/arcana-dm-companion/pull/21), open, reviewed twice,
+  all seven CI jobs passed at `0c47a5c`):**
+  - `src/services/metadataRepository.js`: `openMetadataDatabase` (the engine's `metaOpen13`), `readMetadata` and
+    `writeMetadata` (the IndexedDB work of `metaRead13` and `metaWrite13`): open with store creation, read, and the
+    read-compare-write transaction with conflict detection between windows, the 12-second abort request and the
+    diagnostic events. Database `arcana.dm.metadata.v001`, store `metadata` and key `arcana.dm.prototype.v002` are
+    unchanged. The module holds no state; callers pass the connection, key, last saved text (read when the stored value
+    arrives, as before) and callbacks for commit and conflict, called at the points where the engine set `savedRaw9`
+    and `conflict9`. Timers and the clock can be passed in, so tests can drive them.
+  - `src/legacy/arcana-engine.js`: `metaOpen13` is imported under its old name; `metaRead13` and `metaWrite13` are
+    thin wrappers passing the engine's state. The storage state and the boot lines that set it and decide recovery
+    mode stay in the engine: five features read that state, and moving it now would create a second owner. It moves to
+    a store in step 4. The save queue (`createSaveQueue`) was already a module and is reused unchanged.
+  - `tests/persistence-queue.test.cjs`: the sandbox for `metaWrite13` also gets `writeMetadata`; assertions unchanged.
+    `tests/support/moved-engine-code.mjs` gains `metaOpen13`.
+  - `tests/unit/metadata-repository.spec.js`: 10 tests with a scripted IndexedDB stand-in (no new package).
+  - `tests/e2e/storage-protection.spec.js`: 3 browser tests (two-tab conflict, recovery mode, legacy `localStorage`
+    data).
+  - Feature rules, engine map and `ENGINE_MAP.md` (storage section) updated.
+- **Step 3, pull request 2 ([#19](https://github.com/gkarelasmec/arcana-dm-companion/pull/19), merged as `84f3582`,
+  all seven CI jobs passed):**
   - `src/domain/backupValidation.js`: `isPlainObject`, `isSafeId`, `isSafeTree`, `isValidCampaign`, `isValidDatabase`,
     `base64ByteLength`, `validateAttachments`, `attachmentReferences`, `validateCampaignPackage` (the engine's
     `object9`, `id9`, `safeTree9`, `validCampaign9`, `validDatabase9`, `base64Size9`, `validateAssets9`, `assetRefs8`,
@@ -536,6 +560,36 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
+- Review of #21 by a fresh Opus 5.5 session (read only): no correctness or data-safety bug; its own equivalence check
+  matched on 617 cases and caught all 8 planted mutations; a real two-tab conflict was refused correctly. Done after it:
+  `tests/e2e/storage-protection.spec.js` (two-tab conflict, recovery mode leaves stored data untouched, legacy
+  `localStorage` data loads and moves to IndexedDB; 3 runs passed; disabling the conflict check or the recovery guard
+  made the matching test fail); 2 unit tests (the database's own abort error is kept, the 12-second delay and the abort
+  call); `openMetadataDatabase` looks up `indexedDB` inside the promise, so a missing IndexedDB rejects with the
+  original message. Not rerun locally after these changes: the full browser, desktop and screenshot suites; CI ran
+  them (below).
+- Second review of #21 by a fresh session, after the follow-up: same verdict, no correctness or data-safety bug, #21
+  can be merged. Its two findings were documentation only and are fixed: the unit test counts (10 new, 77 in total,
+  not 9 and 76) and the stale "Not covered" line (the storage-protection spec does cover a second window).
+- CI on #21 at `0c47a5c`, November 30, 2026: all seven jobs passed (check, test and build, browser smoke tests and
+  screenshot comparison on Linux and Windows; desktop smoke test on Windows).
+- The owner's manual Windows check after step 3, November 30, 2026: everything went smoothly.
+- Step 3, pull request 3, local, November 30, 2026:
+  - Before committing, a one-time script ran the original `metaOpen13`, `metaRead13` and `metaWrite13` from `84f3582`
+    and the new wrappers plus module on the same scripted IndexedDB stand-in, comparing the transactions opened, reads,
+    writes, abort calls, timers set and cleared, diagnostic events in order, the final saved text and conflict flag,
+    and how each promise settled, including error messages. 201 cases: writes for every combination of stored text,
+    last saved text, new text and abort behavior across 8 event sequences (complete; error then abort; conflict; abort
+    timer then complete or abort; and others), plus 4 open and 5 read cases. No difference. The script lives outside
+    the repository.
+  - After the change, the one older test that sandboxes `metaWrite13` failed as expected and passed again once given
+    `writeMetadata`.
+  - Lint, format check, check and `map:check` passed (693 engine bindings). `npm test` 101 of 101, unit 77 of 77 (10 new),
+    build passed, `npm run test:e2e` 37 of 37 (every test opens, reads, saves and many reload through the real IndexedDB
+    and the new module), `npm run test:electron` 2 of 2 (including the save before close), `npm run test:visual` 9 of
+    9 against `84f3582`.
+  - Not covered: a real 12-second timeout (the stand-in drives the timer). A second window really changing the
+    database is covered by `tests/e2e/storage-protection.spec.js`.
 - Step 3, pull request 2, local, November 30, 2026:
   - Before the engine changed, a one-time script compared each of the 11 engine originals with its new version on
     800 cases: the three sample backups and 20 damaged variants of each (wrong format or version, changed or missing
@@ -716,6 +770,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 3, pull request 2: push, open it, have a fresh Opus 5.5 session review it, then the owner merges it.
-2. Step 3, pull requests 3 (`migration/step-3-repository`) and 4, each reviewed by a fresh Opus 5.5 session.
-3. The owner's Windows check after step 3.
+1. Step 3, pull request 3 (#21): reviewed twice, CI passed, Windows check done; the owner merges it.
+2. After the owner's approval: step 3, pull request 4 (`migration/step-3-assets-backup`), reviewed by a fresh Opus 5.5
+   session.

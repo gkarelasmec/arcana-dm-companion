@@ -128,7 +128,12 @@ ones:
 
 41 own bindings, 30 called from other features. No override chains.
 
-- [ ] Writers: `save` → `saveQueue13` (from `createSaveQueue`) → `metaWrite13` (IndexedDB `get` and `put`).
+- [x] IndexedDB access: `metaOpen13`, `metaRead13`, `metaWrite13` moved to `src/services/metadataRepository.js`
+      (`openMetadataDatabase`, `readMetadata`, `writeMetadata`) in step 3; `metaRead13` and `metaWrite13` stay as
+      engine wrappers that pass in the engine's state.
+- [ ] Writers: `save` → `saveQueue13` (from `createSaveQueue`) → `metaWrite13` (IndexedDB `get` and `put`). The state
+      (`db`, `storageOK`, `savedRaw9`, `conflict9`, `recovery8`, `storageError13`) and the boot lines that set it stay in
+      the engine until a store owns them (step 4).
       `exportCampaign` and `setCampaign` (library) call `localStorage.setItem`. Keep database names, keys and the
       single JSON string format.
 - [ ] Protections to keep: `conflict9` and `savedRaw9` (conflicting windows), `storageOK`, `storageError13`, recovery

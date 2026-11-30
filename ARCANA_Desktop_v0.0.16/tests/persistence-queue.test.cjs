@@ -84,7 +84,9 @@ test('actual IndexedDB write waits for terminal abort after an error and acknowl
   const end = source.indexOf("$('#saveStatus')", start)
   let tx, request, deadline, abortRequests = 0
   const events = []
-  const scope = { savedRaw9: 'initial', conflict9: false, storageKey: 'test', performance,
+  // Since step 3, metaWrite13 is a wrapper around writeMetadata from src/services/metadataRepository.js.
+  const { writeMetadata } = await import('../src/services/metadataRepository.js')
+  const scope = { savedRaw9: 'initial', conflict9: false, storageKey: 'test', performance, writeMetadata,
     persistenceEvent: name => events.push(name),
     setTimeout: callback => { deadline = callback }, clearTimeout() {},
     metaDB13: { transaction() {

@@ -16,7 +16,7 @@ export const features = [
       assetDB openAssets assetOp attachments pack saveSnapshot downloadBlob exportCampaign importCampaign
       recovery8 importing8 closure8 rank8 merge8
       savedRaw9 conflict9 pending9
-      metaDB13 storageError13 metaOpen13 metaRead13 metaWrite13 initialRaw13 saveQueue13
+      metaDB13 storageError13 metaRead13 metaWrite13 initialRaw13 saveQueue13
     `),
   },
   {

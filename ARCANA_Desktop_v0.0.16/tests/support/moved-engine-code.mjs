@@ -7,6 +7,7 @@ export async function movedEngineCode() {
   const sheet = await import('../../src/domain/characterSheet.js')
   const backup = await import('../../src/domain/backupValidation.js')
   const integrity = await import('../../src/services/backupIntegrity.js')
+  const metadata = await import('../../src/services/metadataRepository.js')
   return {
     sorted18: combat.sortByInitiative,
     nextCombat21: combat.findNextCombatant,
@@ -28,5 +29,6 @@ export async function movedEngineCode() {
     validPackage8: backup.validateCampaignPackage,
     digestAssets9: integrity.digestAttachments,
     verifyDigests9: integrity.verifyAttachmentDigests,
+    metaOpen13: metadata.openMetadataDatabase,
   }
 }

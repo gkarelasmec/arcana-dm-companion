@@ -31,6 +31,7 @@ import { sortByInitiative as sorted18, findNextCombatant as nextCombat21, resetT
 import { mergeSlotPools as mergePools25, mergeImportedSheet as mergeSheet25 } from '../domain/characterSheet.js';
 import { isPlainObject as object9, isSafeId as id9, isSafeTree as safeTree9, isValidCampaign as validCampaign9, isValidDatabase as validDatabase9, base64ByteLength as base64Size9, validateAttachments as validateAssets9, attachmentReferences as assetRefs8, validateCampaignPackage as validPackage8 } from '../domain/backupValidation.js';
 import { digestAttachments as digestAssets9, verifyAttachmentDigests as verifyDigests9 } from '../services/backupIntegrity.js';
+import { openMetadataDatabase as metaOpen13, readMetadata, writeMetadata } from '../services/metadataRepository.js';
 
 // ARCANA HF7 legacy engine, preserved for staged Vue migration.
 export function bootArcana(vueClock, vueUI, screens) {
@@ -44,43 +45,17 @@ const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.ra
 const storageKey='arcana.dm.prototype.v002';
 // HF1: metadata uses a separate IndexedDB database; legacy storage is read-only.
 let storageOK=false, db, recovery8=null, savedRaw9=null, conflict9=false, metaDB13=null, storageError13='';
-function metaOpen13(){return new Promise((resolve,reject)=>{let r=indexedDB.open('arcana.dm.metadata.v001',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('metadata'))r.result.createObjectStore('metadata')};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Metadata database blocked by another window'));r.onsuccess=()=>resolve(r.result)})}
-function metaRead13(){return new Promise((resolve,reject)=>{let t=metaDB13.transaction('metadata','readonly'),q=t.objectStore('metadata').get(storageKey);t.oncomplete=()=>resolve(q.result??null);t.onabort=t.onerror=()=>reject(t.error||Error('Metadata read failed'))})}
+// The IndexedDB work moved to src/services/metadataRepository.js in step 3; these wrappers pass in the engine's state.
+function metaRead13(){return readMetadata(metaDB13,storageKey)}
 function metaWrite13(raw, revision){
-  return new Promise((resolve, reject) => {
-    const started = performance.now();
-    const tx = metaDB13.transaction('metadata', 'readwrite');
-    persistenceEvent('transaction-start', 0, revision);
-    const store = tx.objectStore('metadata');
-    const request = store.get(storageKey);
-    let collision = false;
-    const abortTimer = setTimeout(() => {
-      persistenceEvent('transaction-abort-requested', performance.now() - started, revision);
-      try {
-        tx.abort();
-      } catch {
-        // A committing transaction may reject abort. Only its terminal event confirms the result.
-      }
-    }, 12000);
-    request.onsuccess = () => {
-      if ((request.result ?? null) !== savedRaw9) {
-        collision = true;
-        tx.abort();
-      } else if (raw !== savedRaw9) store.put(raw, storageKey);
-    };
-    tx.oncomplete = () => {
-      clearTimeout(abortTimer);
-      savedRaw9 = raw;
-      persistenceEvent('transaction-complete', performance.now() - started, revision);
-      resolve();
-    };
-    tx.onerror = () => persistenceEvent('transaction-error', performance.now() - started, revision);
-    tx.onabort = () => {
-      clearTimeout(abortTimer);
-      persistenceEvent('transaction-abort', performance.now() - started, revision);
-      if (collision) conflict9 = true;
-      reject(collision ? Error('Another editing window changed the metadata') : tx.error || Error('Metadata write aborted'));
-    };
+  return writeMetadata(metaDB13, storageKey, raw, revision, {
+    expected: () => savedRaw9,
+    onCommit: () => { savedRaw9 = raw; },
+    onCollision: () => { conflict9 = true; },
+    onEvent: persistenceEvent,
+    schedule: setTimeout,
+    cancel: clearTimeout,
+    now: () => performance.now(),
   });
 }
 $('#saveStatus').textContent='Opening local storage…';
