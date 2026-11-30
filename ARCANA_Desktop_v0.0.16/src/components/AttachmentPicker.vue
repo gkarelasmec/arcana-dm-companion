@@ -4,14 +4,16 @@ import { mdiFileUploadOutline } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VIcon } from 'vuetify/components/VIcon'
 
-defineProps({
-  inputId: { type: String, required: true },
-  attachmentPath: { type: String, required: true },
+const props = defineProps({
+  inputId: String,
+  attachmentPath: String,
+  disabled: Boolean,
   accept: { type: String, required: true },
   label: { type: String, required: true },
   formats: { type: String, required: true },
 })
 
+const emit = defineEmits(['select'])
 const input = ref(null)
 const dragging = ref(false)
 const message = ref('')
@@ -20,6 +22,13 @@ function browse() {
   if (!input.value || input.value.disabled) return
   message.value = ''
   input.value.click()
+}
+
+function select(event) {
+  if (props.attachmentPath) return
+  const file = event.target.files?.[0]
+  event.target.value = ''
+  if (file) emit('select', file)
 }
 
 function drop(event) {
@@ -36,11 +45,21 @@ function drop(event) {
 </script>
 
 <template>
-  <input ref="input" :id="inputId" type="file" :data-attach="attachmentPath" :accept="accept" hidden />
+  <input
+    ref="input"
+    :id="inputId"
+    type="file"
+    :data-attach="attachmentPath"
+    :accept="accept"
+    :disabled="disabled"
+    hidden
+    @change="select"
+  />
   <VBtn
     type="button"
     class="attachment-picker"
     :class="{ 'attachment-picker--dragging': dragging }"
+    :disabled="disabled"
     variant="tonal"
     color="primary"
     data-suppress-help
