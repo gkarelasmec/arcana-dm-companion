@@ -525,6 +525,13 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Lint, format check, check and `map:check` passed (705 engine bindings, 9 fewer). `npm test` 101 of 101, unit 46 of
     46 (11 new), build passed, `npm run test:e2e` 37 of 37 (live play runs combat turns, hit points and the clock
     through the moved rules), `npm run test:electron` 2 of 2, `npm run test:visual` 9 of 9 against `ce7b644`.
+  - CI for pull request #18 at `30605ba`: 6 of 7 jobs passed; the Windows screenshot job failed while capturing the
+    base build, in the "launch screen and every live section" scene. A navigation was aborted because the app showed
+    its "Leave site?" prompt (recorded as a native dialog with no text): the scene reloaded the page and then navigated
+    again while the app's boot-time save was still pending. That race in the scene is the likely cause of the two
+    earlier unexplained one-off failures as well. Fixed in `tests/visual/scenes.js`: wait for "Saved" and drop the
+    redundant reload. After the fix, `npm run test:visual` passed 3 runs in a row (9 of 9 each) and `npm run
+    audit:css` passed (complete).
 - Step 2 follow-up, local: lint, format check, check and `map:check` passed; `npm test` 101 of 101; unit 35 of 35;
   build passed; `npm run test:visual` 9 of 9 against `2f78005` (no approval file); `npm run audit:css` 9 of 9 on the
   second run. The first audit run had one scene fail (not identified; its output was overwritten) and correctly marked
