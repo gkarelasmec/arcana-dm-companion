@@ -14,9 +14,8 @@ export const features = [
     names: words(`
       storageKey storageOK db demo save completionRevision
       assetDB openAssets assetOp attachments pack saveSnapshot downloadBlob exportCampaign importCampaign
-      recovery8 importing8 closure8 rank8 merge8 assetRefs8 validPackage8
-      savedRaw9 conflict9 object9 id9 safeTree9 validCampaign9 validDatabase9 base64Size9 validateAssets9 pending9
-      digestAssets9 verifyDigests9
+      recovery8 importing8 closure8 rank8 merge8
+      savedRaw9 conflict9 pending9
       metaDB13 storageError13 metaOpen13 metaRead13 metaWrite13 initialRaw13 saveQueue13
     `),
   },
