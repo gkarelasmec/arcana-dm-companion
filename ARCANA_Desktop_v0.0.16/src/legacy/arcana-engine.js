@@ -35,6 +35,9 @@ import { openAttachmentDatabase as openAssets, attachmentOperation, storeAttachm
 import { createCampaignPackage, readCampaignPackage, importedCampaignName } from '../services/campaignBackup.js';
 import { downloadFile as downloadBlob } from '../services/fileDownload.js';
 import { desktop } from '../services/desktop.js';
+// Shared helpers moved in step 4 of the Vue migration; imported under their old engine names.
+import { createId as uid } from '../services/ids.js';
+import { sessionZeroOf as zero, isCampaignReady as ready } from '../domain/campaign.js';
 
 // ARCANA HF7 legacy engine, preserved for staged Vue migration.
 export function bootArcana(vueClock, vueUI, screens) {
@@ -44,7 +47,6 @@ if (desktop.persistenceDiagnostics) enablePersistenceDiagnostics();
 const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal');
 const sigil=`<span class="sigil" aria-hidden="true"></span>`;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const storageKey='arcana.dm.prototype.v002';
 // HF1: metadata uses a separate IndexedDB database; legacy storage is read-only.
 let storageOK=false, db, recovery8=null, savedRaw9=null, conflict9=false, metaDB13=null, storageError13='';
@@ -67,7 +69,7 @@ let initialRaw13=savedRaw9;if(initialRaw13===null){try{initialRaw13=localStorage
 try{db=JSON.parse(initialRaw13||'null');if(initialRaw13&&!validDatabase9(db))throw Error('Invalid saved metadata')}catch(e){recovery8=initialRaw13;db=null;storageOK=false}
 
 if(!db||!Array.isArray(db.campaigns)){db={campaigns:[]};const demo={id:uid(),name:'Crimson House',description:'Illustrative campaign — explore the interface without affecting any real character data.',demo:true,cover:'',sessions:[]};demo.sessions=[{id:uid(),number:0,title:'Session Zero',status:'Completed',data:{campaignName:demo.name,description:demo.description,edition:'D&D 2024',tone:'Gothic mystery',setting:'Illustrative setting'},step:0,visited:[0],updated:new Date().toISOString()},{id:uid(),number:1,title:'The Arrival',status:'Completed',data:{title:'The Arrival',recap:'Sample session for interface testing.'},step:0,visited:[0]},{id:uid(),number:2,title:'Shadows of the Past',status:'Planned',data:{title:'Shadows of the Past'},step:0,visited:[0]}];db.campaigns.push(demo)}
-let route='campaigns',cid=null,sid=null,step=0,toastTimer;const campaign=()=>db.campaigns.find(c=>c.id===cid), session=()=>campaign()?.sessions.find(s=>s.id===sid), zero=c=>c.sessions.find(s=>s.number===0), ready=c=>zero(c)?.status==='Completed';
+let route='campaigns',cid=null,sid=null,step=0,toastTimer;const campaign=()=>db.campaigns.find(c=>c.id===cid), session=()=>campaign()?.sessions.find(s=>s.id===sid);
 const completionRevision = shallowRef(0);
 const saveQueue13 = createSaveQueue({
   snapshot() {

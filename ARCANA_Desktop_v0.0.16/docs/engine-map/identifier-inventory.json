@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 44,
-  "sourceFiles": 94,
-  "testFiles": 62,
+  "sourceFiles": 96,
+  "testFiles": 63,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -426,6 +426,26 @@
    ],
    "validateAssets9": []
   },
+  "../domain/campaign.js": {
+   "ready": [
+    "campaignScreen",
+    "mainScreen",
+    "newSession",
+    "sessionScreen",
+    "setCampaign"
+   ],
+   "zero": [
+    "(boot)",
+    "createSession4",
+    "reviewImport11",
+    "saveSnapshot",
+    "setCampaign",
+    "studio11",
+    "wizardScreen",
+    "writingImage11",
+    "zdata"
+   ]
+  },
   "../domain/characterSheet.js": {
    "mergePools25": [
     "magicSetup23"
@@ -539,6 +559,43 @@
     "downloadTemplate11",
     "exportCampaign",
     "exportWord18"
+   ]
+  },
+  "../services/ids.js": {
+   "uid": [
+    "(boot)",
+    "action18",
+    "add4",
+    "addCombat21",
+    "addResource11",
+    "addToken18",
+    "campaignLocations11",
+    "combatStart18",
+    "containerDialog5",
+    "createSession4",
+    "demo",
+    "edgeDialog4",
+    "editRelationship11",
+    "importCampaign",
+    "importFiles",
+    "log13",
+    "mapDialog4",
+    "newCampaign",
+    "newPlayerCharacter",
+    "newSession",
+    "nxEdgeDialog",
+    "nxNodeDialog",
+    "presetDialog5",
+    "resourceDialog4",
+    "reuse5",
+    "revealLinkedSecret18",
+    "reviewImport11",
+    "sessionZeroWorkspace11",
+    "sheetDialog5",
+    "updateStoryRecord11",
+    "variation5",
+    "wizardScreen",
+    "writingImage11"
    ]
   },
   "../services/metadataRepository.js": {
@@ -4915,7 +4972,7 @@
   },
   "status": {
    "selectors": 7,
-   "engineMentions": 177,
+   "engineMentions": 176,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -4936,6 +4993,7 @@
     "src/composables/saveQueue.js",
     "src/composables/workspacePlanning.js",
     "src/domain/backupValidation.js",
+    "src/domain/campaign.js",
     "src/screens/CampaignSessions.vue",
     "src/screens/CharacterKnowledgeMatrix.vue",
     "src/screens/PartyManagement.vue",
@@ -5826,8 +5884,7 @@
    "lineStartLookup": false,
    "names": [
     "prep",
-    "session",
-    "zero"
+    "session"
    ]
   },
   "tests/attachment-workflows.test.cjs": {
@@ -5837,13 +5894,11 @@
     "data",
     "importFiles",
     "members",
-    "ready",
     "save",
     "select4",
     "singleUploadProgress11",
     "tokenArtwork",
-    "uploadAttachmentInput11",
-    "zero"
+    "uploadAttachmentInput11"
    ]
   },
   "tests/campaign-backup.test.cjs": {
@@ -5895,8 +5950,7 @@
     "relationshipFilterModel11",
     "route",
     "step",
-    "tools18",
-    "zero"
+    "tools18"
    ]
   },
   "tests/import-order.test.cjs": {
@@ -5916,8 +5970,7 @@
    "names": [
     "fields",
     "privateStoryWriting11",
-    "updateStoryRecord11",
-    "zero"
+    "updateStoryRecord11"
    ]
   },
   "tests/persistence-queue.test.cjs": {
@@ -5960,8 +6013,7 @@
    "lineStartLookup": false,
    "names": [
     "privateStoryWriting11",
-    "updateStoryRecord11",
-    "zero"
+    "updateStoryRecord11"
    ]
   },
   "tests/workspace-planning.test.cjs": {
@@ -5998,8 +6050,7 @@
     "saveWritingDocument11",
     "studio11",
     "writingImage11",
-    "writingTarget11",
-    "zero"
+    "writingTarget11"
    ]
   }
  }

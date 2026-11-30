@@ -103,6 +103,9 @@ ones:
       `put`, `array`, `members`, `step`, `defaultsFor`, `cname`, `nameFor`, `btn18`. Data accessors (`campaign`,
       `session`, `zero`, `data`, `get`, `put`, `members`) belong in the adapter and then the stores (steps 2 to 4).
       Pure ones (`esc`, `clone`) can move to `src/domain` or utilities early; `uid` uses a browser global.
+- [x] `uid` moved to `src/services/ids.js` (`createId`) and `zero` to `src/domain/campaign.js` (`sessionZeroOf`) in
+      step 4, pull request 1, with the library's `ready` (`isCampaignReady`); the engine imports them under their old
+      names. 17 shared helpers remain in the engine.
 - [ ] State used by several features: `modal` (one dialog element for all eight features), `app`, `step`. Each
       feature's own state (`*13` live variables, `*15` presentation, `*18`/`*19` map runtime) is listed per feature.
       One owner per kind of data: decide the owner before moving the writers.
@@ -159,7 +162,8 @@ ones:
 
 ## Step 4: library, home and sessions
 
-15 own bindings.
+15 own bindings at `1a49ce3`; 14 after `ready` moved to `src/domain/campaign.js` (`isCampaignReady`, step 4, pull
+request 1).
 
 - [ ] `setCampaign` has 4 versions. `newSession` has 3; versions 0 and 1 are replaced and unreachable. `openSession`
       has 4; version 0 is unreachable.
