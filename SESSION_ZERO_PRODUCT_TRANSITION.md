@@ -25,6 +25,8 @@ The generated engine-analysis JSON's normalized content matches the original bas
 
 The section 01 design and its adjacent PNG record the approved product behavior,
 including UX-046. They do not authorize a new engine interface, store, or global style.
-A0 now has a verified Git baseline. A1 still needs joint approval of the foundation
-and the narrow P1a scope, including any required visual checks. P1a and section 02
-remain outside this documentation transition. Review & Finalize stays frozen.
+A0 had a verified Git baseline at transition. For P1a, follow the Product Feature Branch
+Workflow in [AGENTS.md](AGENTS.md) and the [Section 01 specification](SESSION_ZERO_01_DESIGN_SPECIFICATION.md).
+Use the synchronized product baseline and verify the existing Vue and asset contracts.
+Coordinate any dependency on unfinished foundation work. P1a and section 02 remain
+outside this documentation transition. Review & Finalize stays frozen.
