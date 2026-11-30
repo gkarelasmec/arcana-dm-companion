@@ -354,11 +354,11 @@ async function toggleFocus() {
         <SessionZeroWorkspace v-if="zeroWorkspace" :model="zeroWorkspace">
           <section class="sectionpanel" v-html="zeroWorkspace.notes"></section>
         </SessionZeroWorkspace>
-        <VExpansionPanels v-if="zeroWorkspace" variant="accordion">
+        <VExpansionPanels v-if="zeroWorkspace" variant="accordion" class="journal-disclosures">
           <VExpansionPanel>
-            <VExpansionPanelTitle>Character Briefings</VExpansionPanelTitle>
+            <VExpansionPanelTitle :ripple="false">Character Briefings</VExpansionPanelTitle>
             <VExpansionPanelText>
-              <VAutocomplete v-model="briefingId" :items="zeroWorkspace.roster" item-title="label"
+              <VAutocomplete id="journal-briefing-character" v-model="briefingId" :items="zeroWorkspace.roster" item-title="label"
                 item-value="id" label="Character" clearable :disabled="briefingPending" @update:model-value="selectBriefing" />
               <template v-if="selectedBriefing" :key="briefingId">
                 <div v-html="selectedBriefing.primary"></div>
@@ -392,7 +392,7 @@ async function toggleFocus() {
             </VExpansionPanelText>
           </VExpansionPanel>
           <VExpansionPanel>
-            <VExpansionPanelTitle>Session details, knowledge, attachments and reports</VExpansionPanelTitle>
+            <VExpansionPanelTitle :ripple="false">Session details, knowledge, attachments and reports</VExpansionPanelTitle>
             <VExpansionPanelText eager><CharacterKnowledgeMatrix :model="zeroWorkspace.knowledge" /><div v-html="parts[0].html"></div></VExpansionPanelText>
           </VExpansionPanel>
         </VExpansionPanels>
@@ -521,5 +521,13 @@ async function toggleFocus() {
 .wizard-step-title {
   width: fit-content;
   max-width: 100%;
+}
+.journal-disclosures :deep(.v-expansion-panel-title) {
+  color: var(--text);
+}
+
+.journal-disclosures :deep(.v-expansion-panel-title:hover .v-expansion-panel-title__overlay) {
+  background: rgb(var(--v-theme-primary));
+  opacity: 0.1;
 }
 </style>
