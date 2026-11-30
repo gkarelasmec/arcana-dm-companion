@@ -8,15 +8,19 @@ Use Material Design Icons (`@mdi/js`) for new or updated icons in Vue.
 
 # Publishing changes
 
-Session Zero product work belongs on `product/session-zero`. Keep `main` as the stable branch
-and `migration/vue-vuetify` as the architecture integration branch. The migration workflow
-in CLAUDE.md still applies to migration work. Product approval does not authorize an
-architecture change. Coordinate baseline updates and migration dependencies with both
-maintainers, and obtain the required human GitHub approval before any authorized merge.
-
 Apply every change in the local workspace and verify it there before publishing. If a local preview is running, rebuild or refresh it and verify that it serves the updated build.
 
-After completing and verifying a requested change, commit the task changes and push the working branch to GitHub. Verify that the remote branch points to the pushed commit. Merge into the default branch when the user requests a merge.
+After completing and verifying a requested change, follow the applicable branch and approval rules
+when committing and pushing. Verify that the remote branch points to the pushed commit.
+
+## Product Feature Branch Workflow
+
+- Use `product/session-zero` as the product integration branch. Create a dedicated branch from its latest synchronized tip for each independent product feature, bug fix, UX improvement, or documentation change. Use a descriptive `feature/`, `fix/`, or `docs/` name.
+- Keep the branch focused on one coherent change. Start unrelated work on its own branch.
+- Commit and push product changes only on the dedicated branch. Target every product pull request at `product/session-zero`.
+- Complete automated validation and any required manual acceptance before merging. Obtain explicit human approval as required by the collaboration rules.
+- Follow the migration workflow in [CLAUDE.md](CLAUDE.md). Coordinate baseline updates, migration dependencies, and changes to architecture-owned infrastructure with both maintainers. Product approval does not authorize architecture changes or bypass migration gates.
+- Keep `main` stable and `migration/vue-vuetify` for architecture integration. Never push directly to either branch, force-push, or rewrite published history.
 
 ## Application Language
 
