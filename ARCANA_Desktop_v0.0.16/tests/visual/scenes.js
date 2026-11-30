@@ -5,6 +5,7 @@ import {
   campaignCard,
   createCampaign,
   expect,
+  expectSaved,
   openApp,
   openCampaign,
   openLibrary,
@@ -117,7 +118,9 @@ export const scenes = [
       await sessionRow(page, 'Shadows of the Past').locator('[data-launch13]').click()
       await expect(page.locator('[data-profile13="Traditional"]')).toBeVisible()
       await capture(page, 'launch')
-      await page.reload()
+      // openPopulatedSession navigates to the app again. Navigating while a save is still pending makes the app ask
+      // "Leave site?", which aborts the navigation, so wait until everything is saved first.
+      await expectSaved(page)
       await openPopulatedSession(page)
       const sections = page.locator('[data-section13]')
       await expect(sections).toHaveCount(14)

@@ -6,17 +6,14 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 2 (Foundation) is complete in code: pull requests #10, #13 and #14 are merged. This branch carries the
-  follow-up from the review of #14. The owner's short Windows check after step 2 is still due. Step 3 needs the owner's
-  approval to start.
-  Steps 0 and 1 are complete.
+- **Step:** 3 (Rules and storage), pull request 1 of 4. Steps 0, 1 and 2 are complete (step 2's last pull request,
+  #17, merged on November 30, 2026). The owner's Windows check is planned once, after step 3.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `2f78005` (merge of pull request #14).
-- **Work branch:** `migration/step-2-followup`.
-- **`main`:** `7ab24b1`. The owner fast-forwarded it to the integration branch after #12 (November 30, 2026; Claude's
-  attempt was blocked by the auto-mode check). It doesn't include #13 or #14; bringing it up to date is the owner's
-  call.
+- **Integration branch:** `migration/vue-vuetify`, at `ce7b644` (merge of pull request #17).
+- **Work branch:** `migration/step-3-domain`.
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It doesn't include
+  #13, #14 or #17; bringing it up to date is the owner's call. It had no commits of its own to bring in.
 
 ## Approved step 0 plan
 
@@ -115,6 +112,39 @@ Decisions:
   its pull request is merged, the file is deleted (as in the step 2 follow-up), so it can't mask anything later.
 - Hover on Vuetify buttons (after the review of #14): legacy `button:hover` used to turn their border gold; with the
   layer it stays off-white. The owner kept the new look (November 30, 2026).
+
+## Approved step 3 plan
+
+Approved on November 30, 2026, with the recommended answers and the naming rule. Done when old and current backups
+import correctly and no data is lost. Each pull request starts from the integration branch and is merged before the
+next starts; none changes behavior, storage names or formats.
+
+| PR | Branch                            | Work                                                                                 | State       |
+|----|-----------------------------------|--------------------------------------------------------------------------------------|-------------|
+| 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Local       |
+| 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Not started |
+| 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write, save queue, conflicts, recovery              | Not started |
+| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Not started |
+
+Decisions:
+
+- A fresh Opus 5.5 session reviews pull requests 2, 3 and 4 before they are merged; pull request 1 is mechanical.
+- Older tests that cut engine code out of its source text switch to importing the new modules, with the same
+  assertions.
+- A restored campaign still refuses its own earlier session reports (`BASELINE.md`); step 3 keeps that unchanged, and
+  any fix is separate work.
+- The owner does one Windows check, after step 3 (the plan asks for one after steps 2 and 3).
+- No new packages: repository tests use a small hand-written IndexedDB stand-in and the existing browser tests.
+- **Naming rule:**
+  - Code moving out of the engine gets clear names in its new module. The engine imports it under the old name
+    (`import { sortByInitiative as sorted18 }`).
+  - Names inside the engine stay as they are; the engine is deleted in step 11.
+  - Stored and shared names are never renamed during the migration. That covers database names, storage keys,
+    property names in saved data (`live13`, `tools18`, `economy23`…), the `.arcana` and `.arcana-session` formats,
+    and `data-*` attributes and ids that the engine and Vue share. New code may give them readable names internally
+    and translate in one place.
+  - Shared page names become renamable at each feature's switch-over.
+  - Stored names only change in a versioned format change with an upgrade path, ideally decided in step 13.
 
 ## Review of the `big-bang` engine scripts
 
@@ -248,6 +278,22 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `tests/visual/approved.json` and its handling in `scripts/visual/run.mjs` and `screens.spec.js` (see Decisions);
     it approves the 24 changed screenshots against base `c8617bc`.
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
+- **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
+  seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
+- **Step 3, pull request 1 (local, not pushed):**
+  - `src/domain/combat.js` (`sortByInitiative`, `findNextCombatant`, `resetTurnEconomy`, `advanceTurn`,
+    `applyHitPointChange`), `src/domain/sessionClock.js` (`advanceSessionClock`, `sessionClockTotals`) and
+    `src/domain/characterSheet.js` (`mergeSlotPools`, `mergeImportedSheet`): the engine's `sorted18`, `nextCombat21`,
+    `resetTurn23`, `advanceTurn24`, `damageCalc23`, `clockTick13`, `timeView13`, `mergePools25` and `mergeSheet25`.
+    They were generated from the engine's exact lines with only identifiers renamed, then formatted.
+  - `src/legacy/arcana-engine.js`: those 9 one-line declarations removed; 3 import lines bring them back under their
+    old names. No other engine change. `mode13` stays in the engine (it writes to the session log).
+  - `tests/engine-regression.test.cjs`: same 4 tests and assertions; it now imports the modules instead of cutting the
+    lines out of the engine, and still loads `mode13` from the engine. Its stand-in for the engine's `clone` was
+    `structuredClone`; the modules now use the engine's real JSON copy.
+  - `tests/unit/domain-rules.spec.js`: 11 tests for edge cases the older test didn't cover.
+  - Feature rules: the 4 moved names that were listed by name are removed. Feature guide: a "Names" section with the
+    naming rule. `ENGINE_MAP.md`: the two items about these rules are ticked.
 
 Running the tests for the first time on a machine:
 
@@ -472,6 +518,20 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
+- Step 3, pull request 1, local, November 30, 2026:
+  - Before the engine changed, a one-time script ran each of the 9 engine originals and its new module version on
+    3,600 generated inputs (400 per function), comparing both results and the changes made to the inputs: no
+    difference. The script lives outside the repository.
+  - Lint, format check, check and `map:check` passed (705 engine bindings, 9 fewer). `npm test` 101 of 101, unit 46 of
+    46 (11 new), build passed, `npm run test:e2e` 37 of 37 (live play runs combat turns, hit points and the clock
+    through the moved rules), `npm run test:electron` 2 of 2, `npm run test:visual` 9 of 9 against `ce7b644`.
+  - CI for pull request #18 at `30605ba`: 6 of 7 jobs passed; the Windows screenshot job failed while capturing the
+    base build, in the "launch screen and every live section" scene. A navigation was aborted because the app showed
+    its "Leave site?" prompt (recorded as a native dialog with no text): the scene reloaded the page and then navigated
+    again while the app's boot-time save was still pending. That race in the scene is the likely cause of the two
+    earlier unexplained one-off failures as well. Fixed in `tests/visual/scenes.js`: wait for "Saved" and drop the
+    redundant reload. After the fix, `npm run test:visual` passed 3 runs in a row (9 of 9 each) and `npm run
+    audit:css` passed (complete).
 - Step 2 follow-up, local: lint, format check, check and `map:check` passed; `npm test` 101 of 101; unit 35 of 35;
   build passed; `npm run test:visual` 9 of 9 against `2f78005` (no approval file); `npm run audit:css` 9 of 9 on the
   second run. The first audit run had one scene fail (not identified; its output was overwritten) and correctly marked
@@ -610,6 +670,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. The owner merges the step 2 follow-up pull request.
-2. The owner's short Windows check after step 2.
-3. Step 3 (rules and storage), after the owner's approval. The plan suggests Opus 5.5 and a fresh-session review.
+1. Step 3, pull request 1: push, open it, read its CI; the owner merges it (no review session, per the plan above).
+2. Step 3, pull request 2 (`migration/step-3-validation`), then 3 and 4, each reviewed by a fresh Opus 5.5 session.
+3. The owner's Windows check after step 3.

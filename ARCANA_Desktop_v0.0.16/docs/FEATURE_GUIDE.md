@@ -149,6 +149,17 @@ layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dia
 Every icon-only button and every field without a visible label needs an `aria-label`. Keep keyboard paths and visible
 focus working, and test narrow windows. Keep frequent actions visible and advanced options on demand.
 
+## Names
+
+- Give new code clear names. When code moves out of the engine, it gets a clear name in its new module, and the engine
+  imports it under its old name: `import { sortByInitiative as sorted18 } from '../domain/combat.js'`.
+- Don't rename anything inside the engine; it is deleted at the end of the migration.
+- Never rename stored or shared names: database names, storage keys, property names in saved data (`live13`,
+  `tools18`, `economy23`…), the `.arcana` and `.arcana-session` formats, or `data-*` attributes and ids that the engine
+  and Vue share. Old data and backups depend on them. New code may use readable names internally and translate in one
+  place. Shared page names can change when their feature's migration removes the engine side; stored names only in a
+  versioned data-format change with an upgrade path.
+
 ## Text, dates and data
 
 - Interface text in professional US English, using official D&D 2024 terms. User-written text in any language and
