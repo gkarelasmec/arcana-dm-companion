@@ -93,6 +93,10 @@ Decisions:
   the owner instead of shipped.
 - A fresh Opus 5.5 session reviews pull requests 2 and 3 before they are merged. The owner does a short Windows check
   after step 2.
+- Separate folders (November 30, 2026): the owner works in `C:\Users\takis\PycharmProjects\arcana-dm-companion` with
+  PyCharm. Claude sessions work in the git worktree `C:\Users\takis\PycharmProjects\arcana-dm-companion-claude`, which
+  shares the repository but has its own checkout and `node_modules`. Git won't check out one branch in both folders.
+  This followed branch switches in the shared folder during the feature guide work, made by the owner in PyCharm.
 - The 19 `vueUI.start` actions stay where they are until each feature's slice.
 
 ## Review of the `big-bang` engine scripts
@@ -415,8 +419,6 @@ By feature (pull request 2):
   screenshot comparison and `map:check` run only for pull requests into `migration/*` branches, so feature pull requests
   into `main` aren't blocked by intended screen changes or a stale engine map? Should `CLAUDE.md`'s migration rules go
   to `main` too?
-- The local checkout is shared by more than one Claude session, and another session switched its branch twice during
-  this work. Should each session work in its own git worktree?
 
 ## Next task
 
