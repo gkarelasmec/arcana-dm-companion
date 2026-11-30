@@ -1,5 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { mdiArrowLeft, mdiPlus, mdiExportVariant, mdiImport } from '@mdi/js'
+import { VBtn } from 'vuetify/components/VBtn'
 import SessionLifecycleActions from './SessionLifecycleActions.vue'
 
 const props = defineProps({
@@ -42,7 +44,7 @@ function openLabel(session) {
 <template>
   <div class="wrap">
     <div class="breadcrumb">
-      <button class="ghost" data-action="home">← Campaigns</button>
+      <VBtn size="small" variant="tonal" color="grey-lighten-1" :prepend-icon="mdiArrowLeft" data-action="home">Back to Campaigns</VBtn>
       <span>/</span>
       <span>{{ campaign.name }}</span>
     </div>
@@ -62,14 +64,14 @@ function openLabel(session) {
       >
       <span v-else class="sigil" aria-hidden="true"></span>
     </div>
-    <div class="headingrow">
+    <div class="headingrow campaign-session-actions">
       <div>
         <h2>Select your session</h2>
         <p>Continue your story, revisit a chapter, or prepare the next one.</p>
       </div>
-      <button class="primary" data-action="newSession" :disabled="!ready">＋ New Session</button>
-      <button class="ghost" data-export>Export .arcana</button>
-      <button class="ghost" data-reporttool18="import">Import Previous Session</button>
+      <VBtn variant="flat" color="primary" :prepend-icon="mdiPlus" data-action="newSession" :disabled="!ready">New Session</VBtn>
+      <VBtn variant="tonal" color="primary" :prepend-icon="mdiExportVariant" data-export>Export .arcana</VBtn>
+      <VBtn variant="tonal" color="grey-lighten-1" :prepend-icon="mdiImport" data-reporttool18="import">Import Previous Session</VBtn>
     </div>
     <div v-if="!ready" class="notice">Complete Session Zero before creating Session 1.</div>
     <section v-if="latestDraft" class="dash10">
@@ -127,4 +129,5 @@ function openLabel(session) {
   height: 6rem;
   object-fit: contain;
 }
+.campaign-session-actions { flex-wrap: wrap; }
 </style>
