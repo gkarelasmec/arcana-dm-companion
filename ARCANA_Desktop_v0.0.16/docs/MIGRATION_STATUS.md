@@ -49,7 +49,7 @@ Approved on November 30, 2026, with the additions below. Done when the migration
 | PR | Branch                        | Work                                                                                     | State      |
 |----|-------------------------------|------------------------------------------------------------------------------------------|------------|
 | 1  | `migration/step-1-engine-map` | Engine map scripts, generated map, unit tests, `map:check` in CI, plan figures rechecked | Merged, #8 |
-| 2  | `migration/step-1-checklist`  | Feature rules and assignment; `docs/ENGINE_MAP.md`, the migration checklist              | Local      |
+| 2  | `migration/step-1-checklist`  | Feature rules and assignment; `docs/ENGINE_MAP.md`, the migration checklist              | Open, #9   |
 
 Decisions:
 
@@ -127,7 +127,7 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - `tests/unit/engine-map.spec.js`: 11 tests on a made-up engine snippet.
   - `map:check` added to the CI checks job; the generated JSON added to `.prettierignore`.
   - No app code changed.
-- **Step 1, pull request 2 (local, not pushed):**
+- **Step 1, pull request 2 ([#9](https://github.com/gkarelasmec/arcana-dm-companion/pull/9), open):**
   - `scripts/engine-map/features.mjs`: hand-written rules that assign engine names to the eight plan features
     (storage, library, shell, preparation, resources, live, combat, maps). **Needs the owner's review.**
   - `scripts/engine-map/assign.mjs` and `report.mjs`: derive the rest of the assignment and, per feature, entry
@@ -308,7 +308,7 @@ By feature (pull request 2):
 ## Not verified
 
 - The number of tests run in CI; job logs weren't read, only step results.
-- CI for step 1, pull request 2. Nothing is pushed yet.
+- CI for [pull request #9](https://github.com/gkarelasmec/arcana-dm-companion/pull/9); its result hasn't been read yet.
 - The feature rules are judgment calls and haven't been reviewed by the owner.
 - The engine map is static analysis. Its limits are listed in `docs/engine-map/README.md`; results were spot-checked
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
@@ -336,7 +336,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Push `migration/step-1-checklist`, open its pull request into `migration/vue-vuetify`, read its CI run and record
-   it here.
-2. The owner reviews the feature rules and merges the pull request. Step 1 is then complete.
+1. Read the CI run for pull request #9 and record it here.
+2. The owner reviews the feature rules and merges pull request #9. Step 1 is then complete.
 3. Step 2 (foundation) starts only with the owner's approval. The plan suggests Opus 5.5 for it.
