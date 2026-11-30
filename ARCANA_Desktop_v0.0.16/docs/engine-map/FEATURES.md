@@ -29,7 +29,7 @@ Delegated handlers registered at boot whose code reaches more than one feature. 
 | 174 | listener | library, preparation, shell, storage | $('#confirmDelete'):click, document:click | data-action, data-clear-image, data-delete-c, data-open-c, data-open-s, data-step | data-action: RelationshipEditor.vue, SessionZeroReportPreview.vue, Spellbook.vue, CampaignHome.vue, CampaignLibrary.vue, CampaignSessions.vue, SessionZeroWelcome.vue, WritingWizard.vue; data-delete-c: CampaignLibrary.vue; data-open-c: CampaignHome.vue, CampaignLibrary.vue; data-open-s: CampaignSessions.vue; data-step: WritingWizard.vue |
 | 175 | listener | preparation, shell | document:change, reader:load | data-image |  |
 | 670 | assignment | shell, storage | $('#homeBtn'):click |  |  |
-| 702 | listener | preparation, resources, shell, storage | document:change | data-attach, data-check, data-p, data-refresh | data-attach: MemberCharacterSheet.vue; data-p: MemberCharacterSheet.vue |
+| 702 | listener | preparation, resources, shell, storage | document:change | data-attach, data-check, data-p, data-refresh | data-attach: AttachmentPicker.vue; data-p: MemberCharacterSheet.vue |
 | 703 | listener | preparation, resources, shell, storage | document:click, i:change | data-action, data-addmulti, data-addrow, data-bookgroup, data-clear, data-delrow, data-dir, data-filename, data-graphview, data-index, data-inputid, data-member, data-move, data-remove, data-report, data-viewasset, data-zoom | data-action: RelationshipEditor.vue, SessionZeroReportPreview.vue, Spellbook.vue, CampaignHome.vue, CampaignLibrary.vue, CampaignSessions.vue, SessionZeroWelcome.vue, WritingWizard.vue; data-delrow: MemberCharacterSheet.vue; data-filename: MemberCharacterSheet.vue, WorldMapAttachment.vue; data-index: MemberCharacterSheet.vue; data-viewasset: MemberCharacterSheet.vue, WorldMapAttachment.vue |
 | 827 | listener | preparation, shell, storage | $('#pasteApply'):click, document:click | data-apply-field, data-apply-key, data-nxadd, data-nxtool, data-nxview, data-nxzoom, data-paste-sheet, data-reparse, data-use-suggestion | data-apply-field: MemberCharacterSheet.vue; data-apply-key: MemberCharacterSheet.vue; data-paste-sheet: MemberCharacterSheet.vue; data-reparse: MemberCharacterSheet.vue; data-use-suggestion: MemberCharacterSheet.vue |
 | 830 | listener | preparation, storage | document:pointerup | data-nxnode |  |
@@ -229,7 +229,7 @@ Shell: navigation, rendering, dialogs, help, search, notifications.
 - `data-open-c`: `src/screens/CampaignHome.vue`, `src/screens/CampaignLibrary.vue`
 - `data-open-s`: `src/screens/CampaignSessions.vue`
 - `data-step`: `src/screens/WritingWizard.vue`
-- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/ScheduleField.vue`, `src/components/WeekdayField.vue`, `src/screens/WritingWizard.vue`
+- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/AttachmentPicker.vue`, `src/components/ScheduleField.vue`, `src/components/WeekdayField.vue`, `src/screens/WritingWizard.vue`
 - `data-vue-tooltip`: `src/components/ArcanaTooltip.vue`
 
 **Tests that read its engine code:**
@@ -299,7 +299,7 @@ Session Zero and preparation: wizard, workspace, party, relationships, locations
 
 **Vue files that depend on its engine handlers:**
 
-- `data-attach`: `src/components/MemberCharacterSheet.vue`
+- `data-attach`: `src/components/AttachmentPicker.vue`
 - `data-p`: `src/components/MemberCharacterSheet.vue`
 
 **Tests that read its engine code:**
@@ -356,7 +356,7 @@ Resources, writing and reports: import, templates, Writing Studio, attachments, 
 
 **Vue files that depend on its engine handlers:**
 
-- `data-attach`: `src/components/MemberCharacterSheet.vue`
+- `data-attach`: `src/components/AttachmentPicker.vue`
 - `data-reporttool18`: `src/screens/CampaignSessions.vue`, `src/screens/SessionReport.vue`
 
 **Tests that read its engine code:**
