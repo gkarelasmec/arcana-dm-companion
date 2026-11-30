@@ -17,9 +17,10 @@ when committing and pushing. Verify that the remote branch points to the pushed 
 
 - Use `product/session-zero` as the product integration branch. Create a dedicated branch from its latest synchronized tip for each independent product feature, bug fix, UX improvement, or documentation change. Use a descriptive `feature/`, `fix/`, or `docs/` name.
 - Keep the branch focused on one coherent change. Start unrelated work on its own branch.
+- The product maintainer may authorize UI and UX implementation within existing approved architecture on a dedicated product branch. No separate architecture approval is required to start work that stays within those boundaries.
 - Commit and push product changes only on the dedicated branch. Target every product pull request at `product/session-zero`.
 - Complete automated validation and any required manual acceptance before merging. Obtain explicit human approval as required by the collaboration rules.
-- Follow the migration workflow in [CLAUDE.md](CLAUDE.md). Coordinate baseline updates, migration dependencies, and changes to architecture-owned infrastructure with both maintainers. Product approval does not authorize architecture changes or bypass migration gates.
+- Follow the migration workflow in [CLAUDE.md](CLAUDE.md). Coordinate baseline updates, legacy engine changes, new stores or changes to data ownership, changes to shared architecture or infrastructure, and work that depends on unfinished migration steps with both maintainers. Product approval does not authorize architecture changes or bypass migration gates.
 - Keep `main` stable and `migration/vue-vuetify` for architecture integration. Never push directly to either branch, force-push, or rewrite published history.
 
 ## Application Language

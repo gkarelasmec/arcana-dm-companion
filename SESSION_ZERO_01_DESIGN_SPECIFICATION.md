@@ -5,7 +5,7 @@
 **Section:** 01 — Campaign, World & Tone\
 **Version:** 1.0 · November 30, 2026\
 **Product status:** Six subsection designs approved in product review.\
-**Engineering status:** Awaiting joint architecture/baseline approval; no implementation or release authorization.\
+**Engineering status:** Apply the Product Feature Branch Workflow in [AGENTS.md](AGENTS.md). This design records product scope; implementation authorization and merge approval follow that workflow.\
 **Audience:** Product & UX, Architecture & Engineering, Codex, Claude and future contributors.
 
 > **The DM owns the campaign. ARCANA never dictates it.**\
@@ -61,7 +61,7 @@ Keep page navigation, save feedback and existing wizard controls functional. The
 
 ## 2. 01.1 — Campaign Identity & Cover
 
-**Status:** Approved product design. **First implementation candidate:** P1a / UX-001 only, subject to A0/A1 and joint authorization. The broader identity layout and upload pattern are not automatically included in P1a.
+**Status:** Approved product design. **First implementation candidate:** P1a / UX-001 only. Verify A0/A1 against the existing product architecture and obtain product implementation authorization. Coordinate any architectural dependency. The broader identity layout and upload pattern are not automatically included in P1a.
 
 ### 2.1 Layout
 
@@ -510,7 +510,7 @@ Latest evidence available during this design review is the P0 alignment report, 
 
 | Gate | Relevant design | Required evidence before related implementation |
 |---|---|---|
-| A0 — baseline | All | Jointly approved exact commit; preservation/reconciliation of existing local changes |
+| A0 — baseline | All | Latest synchronized product baseline and preservation of local changes; coordinate changes to the shared baseline |
 | A1 — foundation | Cover, gallery, controls, visual states | Approved root/CSS integration as applicable; exact-base visual review, explicit accessible IDs and overlay behavior |
 | A2 — record ownership | Collections, map links, rename/delete, privacy | Unique existing owner for data and asset references; backward-compatible save/backup behavior |
 | A3 — migration scope | Engine-rendered world fields and projections | Approved behavior-preserving slice; no new legacy markup or unauthorized engine changes |
@@ -533,14 +533,14 @@ Paths are relative to `ARCANA_Desktop_v0.0.16/`; verify current locations and ow
 
 | Slice | Target | Entry condition / stop rule |
 |---|---|---|
-| P1a | UX-001 compact cover only | A0/A1 and joint approval; retain existing local layout; preview only with approved read interface; stop before new engine action/store/route/dependency |
+| P1a | UX-001 compact cover only | Verify A0/A1 and use the existing Vue component and interfaces; preview only with available image data; coordinate any new engine action, store, route, or unfinished migration dependency |
 | P1b (candidate) | Remaining identity and world setting layout | Confirm projection owner and migration needs; preserve current fields and setting values; UX-046 single-file variant only if approved |
 | P1c (candidate) | World Collections and Hidden Truths | A2/A3; shared location/faction/NPC ownership, safe legacy notes and DM-only text; do not implement new recovery schema |
 | P1d (candidate) | World Maps and shared upload pattern | A2/A4; actual asset read/link contracts; no direct storage bypass or map editor |
 | P1e (candidate) | Theme & Tone | A5; accepted Advancement visual pilot and reusable multi-select contract |
 | P1f (candidate) | Section 01 integrated guidance and visual acceptance | Accurate help through existing system, agreed copy, all preceding acceptance evidence |
 
-These labels after P1a are planning subdivisions proposed for coordination. They do not override the migration order, earlier P0 plan or joint approval. World Overview and asset/editor work may require later approved Step 7 contracts; don't bypass Steps 3–6. Only a narrowly scoped existing Vue-only change may proceed earlier when both maintainers explicitly agree. Verify one completed slice before starting another. No section 02 work until the user accepts section 01 in the actual app.
+The labels after P1a are planning subdivisions. World Overview and asset/editor work may require approved Step 7 contracts. Follow the migration order for dependent work. Isolated work that already fits the existing Vue and asset interfaces can proceed with product authorization under [AGENTS.md](AGENTS.md). Verify one completed slice before starting another. No section 02 work until the user accepts section 01 in the actual app.
 
 ## 10. Integrated verification and definition of done
 
@@ -557,12 +557,12 @@ Use synthetic campaigns only. One minimal fixture with only a name and a rich fi
 | Privacy | Private sentinels in overview and hidden truths never reach unauthorized consumers or actual outputs; no inferred publication; cover/map permission unchanged |
 | Engineering | Run applicable repo lint/format/check, Node/Vitest, build, Playwright, Electron, map/visual checks per latest guide; explain any intentional test changes; no weakened tests |
 | Product review | Compare actual app against each approved layout and interaction; distinguish draft, implemented, verified and accepted; user signs off before advancing |
-| Human review | Both maintainers approve the relevant baseline/slice and the other human approves latest PR revision; no agent approval in lieu of human approval, no direct push to main, no merge/bypass without authorization |
+| Human review | Coordinate architecture-dependent work with both maintainers. Obtain the required explicit human approval on the latest PR revision before merging. No agent approval in lieu of human approval, direct push to main, or bypass. |
 
 **Section 01 design completion:** 6/6 approved.\
 **Section 01 implementation completion:** not established.\
-**P1 implementation gate:** NO-GO until A0/A1 and P1a are jointly authorized, as recorded by P0.\
-**Next action:** preserve this design specification and reference image, obtain architecture alignment decision from both maintainers, then revalidate the existing compact cover on the approved baseline. Do not begin section 02 or any unrelated implementation.
+**P1 implementation gate:** Product authorization and verified existing architecture boundaries for P1a. Coordinate architecture-dependent work before starting it.\
+**Next action:** revalidate the existing Campaign Cover component on the synchronized product baseline when authorized. Keep section 02 and unrelated work outside this slice.
 
 ## 11. Source and change record
 
