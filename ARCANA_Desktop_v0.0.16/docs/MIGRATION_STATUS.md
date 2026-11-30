@@ -11,8 +11,8 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
 - **Integration branch:** `migration/vue-vuetify`, at `954d6b1` (merge of pull request #11).
-- **Work branch:** `migration/step-2-ci-scope`, which limits two CI checks to migration pull requests before the
-  integration branch goes to `main`.
+- **Work branch:** `migration/step-2-app-root` (step 2, pull request 2), built on `migration/step-2-ci-scope`, which
+  limits two CI checks to migration pull requests before the integration branch goes to `main`.
 - **`main`:** `1a49ce3` until the owner-requested merge of the integration branch (November 30, 2026). The integration
   branch was 32 commits ahead and 0 behind, with no app code (`src/`, `desktop/`) changed, so `main` can fast-forward.
 
@@ -75,7 +75,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 | PR | Branch                       | Work                                                                                    | State       |
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Merged, #10 |
-| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Not started |
+| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Local       |
 | 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Not started |
 
 Decisions:
@@ -123,7 +123,8 @@ state, purity, data attributes, classes and storage keys.
 
 ## Packages
 
-All development packages added by step 0, at exact versions. Step 1 adds none.
+All development packages added by step 0, at exact versions. Step 1 adds none. Runtime packages added by step 2 follow
+the table.
 
 | Package                                        | Why                                                                          | Alternatives considered                |
 |------------------------------------------------|------------------------------------------------------------------------------|----------------------------------------|
@@ -134,6 +135,18 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
 | `eslint` 10.16.0, `@eslint/js` 10.0.1          | Catches errors; excludes only Node 22.12.x from `engines`                    | ESLint 9, Biome                        |
 | `eslint-plugin-vue` 10.12.1, `globals` 17.14.0 | Vue rules; browser and Node globals                                          | Hand-written settings                  |
 | `prettier` 3.10.1                              | Formats new files; must accept Windows line endings                          | ESLint style rules                     |
+
+Runtime packages added by step 2, pull request 2, at exact versions in `dependencies`:
+
+| Package                     | Why                                                                                    | Alternatives considered                         |
+|-----------------------------|----------------------------------------------------------------------------------------|-------------------------------------------------|
+| `pinia` 4.1.0               | Shared state for the stores the plan adds from step 4; supports Vue 3.5.46             | Pinia 3.0.4; plain reactive modules             |
+| `@vue/devtools-api` 8.2.1   | Required peer of Pinia 4 (not optional); must be installed alongside                  | None: Pinia 4 doesn't install without it        |
+
+- They bring 6 more packages: `nostics` 1.4.0 (from Pinia), and `@vue/devtools-kit` 8.2.1, `@vue/devtools-shared`
+  8.2.1, `birpc` 2.9.0, `hookable` 5.5.3 and `perfect-debounce` 2.1.0 (from `@vue/devtools-api`). All 8 are MIT.
+- Pinia 4 ships only as ES modules. The app, Vitest and Electron's renderer load ES modules; the `node --test` tests
+  don't import it.
 
 - `@vue/test-utils` 2.6.0 was approved first. It brings `js-beautify` 2, whose dependencies require Node 22.22.2 or
   24.15.0 and newer, which excludes the local Node 24.14.0. Version 2.4.11 doesn't.
@@ -196,6 +209,18 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   engine without a second data owner, Vuetify, icon, dialog and style rules, text and data rules, packages, tests and
   checks, and when to ask. At the owner's request, `AGENTS.md` (repository root) points to it at the top of
   "Frontend changes".
+- **Step 2, pull request 2 (local, not pushed):**
+  - `src/designSystem.js`: the root app installs Vuetify and Pinia once (`createArcanaApp`, which now refuses to run
+    twice) and exports the `pinia` instance. `mountInRoot(component, props, element)` renders a component into an
+    element inside the root app's context, immediately, and returns `{ unmount }`. It prepares the element as
+    `app.mount()` did: emptied first, then marked `data-v-app`.
+  - `screenOutlet.js`, `uiBridge.js` and `chronometerBridge.js` use `mountInRoot` instead of creating their own apps.
+    Only the mounting lines changed; these files keep their old formatting and stay in `.prettierignore`.
+  - `tests/unit/root-app.spec.js`: 5 tests. Parts mount immediately, share one Pinia and the root's provides, and
+    render Vuetify; the real island bridge renders a schedule island on flush and sends its action to the engine; the
+    screen outlet and the clock mount and unmount in the root context; a second root app is refused.
+  - `docs/FEATURE_GUIDE.md`: Pinia is installed; one Vue app; mount components with `mountInRoot`.
+  - No stores yet; step 4 adds them. No screen changes intended or seen.
 
 Running the tests for the first time on a machine:
 
@@ -361,6 +386,24 @@ Step 2, pull request 1, local, November 30, 2026:
 - CI scope change: the workflow was parsed with the `yaml` package to confirm it is valid and that both conditions
   read as intended. GitHub evaluates them only in a real run.
 
+Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci` and the Pinia install:
+
+| Check                   | Result                                                       |
+|-------------------------|--------------------------------------------------------------|
+| `npm run lint`          | Passed with the baseline                                     |
+| `npm run format:check`  | Passed                                                       |
+| `npm run check`         | Passed: 100 JS/CJS/MJS files, 44 Vue files                   |
+| `npm run map:check`     | Passed, after regenerating (one more test file, one mention) |
+| `npm test`              | 101 of 101 passed                                            |
+| `npm run test:unit`     | 33 of 33 passed, 5 of them new                               |
+| `npm run build`         | Passed; same large-chunk warning                             |
+| `npm run test:e2e`      | 37 of 37 passed                                              |
+| `npm run test:electron` | 2 of 2 passed                                                |
+| `npm run test:visual`   | 9 of 9 scenes, all 50 screenshots, matched `954d6b1`         |
+
+- The new unit tests printed no Vue warnings.
+- Not checked: Vue DevTools showing the Pinia state, and the Windows check by the owner after step 2.
+
 ## Step 1 findings
 
 Plan figures rechecked on the current code (app code identical to `1a49ce3`):
@@ -436,4 +479,6 @@ By feature (pull request 2):
 
 1. Merge the CI scope pull request into `migration/vue-vuetify` once its CI passes, then fast-forward `main` to it
    (owner's request).
-2. Step 2, pull request 2 (`migration/step-2-app-root`): one root app with Vuetify and Pinia.
+2. Step 2, pull request 2 (`migration/step-2-app-root`): push, open the pull request, and have a fresh Opus 5.5
+   session review it before the owner merges it.
+3. Step 2, pull request 3 (`migration/step-2-css`), after the owner's approval.

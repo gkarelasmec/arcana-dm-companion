@@ -46,7 +46,7 @@ a Pinia store. New code must fit the target architecture without creating a seco
 |---|---|---|
 | `src/features/<feature>/` | Screens and components that belong to one feature | New. Create it for new feature code. Existing screens stay in `src/screens/` and `src/components/` until their slice moves them. |
 | `src/components/` | Components several features use | Exists |
-| `src/stores/` | Pinia stores: shared state and actions | Pinia arrives in step 2. Until it's in `package.json`, keep state in the component and don't add Pinia yourself. |
+| `src/stores/` | Pinia stores: shared state and actions | Pinia is installed (step 2); the first stores come in step 4. Don't create a store that copies engine-owned data. Outside components, pass the shared `pinia` from `src/designSystem.js`. |
 | `src/domain/` | Rules with no Vue, page or storage access: calculations, validation, merging | New. Put any new rule here, with unit tests. |
 | `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop bridge (`window.arcanaDesktop`) | New. Storage still goes through the engine until step 3. |
 | `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. Until then, use the channels below. |
@@ -89,7 +89,9 @@ engine route, which the owner must approve.
 - Use Vuetify 3.13.8 components wherever one fits. Import each component from its own path:
   `import { VBtn } from 'vuetify/components/VBtn'`. Don't register components globally, add `vite-plugin-vuetify`,
   or upgrade Vuetify.
-- Use the shared setup in `src/designSystem.js` (`createArcanaApp`). App code never calls `createVuetify`; tests may.
+- There is one Vue app, created in `src/designSystem.js`. Never create another one or call `createVuetify` in app code
+  (tests may). To mount a component into an element, use `mountInRoot(component, props, element)`; the screen outlet,
+  the island bridge and the clock already do.
 - Use the `arcana` theme. Pass theme colors by name (`color="primary"`); in CSS, use
   `rgb(var(--v-theme-primary))` and the theme's custom variables such as `var(--v-arcana-menu-border)`. Put new global
   defaults or theme values in `designSystem.js`, not in single components.
