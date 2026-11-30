@@ -6,12 +6,12 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 2 (Foundation), pull request 1 of 3. Steps 0 and 1 are complete: pull request #9, the last of step 1, was
-  merged on November 30, 2026.
+- **Step:** 2 (Foundation). Pull request 1 of 3 (#10) is merged; pull request 2 needs the owner's approval to start.
+  Steps 0 and 1 are complete.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `ca890a1` (merge of pull request #9).
-- **Work branch:** `migration/step-2-visual`.
+- **Integration branch:** `migration/vue-vuetify`, at `4803eaa` (merge of pull request #10).
+- **Work branch:** `migration/feature-guide` (the feature guide, outside the step plan, requested by the owner).
 - **`main` check:** still `1a49ce3` on November 30, 2026, the commit the plan reflects. App code (`src/`, `desktop/`) on
   the integration branch is unchanged from it.
 
@@ -73,7 +73,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 
 | PR | Branch                       | Work                                                                                    | State       |
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
-| 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Open, #10   |
+| 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Merged, #10 |
 | 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Not started |
 | 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Not started |
 
@@ -93,6 +93,10 @@ Decisions:
   the owner instead of shipped.
 - A fresh Opus 5.5 session reviews pull requests 2 and 3 before they are merged. The owner does a short Windows check
   after step 2.
+- Separate folders (November 30, 2026): the owner works in `C:\Users\takis\PycharmProjects\arcana-dm-companion` with
+  PyCharm. Claude sessions work in the git worktree `C:\Users\takis\PycharmProjects\arcana-dm-companion-claude`, which
+  shares the repository but has its own checkout and `node_modules`. Git won't check out one branch in both folders.
+  This followed branch switches in the shared folder during the feature guide work, made by the owner in PyCharm.
 - The 19 `vueUI.start` actions stay where they are until each feature's slice.
 
 ## Review of the `big-bang` engine scripts
@@ -168,7 +172,7 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - The unit test builds the engine path from two parts. In pull request 1 the inventory had counted it as a test
     that reads the engine (16 files instead of 15); the generated inventory is corrected.
   - No app code changed.
-- **Step 2, pull request 1 ([#10](https://github.com/gkarelasmec/arcana-dm-companion/pull/10), open):**
+- **Step 2, pull request 1 ([#10](https://github.com/gkarelasmec/arcana-dm-companion/pull/10), merged):**
   - `npm run test:visual` (`scripts/visual/run.mjs`): extracts the base ref's app folder with a temporary git index,
     builds it and the working tree, screenshots both with `playwright.visual.config.js`, and compares. Default base:
     `origin/migration/vue-vuetify`; `--base <ref>` picks another. Output and report: `test-results/visual/`.
@@ -180,6 +184,12 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - CI: a `visual` job on Linux and Windows for pull requests, comparing with the target branch.
   - `BASELINE.md`: the "Not covered" note on screenshots updated.
   - No app code changed. The engine map's inventory counts one more test file.
+- **Feature guide ([#11](https://github.com/gkarelasmec/arcana-dm-companion/pull/11), open; requested by the owner,
+  outside the step plan):** `docs/FEATURE_GUIDE.md` tells agents and
+  contributors how to build new features in Vue and Vuetify during the migration: where code goes, how to work with the
+  engine without a second data owner, Vuetify, icon, dialog and style rules, text and data rules, packages, tests and
+  checks, and when to ask. At the owner's request, `AGENTS.md` (repository root) points to it at the top of
+  "Frontend changes".
 
 Running the tests for the first time on a machine:
 
@@ -330,6 +340,13 @@ Step 2, pull request 1, local, November 30, 2026:
 - The browser smoke tests and desktop tests weren't run, because no app code changed. The new CI job hasn't run yet.
 - The captures show a current layout clash: in the relationship dialog the "Relationship name" label overlaps
   "Character visibility". It's today's look, recorded for the CSS work in pull request 3, not changed.
+- CI for [pull request #10](https://github.com/gkarelasmec/arcana-dm-companion/pull/10):
+  [run 46332964138](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46332964138) at `4a513c6` passed all
+  seven jobs, including the new screenshot comparison on Linux (1m18s) and Windows (3m58s). The run for `d4bcbb9` was
+  cancelled by the next push. The push run for the merge `4803eaa` was still running when last read; the screenshot
+  job doesn't run on pushes.
+- The feature guide's links and file paths were checked against the repository. It changes no code; the checks below
+  weren't rerun for it beyond `map:check` and `format:check`.
 
 ## Step 1 findings
 
@@ -376,8 +393,9 @@ By feature (pull request 2):
 ## Not verified
 
 - The number of tests run in CI; job logs weren't read, only step results.
-- The screenshot comparison in CI. It compares within one machine, so it says nothing about how Linux and Windows
-  differ from each other, only whether a branch changed either.
+- How Linux and Windows differ from each other. The screenshot comparison compares within one machine, so it only says
+  whether a branch changed either.
+- The push run for the merge of pull request #10 (`4803eaa`).
 - The engine map is static analysis. Its limits are listed in `docs/engine-map/README.md`; results were spot-checked
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
   verified line by line.
@@ -397,9 +415,12 @@ By feature (pull request 2):
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
+- Merging `migration/vue-vuetify` into `main` (raised by the owner on November 30, 2026). If it happens, should the
+  screenshot comparison and `map:check` run only for pull requests into `migration/*` branches, so feature pull requests
+  into `main` aren't blocked by intended screen changes or a stale engine map? Should `CLAUDE.md`'s migration rules go
+  to `main` too?
 
 ## Next task
 
-1. Read the CI run for pull request #10, including the new `visual` job, and record it here.
-2. The owner merges pull request #10.
-3. Step 2, pull request 2 (`migration/step-2-app-root`), after approval.
+1. The owner merges pull request #11 (the feature guide).
+2. Step 2, pull request 2 (`migration/step-2-app-root`), after the owner's approval.

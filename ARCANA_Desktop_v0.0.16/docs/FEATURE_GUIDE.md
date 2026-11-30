@@ -1,0 +1,217 @@
+# Building features during the Vue migration
+
+How to add or change a feature in ARCANA while the migration in [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN.md) is in
+progress. It's written for agents and contributors whose change is a new or improved feature in Vue and Vuetify,
+not a migration step. Migration steps follow the plan, [CLAUDE.md](../../CLAUDE.md) and
+[MIGRATION_STATUS.md](MIGRATION_STATUS.md).
+
+Paths are relative to `ARCANA_Desktop_v0.0.16/`. Run npm commands there.
+
+## Read first
+
+| Document | What it gives you |
+|---|---|
+| [AGENTS.md](../../AGENTS.md) | Product principles, interface language, Vuetify and icon rules. They always apply. |
+| [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN.md) | The target architecture and the order features move in. |
+| [MIGRATION_STATUS.md](MIGRATION_STATUS.md) | Which step the migration is on, and what has moved so far. |
+| [ENGINE_MAP.md](ENGINE_MAP.md), [engine-map/FEATURES.md](engine-map/FEATURES.md) | Which legacy engine code belongs to your feature, and what depends on it. |
+| [BASELINE.md](BASELINE.md) | Current behavior that must not change by accident. |
+
+If two documents disagree, or the code disagrees with one of them, stop and ask the owner.
+
+## The situation in one paragraph
+
+Most of the app still runs on a legacy engine, `src/legacy/arcana-engine.js`: one large function, patched in layers,
+that builds much of the interface as HTML text. Vue parts live inside it: 7 full screens shown by
+`src/screens/screenOutlet.js`, 21 kinds of "islands" mounted by `src/composables/uiBridge.js`, the session clock,
+and the header and footer. **The engine owns all campaign data** until a feature's migration slice moves that data into
+a Pinia store. New code must fit the target architecture without creating a second owner of the data.
+
+## Before you start
+
+- [ ] Find the plan feature your change belongs to: storage (step 3), library (4), shell (5), preparation (6),
+      resources (7), live (8), combat (9) or maps and the Player Screen (10). `scripts/engine-map/features.mjs` lists
+      which engine names belong to each.
+- [ ] Check in `MIGRATION_STATUS.md` whether that feature has been migrated. If not, the engine still owns its data
+      and its screens.
+- [ ] If the change alters a screen the engine still renders as HTML, `AGENTS.md` asks you to move the affected UI to
+      Vue first. That is migration work: agree the scope with the owner and follow the slice steps in the plan. Don't
+      rebuild part of a legacy screen on your own initiative.
+- [ ] Work on a branch the owner names. Never push to `main`, force-push, delete a remote branch or merge a pull
+      request unless the owner asks.
+
+## Where code goes
+
+| Location | Holds | Today |
+|---|---|---|
+| `src/features/<feature>/` | Screens and components that belong to one feature | New. Create it for new feature code. Existing screens stay in `src/screens/` and `src/components/` until their slice moves them. |
+| `src/components/` | Components several features use | Exists |
+| `src/stores/` | Pinia stores: shared state and actions | Pinia arrives in step 2. Until it's in `package.json`, keep state in the component and don't add Pinia yourself. |
+| `src/domain/` | Rules with no Vue, page or storage access: calculations, validation, merging | New. Put any new rule here, with unit tests. |
+| `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop bridge (`window.arcanaDesktop`) | New. Storage still goes through the engine until step 3. |
+| `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. Until then, use the channels below. |
+| `src/composables/` | Existing shared helpers: `regionalLocale`, `notifications`, `saveQueue`, `scheduleValues` and others | Exists. Reuse them instead of writing new ones. |
+
+Keep form-only state inside its component. Keep files, audio objects and canvases out of stores.
+
+## Working with the engine
+
+The engine owns campaign data. Vue code must not read or write IndexedDB or `localStorage` itself, keep its own copy
+of campaign data, or save anything by another route.
+
+Today's channels between the engine and Vue:
+
+1. **Screens.** The engine calls `screens.show(name, props)`. The screen receives data as props. User actions go back
+   through attributes the engine's click handlers read, such as `data-action="openLibrary"` or `data-open-c="<id>"`.
+   That is the current contract, and unit tests check it.
+2. **Islands.** The engine writes a placeholder with `island26(kind, model)`. `uiBridge.js` mounts the registered
+   component with two props: `model` (plain data) and `dispatch(action, id, value)`. `dispatch` calls the engine's
+   `vueUI.start` handler, which knows 19 actions and returns a truthy value on success. See `ScheduleField.vue`.
+3. **The clock.** `chronometerBridge.js` projects the engine's clock one way. It never writes time.
+
+Adding a new channel changes the engine: a new island kind, a new `vueUI.start` action, a new `data-*` handler, a new
+`screens.show` call or a new route. The plan allows only small adapter changes, so:
+
+- Ask the owner before changing the engine.
+- Put the behavior in Vue and `src/domain/`. Keep the engine change to a thin call.
+- Never add HTML strings to the engine, or a new patch layer (`name = function () { ... }` wrapping an older
+  version).
+- Never invent new `data-*` hooks for Vue code to talk to the engine. Use props, emits and `dispatch`.
+- Run `npm run map:engine`, commit the result, and add a line to the feature's section in `ENGINE_MAP.md`.
+
+Until Vue Router arrives in step 5, the engine's routes decide which screen shows. A new top-level screen needs an
+engine route, which the owner must approve.
+
+## User interface
+
+### Vuetify
+
+- Use Vuetify 3.13.8 components wherever one fits. Import each component from its own path:
+  `import { VBtn } from 'vuetify/components/VBtn'`. Don't register components globally, add `vite-plugin-vuetify`,
+  or upgrade Vuetify.
+- Use the shared setup in `src/designSystem.js` (`createArcanaApp`). App code never calls `createVuetify`; tests may.
+- Use the `arcana` theme. Pass theme colors by name (`color="primary"`); in CSS, use
+  `rgb(var(--v-theme-primary))` and the theme's custom variables such as `var(--v-arcana-menu-border)`. Put new global
+  defaults or theme values in `designSystem.js`, not in single components.
+- Don't wrap anything in `v-app` and don't import `vuetify/styles`. Vuetify's base styles would change legacy screens;
+  step 2 decides this.
+- Native elements only where Vuetify has no suitable component. Usual mapping:
+
+| Element | Vuetify |
+|---|---|
+| Buttons, cards, chips | `VBtn`, `VCard`, `VChip` |
+| Dialogs, toasts | `VDialog`, `VSnackbar` |
+| Fields and dropdowns | `VTextField`, `VTextarea`, `VSelect`, `VAutocomplete`, `VCombobox`, `VFileInput` |
+| Lists and tables | `VList`, `VTable`, `VDataTable` |
+| Steps, tabs, navigation | `VStepper`, `VTabs`, `VNavigationDrawer` |
+| Hit points, volume | `VProgressLinear`, `VSlider` |
+
+Map canvases stay custom, inside a Vue component, with Vuetify controls around them.
+
+### Icons
+
+Use Material Design Icons from `@mdi/js` through the `mdi-svg` set: `import { mdiCalendar } from '@mdi/js'`, then
+`<VBtn :icon="mdiCalendar" aria-label="Open calendar" />`. No icon fonts, no remote images.
+
+### Dialogs and menus
+
+The legacy interface uses one native `<dialog id="modal">`, opened with `showModal()`, so it sits in the browser's top
+layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dialog unless it is attached to it:
+`:attach="field?.closest('dialog[open]') || undefined"` (see `ScheduleField.vue`). In new Vue features, prefer
+`VDialog`.
+
+### Styles
+
+- Use `<style scoped>`. Don't add rules to `src/styles/arcana.css`, and avoid `!important`.
+- `arcana.css` has global rules for `button`, `input`, `select`, `textarea` and headings, and more than 200 rules for
+  nested elements. Some of them reach into Vuetify components. If your component looks wrong, fix it in scoped CSS
+  and say so in the pull request. Don't change global legacy rules: they affect every legacy screen. Step 2 confines
+  them.
+- The legacy DM Guide attaches help to controls. It skips anything inside `[data-suppress-help]` or
+  `[data-vue-tooltip]`. Vue controls placed inside legacy screens carry `data-suppress-help`; follow that pattern.
+
+### Accessibility and layout
+
+Every icon-only button and every field without a visible label needs an `aria-label`. Keep keyboard paths and visible
+focus working, and test narrow windows. Keep frequent actions visible and advanced options on demand.
+
+## Text, dates and data
+
+- Interface text in professional US English, using official D&D 2024 terms. User-written text in any language and
+  script, never translated or restricted.
+- Format dates, times and numbers with `Intl` and `regionalLocale()` from `src/composables/regionalLocale.js`. Store
+  locale-independent values, such as ISO dates, and keep the user's time zone.
+- Report events to the user with `recordNotification(message)` from `src/composables/notifications.js`.
+- Keep database names, storage keys, stored values and the `.arcana` and `.arcana-session` formats. A new stored
+  field or a format change needs the owner's approval, a version and a tested upgrade path. Save plain data, never
+  Vue reactive proxies (`toRaw` or `structuredClone` first).
+- DM-only content stays private unless the DM explicitly publishes it. The Player Screen receives only an explicit
+  list of player-safe fields, never a whole object or store.
+- Everything works offline. Bundle fonts, images and scripts; make no network requests. The browser tests fail on any
+  request outside the local server.
+
+## Packages
+
+Before adding a package, record why it's needed and which alternatives you considered (the Packages table in
+`MIGRATION_STATUS.md`), and pin an exact version. During the migration, don't add a second component library,
+Tailwind, Nuxt, a TypeScript conversion, Dexie or another IndexedDB layer, or new validation or translation libraries.
+Vue Router comes in step 5, not before. Keep TipTap for writing; packages are reviewed in step 14.
+
+## Tests
+
+- **Components:** `tests/unit/*.spec.js`, with Vitest and Vue Test Utils in jsdom. Mount Vuetify components with
+  `global: { plugins: [createVuetify()] }`, and `attachTo: document.body` when behavior depends on being in the page.
+  See `tests/unit/schedule-field.spec.js`.
+- **Rules:** plain unit tests for every module in `src/domain/`.
+- **Flows:** Playwright tests in `tests/e2e/`, using the helpers in `tests/e2e/arcana.js`. A test fails if the page
+  logs an error, opens an unexpected browser dialog or makes a network request.
+- **Data:** made-up only. Never real campaign data in tests, fixtures, screenshots or commits.
+- Don't weaken, skip or delete a test to make checks pass. If a test must change, explain why in the pull request.
+- 15 older tests read the engine source text. Moving or renaming engine code can break them; `engine-map/FEATURES.md`
+  lists which tests read which feature.
+
+## Checks before a pull request
+
+```
+npm run lint
+npm run format:check
+npm run check
+npm run map:check
+npm test
+npm run test:unit
+npm run build
+npm run test:e2e
+npm run test:visual
+```
+
+The first time on a machine, the browser tests need `npx playwright install --only-shell chromium`.
+
+- `npm run check` doesn't compile Vue templates; `npm run build` does.
+- `npm run map:check` fails when the engine, `arcana.css`, a Vue file or a test changed without regenerating the
+  engine map. Run `npm run map:engine` and commit the result.
+- Lint has a baseline of old findings. If your change removes one, run `npm run lint -- --prune-suppressions`. Never
+  use `--suppress-all` to get new code through.
+- Prettier checks new files. Files in `.prettierignore` aren't reformatted unless you rewrite them; then format them
+  and remove them from the list.
+- Run `npm run test:electron` when desktop behavior is affected.
+- `npm run test:visual` builds your base branch and your working tree, screenshots the same scenes from both on your
+  machine, and compares them. The base is `origin/migration/vue-vuetify` unless you pass `--base <ref>`; fetch it
+  first. Screens you didn't mean to change must match. A screen you changed on purpose will differ: say which scenes
+  and why in the pull request, and check the report (`npx playwright show-report test-results/visual/report`).
+  CI runs the same comparison for every pull request on Linux and Windows, against the branch it targets.
+- A new screen can't be captured on a base that doesn't have it yet, and the base capture would fail. Add its scene to
+  `tests/visual/screens.spec.js` in a follow-up pull request, once the screen is on the base branch.
+- Report results exactly: what ran, what passed, what you didn't run. A Linux run doesn't verify Windows.
+
+## Pull requests
+
+- Keep each pull request to one feature or one slice, and keep the app working after it.
+- Describe the user-visible change, what you checked, and any engine change, new package or stored-data change.
+- If you find a bug outside your change, report it. Don't fix it silently.
+
+## Stop and ask the owner when
+
+- your feature needs engine-owned data and no channel exists;
+- the change touches a screen the engine still renders;
+- you'd change stored data, add a package, or send anything new to the Player Screen;
+- documents, code and tests disagree.
