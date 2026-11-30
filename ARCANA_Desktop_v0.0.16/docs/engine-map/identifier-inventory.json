@@ -2902,7 +2902,6 @@
     "src/components/StoryRecordActions.vue",
     "src/composables/uiBridge.js",
     "src/composables/writingExport.js",
-    "src/designSystem.js",
     "src/screens/CampaignLocations.vue",
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",

@@ -10,11 +10,10 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
   Steps 0 and 1 are complete.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `954d6b1` (merge of pull request #11).
-- **Work branch:** `migration/step-2-app-root` (step 2, pull request 2), built on `migration/step-2-ci-scope`, which
-  limits two CI checks to migration pull requests before the integration branch goes to `main`.
-- **`main`:** `1a49ce3` until the owner-requested merge of the integration branch (November 30, 2026). The integration
-  branch was 32 commits ahead and 0 behind, with no app code (`src/`, `desktop/`) changed, so `main` can fast-forward.
+- **Integration branch:** `migration/vue-vuetify`, at `7ab24b1` (merge of pull request #12, the CI scope change).
+- **Work branch:** `migration/step-2-app-root` (step 2, pull request 2, #13), with the integration branch merged in.
+- **`main`:** still `1a49ce3` when last read. The owner is fast-forwarding it to the integration branch (34 commits
+  ahead, 0 behind, no app code changed); the auto-mode check blocked Claude from merging #12 and pushing to `main`.
 
 ## Approved step 0 plan
 
@@ -75,7 +74,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 | PR | Branch                       | Work                                                                                    | State       |
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Merged, #10 |
-| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Local       |
+| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Open, #13   |
 | 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Not started |
 
 Decisions:
@@ -85,7 +84,7 @@ Decisions:
   synchronously. Teleport renders on Vue's next update. Screens, islands and the clock mount in the root app's context
   instead, which shares its plugins and keeps mounting synchronous. Teleport comes in each feature's slice, once the
   engine no longer waits for the island.
-- Packages for pull request 2: `pinia` 4.1.0 with its required peer `@vue/devtools-api` 8.2.1 (brings `nostics`), exact
+- Packages for pull request 2: `pinia` 4.1.0 with its required peer `@vue/devtools-api` 8.2.1 (6 more packages), exact
   versions. Alternatives considered: Pinia 3.0.4, plain reactive modules.
 - Not added: `vite-plugin-vuetify` (components are imported one by one), a Vue DevTools package (the browser extension
   works with `npm run dev`), Vuetify's global base styles (their reset would change legacy screens).
@@ -209,16 +208,21 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   engine without a second data owner, Vuetify, icon, dialog and style rules, text and data rules, packages, tests and
   checks, and when to ask. At the owner's request, `AGENTS.md` (repository root) points to it at the top of
   "Frontend changes".
-- **Step 2, pull request 2 (local, not pushed):**
+- **Step 2, pull request 2 ([#13](https://github.com/gkarelasmec/arcana-dm-companion/pull/13), open):**
   - `src/designSystem.js`: the root app installs Vuetify and Pinia once (`createArcanaApp`, which now refuses to run
     twice) and exports the `pinia` instance. `mountInRoot(component, props, element)` renders a component into an
     element inside the root app's context, immediately, and returns `{ unmount }`. It prepares the element as
     `app.mount()` did: emptied first, then marked `data-v-app`.
   - `screenOutlet.js`, `uiBridge.js` and `chronometerBridge.js` use `mountInRoot` instead of creating their own apps.
     Only the mounting lines changed; these files keep their old formatting and stay in `.prettierignore`.
-  - `tests/unit/root-app.spec.js`: 5 tests. Parts mount immediately, share one Pinia and the root's provides, and
-    render Vuetify; the real island bridge renders a schedule island on flush and sends its action to the engine; the
-    screen outlet and the clock mount and unmount in the root context; a second root app is refused.
+  - `tests/unit/root-app.spec.js`: 7 tests. Parts mount immediately, share one Pinia and the root's provides, and
+    get the root's Vuetify theme; unmounting runs `onUnmounted` and stops watchers; the real island bridge renders a
+    schedule island on flush, sends its action to the engine, and unmounts islands whose host is removed or changes
+    kind; the screen outlet unmounts its Vue screen before legacy HTML; the clock mounts and disposes; a second root
+    app is refused; and a known limit is recorded: two parts can generate the same field id.
+  - After the review, `mountInRoot`'s comment and the feature guide state its limits: a part shares the root's context
+    but not its component tree (no `provide()` from `App.vue` or Vuetify layout components, no `errorCaptured` from
+    `App.vue`), and generated field ids can repeat across parts.
   - `docs/FEATURE_GUIDE.md`: Pinia is installed; one Vue app; mount components with `mountInRoot`.
   - No stores yet; step 4 adds them. No screen changes intended or seen.
 
@@ -403,6 +407,33 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
 
 - The new unit tests printed no Vue warnings.
 - Not checked: Vue DevTools showing the Pinia state, and the Windows check by the owner after step 2.
+- CI for [pull request #12](https://github.com/gkarelasmec/arcana-dm-companion/pull/12):
+  [run 46337761795](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46337761795) at `322b6cb` passed all
+  seven jobs; the screenshot job ran, so the conditions' "run" side works. The push run for the merge `7ab24b1`
+  ([run 46338748152](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46338748152)) passed. CI for
+  pull request #13 at `5c1f653` ([run 46338426319](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46338426319))
+  passed before the review changes.
+- Review of pull request #13 by a fresh Opus 5.5 session (read only), at `5c1f653`: no correctness bugs. `mountInRoot`
+  matches the old per-part apps: same plugins and app-level provides, synchronous mounting, same unmount cleanup.
+  Relying on `root._context` is sound for Vue 3.5.46 (typed in Vue's `App` interface; Vuetify 3.13.8 reads it too).
+  Its own runs passed: lint, format check, check, `map:check`, `npm test` 101 of 101, unit 33 of 33, build, e2e 37 of
+  37, screenshot comparison 9 of 9 against `7ab24b1`. It didn't run the desktop tests. Findings and what was done:
+  - Medium, documentation: parts share the root's context, not its component tree. Now stated in `mountInRoot`'s
+    comment and the feature guide.
+  - Low, tests: unmount checks only looked at empty text, and the screen outlet test passed even without an unmount.
+    Strengthened (see Done). With `unmount` turned into a no-op, 5 of the 7 tests fail; restored, all 7 pass.
+  - Low, pre-existing: generated field ids repeat across separately mounted parts, as with the old separate apps. Not
+    changed; recorded under Known limits, in the feature guide and in a test. Which real screens show it wasn't checked.
+  - Low, dev only, not checked: Vue DevTools probably won't list screens and islands in its component tree.
+  - Nits: stale lines in this file (fixed here) and the old base GitHub showed for #13 (fixed by merging the integration
+    branch into it).
+
+After the review changes, local, at `e322793` plus the changes: lint, format check, check and `map:check` passed
+(after regenerating); `npm test` 101 of 101; `npm run test:unit` 35 of 35 (7 in `root-app.spec.js`); build passed;
+`npm run test:e2e` 37 of 37; `npm run test:electron` 2 of 2; `npm run test:visual` 9 of 9 scenes matched `7ab24b1`.
+The first `test:visual` run stopped while capturing the base build (1 of 9 base scenes failed, in 1.2 minutes instead
+of about 27 seconds, right after the desktop tests); no comparison ran. The rerun passed; the first run's output was
+overwritten, so its cause wasn't found. Watch for it in CI.
 
 ## Step 1 findings
 
@@ -464,6 +495,10 @@ By feature (pull request 2):
 ## Known limits
 
 - CI runs on pushes to `migration/vue-vuetify` only, not on pushes to `main`. Pull requests into either run it.
+- Screens, islands and the clock share the root app's context, not its component tree (step 2 decision): no
+  `provide()` from `App.vue` or Vuetify layout components inside them, and `App.vue`'s `errorCaptured` doesn't see
+  their errors. Vue's generated ids (`useId()`, and Vuetify field ids) can repeat across them, so a `label for` or
+  `aria-describedby` could point at another part's field. This predates step 2 and ends when parts join one tree.
 - Collaborators' branches made from `main` before the merge get the CI checks, the lint and format rules and
   `CLAUDE.md` when they bring in `main`. `package.json` and `package-lock.json` changed, so branches touching them
   will conflict there.
@@ -477,8 +512,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Merge the CI scope pull request into `migration/vue-vuetify` once its CI passes, then fast-forward `main` to it
-   (owner's request).
-2. Step 2, pull request 2 (`migration/step-2-app-root`): push, open the pull request, and have a fresh Opus 5.5
-   session review it before the owner merges it.
+1. The owner fast-forwards `main` to `migration/vue-vuetify` (`git push origin origin/migration/vue-vuetify:main`).
+2. Read the CI run for pull request #13 after the review changes, and the owner merges it.
 3. Step 2, pull request 3 (`migration/step-2-css`), after the owner's approval.

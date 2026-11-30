@@ -92,6 +92,13 @@ engine route, which the owner must approve.
 - There is one Vue app, created in `src/designSystem.js`. Never create another one or call `createVuetify` in app code
   (tests may). To mount a component into an element, use `mountInRoot(component, props, element)`; the screen outlet,
   the island bridge and the clock already do.
+- A part mounted that way shares the root app's plugins and app-level provides, but not its component tree. It
+  doesn't receive `provide()` from `App.vue` or from Vuetify layout components, so don't use `VMain`, `VAppBar` or
+  `VNavigationDrawer` inside a screen or island yet, and handle a part's errors inside it (`errorCaptured` in `App.vue`
+  doesn't see them). Parts join the tree when their feature moves to `Teleport`.
+- Each mounted part numbers Vue's generated ids (`useId()`, and the ids Vuetify fields create from it) from the start.
+  Two parts on one page can produce the same id. Give fields in screens and islands explicit `id` values when a label,
+  `aria-describedby` or a test depends on them.
 - Use the `arcana` theme. Pass theme colors by name (`color="primary"`); in CSS, use
   `rgb(var(--v-theme-primary))` and the theme's custom variables such as `var(--v-arcana-menu-border)`. Put new global
   defaults or theme values in `designSystem.js`, not in single components.
