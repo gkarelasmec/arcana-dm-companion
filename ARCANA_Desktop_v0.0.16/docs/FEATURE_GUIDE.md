@@ -133,10 +133,12 @@ layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dia
 
 - Use `<style scoped>`. Don't add rules to `src/styles/arcana.css`, and avoid `!important`.
 - `arcana.css` sits in the cascade layer `legacy`. Any unlayered rule, which includes Vuetify's styles and Vue
-  `<style scoped>` blocks, beats it whatever the specificity, so legacy rules for `button`, `input` or headings no
-  longer win over your components. Don't put your own CSS in a layer. Inside a layer `!important` works in reverse: a
-  legacy `!important` rule still beats an unlayered `!important` one, so use plain declarations to override legacy
-  styles. Don't change global legacy rules: they affect every legacy screen.
+  `<style scoped>` blocks, beats its normal declarations whatever the specificity, so legacy rules for `button`,
+  `input` or headings no longer win over your components. Don't put your own CSS in a layer.
+- The exception is a legacy `!important` declaration. Inside a layer, importance works in reverse, so nothing in
+  component CSS can beat it: not a plain declaration, not your own `!important`. If one is in your way, change the
+  markup so the legacy selector no longer matches (for example, drop the legacy class), and say so in the pull
+  request. Don't change global legacy rules: they affect every legacy screen.
 - Ported Vue screens still use legacy classes on purpose (216 class rules match Vue elements; `npm run audit:css`
   lists them). They keep working, because a legacy class rule applies wherever nothing unlayered overrides it.
 - The legacy DM Guide attaches help to controls. It skips anything inside `[data-suppress-help]` or

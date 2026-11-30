@@ -6,15 +6,17 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 2 (Foundation), pull request 3 of 3 (CSS). Pull requests 1 (#10) and 2 (#13) are merged. `arcana.css`
-  now sits in `@layer legacy` (owner's choice, November 30, 2026); step 2 is complete when this pull request merges.
+- **Step:** 2 (Foundation) is complete in code: pull requests #10, #13 and #14 are merged. This branch carries the
+  follow-up from the review of #14. The owner's short Windows check after step 2 is still due. Step 3 needs the owner's
+  approval to start.
   Steps 0 and 1 are complete.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `c8617bc` (merge of pull request #13).
-- **Work branch:** `migration/step-2-css`.
+- **Integration branch:** `migration/vue-vuetify`, at `2f78005` (merge of pull request #14).
+- **Work branch:** `migration/step-2-followup`.
 - **`main`:** `7ab24b1`. The owner fast-forwarded it to the integration branch after #12 (November 30, 2026; Claude's
-  attempt was blocked by the auto-mode check). It doesn't include #13; bringing it up to date is the owner's call.
+  attempt was blocked by the auto-mode check). It doesn't include #13 or #14; bringing it up to date is the owner's
+  call.
 
 ## Approved step 0 plan
 
@@ -76,7 +78,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Merged, #10 |
 | 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Open, #13   |
-| 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Local       |
+| 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Merged, #14 |
 
 Decisions:
 
@@ -109,7 +111,10 @@ Decisions:
   resulting small layout shifts in 24 screenshots ("the layout shifts are not important"). Unlayered Vuetify and Vue
   component styles now win over legacy rules; legacy-rendered screens are unchanged.
 - Intended screen changes: `tests/visual/approved.json` lists screenshots the owner approved to differ from one exact
-  base commit. The comparison captures them but doesn't compare them; an approval for another base is ignored.
+  base commit. The comparison captures them but doesn't compare them; an approval for another base is ignored. Once
+  its pull request is merged, the file is deleted (as in the step 2 follow-up), so it can't mask anything later.
+- Hover on Vuetify buttons (after the review of #14): legacy `button:hover` used to turn their border gold; with the
+  layer it stays off-white. The owner kept the new look (November 30, 2026).
 
 ## Review of the `big-bang` engine scripts
 
@@ -232,7 +237,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     `App.vue`), and generated field ids can repeat across parts.
   - `docs/FEATURE_GUIDE.md`: Pinia is installed; one Vue app; mount components with `mountInRoot`.
   - No stores yet; step 4 adds them. No screen changes intended or seen.
-- **Step 2, pull request 3 (local, not pushed beyond the audit commit):**
+- **Step 2, pull request 3 ([#14](https://github.com/gkarelasmec/arcana-dm-companion/pull/14), merged):**
   - `tests/visual/scenes.js`: the screenshot scenes, shared by the comparison and the audit. `screens.spec.js` now
     runs them; screenshot names and settings are unchanged.
   - `npm run audit:css` (`playwright.audit.config.js`, `vite.audit.config.js`, `tests/css-audit/legacy-css.spec.js`):
@@ -443,6 +448,35 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
 - Step 2, pull request 3, before the layer: the shared scenes give the same 50 screenshots, all matching the base (9 of
   9); the audit ran twice with the same result; the `@layer` trial was run once and undone (the stylesheet is byte-identical to
   the original).
+- CI for [pull request #14](https://github.com/gkarelasmec/arcana-dm-companion/pull/14) at `74ab2ad` passed all seven
+  jobs, including both screenshot jobs with the approval file. Merged as `2f78005`; its push run was still running when
+  last read.
+- Review of pull request #14 by a fresh Opus 5.5 session (read only). It was interrupted once (the app restarted) and
+  resumed after the merge; `2f78005` contains exactly the reviewed `74ab2ad`. Its runs passed: lint, check,
+  `map:check`, `npm test` 101 of 101, unit 35 of 35, build, Prettier on the changed files, e2e 37 of 37, the screenshot
+  comparison 9 of 9 with the approval, and, with the approval ignored, exactly the 24 approved names differing; the
+  audit report regenerated identically. It didn't run the desktop tests, Linux or the full format check, and sampled
+  hover and focus states on 3 screens only. Findings and what was done:
+  - Medium: the guidance to override legacy styles with plain declarations was wrong for legacy `!important` rules,
+    which nothing in component CSS can beat. Already visible: `margin: 0 !important` in `WritingWizard.vue` (the
+    sidebar `.eyebrow`) now loses, so that margin went from 0 to 8 px; that is the approved sidebar spacing shift. The
+    feature guide and Known limits are corrected; the dead `!important` is recorded, not removed.
+  - Medium: on hover, Vuetify buttons' border no longer turns gold (legacy `button:hover`). The scenes don't capture
+    hover. 77 sampled hover and focus states on 3 screens showed only this and the two eyebrow margins; focus outlines
+    are unchanged. The owner kept the new look.
+  - Low: approved screenshots leave no record, and the leftover approval printed a warning on every run. The approval
+    file is deleted.
+  - Low: the audit counted rules like `.dialog :focus-visible` on the container, and counted any element inside a
+    Vuetify component as Vuetify. Fixed: stripped states become `:where(*)`, and "Vuetify" means rendered by a Vuetify
+    component's own template. Rules reaching Vuetify: 22 (was 20; the two descendant focus rules now land on the right
+    elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
+  - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
+    layers, if ever enabled, would rank below `legacy`.
+- Step 2 follow-up, local: lint, format check, check and `map:check` passed; `npm test` 101 of 101; unit 35 of 35;
+  build passed; `npm run test:visual` 9 of 9 against `2f78005` (no approval file); `npm run audit:css` 9 of 9 on the
+  second run. The first audit run had one scene fail (not identified; its output was overwritten) and correctly marked
+  its report incomplete. This and the earlier interrupted base capture are the only two unexplained one-off scene
+  failures so far. The browser smoke tests and desktop tests weren't run: no app code changed.
 - Review of pull request #13 by a fresh Opus 5.5 session (read only), at `5c1f653`: no correctness bugs. `mountInRoot`
   matches the old per-part apps: same plugins and app-level provides, synchronous mounting, same unmount cleanup.
   Relying on `root._context` is sound for Vue 3.5.46 (typed in Vue's `App` interface; Vuetify 3.13.8 reads it too).
@@ -558,9 +592,12 @@ By feature (pull request 2):
 - Collaborators' branches made from `main` before the merge get the CI checks, the lint and format rules and
   `CLAUDE.md` when they bring in `main`. `package.json` and `package-lock.json` changed, so branches touching them
   will conflict there.
-- `arcana.css` is in `@layer legacy`: a legacy `!important` declaration beats an unlayered `!important` one (layers
-  reverse importance). Override legacy styles with plain declarations. 23 legacy rules that match Vue elements use
-  `!important`.
+- `arcana.css` is in `@layer legacy`: its normal declarations lose to any unlayered rule, but its `!important`
+  declarations beat everything unlayered, including component `!important` (layers reverse importance). Where one is
+  in the way, change the markup so the legacy selector stops matching. 23 legacy rules that match Vue elements use
+  `!important`. `margin: 0 !important` on `.wizard .wizard-sidebar-head .eyebrow` in `WritingWizard.vue` no longer has
+  any effect.
+- The screenshot scenes capture no hover or focus states, so changes to those aren't checked automatically.
 
 ## Open questions
 
@@ -573,7 +610,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Push step 2, pull request 3, open it, read its CI, and have a fresh Opus 5.5 session review it before the owner
-   merges it. Step 2 is then complete.
+1. The owner merges the step 2 follow-up pull request.
 2. The owner's short Windows check after step 2.
-3. Step 3 (rules and storage), after the owner's approval.
+3. Step 3 (rules and storage), after the owner's approval. The plan suggests Opus 5.5 and a fresh-session review.
