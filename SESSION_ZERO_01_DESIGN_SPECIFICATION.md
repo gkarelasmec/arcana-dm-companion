@@ -14,6 +14,8 @@
 
 ## 0. Authority, scope and use
 
+See the [ARCANA UI Design System](ARCANA_UI_DESIGN_SYSTEM.md) for UX-046 through UX-052. Adopt these standards progressively within approved Vue interfaces and the existing migration and review boundaries.
+
 This document elaborates the approved product design of section 01, including the subsequent detailed design review. Read it alongside `SESSION_ZERO_MASTER_SPECIFICATION.md` (canonical UX registry) and `SESSION_ZERO_ARCHITECTURE_ALIGNMENT.md` (P0 technical alignment), not instead of them. The historical QA backlog and stabilization reports still provide regression obligations. UX-046 is a new requirement approved after those earlier documents were prepared; add it to the canonical registry only through an agreed documentation update. Do not reuse an existing UX ID for another requirement.
 
 The wireframes below are textual reconstructions of the approved conversation mockups. They specify hierarchy, grouping and behavior, not exact pixel measurements. The original approved upload appearance is supplied in the companion PNG. Example campaign content and map link counts are illustrative, never default values or claims about a real campaign. Interface copy is US English; the DM can write in any Unicode language. Suggested copy for error/empty states not shown in the approved mockups is explicitly marked as candidate copy. Preserve current behavior and option inventories where not explicitly changed. Resolve conflicts with both maintainers before implementation.

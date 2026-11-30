@@ -111,6 +111,8 @@ All edits are persistent through existing approved operations. Display accurate 
 
 ## 4. UX registry — Session Zero requirements
 
+See the [ARCANA UI Design System](ARCANA_UI_DESIGN_SYSTEM.md) for UX-046 through UX-052. Adopt these standards progressively within approved Vue interfaces and the existing migration and review boundaries.
+
 ### UX-001 — Compact Campaign Cover Layout
 **APPROVED · 01 · A1/A4**
 
