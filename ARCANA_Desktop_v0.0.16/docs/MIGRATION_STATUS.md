@@ -184,7 +184,8 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   outside the step plan):** `docs/FEATURE_GUIDE.md` tells agents and
   contributors how to build new features in Vue and Vuetify during the migration: where code goes, how to work with the
   engine without a second data owner, Vuetify, icon, dialog and style rules, text and data rules, packages, tests and
-  checks, and when to ask. Nothing points to it yet from `AGENTS.md`.
+  checks, and when to ask. At the owner's request, `AGENTS.md` (repository root) points to it at the top of
+  "Frontend changes".
 
 Running the tests for the first time on a machine:
 
@@ -414,7 +415,8 @@ By feature (pull request 2):
   screenshot comparison and `map:check` run only for pull requests into `migration/*` branches, so feature pull requests
   into `main` aren't blocked by intended screen changes or a stale engine map? Should `CLAUDE.md`'s migration rules go
   to `main` too?
-- Should `AGENTS.md` point to `docs/FEATURE_GUIDE.md`, so other agents find it?
+- The local checkout is shared by more than one Claude session, and another session switched its branch twice during
+  this work. Should each session work in its own git worktree?
 
 ## Next task
 
