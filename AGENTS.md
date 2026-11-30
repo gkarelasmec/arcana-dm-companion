@@ -8,6 +8,12 @@ Use Material Design Icons (`@mdi/js`) for new or updated icons in Vue.
 
 # Publishing changes
 
+Session Zero product work belongs on `product/session-zero`. Keep `main` as the stable branch
+and `migration/vue-vuetify` as the architecture integration branch. The migration workflow
+in CLAUDE.md still applies to migration work. Product approval does not authorize an
+architecture change. Coordinate baseline updates and migration dependencies with both
+maintainers, and obtain the required human GitHub approval before any authorized merge.
+
 Apply every change in the local workspace and verify it there before publishing. If a local preview is running, rebuild or refresh it and verify that it serves the updated build.
 
 After completing and verifying a requested change, commit the task changes and push the working branch to GitHub. Verify that the remote branch points to the pushed commit. Merge into the default branch when the user requests a merge.
