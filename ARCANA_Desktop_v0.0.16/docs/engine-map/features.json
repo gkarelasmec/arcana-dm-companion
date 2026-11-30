@@ -14,10 +14,10 @@
    "combat",
    "maps"
   ],
-  "bindings": 694,
+  "bindings": 693,
   "assignedBy": {
    "callers": 23,
-   "named": 461,
+   "named": 460,
    "alias": 74,
    "pattern": 136
   },
@@ -43,9 +43,9 @@
    "step": 3,
    "title": "Rules and storage: saving, backups, validation, assets",
    "counts": {
-    "own": 30,
+    "own": 29,
     "shared": 15,
-    "functions": 16,
+    "functions": 15,
     "pure": 3,
     "overrides": 0,
     "innerHTML": 1,
@@ -90,9 +90,6 @@
      "(boot)"
     ],
     "storageError13": [
-     "(boot)"
-    ],
-    "metaOpen13": [
      "(boot)"
     ],
     "metaRead13": [
@@ -214,9 +211,11 @@
     "norm8",
     "persistenceEvent",
     "preserveMapKeys",
+    "readMetadata",
     "shallowRef",
     "validPackage8",
-    "verifyDigests9"
+    "verifyDigests9",
+    "writeMetadata"
    ],
    "listeners": [
     "a:versionchange",
@@ -226,17 +225,13 @@
     "r:error",
     "r:success",
     "r:upgradeneeded",
-    "request:success",
-    "t:abort",
-    "t:complete",
-    "t:error",
     "tx:abort",
     "tx:complete",
     "tx:error"
    ],
    "effects": [
     {
-     "line": 87,
+     "line": 62,
      "kind": "block",
      "features": [
       "storage"
@@ -246,42 +241,42 @@
      ]
     },
     {
-     "line": 88,
+     "line": 63,
      "kind": "block",
      "features": [
       "storage"
      ]
     },
     {
-     "line": 89,
+     "line": 64,
      "kind": "block",
      "features": [
       "storage"
      ]
     },
     {
-     "line": 91,
+     "line": 66,
      "kind": "assignment",
      "features": [
       "storage"
      ]
     },
     {
-     "line": 91,
+     "line": 66,
      "kind": "assignment",
      "features": [
       "storage"
      ]
     },
     {
-     "line": 91,
+     "line": 66,
      "kind": "call",
      "features": [
       "storage"
      ]
     },
     {
-     "line": 195,
+     "line": 170,
      "kind": "assignment",
      "features": [
       "shell",
@@ -292,7 +287,7 @@
      ]
     },
     {
-     "line": 196,
+     "line": 171,
      "kind": "listener",
      "features": [
       "library",
@@ -314,7 +309,7 @@
      ]
     },
     {
-     "line": 693,
+     "line": 668,
      "kind": "assignment",
      "features": [
       "shell",
@@ -325,7 +320,7 @@
      ]
     },
     {
-     "line": 726,
+     "line": 701,
      "kind": "listener",
      "features": [
       "preparation",
@@ -344,7 +339,7 @@
      ]
     },
     {
-     "line": 727,
+     "line": 702,
      "kind": "listener",
      "features": [
       "preparation",
@@ -377,7 +372,7 @@
      ]
     },
     {
-     "line": 851,
+     "line": 826,
      "kind": "listener",
      "features": [
       "preparation",
@@ -401,7 +396,7 @@
      ]
     },
     {
-     "line": 854,
+     "line": 829,
      "kind": "listener",
      "features": [
       "preparation",
@@ -415,7 +410,7 @@
      ]
     },
     {
-     "line": 1046,
+     "line": 1021,
      "kind": "listener",
      "features": [
       "preparation",
@@ -429,7 +424,7 @@
      ]
     },
     {
-     "line": 1049,
+     "line": 1024,
      "kind": "listener",
      "features": [
       "library",
@@ -457,7 +452,7 @@
      ]
     },
     {
-     "line": 1050,
+     "line": 1025,
      "kind": "listener",
      "features": [
       "preparation",
@@ -472,7 +467,7 @@
      ]
     },
     {
-     "line": 1051,
+     "line": 1026,
      "kind": "listener",
      "features": [
       "preparation",
@@ -487,7 +482,7 @@
      ]
     },
     {
-     "line": 1103,
+     "line": 1078,
      "kind": "listener",
      "features": [
       "live",
@@ -514,7 +509,7 @@
      ]
     },
     {
-     "line": 1104,
+     "line": 1079,
      "kind": "listener",
      "features": [
       "preparation",
@@ -531,7 +526,7 @@
      ]
     },
     {
-     "line": 1542,
+     "line": 1517,
      "kind": "assignment",
      "features": [
       "shell",
@@ -544,7 +539,7 @@
      ]
     },
     {
-     "line": 1551,
+     "line": 1526,
      "kind": "listener",
      "features": [
       "storage"
@@ -554,14 +549,14 @@
      ]
     },
     {
-     "line": 1629,
+     "line": 1604,
      "kind": "call",
      "features": [
       "storage"
      ]
     },
     {
-     "line": 1867,
+     "line": 1842,
      "kind": "listener",
      "features": [
       "resources",
@@ -584,7 +579,7 @@
      ]
     },
     {
-     "line": 1907,
+     "line": 1882,
      "kind": "assignment",
      "features": [
       "resources",
@@ -595,7 +590,7 @@
      ]
     },
     {
-     "line": 2055,
+     "line": 2030,
      "kind": "listener",
      "features": [
       "library",
@@ -619,7 +614,7 @@
      ]
     },
     {
-     "line": 2059,
+     "line": 2034,
      "kind": "call",
      "features": [
       "live",
@@ -628,7 +623,7 @@
      ]
     },
     {
-     "line": 2061,
+     "line": 2036,
      "kind": "listener",
      "features": [
       "live",
@@ -641,7 +636,7 @@
      ]
     },
     {
-     "line": 2072,
+     "line": 2047,
      "kind": "listener",
      "features": [
       "live",
@@ -661,7 +656,7 @@
      ]
     },
     {
-     "line": 2449,
+     "line": 2424,
      "kind": "call",
      "features": [
       "live",
@@ -676,7 +671,7 @@
      ]
     },
     {
-     "line": 2452,
+     "line": 2427,
      "kind": "call",
      "features": [
       "live",
@@ -686,7 +681,7 @@
      ]
     },
     {
-     "line": 2453,
+     "line": 2428,
      "kind": "call",
      "features": [
       "storage"
@@ -766,7 +761,6 @@
     "conflict9",
     "metaDB13",
     "storageError13",
-    "metaOpen13",
     "metaRead13",
     "metaWrite13",
     "initialRaw13",
@@ -1129,7 +1123,7 @@
    ],
    "effects": [
     {
-     "line": 196,
+     "line": 171,
      "kind": "listener",
      "features": [
       "library",
@@ -1151,7 +1145,7 @@
      ]
     },
     {
-     "line": 1049,
+     "line": 1024,
      "kind": "listener",
      "features": [
       "library",
@@ -1179,7 +1173,7 @@
      ]
     },
     {
-     "line": 2055,
+     "line": 2030,
      "kind": "listener",
      "features": [
       "library",
@@ -1835,28 +1829,28 @@
    },
    "effects": [
     {
-     "line": 38,
+     "line": 39,
      "kind": "directive",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 39,
+     "line": 40,
      "kind": "block",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 86,
+     "line": 61,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 195,
+     "line": 170,
      "kind": "assignment",
      "features": [
       "shell",
@@ -1867,7 +1861,7 @@
      ]
     },
     {
-     "line": 196,
+     "line": 171,
      "kind": "listener",
      "features": [
       "library",
@@ -1889,7 +1883,7 @@
      ]
     },
     {
-     "line": 197,
+     "line": 172,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1904,21 +1898,21 @@
      ]
     },
     {
-     "line": 693,
+     "line": 668,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 693,
+     "line": 668,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 693,
+     "line": 668,
      "kind": "assignment",
      "features": [
       "shell",
@@ -1929,7 +1923,7 @@
      ]
     },
     {
-     "line": 726,
+     "line": 701,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1948,7 +1942,7 @@
      ]
     },
     {
-     "line": 727,
+     "line": 702,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1981,7 +1975,7 @@
      ]
     },
     {
-     "line": 851,
+     "line": 826,
      "kind": "listener",
      "features": [
       "preparation",
@@ -2005,7 +1999,7 @@
      ]
     },
     {
-     "line": 857,
+     "line": 832,
      "kind": "listener",
      "features": [
       "preparation",
@@ -2019,7 +2013,7 @@
      ]
     },
     {
-     "line": 936,
+     "line": 911,
      "kind": "listener",
      "features": [
       "shell"
@@ -2030,7 +2024,7 @@
      ]
     },
     {
-     "line": 1049,
+     "line": 1024,
      "kind": "listener",
      "features": [
       "library",
@@ -2058,7 +2052,7 @@
      ]
     },
     {
-     "line": 1103,
+     "line": 1078,
      "kind": "listener",
      "features": [
       "live",
@@ -2085,70 +2079,70 @@
      ]
     },
     {
-     "line": 1378,
+     "line": 1353,
      "kind": "block",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1379,
+     "line": 1354,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1379,
+     "line": 1354,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1379,
+     "line": 1354,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1379,
+     "line": 1354,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1380,
+     "line": 1355,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1380,
+     "line": 1355,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1380,
+     "line": 1355,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1380,
+     "line": 1355,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1383,
+     "line": 1358,
      "kind": "listener",
      "features": [
       "shell"
@@ -2158,14 +2152,14 @@
      ]
     },
     {
-     "line": 1383,
+     "line": 1358,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1421,
+     "line": 1396,
      "kind": "listener",
      "features": [
       "shell"
@@ -2175,7 +2169,7 @@
      ]
     },
     {
-     "line": 1422,
+     "line": 1397,
      "kind": "listener",
      "features": [
       "shell"
@@ -2185,7 +2179,7 @@
      ]
     },
     {
-     "line": 1422,
+     "line": 1397,
      "kind": "listener",
      "features": [
       "shell"
@@ -2195,7 +2189,7 @@
      ]
     },
     {
-     "line": 1423,
+     "line": 1398,
      "kind": "listener",
      "features": [
       "shell"
@@ -2205,7 +2199,7 @@
      ]
     },
     {
-     "line": 1424,
+     "line": 1399,
      "kind": "listener",
      "features": [
       "shell"
@@ -2215,7 +2209,7 @@
      ]
     },
     {
-     "line": 1424,
+     "line": 1399,
      "kind": "listener",
      "features": [
       "shell"
@@ -2225,7 +2219,7 @@
      ]
     },
     {
-     "line": 1424,
+     "line": 1399,
      "kind": "listener",
      "features": [
       "shell"
@@ -2235,7 +2229,7 @@
      ]
     },
     {
-     "line": 1424,
+     "line": 1399,
      "kind": "listener",
      "features": [
       "shell"
@@ -2245,13 +2239,188 @@
      ]
     },
     {
-     "line": 1424,
+     "line": 1399,
      "kind": "listener",
      "features": [
       "shell"
      ],
      "listeners": [
       "window:resize"
+     ]
+    },
+    {
+     "line": 1401,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1406,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1406,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1406,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1406,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "searchButton7:click"
+     ]
+    },
+    {
+     "line": 1406,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1406,
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1409,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1410,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1411,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1412,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1413,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1414,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1415,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1416,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1417,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1418,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1419,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1420,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1421,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1422,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1423,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1424,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1425,
+     "kind": "call",
+     "features": [
+      "shell"
      ]
     },
     {
@@ -2262,34 +2431,31 @@
      ]
     },
     {
-     "line": 1431,
-     "kind": "assignment",
+     "line": 1427,
+     "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1431,
-     "kind": "assignment",
+     "line": 1428,
+     "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1431,
-     "kind": "assignment",
+     "line": 1429,
+     "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1431,
-     "kind": "assignment",
+     "line": 1430,
+     "kind": "call",
      "features": [
       "shell"
-     ],
-     "listeners": [
-      "searchButton7:click"
      ]
     },
     {
@@ -2300,14 +2466,17 @@
      ]
     },
     {
-     "line": 1431,
-     "kind": "listener",
+     "line": 1432,
+     "kind": "call",
      "features": [
-      "preparation",
       "shell"
-     ],
-     "listeners": [
-      "document:keydown"
+     ]
+    },
+    {
+     "line": 1433,
+     "kind": "call",
+     "features": [
+      "shell"
      ]
     },
     {
@@ -2724,169 +2893,26 @@
      ]
     },
     {
-     "line": 1493,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1494,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1495,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1496,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1497,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1498,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1499,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1500,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1501,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1502,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1503,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1504,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1505,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1506,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1507,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1508,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1509,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1510,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1511,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1512,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1513,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
      "line": 1514,
-     "kind": "call",
+     "kind": "listener",
+     "features": [
+      "preparation",
+      "shell"
+     ],
+     "listeners": [
+      "document:keydown"
+     ]
+    },
+    {
+     "line": 1517,
+     "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1515,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1516,
-     "kind": "call",
+     "line": 1517,
+     "kind": "assignment",
      "features": [
       "shell"
      ]
@@ -2899,39 +2925,7 @@
      ]
     },
     {
-     "line": 1539,
-     "kind": "listener",
-     "features": [
-      "preparation",
-      "shell"
-     ],
-     "listeners": [
-      "document:keydown"
-     ]
-    },
-    {
-     "line": 1542,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1542,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1542,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1542,
+     "line": 1517,
      "kind": "assignment",
      "features": [
       "shell",
@@ -2944,70 +2938,70 @@
      ]
     },
     {
-     "line": 1546,
+     "line": 1521,
      "kind": "block",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1546,
+     "line": 1521,
      "kind": "block",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "assignment",
      "features": [
       "shell"
@@ -3017,7 +3011,7 @@
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "listener",
      "features": [
       "shell"
@@ -3027,21 +3021,21 @@
      ]
     },
     {
-     "line": 1547,
+     "line": 1522,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1554,
+     "line": 1529,
      "kind": "block",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1569,
+     "line": 1544,
      "kind": "listener",
      "features": [
       "shell"
@@ -3057,13 +3051,213 @@
      ]
     },
     {
-     "line": 1571,
+     "line": 1546,
      "kind": "assignment",
      "features": [
       "shell"
      ],
      "listeners": [
       "searchButton7:click"
+     ]
+    },
+    {
+     "line": 1548,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1549,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1549,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1550,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1550,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1550,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1550,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1550,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1550,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ],
+     "listeners": [
+      "skip10:click"
+     ]
+    },
+    {
+     "line": 1551,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1551,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1556,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1557,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1558,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1559,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1560,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1561,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1562,
+     "kind": "call",
+     "features": [
+      "preparation",
+      "shell"
+     ]
+    },
+    {
+     "line": 1563,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1564,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1565,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1566,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1567,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1568,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1569,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1570,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1571,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1572,
+     "kind": "call",
+     "features": [
+      "shell"
      ]
     },
     {
@@ -3081,59 +3275,7 @@
      ]
     },
     {
-     "line": 1574,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
      "line": 1575,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1575,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1575,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1575,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1575,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1575,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ],
-     "listeners": [
-      "skip10:click"
-     ]
-    },
-    {
-     "line": 1576,
      "kind": "call",
      "features": [
       "shell"
@@ -3147,169 +3289,21 @@
      ]
     },
     {
-     "line": 1581,
+     "line": 1577,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1582,
+     "line": 1579,
      "kind": "call",
      "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1583,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1584,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1585,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1586,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1587,
-     "kind": "call",
-     "features": [
-      "preparation",
       "shell"
      ]
     },
     {
      "line": 1588,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1589,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1590,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1591,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1592,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1593,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1594,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1595,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1596,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1597,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1598,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1599,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1600,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1601,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1602,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1604,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1613,
      "kind": "listener",
      "features": [
       "shell"
@@ -3319,7 +3313,7 @@
      ]
     },
     {
-     "line": 1613,
+     "line": 1588,
      "kind": "listener",
      "features": [
       "shell"
@@ -3329,7 +3323,7 @@
      ]
     },
     {
-     "line": 1625,
+     "line": 1600,
      "kind": "listener",
      "features": [
       "shell"
@@ -3339,7 +3333,7 @@
      ]
     },
     {
-     "line": 1625,
+     "line": 1600,
      "kind": "listener",
      "features": [
       "shell"
@@ -3349,7 +3343,7 @@
      ]
     },
     {
-     "line": 1625,
+     "line": 1600,
      "kind": "listener",
      "features": [
       "shell"
@@ -3359,7 +3353,7 @@
      ]
     },
     {
-     "line": 1625,
+     "line": 1600,
      "kind": "listener",
      "features": [
       "shell"
@@ -3369,14 +3363,14 @@
      ]
     },
     {
-     "line": 1628,
+     "line": 1603,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1628,
+     "line": 1603,
      "kind": "listener",
      "features": [
       "shell"
@@ -3386,7 +3380,7 @@
      ]
     },
     {
-     "line": 1867,
+     "line": 1842,
      "kind": "listener",
      "features": [
       "resources",
@@ -3409,14 +3403,14 @@
      ]
     },
     {
-     "line": 1900,
+     "line": 1875,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1901,
+     "line": 1876,
      "kind": "listener",
      "features": [
       "shell"
@@ -3426,7 +3420,7 @@
      ]
     },
     {
-     "line": 2055,
+     "line": 2030,
      "kind": "listener",
      "features": [
       "library",
@@ -3450,7 +3444,7 @@
      ]
     },
     {
-     "line": 2056,
+     "line": 2031,
      "kind": "listener",
      "features": [
       "live",
@@ -3461,7 +3455,7 @@
      ]
     },
     {
-     "line": 2059,
+     "line": 2034,
      "kind": "call",
      "features": [
       "live",
@@ -3470,7 +3464,7 @@
      ]
     },
     {
-     "line": 2060,
+     "line": 2035,
      "kind": "listener",
      "features": [
       "shell"
@@ -3480,7 +3474,7 @@
      ]
     },
     {
-     "line": 2061,
+     "line": 2036,
      "kind": "listener",
      "features": [
       "live",
@@ -3493,7 +3487,7 @@
      ]
     },
     {
-     "line": 2095,
+     "line": 2070,
      "kind": "call",
      "features": [
       "maps",
@@ -3501,7 +3495,7 @@
      ]
     },
     {
-     "line": 2213,
+     "line": 2188,
      "kind": "listener",
      "features": [
       "live",
@@ -3515,7 +3509,7 @@
      ]
     },
     {
-     "line": 2214,
+     "line": 2189,
      "kind": "listener",
      "features": [
       "combat",
@@ -3537,7 +3531,7 @@
      ]
     },
     {
-     "line": 2215,
+     "line": 2190,
      "kind": "listener",
      "features": [
       "shell"
@@ -3550,7 +3544,7 @@
      ]
     },
     {
-     "line": 2259,
+     "line": 2234,
      "kind": "listener",
      "features": [
       "live",
@@ -3562,7 +3556,7 @@
      ]
     },
     {
-     "line": 2426,
+     "line": 2401,
      "kind": "listener",
      "features": [
       "preparation",
@@ -3573,7 +3567,7 @@
      ]
     },
     {
-     "line": 2449,
+     "line": 2424,
      "kind": "call",
      "features": [
       "live",
@@ -3588,7 +3582,7 @@
      ]
     },
     {
-     "line": 2452,
+     "line": 2427,
      "kind": "call",
      "features": [
       "live",
@@ -3598,7 +3592,7 @@
      ]
     },
     {
-     "line": 2453,
+     "line": 2428,
      "kind": "call",
      "features": [
       "shell"
@@ -4651,7 +4645,7 @@
    },
    "effects": [
     {
-     "line": 196,
+     "line": 171,
      "kind": "listener",
      "features": [
       "library",
@@ -4673,7 +4667,7 @@
      ]
     },
     {
-     "line": 197,
+     "line": 172,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4686,7 +4680,7 @@
      ]
     },
     {
-     "line": 197,
+     "line": 172,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4701,7 +4695,7 @@
      ]
     },
     {
-     "line": 725,
+     "line": 700,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4714,7 +4708,7 @@
      ]
     },
     {
-     "line": 726,
+     "line": 701,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4733,7 +4727,7 @@
      ]
     },
     {
-     "line": 727,
+     "line": 702,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4766,7 +4760,7 @@
      ]
     },
     {
-     "line": 851,
+     "line": 826,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4790,7 +4784,7 @@
      ]
     },
     {
-     "line": 852,
+     "line": 827,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4805,7 +4799,7 @@
      ]
     },
     {
-     "line": 853,
+     "line": 828,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4819,7 +4813,7 @@
      ]
     },
     {
-     "line": 854,
+     "line": 829,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4833,7 +4827,7 @@
      ]
     },
     {
-     "line": 855,
+     "line": 830,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4843,7 +4837,7 @@
      ]
     },
     {
-     "line": 855,
+     "line": 830,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4856,7 +4850,7 @@
      ]
     },
     {
-     "line": 855,
+     "line": 830,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4866,7 +4860,7 @@
      ]
     },
     {
-     "line": 857,
+     "line": 832,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4880,14 +4874,14 @@
      ]
     },
     {
-     "line": 861,
+     "line": 836,
      "kind": "call",
      "features": [
       "preparation"
      ]
     },
     {
-     "line": 973,
+     "line": 948,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4898,7 +4892,7 @@
      ]
     },
     {
-     "line": 1044,
+     "line": 1019,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4914,7 +4908,7 @@
      ]
     },
     {
-     "line": 1045,
+     "line": 1020,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4928,7 +4922,7 @@
      ]
     },
     {
-     "line": 1046,
+     "line": 1021,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4942,7 +4936,7 @@
      ]
     },
     {
-     "line": 1047,
+     "line": 1022,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4952,7 +4946,7 @@
      ]
     },
     {
-     "line": 1047,
+     "line": 1022,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4966,7 +4960,7 @@
      ]
     },
     {
-     "line": 1047,
+     "line": 1022,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4976,7 +4970,7 @@
      ]
     },
     {
-     "line": 1049,
+     "line": 1024,
      "kind": "listener",
      "features": [
       "library",
@@ -5004,7 +4998,7 @@
      ]
     },
     {
-     "line": 1050,
+     "line": 1025,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5019,7 +5013,7 @@
      ]
     },
     {
-     "line": 1051,
+     "line": 1026,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5034,7 +5028,7 @@
      ]
     },
     {
-     "line": 1103,
+     "line": 1078,
      "kind": "listener",
      "features": [
       "live",
@@ -5061,7 +5055,7 @@
      ]
     },
     {
-     "line": 1104,
+     "line": 1079,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5078,7 +5072,7 @@
      ]
     },
     {
-     "line": 1431,
+     "line": 1406,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5089,7 +5083,7 @@
      ]
     },
     {
-     "line": 1537,
+     "line": 1512,
      "kind": "call",
      "features": [
       "preparation",
@@ -5097,7 +5091,7 @@
      ]
     },
     {
-     "line": 1539,
+     "line": 1514,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5108,7 +5102,7 @@
      ]
     },
     {
-     "line": 1587,
+     "line": 1562,
      "kind": "call",
      "features": [
       "preparation",
@@ -5116,7 +5110,7 @@
      ]
     },
     {
-     "line": 2072,
+     "line": 2047,
      "kind": "listener",
      "features": [
       "live",
@@ -5136,7 +5130,7 @@
      ]
     },
     {
-     "line": 2426,
+     "line": 2401,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5147,7 +5141,7 @@
      ]
     },
     {
-     "line": 2449,
+     "line": 2424,
      "kind": "call",
      "features": [
       "live",
@@ -6068,7 +6062,7 @@
    },
    "effects": [
     {
-     "line": 726,
+     "line": 701,
      "kind": "listener",
      "features": [
       "preparation",
@@ -6087,7 +6081,7 @@
      ]
     },
     {
-     "line": 727,
+     "line": 702,
      "kind": "listener",
      "features": [
       "preparation",
@@ -6120,7 +6114,7 @@
      ]
     },
     {
-     "line": 1047,
+     "line": 1022,
      "kind": "listener",
      "features": [
       "preparation",
@@ -6134,7 +6128,7 @@
      ]
     },
     {
-     "line": 1049,
+     "line": 1024,
      "kind": "listener",
      "features": [
       "library",
@@ -6162,7 +6156,7 @@
      ]
     },
     {
-     "line": 1103,
+     "line": 1078,
      "kind": "listener",
      "features": [
       "live",
@@ -6189,7 +6183,7 @@
      ]
     },
     {
-     "line": 1104,
+     "line": 1079,
      "kind": "listener",
      "features": [
       "preparation",
@@ -6206,7 +6200,7 @@
      ]
     },
     {
-     "line": 1537,
+     "line": 1512,
      "kind": "call",
      "features": [
       "preparation",
@@ -6214,7 +6208,7 @@
      ]
     },
     {
-     "line": 1866,
+     "line": 1841,
      "kind": "listener",
      "features": [
       "resources"
@@ -6224,7 +6218,7 @@
      ]
     },
     {
-     "line": 1867,
+     "line": 1842,
      "kind": "listener",
      "features": [
       "resources",
@@ -6247,35 +6241,35 @@
      ]
     },
     {
-     "line": 1902,
+     "line": 1877,
      "kind": "assignment",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1902,
+     "line": 1877,
      "kind": "call",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1902,
+     "line": 1877,
      "kind": "assignment",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1902,
+     "line": 1877,
      "kind": "call",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1907,
+     "line": 1882,
      "kind": "listener",
      "features": [
       "resources"
@@ -6285,7 +6279,7 @@
      ]
     },
     {
-     "line": 1907,
+     "line": 1882,
      "kind": "assignment",
      "features": [
       "resources"
@@ -6295,7 +6289,7 @@
      ]
     },
     {
-     "line": 1907,
+     "line": 1882,
      "kind": "assignment",
      "features": [
       "resources",
@@ -6306,7 +6300,7 @@
      ]
     },
     {
-     "line": 1910,
+     "line": 1885,
      "kind": "assignment",
      "features": [
       "resources"
@@ -6316,7 +6310,7 @@
      ]
     },
     {
-     "line": 1910,
+     "line": 1885,
      "kind": "assignment",
      "features": [
       "resources"
@@ -6326,7 +6320,7 @@
      ]
     },
     {
-     "line": 1910,
+     "line": 1885,
      "kind": "assignment",
      "features": [
       "resources"
@@ -6336,7 +6330,7 @@
      ]
     },
     {
-     "line": 2055,
+     "line": 2030,
      "kind": "listener",
      "features": [
       "library",
@@ -6360,7 +6354,7 @@
      ]
     },
     {
-     "line": 2214,
+     "line": 2189,
      "kind": "listener",
      "features": [
       "combat",
@@ -6382,7 +6376,7 @@
      ]
     },
     {
-     "line": 2257,
+     "line": 2232,
      "kind": "listener",
      "features": [
       "resources"
@@ -6395,7 +6389,7 @@
      ]
     },
     {
-     "line": 2449,
+     "line": 2424,
      "kind": "call",
      "features": [
       "live",
@@ -7308,7 +7302,7 @@
    },
    "effects": [
     {
-     "line": 1099,
+     "line": 1074,
      "kind": "listener",
      "features": [
       "live"
@@ -7318,7 +7312,7 @@
      ]
     },
     {
-     "line": 1103,
+     "line": 1078,
      "kind": "listener",
      "features": [
       "live",
@@ -7345,7 +7339,7 @@
      ]
     },
     {
-     "line": 2055,
+     "line": 2030,
      "kind": "listener",
      "features": [
       "library",
@@ -7369,7 +7363,7 @@
      ]
     },
     {
-     "line": 2056,
+     "line": 2031,
      "kind": "listener",
      "features": [
       "live",
@@ -7380,7 +7374,7 @@
      ]
     },
     {
-     "line": 2059,
+     "line": 2034,
      "kind": "call",
      "features": [
       "live",
@@ -7389,7 +7383,7 @@
      ]
     },
     {
-     "line": 2061,
+     "line": 2036,
      "kind": "listener",
      "features": [
       "live",
@@ -7402,7 +7396,7 @@
      ]
     },
     {
-     "line": 2072,
+     "line": 2047,
      "kind": "listener",
      "features": [
       "live",
@@ -7422,35 +7416,35 @@
      ]
     },
     {
-     "line": 2103,
+     "line": 2078,
      "kind": "assignment",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2103,
+     "line": 2078,
      "kind": "assignment",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2103,
+     "line": 2078,
      "kind": "assignment",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2103,
+     "line": 2078,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2111,
+     "line": 2086,
      "kind": "block",
      "features": [
       "live"
@@ -7463,7 +7457,7 @@
      ]
     },
     {
-     "line": 2112,
+     "line": 2087,
      "kind": "assignment",
      "features": [
       "live"
@@ -7473,7 +7467,7 @@
      ]
     },
     {
-     "line": 2112,
+     "line": 2087,
      "kind": "assignment",
      "features": [
       "live"
@@ -7483,7 +7477,7 @@
      ]
     },
     {
-     "line": 2116,
+     "line": 2091,
      "kind": "listener",
      "features": [
       "live"
@@ -7496,7 +7490,7 @@
      ]
     },
     {
-     "line": 2117,
+     "line": 2092,
      "kind": "listener",
      "features": [
       "live"
@@ -7506,28 +7500,28 @@
      ]
     },
     {
-     "line": 2169,
+     "line": 2144,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2169,
+     "line": 2144,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2169,
+     "line": 2144,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2213,
+     "line": 2188,
      "kind": "listener",
      "features": [
       "live",
@@ -7541,7 +7535,7 @@
      ]
     },
     {
-     "line": 2214,
+     "line": 2189,
      "kind": "listener",
      "features": [
       "combat",
@@ -7563,7 +7557,7 @@
      ]
     },
     {
-     "line": 2259,
+     "line": 2234,
      "kind": "listener",
      "features": [
       "live",
@@ -7575,7 +7569,7 @@
      ]
     },
     {
-     "line": 2449,
+     "line": 2424,
      "kind": "call",
      "features": [
       "live",
@@ -7590,7 +7584,7 @@
      ]
     },
     {
-     "line": 2452,
+     "line": 2427,
      "kind": "call",
      "features": [
       "live",
@@ -8174,7 +8168,7 @@
    },
    "effects": [
     {
-     "line": 2214,
+     "line": 2189,
      "kind": "listener",
      "features": [
       "combat",
@@ -8196,7 +8190,7 @@
      ]
     },
     {
-     "line": 2218,
+     "line": 2193,
      "kind": "listener",
      "features": [
       "combat"
@@ -8209,7 +8203,7 @@
      ]
     },
     {
-     "line": 2218,
+     "line": 2193,
      "kind": "listener",
      "features": [
       "combat"
@@ -8219,7 +8213,7 @@
      ]
     },
     {
-     "line": 2218,
+     "line": 2193,
      "kind": "listener",
      "features": [
       "combat"
@@ -8233,7 +8227,7 @@
      ]
     },
     {
-     "line": 2218,
+     "line": 2193,
      "kind": "listener",
      "features": [
       "combat"
@@ -8243,7 +8237,7 @@
      ]
     },
     {
-     "line": 2218,
+     "line": 2193,
      "kind": "listener",
      "features": [
       "combat"
@@ -8898,7 +8892,7 @@
    },
    "effects": [
     {
-     "line": 2055,
+     "line": 2030,
      "kind": "listener",
      "features": [
       "library",
@@ -8922,7 +8916,7 @@
      ]
     },
     {
-     "line": 2061,
+     "line": 2036,
      "kind": "listener",
      "features": [
       "live",
@@ -8935,35 +8929,35 @@
      ]
     },
     {
-     "line": 2079,
+     "line": 2054,
      "kind": "assignment",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2079,
+     "line": 2054,
      "kind": "assignment",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2079,
+     "line": 2054,
      "kind": "assignment",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2079,
+     "line": 2054,
      "kind": "call",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2091,
+     "line": 2066,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8973,7 +8967,7 @@
      ]
     },
     {
-     "line": 2091,
+     "line": 2066,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8983,7 +8977,7 @@
      ]
     },
     {
-     "line": 2091,
+     "line": 2066,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8993,7 +8987,7 @@
      ]
     },
     {
-     "line": 2091,
+     "line": 2066,
      "kind": "assignment",
      "features": [
       "maps"
@@ -9003,7 +8997,7 @@
      ]
     },
     {
-     "line": 2091,
+     "line": 2066,
      "kind": "assignment",
      "features": [
       "maps"
@@ -9013,7 +9007,7 @@
      ]
     },
     {
-     "line": 2091,
+     "line": 2066,
      "kind": "listener",
      "features": [
       "maps"
@@ -9023,7 +9017,7 @@
      ]
     },
     {
-     "line": 2094,
+     "line": 2069,
      "kind": "listener",
      "features": [
       "maps"
@@ -9036,7 +9030,7 @@
      ]
     },
     {
-     "line": 2095,
+     "line": 2070,
      "kind": "call",
      "features": [
       "maps",
@@ -9044,7 +9038,7 @@
      ]
     },
     {
-     "line": 2259,
+     "line": 2234,
      "kind": "listener",
      "features": [
       "live",
@@ -9056,7 +9050,7 @@
      ]
     },
     {
-     "line": 2452,
+     "line": 2427,
      "kind": "call",
      "features": [
       "live",
@@ -9271,7 +9265,7 @@
  },
  "crossFeatureEffects": [
   {
-   "line": 195,
+   "line": 170,
    "kind": "assignment",
    "features": [
     "shell",
@@ -9283,7 +9277,7 @@
    ]
   },
   {
-   "line": 196,
+   "line": 171,
    "kind": "listener",
    "features": [
     "library",
@@ -9331,7 +9325,7 @@
    }
   },
   {
-   "line": 197,
+   "line": 172,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9347,7 +9341,7 @@
    ]
   },
   {
-   "line": 693,
+   "line": 668,
    "kind": "assignment",
    "features": [
     "shell",
@@ -9359,7 +9353,7 @@
    ]
   },
   {
-   "line": 726,
+   "line": 701,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9387,7 +9381,7 @@
    }
   },
   {
-   "line": 727,
+   "line": 702,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9447,7 +9441,7 @@
    }
   },
   {
-   "line": 851,
+   "line": 826,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9489,7 +9483,7 @@
    }
   },
   {
-   "line": 854,
+   "line": 829,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9504,7 +9498,7 @@
    ]
   },
   {
-   "line": 857,
+   "line": 832,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9524,7 +9518,7 @@
    }
   },
   {
-   "line": 1046,
+   "line": 1021,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9539,7 +9533,7 @@
    ]
   },
   {
-   "line": 1047,
+   "line": 1022,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9554,7 +9548,7 @@
    ]
   },
   {
-   "line": 1049,
+   "line": 1024,
    "kind": "listener",
    "features": [
     "library",
@@ -9583,7 +9577,7 @@
    ]
   },
   {
-   "line": 1050,
+   "line": 1025,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9604,7 +9598,7 @@
    }
   },
   {
-   "line": 1051,
+   "line": 1026,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9625,7 +9619,7 @@
    }
   },
   {
-   "line": 1103,
+   "line": 1078,
    "kind": "listener",
    "features": [
     "live",
@@ -9658,7 +9652,7 @@
    }
   },
   {
-   "line": 1104,
+   "line": 1079,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9676,7 +9670,7 @@
    ]
   },
   {
-   "line": 1431,
+   "line": 1406,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9688,7 +9682,7 @@
    ]
   },
   {
-   "line": 1537,
+   "line": 1512,
    "kind": "call",
    "features": [
     "preparation",
@@ -9697,7 +9691,7 @@
    "summary": "reports5.push(['Flexible preparation',()=>[['Opening',prep().opening8],['Possibl"
   },
   {
-   "line": 1539,
+   "line": 1514,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9709,7 +9703,7 @@
    ]
   },
   {
-   "line": 1542,
+   "line": 1517,
    "kind": "assignment",
    "features": [
     "shell",
@@ -9723,7 +9717,7 @@
    ]
   },
   {
-   "line": 1587,
+   "line": 1562,
    "kind": "call",
    "features": [
     "preparation",
@@ -9732,7 +9726,7 @@
    "summary": "Object.assign(meaning11,safetyInfo,{'Dungeons & Dragons 5e — 2024':'The revised "
   },
   {
-   "line": 1867,
+   "line": 1842,
    "kind": "listener",
    "features": [
     "resources",
@@ -9761,7 +9755,7 @@
    }
   },
   {
-   "line": 1907,
+   "line": 1882,
    "kind": "assignment",
    "features": [
     "resources",
@@ -9773,7 +9767,7 @@
    ]
   },
   {
-   "line": 2055,
+   "line": 2030,
    "kind": "listener",
    "features": [
     "library",
@@ -9820,7 +9814,7 @@
    }
   },
   {
-   "line": 2056,
+   "line": 2031,
    "kind": "listener",
    "features": [
     "live",
@@ -9832,7 +9826,7 @@
    ]
   },
   {
-   "line": 2059,
+   "line": 2034,
    "kind": "call",
    "features": [
     "live",
@@ -9842,7 +9836,7 @@
    "summary": "setInterval(()=>{if(route!=='live13')return;clockUI13();let l=session()?.data.li"
   },
   {
-   "line": 2061,
+   "line": 2036,
    "kind": "listener",
    "features": [
     "live",
@@ -9856,7 +9850,7 @@
    ]
   },
   {
-   "line": 2072,
+   "line": 2047,
    "kind": "listener",
    "features": [
     "live",
@@ -9888,7 +9882,7 @@
    }
   },
   {
-   "line": 2095,
+   "line": 2070,
    "kind": "call",
    "features": [
     "maps",
@@ -9897,7 +9891,7 @@
    "summary": "setInterval(()=>{if(route==='live13'||dialog15.open||publicAsset15)status15()},6"
   },
   {
-   "line": 2213,
+   "line": 2188,
    "kind": "listener",
    "features": [
     "live",
@@ -9921,7 +9915,7 @@
    }
   },
   {
-   "line": 2214,
+   "line": 2189,
    "kind": "listener",
    "features": [
     "combat",
@@ -9944,7 +9938,7 @@
    ]
   },
   {
-   "line": 2259,
+   "line": 2234,
    "kind": "listener",
    "features": [
     "live",
@@ -9957,7 +9951,7 @@
    ]
   },
   {
-   "line": 2426,
+   "line": 2401,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9969,7 +9963,7 @@
    ]
   },
   {
-   "line": 2449,
+   "line": 2424,
    "kind": "call",
    "features": [
     "live",
@@ -9985,7 +9979,7 @@
    ]
   },
   {
-   "line": 2452,
+   "line": 2427,
    "kind": "call",
    "features": [
     "live",

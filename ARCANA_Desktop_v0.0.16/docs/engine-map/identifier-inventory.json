@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 44,
-  "sourceFiles": 89,
-  "testFiles": 55,
+  "sourceFiles": 90,
+  "testFiles": 56,
   "testFilesReadingEngine": 15,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -519,6 +519,17 @@
     "importCampaign"
    ]
   },
+  "../services/metadataRepository.js": {
+   "metaOpen13": [
+    "(boot)"
+   ],
+   "readMetadata": [
+    "metaRead13"
+   ],
+   "writeMetadata": [
+    "metaWrite13"
+   ]
+  },
   "vue": {
    "shallowRef": [
     "completionRevision"
@@ -527,10 +538,8 @@
  },
  "storageKeys": {
   "arcana.dm.prototype.v002": [
-   "src/legacy/arcana-engine.js"
-  ],
-  "arcana.dm.metadata.v001": [
-   "src/legacy/arcana-engine.js"
+   "src/legacy/arcana-engine.js",
+   "src/services/metadataRepository.js"
   ],
   "arcana.dm.assets.v002": [
    "src/legacy/arcana-engine.js"
@@ -552,6 +561,9 @@
   ],
   "arcana.reportStudio.sections.": [
    "src/composables/reportPreferences.js"
+  ],
+  "arcana.dm.metadata.v001": [
+   "src/services/metadataRepository.js"
   ]
  },
  "desktopChannels": {
@@ -2965,7 +2977,7 @@
    "engine": [
     "newCampaign"
    ],
-   "engineMentions": 42,
+   "engineMentions": 39,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -2981,7 +2993,8 @@
     "src/screens/CampaignLocations.vue",
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
-    "src/screens/WritingWizard.vue"
+    "src/screens/WritingWizard.vue",
+    "src/services/metadataRepository.js"
    ]
   },
   "event13": {
@@ -3125,7 +3138,8 @@
    ],
    "engineMentions": 3,
    "files": [
-    "desktop/report-pdf.cjs"
+    "desktop/report-pdf.cjs",
+    "src/services/metadataRepository.js"
    ]
   },
   "focus10": {
@@ -5509,7 +5523,6 @@
    "liveScreen13",
    "log13",
    "metaDB13",
-   "metaOpen13",
    "metaRead13",
    "metaWrite13",
    "mode13",
