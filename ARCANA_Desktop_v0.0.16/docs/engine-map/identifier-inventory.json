@@ -3297,6 +3297,7 @@
    "selectors": 2,
    "engineMentions": 44,
    "files": [
+    "src/components/RelationshipEditor.vue",
     "src/screens/CampaignLibrary.vue",
     "src/screens/WritingWizard.vue"
    ]
@@ -4271,6 +4272,7 @@
    "engineMentions": 42,
    "files": [
     "src/components/ContentBoundaries.vue",
+    "src/components/RelationshipEditor.vue",
     "src/components/ScheduleField.vue",
     "src/components/SessionChronometer.vue",
     "src/components/SessionZeroReportPreview.vue",
