@@ -1,0 +1,5932 @@
+{
+ "generatedBy": "scripts/engine-map/run.mjs",
+ "source": [
+  "src/legacy/arcana-engine.js",
+  "src/styles/arcana.css",
+  "src/composables/uiBridge.js",
+  "src/",
+  "desktop/",
+  "tests/"
+ ],
+ "readme": "docs/engine-map/README.md",
+ "summary": {
+  "vueFiles": 44,
+  "sourceFiles": 84,
+  "testFiles": 48,
+  "testFilesReadingEngine": 16,
+  "cssClasses": 271,
+  "cssClassesNotFoundInCode": 11,
+  "dataAttributes": 183,
+  "dataAttributesHandledByEngineInVue": 34,
+  "islandKindsRegistered": 21,
+  "islandKindsUsedByEngine": 21,
+  "storageKeys": 9,
+  "desktopChannels": 10
+ },
+ "islands": {
+  "advancement": {
+   "component": "AdvancementField",
+   "file": "../components/AdvancementField.vue",
+   "engine": [
+    "dropdownField11",
+    "field2",
+    "openDropdownHelp11"
+   ]
+  },
+  "attachmentProgress": {
+   "component": "AttachmentProgress",
+   "file": "../components/AttachmentProgress.vue",
+   "engine": [
+    "resourceDialog4",
+    "reviewImport11",
+    "sheetDialog5",
+    "upload4",
+    "uploadAttachmentInput11"
+   ]
+  },
+  "audio": {
+   "component": "AudioMiniPlayer",
+   "file": "../components/AudioMiniPlayer.vue",
+   "engine": [
+    "syncMini17"
+   ]
+  },
+  "boundaries": {
+   "component": "ContentBoundaries",
+   "file": "../components/ContentBoundaries.vue",
+   "engine": [
+    "zeroBody"
+   ]
+  },
+  "characterdetails": {
+   "component": "LegacyCharacterDetails",
+   "file": "../components/LegacyCharacterDetails.vue",
+   "engine": [
+    "partyHTML"
+   ]
+  },
+  "cover": {
+   "component": "CampaignCoverField",
+   "file": "../components/CampaignCoverField.vue",
+   "engine": [
+    "field2"
+   ]
+  },
+  "economy": {
+   "component": "TurnResources",
+   "file": "../components/TurnResources.vue",
+   "engine": [
+    "economyHTML23"
+   ]
+  },
+  "magic": {
+   "component": "SpellResources",
+   "file": "../components/SpellResources.vue",
+   "engine": [
+    "castingHTML23"
+   ]
+  },
+  "maptools": {
+   "component": "MapToolButtons",
+   "file": "../components/MapToolButtons.vue",
+   "engine": [
+    "syncMapControls18"
+   ]
+  },
+  "membersheet": {
+   "component": "MemberCharacterSheet",
+   "file": "../components/MemberCharacterSheet.vue",
+   "engine": [
+    "partyHTML"
+   ]
+  },
+  "nav": {
+   "component": "LiveNavigation",
+   "file": "../components/LiveNavigation.vue",
+   "engine": [
+    "liveScreen13"
+   ]
+  },
+  "prepnav": {
+   "component": "PreparationNavigation",
+   "file": "../components/PreparationNavigation.vue",
+   "engine": [
+    "render"
+   ]
+  },
+  "relationshipEditor": {
+   "component": "RelationshipEditor",
+   "file": "../components/RelationshipEditor.vue",
+   "engine": [
+    "nxEdgeDialog"
+   ]
+  },
+  "relationshipPortrait": {
+   "component": "RelationshipPortrait",
+   "file": "../components/RelationshipPortrait.vue",
+   "engine": [
+    "nxPortraitMarkup"
+   ]
+  },
+  "reportPreview": {
+   "component": "SessionZeroReportPreview",
+   "file": "../components/SessionZeroReportPreview.vue",
+   "engine": [
+    "previewReport"
+   ]
+  },
+  "schedule": {
+   "component": "ScheduleField",
+   "file": "../components/ScheduleField.vue",
+   "engine": [
+    "(boot)",
+    "field2"
+   ]
+  },
+  "spellbook": {
+   "component": "Spellbook",
+   "file": "../components/Spellbook.vue",
+   "engine": [
+    "spellCards23"
+   ]
+  },
+  "storyRecord": {
+   "component": "StoryRecordActions",
+   "file": "../components/StoryRecordActions.vue",
+   "engine": [
+    "storyRecordActions11"
+   ]
+  },
+  "tracker": {
+   "component": "TurnTracker",
+   "file": "../components/TurnTracker.vue",
+   "engine": [
+    "tracker21"
+   ]
+  },
+  "weekdays": {
+   "component": "WeekdayField",
+   "file": "../components/WeekdayField.vue",
+   "engine": [
+    "field2"
+   ]
+  },
+  "writingStudio": {
+   "component": "WritingStudio",
+   "file": "../components/WritingStudio.vue",
+   "engine": [
+    "privateStoryWriting11",
+    "studio11"
+   ]
+  }
+ },
+ "modules": {
+  "../characterSheets/readPDF.js": {
+   "parsePDFBetter": [
+    "readMagic23",
+    "readMemberSheet",
+    "sheetDialog5"
+   ],
+   "pdfKeys": [
+    "(boot)",
+    "partyHTML"
+   ],
+   "sheetFromText": [
+    "(boot)"
+   ]
+  },
+  "../composables/attachmentFormats.js": {
+   "describeAttachmentFormats": [
+    "attachments",
+    "upload4"
+   ],
+   "validateAttachmentSelection": [
+    "resourceDialog4",
+    "sheetDialog5",
+    "uploadAttachmentInput11"
+   ]
+  },
+  "../composables/attachmentOptimization.js": {
+   "optimizePortraitAttachment": [
+    "importFiles",
+    "resourceDialog4"
+   ]
+  },
+  "../composables/campaignLocations.js": {
+   "applyActualLogistics": [
+    "sessionZeroWorkspace11"
+   ],
+   "applyLocationHandoff": [
+    "createSession4"
+   ],
+   "assignMissingStoryIds": [
+    "wizardScreen"
+   ],
+   "attendanceSuggestion": [
+    "wizardScreen"
+   ],
+   "hasIncomingReference": [
+    "campaignLocations11",
+    "updateStoryRecord11"
+   ],
+   "locationConnectionRows": [
+    "nxBuild"
+   ],
+   "saveMapLocations": [
+    "mapLocationModel11"
+   ],
+   "suggestedActualLogistics": [
+    "sessionZeroWorkspace11"
+   ],
+   "validLocationParent": [
+    "campaignLocations11"
+   ]
+  },
+  "../composables/campaignNarrative.js": {
+   "campaignNarrativeContext": [
+    "(boot)"
+   ]
+  },
+  "../composables/campaignResources.js": {
+   "campaignResourceCatalog": [
+    "writingResources11"
+   ]
+  },
+  "../composables/contentBoundaries.js": {
+   "updateBoundary": [
+    "(boot)"
+   ]
+  },
+  "../composables/coverImage.js": {
+   "coverLimit": [
+    "(boot)"
+   ]
+  },
+  "../composables/individualReports.js": {
+   "individualReportSnapshots": [
+    "(boot)"
+   ]
+  },
+  "../composables/knowledgeMatrix.js": {
+   "briefingKnowledge": [
+    "sessionZeroWorkspace11"
+   ],
+   "editKnowledgeState": [
+    "knowledgeModel11",
+    "saveLinkedCharacterKnowledge18"
+   ],
+   "linkSecretKnowledge": [
+    "updateStoryRecord11"
+   ],
+   "openingBriefings": [
+    "wizardScreen"
+   ],
+   "recordRevelation": [
+    "revealLinkedSecret18"
+   ],
+   "saveBriefingPublication": [
+    "sessionZeroWorkspace11"
+   ]
+  },
+  "../composables/notifications.js": {
+   "recordNotification": [
+    "toast"
+   ]
+  },
+  "../composables/optionSearch.js": {
+   "norm8": [
+    "(boot)",
+    "addResource11",
+    "candidates11",
+    "linkManuscript11",
+    "nxBuild",
+    "rank8",
+    "resourceDialog4",
+    "resources13",
+    "sessionScreen",
+    "smartDraw11",
+    "smartPick11",
+    "wizardScreen"
+   ]
+  },
+  "../composables/persistenceDiagnostics.js": {
+   "enablePersistenceDiagnostics": [
+    "(boot)"
+   ],
+   "measurePersistence": [
+    "saveQueue13",
+    "wizardScreen"
+   ],
+   "persistenceEvent": [
+    "(boot)",
+    "metaWrite13",
+    "saveQueue13"
+   ]
+  },
+  "../composables/regionalLocale.js": {
+   "regionalLocale": [
+    "content13",
+    "enemyDialog4",
+    "history14",
+    "reportContent",
+    "reportLines18"
+   ]
+  },
+  "../composables/relationshipFilters.js": {
+   "filterRelationshipGraph": [
+    "nxBuild"
+   ]
+  },
+  "../composables/relationshipHistory.js": {
+   "relationshipHistory": [
+    "editRelationship11"
+   ],
+   "relationshipPortraitId": [
+    "nxPortraitId"
+   ]
+  },
+  "../composables/reviewIntegrity.js": {
+   "reviewReferenceIssues": [
+    "reviewDashboard11"
+   ]
+  },
+  "../composables/saveQueue.js": {
+   "createSaveQueue": [
+    "saveQueue13"
+   ]
+  },
+  "../composables/scheduleValues.js": {
+   "displayScheduleValue": [
+    "sessionZeroWorkspace11"
+   ],
+   "parseScheduleValue": [
+    "(boot)"
+   ]
+  },
+  "../composables/sessionOpening.js": {
+   "openingImageIsReferenced": [
+    "writingImage11"
+   ],
+   "sessionOpeningReference": [
+    "studio11",
+    "writingImage11"
+   ]
+  },
+  "../composables/workspacePlanning.js": {
+   "discussionTopics": [
+    "sessionZeroWorkspace11"
+   ],
+   "reviseWorkspaceTask": [
+    "sessionZeroWorkspace11"
+   ]
+  },
+  "../composables/worldMaps.js": {
+   "assignWorldMap": [
+    "wizardScreen"
+   ],
+   "editWorldMap": [
+    "wizardScreen"
+   ],
+   "mapKey": [
+    "campaignLocations11",
+    "mapLocationModel11",
+    "reviewDashboard11",
+    "wizardScreen"
+   ],
+   "preserveMapKeys": [
+    "importCampaign"
+   ]
+  },
+  "../composables/writingImages.js": {
+   "isWritingImage": [
+    "writingImage11"
+   ],
+   "verifyWritingImage": [
+    "writingImage11"
+   ]
+  },
+  "../screens/sectionCompletion.js": {
+   "completionFingerprint": [
+    "wizardScreen"
+   ]
+  },
+  "../screens/sessionZeroSteps.js": {
+   "adjacentZeroStep": [
+    "moveStep"
+   ],
+   "campaignStoryHeadings": [
+    "campaignFrameworkFields11",
+    "storyHTML",
+    "studio11"
+   ],
+   "createZeroSubsectionLabel": [
+    "journalHTML"
+   ],
+   "normalizeZeroStep": [
+    "setStep",
+    "wizardScreen"
+   ],
+   "zeroStepIds": [
+    "reviewDashboard11",
+    "wizardScreen"
+   ],
+   "zeroStepLabel": [
+    "zeroStepDescription",
+    "zeroStepTitle"
+   ],
+   "zeroStepMembers": [
+    "(boot)",
+    "wizardScreen"
+   ],
+   "zeroStepNumber": [
+    "wizardScreen"
+   ],
+   "zeroStepSkipped": [
+    "wizardScreen"
+   ]
+  },
+  "vue": {
+   "shallowRef": [
+    "completionRevision"
+   ]
+  }
+ },
+ "storageKeys": {
+  "arcana.dm.prototype.v002": [
+   "src/legacy/arcana-engine.js"
+  ],
+  "arcana.dm.metadata.v001": [
+   "src/legacy/arcana-engine.js"
+  ],
+  "arcana.dm.assets.v002": [
+   "src/legacy/arcana-engine.js"
+  ],
+  "arcana.lastBackup.": [
+   "src/legacy/arcana-engine.js"
+  ],
+  "arcana.help6": [
+   "src/legacy/arcana-engine.js"
+  ],
+  "arcana.guideMode9": [
+   "src/legacy/arcana-engine.js"
+  ],
+  "arcana.ui10.recent": [
+   "src/legacy/arcana-engine.js"
+  ],
+  "arcana.reportStudio.theme": [
+   "src/components/SessionZeroReportPreview.vue"
+  ],
+  "arcana.reportStudio.sections.": [
+   "src/composables/reportPreferences.js"
+  ]
+ },
+ "desktopChannels": {
+  "arcana:save-campaign-backup": [
+   "desktop/campaign-backup.cjs",
+   "desktop/preload.cjs"
+  ],
+  "arcana:reveal-campaign-backup": [
+   "desktop/campaign-backup.cjs",
+   "desktop/preload.cjs"
+  ],
+  "arcana:export-individual-reports": [
+   "desktop/individual-reports.cjs",
+   "desktop/preload.cjs"
+  ],
+  "arcana:": [
+   "desktop/main.cjs",
+   "desktop/protocol-path.cjs"
+  ],
+  "arcana:persistence-diagnostics": [
+   "desktop/main.cjs",
+   "desktop/preload.cjs"
+  ],
+  "arcana:regional-locale": [
+   "desktop/main.cjs",
+   "desktop/preload.cjs"
+  ],
+  "arcana:close-result": [
+   "desktop/main.cjs",
+   "desktop/preload.cjs"
+  ],
+  "arcana:prepare-close": [
+   "desktop/main.cjs",
+   "desktop/preload.cjs"
+  ],
+  "arcana:export-report-pdf": [
+   "desktop/preload.cjs",
+   "desktop/report-pdf.cjs"
+  ],
+  "arcana:reveal-report-pdf": [
+   "desktop/preload.cjs",
+   "desktop/report-pdf.cjs"
+  ]
+ },
+ "vueUsesEngineHandled": {
+  "data-action": [
+   "src/components/RelationshipEditor.vue",
+   "src/components/SessionZeroReportPreview.vue",
+   "src/components/Spellbook.vue",
+   "src/screens/CampaignHome.vue",
+   "src/screens/CampaignLibrary.vue",
+   "src/screens/CampaignSessions.vue",
+   "src/screens/SessionZeroWelcome.vue",
+   "src/screens/WritingWizard.vue"
+  ],
+  "data-apply-field": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-apply-key": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-attach": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-combat18": [
+   "src/components/SpellResources.vue",
+   "src/components/Spellbook.vue",
+   "src/components/TurnResources.vue"
+  ],
+  "data-delete-c": [
+   "src/screens/CampaignLibrary.vue"
+  ],
+  "data-delrow": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-draft5": [
+   "src/screens/CampaignSessions.vue"
+  ],
+  "data-filename": [
+   "src/components/MemberCharacterSheet.vue",
+   "src/screens/WorldMapAttachment.vue"
+  ],
+  "data-history14": [
+   "src/screens/SessionLifecycleActions.vue"
+  ],
+  "data-index": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-l13": [
+   "src/components/SessionChronometer.vue",
+   "src/screens/GameLaunch.vue",
+   "src/screens/SessionReport.vue"
+  ],
+  "data-launch13": [
+   "src/screens/CampaignSessions.vue"
+  ],
+  "data-open-c": [
+   "src/screens/CampaignHome.vue",
+   "src/screens/CampaignLibrary.vue"
+  ],
+  "data-open-s": [
+   "src/screens/CampaignSessions.vue"
+  ],
+  "data-p": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-paste-sheet": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-profile13": [
+   "src/screens/GameLaunch.vue"
+  ],
+  "data-ref18": [
+   "src/components/MapToolButtons.vue",
+   "src/components/SpellResources.vue",
+   "src/components/Spellbook.vue",
+   "src/components/TurnResources.vue",
+   "src/components/TurnTracker.vue"
+  ],
+  "data-reopen14": [
+   "src/screens/SessionLifecycleActions.vue"
+  ],
+  "data-reparse": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-replay14": [
+   "src/screens/SessionLifecycleActions.vue"
+  ],
+  "data-report13": [
+   "src/screens/CampaignSessions.vue"
+  ],
+  "data-reporttool18": [
+   "src/screens/CampaignSessions.vue",
+   "src/screens/SessionReport.vue"
+  ],
+  "data-resume13": [
+   "src/screens/CampaignSessions.vue"
+  ],
+  "data-section13": [
+   "src/components/LiveNavigation.vue"
+  ],
+  "data-step": [
+   "src/screens/WritingWizard.vue"
+  ],
+  "data-suppress-help": [
+   "src/components/AdvancementField.vue",
+   "src/components/ScheduleField.vue",
+   "src/components/WeekdayField.vue",
+   "src/screens/WritingWizard.vue"
+  ],
+  "data-template11": [
+   "src/components/PlayerPreparationKit.vue"
+  ],
+  "data-tool18": [
+   "src/components/MapToolButtons.vue",
+   "src/components/SpellResources.vue",
+   "src/components/Spellbook.vue",
+   "src/components/TurnResources.vue",
+   "src/components/TurnTracker.vue"
+  ],
+  "data-use-suggestion": [
+   "src/components/MemberCharacterSheet.vue"
+  ],
+  "data-value18": [
+   "src/components/SpellResources.vue",
+   "src/components/Spellbook.vue",
+   "src/components/TurnResources.vue"
+  ],
+  "data-viewasset": [
+   "src/components/MemberCharacterSheet.vue",
+   "src/screens/WorldMapAttachment.vue"
+  ],
+  "data-vue-tooltip": [
+   "src/components/ArcanaTooltip.vue"
+  ]
+ },
+ "dataAttributes": {
+  "data-ack5": {
+   "engine": [
+    "(boot)",
+    "checkMarkup5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-action": {
+   "engine": [
+    "(boot)",
+    "campaignLocations11",
+    "containerDialog5",
+    "dialog18",
+    "edgeDialog4",
+    "enemyDialog4",
+    "importReport18",
+    "linkManuscript11",
+    "localDialog5",
+    "mapDialog4",
+    "newCampaign",
+    "newSession",
+    "nxNodeDialog",
+    "openSession",
+    "planReport4",
+    "presentMap18",
+    "presetDialog5",
+    "previewReport",
+    "readHistory5",
+    "report5",
+    "resourceDialog4",
+    "review4",
+    "reviewImport11",
+    "search7",
+    "sheetDialog5",
+    "spellCards23",
+    "variation5",
+    "wizardScreen",
+    "workspaceScreen"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/RelationshipEditor.vue",
+    "src/components/SessionZeroReportPreview.vue",
+    "src/components/Spellbook.vue",
+    "src/screens/CampaignHome.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "data-addmulti": {
+   "engine": [
+    "(boot)",
+    "enhanceSmart11",
+    "field2",
+    "journalHTML"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "enhanceSmart11"
+   ],
+   "cssSelectors": 1
+  },
+  "data-addrow": {
+   "engine": [
+    "(boot)",
+    "rowList"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-all4": {
+   "engine": [
+    "party4"
+   ]
+  },
+  "data-apply-field": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-apply-key": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-archive14": {
+   "engine": [
+    "(boot)",
+    "history14"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-attach": {
+   "engine": [
+    "(boot)",
+    "attachments",
+    "uploadAttachmentInput11",
+    "wizardScreen"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "uploadAttachmentInput11",
+    "wizardScreen"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-attend4": {
+   "engine": [
+    "(boot)",
+    "party4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-audience5": {
+   "engine": [
+    "localDialog5"
+   ],
+   "engineHandles": [
+    "localDialog5"
+   ]
+  },
+  "data-audio16": {
+   "engine": [
+    "liveScreen13",
+    "syncAudio16"
+   ],
+   "engineHandles": [
+    "syncAudio16"
+   ]
+  },
+  "data-audiofile16": {
+   "engine": [
+    "(boot)",
+    "assetButtons13"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-black15": {
+   "engine": [
+    "liveScreen13",
+    "status15"
+   ],
+   "engineHandles": [
+    "status15"
+   ]
+  },
+  "data-bookgroup": {
+   "engine": [
+    "(boot)",
+    "rulesHTML",
+    "zeroBody"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-candidate11": {
+   "engine": [
+    "reviewImport11"
+   ],
+   "engineHandles": [
+    "reviewImport11"
+   ]
+  },
+  "data-card23": {
+   "engine": [
+    "hpHTML18",
+    "refreshCards23"
+   ],
+   "engineHandles": [
+    "refreshCards23"
+   ],
+   "cssSelectors": 1
+  },
+  "data-cardcombat23": {
+   "engine": [
+    "hpHTML18",
+    "refreshCards23"
+   ],
+   "engineHandles": [
+    "refreshCards23"
+   ]
+  },
+  "data-carry5": {
+   "engine": [
+    "(boot)",
+    "carry5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-check": {
+   "engine": [
+    "(boot)",
+    "audiences",
+    "checkList",
+    "wizardScreen"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-clear": {
+   "engine": [
+    "(boot)",
+    "rulesHTML",
+    "zeroBody"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-clear-image": {
+   "engine": [
+    "(boot)",
+    "fieldHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-combat18": {
+   "engine": [
+    "(boot)",
+    "attr23",
+    "hpHTML18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/SpellResources.vue",
+    "src/components/Spellbook.vue",
+    "src/components/TurnResources.vue"
+   ]
+  },
+  "data-cond18": {
+   "engine": [
+    "action18"
+   ],
+   "engineHandles": [
+    "action18"
+   ]
+  },
+  "data-container5": {
+   "engine": [
+    "(boot)",
+    "containers5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-contitem5": {
+   "engine": [
+    "containerDialog5"
+   ],
+   "engineHandles": [
+    "containerDialog5"
+   ]
+  },
+  "data-control15": {
+   "engine": [
+    "liveScreen13"
+   ]
+  },
+  "data-count11": {
+   "engine": [
+    "editorUpdate11",
+    "studio11"
+   ],
+   "engineHandles": [
+    "editorUpdate11"
+   ]
+  },
+  "data-create4": {
+   "engine": [
+    "(boot)",
+    "newSession"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-delete-c": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "data-delrow": {
+   "engine": [
+    "(boot)",
+    "attachments",
+    "rowList"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-dir": {
+   "engine": [
+    "(boot)",
+    "storyHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-dir4": {
+   "engine": [
+    "story4"
+   ]
+  },
+  "data-draft5": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "data-edge4": {
+   "engine": [
+    "(boot)",
+    "graphMarkup4",
+    "help6Selector"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "cssSelectors": 1
+  },
+  "data-enemy4": {
+   "engine": [
+    "(boot)",
+    "encounter4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-enemycount4": {
+   "engine": [
+    "enemyDialog4"
+   ],
+   "engineHandles": [
+    "enemyDialog4"
+   ]
+  },
+  "data-export": {
+   "engine": [
+    "review4"
+   ],
+   "files": [
+    "src/screens/CampaignSessions.vue",
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "data-exporttext11": {
+   "engine": [
+    "studio11"
+   ]
+  },
+  "data-field": {
+   "engine": [
+    "(boot)",
+    "fieldHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-filename": {
+   "engine": [
+    "(boot)",
+    "assetButtons13",
+    "attachments",
+    "fileRows4",
+    "party4",
+    "sheetDialog5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue",
+    "src/screens/WorldMapAttachment.vue"
+   ]
+  },
+  "data-find11": {
+   "engine": [
+    "(boot)",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-findnext11": {
+   "engine": [
+    "studio11"
+   ]
+  },
+  "data-format11": {
+   "engine": [
+    "(boot)",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-gfit4": {
+   "engine": [
+    "graph4"
+   ]
+  },
+  "data-gmode4": {
+   "engine": [
+    "(boot)",
+    "graph4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-graphview": {
+   "engine": [
+    "(boot)",
+    "legacyRelationHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-guide-mode9": {
+   "engine": [
+    "guideSync9"
+   ],
+   "cssSelectors": 4,
+   "files": [
+    "src/components/AdvancementField.vue"
+   ]
+  },
+  "data-gzoom4": {
+   "engine": [
+    "(boot)",
+    "graph4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-hid5": {
+   "engine": [
+    "(boot)",
+    "historyRows5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-history14": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/SessionLifecycleActions.vue"
+   ]
+  },
+  "data-history5": {
+   "engine": [
+    "(boot)",
+    "historyRows5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-hp18": {
+   "engine": [
+    "(boot)",
+    "hpHTML18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "cssSelectors": 2
+  },
+  "data-i11": {
+   "engine": [
+    "smartDraw11",
+    "smartOpen11"
+   ],
+   "engineHandles": [
+    "smartOpen11"
+   ]
+  },
+  "data-icon": {
+   "engine": [
+    "syncMini17"
+   ],
+   "engineHandles": [
+    "syncMini17"
+   ]
+  },
+  "data-image": {
+   "engine": [
+    "(boot)",
+    "fieldHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-import11": {
+   "engine": [
+    "(boot)",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-index": {
+   "engine": [
+    "(boot)",
+    "attachments",
+    "field2",
+    "rowList",
+    "storyHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-index11": {
+   "engine": [
+    "(boot)",
+    "manuscriptLinkPath11",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "manuscriptLinkPath11"
+   ]
+  },
+  "data-index18": {
+   "engine": [
+    "(boot)",
+    "resourceActions18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-inherit5": {
+   "engine": [
+    "carry5"
+   ]
+  },
+  "data-init18": {
+   "engine": [
+    "(boot)",
+    "combatHTML18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-inputid": {
+   "engine": [
+    "(boot)",
+    "field2",
+    "journalHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-kind": {
+   "engine": [
+    "(boot)",
+    "graphDraw4",
+    "graphFit4",
+    "graphMarkup4"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "graphDraw4",
+    "graphFit4"
+   ]
+  },
+  "data-know18": {
+   "engine": [
+    "(boot)",
+    "resourceActions18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-l13": {
+   "engine": [
+    "(boot)",
+    "content13",
+    "liveScreen13"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "liveScreen13"
+   ],
+   "cssSelectors": 1,
+   "files": [
+    "src/components/SessionChronometer.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "data-launch13": {
+   "engine": [
+    "(boot)",
+    "workspaceScreen"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "data-layer5": {
+   "engine": [
+    "presetDialog5"
+   ],
+   "engineHandles": [
+    "presetDialog5"
+   ]
+  },
+  "data-layout18": {
+   "engine": [
+    "liveScreen13"
+   ],
+   "cssSelectors": 8
+  },
+  "data-library-search4": {
+   "engine": [
+    "library4"
+   ]
+  },
+  "data-life14": {
+   "engine": [
+    "(boot)",
+    "endDialog14",
+    "history14"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-linktext11": {
+   "engine": [
+    "studio11"
+   ]
+  },
+  "data-local5": {
+   "engine": [
+    "(boot)",
+    "resourcePlans5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-manuscriptlinks11": {
+   "engine": [
+    "renderManuscriptLinks11",
+    "studio11"
+   ],
+   "engineHandles": [
+    "renderManuscriptLinks11"
+   ]
+  },
+  "data-map4": {
+   "engine": [
+    "(boot)",
+    "library4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-media5": {
+   "engine": [
+    "presetDialog5"
+   ],
+   "engineHandles": [
+    "presetDialog5"
+   ]
+  },
+  "data-member": {
+   "engine": [
+    "(boot)",
+    "partyHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-miniall17": {
+   "engine": [
+    "mountMini17"
+   ]
+  },
+  "data-miniloop17": {
+   "engine": [
+    "mountMini17",
+    "syncMini17"
+   ],
+   "engineHandles": [
+    "mountMini17",
+    "syncMini17"
+   ]
+  },
+  "data-miniopen17": {
+   "engine": [
+    "mountMini17"
+   ]
+  },
+  "data-miniplay17": {
+   "engine": [
+    "mountMini17",
+    "syncMini17"
+   ],
+   "engineHandles": [
+    "mountMini17",
+    "syncMini17"
+   ]
+  },
+  "data-minirow17": {
+   "engine": [
+    "mountMini17",
+    "syncMini17"
+   ]
+  },
+  "data-ministop17": {
+   "engine": [
+    "mountMini17"
+   ],
+   "engineHandles": [
+    "mountMini17"
+   ]
+  },
+  "data-minivol17": {
+   "engine": [
+    "mountMini17",
+    "syncMini17"
+   ],
+   "engineHandles": [
+    "mountMini17",
+    "syncMini17"
+   ]
+  },
+  "data-mode11": {
+   "engine": [
+    "(boot)",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-move": {
+   "engine": [
+    "(boot)",
+    "storyHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-mpiece4": {
+   "engine": [
+    "mapDialog4"
+   ],
+   "engineHandles": [
+    "mapDialog4"
+   ]
+  },
+  "data-node": {
+   "engine": [
+    "legacyRelationHTML"
+   ]
+  },
+  "data-node4": {
+   "engine": [
+    "(boot)",
+    "graphMarkup4",
+    "help6Selector"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "cssSelectors": 1
+  },
+  "data-nxadd": {
+   "engine": [
+    "(boot)",
+    "relationHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-nxedge": {
+   "engine": [
+    "(boot)",
+    "help6Selector",
+    "nxGraphMarkup"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-nxfit": {
+   "engine": [
+    "relationHTML"
+   ]
+  },
+  "data-nxnode": {
+   "engine": [
+    "(boot)",
+    "help6Selector",
+    "nxGraphMarkup"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-nxport": {
+   "engine": [
+    "(boot)",
+    "help6Selector",
+    "nxGraphMarkup"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-nxtool": {
+   "engine": [
+    "(boot)",
+    "relationHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-nxview": {
+   "engine": [
+    "(boot)",
+    "relationHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-nxzoom": {
+   "engine": [
+    "(boot)",
+    "relationHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-objective18": {
+   "engine": [
+    "(boot)",
+    "resourceActions18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-open-c": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignHome.vue",
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "data-open-s": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "data-open7": {
+   "engine": [
+    "search7"
+   ],
+   "engineHandles": [
+    "search7"
+   ]
+  },
+  "data-order4": {
+   "engine": [
+    "(boot)",
+    "story4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-overlap13": {
+   "engine": [
+    "helpPlace13"
+   ]
+  },
+  "data-p": {
+   "engine": [
+    "(boot)",
+    "field2",
+    "legacyRelationHTML",
+    "studio11",
+    "wizardScreen"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "wizardScreen"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-paste-sheet": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-pc18": {
+   "engine": [
+    "(boot)",
+    "resourceActions18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-playerknow18": {
+   "engine": [
+    "(boot)",
+    "resourceActions18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-port4": {
+   "engine": [
+    "(boot)",
+    "graphMarkup4",
+    "help6Selector"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "cssSelectors": 1
+  },
+  "data-preport4": {
+   "engine": [
+    "review4"
+   ]
+  },
+  "data-preset5": {
+   "engine": [
+    "(boot)",
+    "presets5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-preview11": {
+   "engine": [
+    "editorUpdate11",
+    "studio11"
+   ],
+   "engineHandles": [
+    "editorUpdate11"
+   ]
+  },
+  "data-preview15": {
+   "engine": [
+    "(boot)",
+    "assetButtons13"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-prevreport5": {
+   "engine": [
+    "(boot)",
+    "continuity4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-printreport": {
+   "engine": [
+    "planReport4",
+    "previewReport",
+    "report5"
+   ],
+   "files": [
+    "src/components/SessionZeroReportPreview.vue"
+   ]
+  },
+  "data-profile13": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/GameLaunch.vue"
+   ]
+  },
+  "data-publicmap18": {
+   "engine": [
+    "presentMap18",
+    "redrawPublicMap18"
+   ],
+   "engineHandles": [
+    "redrawPublicMap18"
+   ]
+  },
+  "data-r-add": {
+   "engine": [
+    "(boot)",
+    "graph4",
+    "library4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-r-edit": {
+   "engine": [
+    "(boot)",
+    "library4",
+    "story4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-r-on": {
+   "engine": [
+    "(boot)",
+    "library4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-r-select": {
+   "engine": [
+    "(boot)",
+    "library4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-recipient18": {
+   "engine": [
+    "(boot)",
+    "resourceActions18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-ref18": {
+   "engine": [
+    "btn18",
+    "migrateMapTools26",
+    "sideRow22",
+    "syncMapControls18",
+    "syncSideSelection22",
+    "tracker21"
+   ],
+   "engineHandles": [
+    "migrateMapTools26",
+    "syncMapControls18",
+    "syncSideSelection22"
+   ],
+   "files": [
+    "src/components/MapToolButtons.vue",
+    "src/components/SpellResources.vue",
+    "src/components/Spellbook.vue",
+    "src/components/TurnResources.vue",
+    "src/components/TurnTracker.vue"
+   ]
+  },
+  "data-refresh": {
+   "engine": [
+    "(boot)",
+    "field2",
+    "legacyRelationHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-remove": {
+   "engine": [
+    "(boot)",
+    "field2"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-reopen14": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/SessionLifecycleActions.vue"
+   ]
+  },
+  "data-reparse": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-replay14": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/SessionLifecycleActions.vue"
+   ]
+  },
+  "data-report": {
+   "engine": [
+    "(boot)",
+    "reportCenter"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-report-group": {
+   "engine": [
+    "reportContent"
+   ],
+   "files": [
+    "src/composables/reportPreferences.js"
+   ]
+  },
+  "data-report-key": {
+   "engine": [
+    "reportContent"
+   ],
+   "files": [
+    "src/components/SessionZeroReportPreview.vue"
+   ]
+  },
+  "data-report-rich": {
+   "engine": [
+    "reportContent"
+   ],
+   "files": [
+    "src/components/SessionZeroReportPreview.vue"
+   ]
+  },
+  "data-report13": {
+   "engine": [
+    "(boot)",
+    "workspaceScreen"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "data-report5": {
+   "engine": [
+    "review4"
+   ]
+  },
+  "data-reportpart5": {
+   "engine": [
+    "report5"
+   ],
+   "engineHandles": [
+    "report5"
+   ]
+  },
+  "data-reporttool18": {
+   "engine": [
+    "(boot)",
+    "continuity4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignSessions.vue",
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "data-resume13": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "data-return4": {
+   "engine": [
+    "wizardScreen"
+   ]
+  },
+  "data-reviewimport11": {
+   "engine": [
+    "(boot)",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-rfield": {
+   "engine": [
+    "optionMeaning11",
+    "qchoice4",
+    "qinput4",
+    "qtext4",
+    "resourceDialog4"
+   ],
+   "engineHandles": [
+    "optionMeaning11",
+    "resourceDialog4"
+   ]
+  },
+  "data-rfiles": {
+   "engine": [
+    "resourceDialog4",
+    "upload4"
+   ],
+   "engineHandles": [
+    "resourceDialog4"
+   ]
+  },
+  "data-rhistory5": {
+   "engine": [
+    "(boot)",
+    "resourcePlans5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-rlink": {
+   "engine": [
+    "resourceDialog4"
+   ],
+   "engineHandles": [
+    "resourceDialog4"
+   ]
+  },
+  "data-rremove": {
+   "engine": [
+    "fileRows4",
+    "resourceDialog4"
+   ],
+   "engineHandles": [
+    "resourceDialog4"
+   ]
+  },
+  "data-scene13": {
+   "engine": [
+    "(boot)",
+    "content13"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-search18": {
+   "engine": [
+    "(boot)",
+    "rulesHTML18"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-search4": {
+   "engine": [
+    "(boot)",
+    "library4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-section13": {
+   "engine": [
+    "(boot)",
+    "liveScreen13"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "liveScreen13"
+   ],
+   "files": [
+    "src/components/LiveNavigation.vue"
+   ]
+  },
+  "data-session14": {
+   "engine": [
+    "(boot)",
+    "history14"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-sheet5": {
+   "engine": [
+    "(boot)",
+    "party4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-sheetfield5": {
+   "engine": [
+    "sheetDialog5"
+   ],
+   "engineHandles": [
+    "sheetDialog5"
+   ]
+  },
+  "data-skip": {
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "data-smart-remove11": {
+   "engine": [
+    "enhanceSmart11",
+    "smartPick11"
+   ],
+   "engineHandles": [
+    "enhanceSmart11"
+   ]
+  },
+  "data-smart11": {
+   "engine": [
+    "enhanceSmart11"
+   ],
+   "engineHandles": [
+    "enhanceSmart11"
+   ]
+  },
+  "data-spellname23": {
+   "engine": [
+    "spellCards23"
+   ],
+   "engineHandles": [
+    "spellCards23"
+   ]
+  },
+  "data-src5": {
+   "engine": [
+    "(boot)",
+    "carry5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-state25": {
+   "engine": [
+    "economyHTML23"
+   ],
+   "cssSelectors": 3,
+   "files": [
+    "src/components/TurnResources.vue"
+   ]
+  },
+  "data-step": {
+   "engine": [
+    "(boot)",
+    "help6Text",
+    "render",
+    "review4",
+    "reviewHTML",
+    "wizardScreen"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "help6Text",
+    "render"
+   ],
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "data-stop16": {
+   "engine": [
+    "liveScreen13"
+   ]
+  },
+  "data-storyview4": {
+   "engine": [
+    "(boot)",
+    "story4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-studio-find": {
+   "files": [
+    "src/components/WritingStudio.vue"
+   ]
+  },
+  "data-studio11": {
+   "engine": [
+    "(boot)",
+    "linkWritingSelection11",
+    "manuscriptLinkPath11",
+    "studio11",
+    "wizardScreen"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "linkWritingSelection11",
+    "manuscriptLinkPath11",
+    "wizardScreen"
+   ]
+  },
+  "data-suppress-help": {
+   "engine": [
+    "help6Decorate",
+    "help6Schedule"
+   ],
+   "engineHandles": [
+    "help6Decorate",
+    "help6Schedule"
+   ],
+   "files": [
+    "src/components/AdvancementField.vue",
+    "src/components/ScheduleField.vue",
+    "src/components/WeekdayField.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "data-template11": {
+   "engine": [
+    "(boot)",
+    "reviewImport11",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/PlayerPreparationKit.vue"
+   ]
+  },
+  "data-textresource11": {
+   "engine": [
+    "linkManuscript11"
+   ],
+   "engineHandles": [
+    "linkManuscript11"
+   ]
+  },
+  "data-tokenadd4": {
+   "engine": [
+    "mapDialog4"
+   ],
+   "engineHandles": [
+    "mapDialog4"
+   ]
+  },
+  "data-tool18": {
+   "engine": [
+    "(boot)",
+    "btn18",
+    "migrateMapTools26",
+    "sideRow22",
+    "syncMapControls18",
+    "tracker21"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "migrateMapTools26",
+    "syncMapControls18"
+   ],
+   "files": [
+    "src/components/MapToolButtons.vue",
+    "src/components/SpellResources.vue",
+    "src/components/Spellbook.vue",
+    "src/components/TurnResources.vue",
+    "src/components/TurnTracker.vue",
+    "src/composables/uiBridge.js"
+   ]
+  },
+  "data-unit21": {
+   "engine": [
+    "combatHTML18"
+   ]
+  },
+  "data-unlink11": {
+   "engine": [
+    "renderManuscriptLinks11"
+   ],
+   "engineHandles": [
+    "renderManuscriptLinks11"
+   ]
+  },
+  "data-use-suggestion": {
+   "engine": [
+    "(boot)"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "data-use10": {
+   "engine": [
+    "search7"
+   ],
+   "engineHandles": [
+    "search7"
+   ]
+  },
+  "data-usepreset5": {
+   "engine": [
+    "(boot)",
+    "presets5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-value18": {
+   "engine": [
+    "castingHTML23",
+    "economyHTML23",
+    "hpHTML18",
+    "mapHTML18",
+    "resourceActions18",
+    "sideRow22",
+    "spellCards23",
+    "syncSideSelection22",
+    "worldHTML18"
+   ],
+   "engineHandles": [
+    "syncSideSelection22"
+   ],
+   "files": [
+    "src/components/SpellResources.vue",
+    "src/components/Spellbook.vue",
+    "src/components/TurnResources.vue"
+   ]
+  },
+  "data-variation5": {
+   "engine": [
+    "(boot)",
+    "resourcePlans5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-viewasset": {
+   "engine": [
+    "(boot)",
+    "assetButtons13",
+    "attachments",
+    "fileRows4",
+    "party4",
+    "sheetDialog5"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ],
+   "files": [
+    "src/components/MemberCharacterSheet.vue",
+    "src/screens/WorldMapAttachment.vue"
+   ]
+  },
+  "data-vue-island": {
+   "engine": [
+    "(boot)",
+    "dropdownField11",
+    "island26",
+    "migrateMapTools26",
+    "mountMini17",
+    "openDropdownHelp11",
+    "patch23",
+    "render",
+    "resourceDialog4",
+    "reviewImport11",
+    "sheetDialog5",
+    "syncMapControls18",
+    "syncMini17",
+    "uploadAttachmentInput11"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "dropdownField11",
+    "openDropdownHelp11",
+    "patch23",
+    "render",
+    "resourceDialog4",
+    "reviewImport11",
+    "sheetDialog5",
+    "syncMapControls18",
+    "syncMini17",
+    "uploadAttachmentInput11"
+   ],
+   "cssSelectors": 4,
+   "files": [
+    "src/composables/uiBridge.js"
+   ]
+  },
+  "data-vue-model": {
+   "engine": [
+    "(boot)",
+    "island26",
+    "migrateMapTools26",
+    "mountMini17",
+    "patch23",
+    "publishUploadProgress11",
+    "syncMapControls18",
+    "syncMini17"
+   ],
+   "engineHandles": [
+    "(boot)",
+    "patch23",
+    "syncMapControls18"
+   ],
+   "files": [
+    "src/composables/uiBridge.js"
+   ]
+  },
+  "data-vue-tooltip": {
+   "engine": [
+    "help6Candidate",
+    "help6Decorate",
+    "help6Schedule"
+   ],
+   "engineHandles": [
+    "help6Decorate",
+    "help6Schedule"
+   ],
+   "files": [
+    "src/components/ArcanaTooltip.vue"
+   ]
+  },
+  "data-vue-writing-nav": {
+   "engine": [
+    "render"
+   ],
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "data-writing11": {
+   "engine": [
+    "(boot)",
+    "studio11"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-x": {
+   "engine": [
+    "legacyRelationHTML"
+   ]
+  },
+  "data-y": {
+   "engine": [
+    "legacyRelationHTML"
+   ]
+  },
+  "data-zero4": {
+   "engine": [
+    "(boot)",
+    "party4",
+    "relationPreview4"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  },
+  "data-zoom": {
+   "engine": [
+    "(boot)",
+    "legacyRelationHTML"
+   ],
+   "engineHandles": [
+    "(boot)"
+   ]
+  }
+ },
+ "cssClasses": {
+  "actions": {
+   "selectors": 12,
+   "engine": [
+    "(boot)",
+    "containerDialog5",
+    "content13",
+    "dialog18",
+    "edgeDialog4",
+    "endDialog14",
+    "enemyDialog4",
+    "history14",
+    "importReport18",
+    "linkManuscript11",
+    "localDialog5",
+    "mapDialog4",
+    "newCampaign",
+    "newSession",
+    "nxNodeDialog",
+    "openSession",
+    "planReport4",
+    "presentMap18",
+    "presetDialog5",
+    "previewReport",
+    "readHistory5",
+    "report5",
+    "resourceDialog4",
+    "reviewImport11",
+    "search7",
+    "sheetDialog5",
+    "spellCards23",
+    "variation5"
+   ],
+   "engineMentions": 44,
+   "files": [
+    "src/components/ArcanaNotifications.vue",
+    "src/components/RelationshipEditor.vue",
+    "src/components/SessionZeroReportPreview.vue",
+    "src/components/Spellbook.vue",
+    "src/components/StoryRecordActions.vue",
+    "src/components/TurnResources.vue",
+    "src/components/WritingStudio.vue",
+    "src/screens/CampaignHome.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "active-tool": {
+   "selectors": 1,
+   "engineMentions": 2
+  },
+  "arcana-lockup": {
+   "selectors": 1,
+   "files": [
+    "src/screens/CampaignHome.vue"
+   ]
+  },
+  "arcana-tooltip": {
+   "selectors": 1,
+   "files": [
+    "src/components/ArcanaTooltip.vue"
+   ]
+  },
+  "attach": {
+   "selectors": 2,
+   "engine": [
+    "attachments",
+    "help6Decorate",
+    "help6Label",
+    "uploadAttachmentInput11"
+   ],
+   "engineMentions": 12,
+   "files": [
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/ScheduleField.vue",
+    "src/screens/WorldMapAttachment.vue"
+   ]
+  },
+  "attend13": {
+   "selectors": 3,
+   "files": [
+    "src/screens/GameLaunch.vue"
+   ]
+  },
+  "bad": {
+   "selectors": 1
+  },
+  "banner": {
+   "selectors": 11,
+   "engine": [
+    "workspaceScreen"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "board4": {
+   "selectors": 4,
+   "engine": [
+    "story4"
+   ],
+   "engineMentions": 1
+  },
+  "brand": {
+   "selectors": 1,
+   "files": [
+    "src/components/ArcanaHeader.vue"
+   ]
+  },
+  "brand-name": {
+   "selectors": 3,
+   "files": [
+    "src/components/ArcanaHeader.vue"
+   ]
+  },
+  "brand-sub": {
+   "selectors": 6,
+   "engineMentions": 1,
+   "files": [
+    "src/components/ArcanaHeader.vue"
+   ]
+  },
+  "breadcrumb": {
+   "selectors": 3,
+   "engine": [
+    "wizardScreen",
+    "workspaceScreen"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "button10": {
+   "selectors": 1
+  },
+  "candidate11": {
+   "selectors": 3,
+   "engine": [
+    "reviewImport11"
+   ],
+   "engineMentions": 2
+  },
+  "card": {
+   "selectors": 5,
+   "engineMentions": 5,
+   "files": [
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "cardactions": {
+   "selectors": 3,
+   "files": [
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "cardbody": {
+   "selectors": 2,
+   "files": [
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "checklabel": {
+   "selectors": 4,
+   "engine": [
+    "(boot)",
+    "action18",
+    "audiences",
+    "carry5",
+    "checkMarkup5",
+    "localDialog5",
+    "party4",
+    "presetDialog5",
+    "report5",
+    "resourceActions18",
+    "resourceDialog4",
+    "search7",
+    "settings19",
+    "wizardScreen"
+   ],
+   "engineMentions": 17
+  },
+  "checklist": {
+   "selectors": 2,
+   "engine": [
+    "checkList"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/screens/sectionCompletion.js"
+   ]
+  },
+  "chip": {
+   "selectors": 4,
+   "engine": [
+    "enhanceSmart11",
+    "field2",
+    "smartPick11"
+   ],
+   "engineMentions": 3
+  },
+  "chips": {
+   "selectors": 2,
+   "engine": [
+    "enhanceSmart11",
+    "field2"
+   ],
+   "engineMentions": 13
+  },
+  "chosen13": {
+   "selectors": 1,
+   "engineMentions": 2,
+   "files": [
+    "src/components/LiveNavigation.vue",
+    "src/screens/GameLaunch.vue"
+   ]
+  },
+  "chronicle11": {
+   "selectors": 1,
+   "engine": [
+    "studio11"
+   ],
+   "engineMentions": 11,
+   "files": [
+    "src/composables/reportWriting.js"
+   ]
+  },
+  "clock13": {
+   "selectors": 13,
+   "engine": [
+    "liveScreen13",
+    "mountMini17"
+   ],
+   "engineMentions": 4
+  },
+  "collection": {
+   "selectors": 1,
+   "engine": [
+    "library4",
+    "relationHTML",
+    "rowList"
+   ],
+   "engineMentions": 6
+  },
+  "cond20": {
+   "selectors": 4,
+   "engine": [
+    "conditionCards20"
+   ],
+   "engineMentions": 2
+  },
+  "condlist20": {
+   "selectors": 3,
+   "engine": [
+    "action18"
+   ],
+   "engineMentions": 1
+  },
+  "conflict11": {
+   "selectors": 1,
+   "engine": [
+    "reviewImport11"
+   ],
+   "engineMentions": 1
+  },
+  "count4": {
+   "selectors": 1,
+   "engine": [
+    "containerDialog5",
+    "enemyDialog4"
+   ],
+   "engineMentions": 2
+  },
+  "cover": {
+   "selectors": 8,
+   "engineMentions": 32,
+   "files": [
+    "src/components/CampaignCoverField.vue",
+    "src/components/RelationshipPortrait.vue",
+    "src/components/SessionZeroReportPreview.vue",
+    "src/composables/coverImage.js",
+    "src/composables/uiBridge.js",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/sectionCompletion.js"
+   ]
+  },
+  "createoptions4": {
+   "selectors": 5,
+   "engine": [
+    "newSession"
+   ],
+   "engineMentions": 2
+  },
+  "cut4": {
+   "selectors": 1,
+   "engine": [
+    "library4",
+    "resourcePlans5"
+   ],
+   "engineMentions": 2
+  },
+  "dash10": {
+   "selectors": 3,
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "dialog": {
+   "selectors": 14,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 20,
+   "files": [
+    "desktop/campaign-backup.cjs",
+    "desktop/individual-reports.cjs",
+    "desktop/main.cjs",
+    "desktop/report-pdf.cjs",
+    "src/App.vue",
+    "src/components/ArcanaNotifications.vue",
+    "src/components/ArcanaTooltip.vue",
+    "src/components/ScheduleField.vue"
+   ]
+  },
+  "dot": {
+   "selectors": 1,
+   "engine": [
+    "saveQueue13"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/ArcanaHeader.vue"
+   ]
+  },
+  "dragover4": {
+   "selectors": 1,
+   "engine": [
+    "resourceDialog4"
+   ],
+   "engineMentions": 3
+  },
+  "drop": {
+   "selectors": 2,
+   "engine": [
+    "attachments",
+    "help6Decorate",
+    "resourceDialog4",
+    "reviewImport11",
+    "sheetDialog5",
+    "upload4"
+   ],
+   "engineMentions": 16,
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "economy23": {
+   "selectors": 1,
+   "engine": [
+    "economyHTML23"
+   ],
+   "engineMentions": 15,
+   "files": [
+    "src/components/TurnResources.vue"
+   ]
+  },
+  "economybuttons23": {
+   "selectors": 6,
+   "engine": [
+    "economyHTML23"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/TurnResources.vue"
+   ]
+  },
+  "edge-hit": {
+   "selectors": 1,
+   "engine": [
+    "nxGraphMarkup"
+   ],
+   "engineMentions": 1
+  },
+  "edge-line": {
+   "selectors": 1,
+   "engine": [
+    "nxGraphMarkup"
+   ],
+   "engineMentions": 1
+  },
+  "editorbar11": {
+   "selectors": 4,
+   "engine": [
+    "studio11"
+   ],
+   "engineMentions": 2
+  },
+  "empty": {
+   "selectors": 1,
+   "engine": [
+    "library4"
+   ],
+   "engineMentions": 7,
+   "files": [
+    "src/components/AdvancementField.vue",
+    "src/components/MemberCharacterSheet.vue",
+    "src/composables/attachmentFormats.js"
+   ]
+  },
+  "empty10": {
+   "selectors": 1,
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "error": {
+   "selectors": 1,
+   "engine": [
+    "newCampaign"
+   ],
+   "engineMentions": 42,
+   "files": [
+    "desktop/campaign-backup.cjs",
+    "desktop/individual-reports.cjs",
+    "desktop/main.cjs",
+    "desktop/report-pdf.cjs",
+    "src/components/CampaignCoverField.vue",
+    "src/components/ContentBoundaries.vue",
+    "src/components/RelationshipEditor.vue",
+    "src/components/ScheduleField.vue",
+    "src/components/StoryRecordActions.vue",
+    "src/composables/uiBridge.js",
+    "src/composables/writingExport.js",
+    "src/screens/CampaignLocations.vue",
+    "src/screens/SessionZeroWorkspace.vue",
+    "src/screens/WorldMapAttachment.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "event13": {
+   "selectors": 5,
+   "engine": [
+    "content13"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "eyebrow": {
+   "selectors": 15,
+   "engine": [
+    "(boot)",
+    "content13",
+    "continuity4",
+    "liveScreen13",
+    "mountSide22",
+    "review4",
+    "studio11",
+    "wizardScreen",
+    "workspaceScreen"
+   ],
+   "engineMentions": 19,
+   "files": [
+    "src/screens/CampaignHome.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "field": {
+   "selectors": 33,
+   "engine": [
+    "audiences",
+    "dropdownField11",
+    "edgeDialog4",
+    "enhanceSmart11",
+    "field2",
+    "fieldHTML",
+    "help6Decorate",
+    "help6Label",
+    "labelControls10",
+    "legacyRelationHTML",
+    "localDialog5",
+    "newCampaign",
+    "openDropdownHelp11",
+    "qchoice4",
+    "qinput4",
+    "qtext4",
+    "resourceDialog4",
+    "sheetDialog5",
+    "wizardScreen"
+   ],
+   "engineMentions": 168,
+   "files": [
+    "src/characterSheets/readPDF.js",
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/RelationshipEditor.vue",
+    "src/components/ScheduleField.vue",
+    "src/components/SessionChronometer.vue",
+    "src/composables/campaignLocations.js",
+    "src/composables/knowledgeMatrix.js",
+    "src/composables/relationshipFilters.js",
+    "src/composables/relationshipHistory.js",
+    "src/screens/RelationshipFilters.vue"
+   ]
+  },
+  "fields": {
+   "selectors": 24,
+   "engine": [
+    "action18",
+    "addCombat21",
+    "audiences",
+    "edgeDialog4",
+    "fields",
+    "localDialog5",
+    "magicSetup23",
+    "newCampaign",
+    "partyHTML",
+    "resourceDialog4",
+    "settings19",
+    "sheetDialog5",
+    "wizardScreen"
+   ],
+   "engineMentions": 122,
+   "files": [
+    "src/characterSheets/readPDF.js",
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/PlayerPreparationKit.vue",
+    "src/components/SessionChronometer.vue",
+    "src/composables/knowledgeMatrix.js",
+    "src/composables/relationshipHistory.js",
+    "src/composables/reportWriting.js",
+    "src/screens/GameLaunch.vue"
+   ]
+  },
+  "fileclear": {
+   "selectors": 1,
+   "engine": [
+    "fieldHTML"
+   ],
+   "engineMentions": 1
+  },
+  "fileline": {
+   "selectors": 3,
+   "engine": [
+    "attachments",
+    "fileRows4"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/components/MemberCharacterSheet.vue",
+    "src/screens/CampaignLocations.vue",
+    "src/screens/PartyManagement.vue",
+    "src/screens/WorldMapAttachment.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "finalnav": {
+   "selectors": 24,
+   "engine": [
+    "help6Decorate"
+   ],
+   "engineMentions": 6,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "flag": {
+   "selectors": 1,
+   "engine": [
+    "field2",
+    "fieldHTML",
+    "identity4"
+   ],
+   "engineMentions": 3,
+   "files": [
+    "desktop/report-pdf.cjs"
+   ]
+  },
+  "focus10": {
+   "selectors": 6,
+   "engine": [
+    "render",
+    "setWritingFocus"
+   ],
+   "engineMentions": 3
+  },
+  "fogbar19": {
+   "selectors": 8,
+   "engine": [
+    "mapHTML18"
+   ],
+   "engineMentions": 1
+  },
+  "fogshape20": {
+   "selectors": 2
+  },
+  "foot": {
+   "selectors": 9,
+   "engine": [
+    "helpPlace13"
+   ],
+   "engineMentions": 6,
+   "files": [
+    "src/components/ArcanaFooter.vue"
+   ]
+  },
+  "full": {
+   "selectors": 1,
+   "engine": [
+    "addCombat21",
+    "audiences",
+    "edgeDialog4",
+    "localDialog5",
+    "magicSetup23",
+    "qtext4"
+   ],
+   "engineMentions": 69,
+   "files": [
+    "src/components/AdvancementField.vue",
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "game13": {
+   "selectors": 6,
+   "engine": [
+    "render"
+   ],
+   "engineMentions": 1
+  },
+  "ghost": {
+   "selectors": 3,
+   "engine": [
+    "(boot)",
+    "assetButtons13",
+    "attachments",
+    "btn18",
+    "campaignLocations11",
+    "dialog18",
+    "edgeDialog4",
+    "endDialog14",
+    "enemyDialog4",
+    "fieldHTML",
+    "fileRows4",
+    "library4",
+    "liveScreen13",
+    "mapDialog4",
+    "mountMini17",
+    "newCampaign",
+    "newSession",
+    "nxNodeDialog",
+    "presentMap18",
+    "resourceDialog4",
+    "review4",
+    "reviewHTML",
+    "rulesHTML",
+    "sideRow22",
+    "story4",
+    "wizardScreen",
+    "workspaceScreen",
+    "zeroBody"
+   ],
+   "engineMentions": 65,
+   "files": [
+    "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaNotifications.vue",
+    "src/components/AudioMiniPlayer.vue",
+    "src/components/MapToolButtons.vue",
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/SessionChronometer.vue",
+    "src/components/SpellResources.vue",
+    "src/components/Spellbook.vue",
+    "src/components/TurnResources.vue",
+    "src/components/TurnTracker.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "good": {
+   "selectors": 1
+  },
+  "graph-empty4": {
+   "selectors": 1,
+   "engine": [
+    "graphMarkup4"
+   ],
+   "engineMentions": 1
+  },
+  "graph4": {
+   "selectors": 5,
+   "engine": [
+    "graphDraw4",
+    "graphMarkup4"
+   ],
+   "engineMentions": 16
+  },
+  "graphbox": {
+   "selectors": 2,
+   "engine": [
+    "graphMarkup4",
+    "legacyRelationHTML"
+   ],
+   "engineMentions": 2
+  },
+  "grid": {
+   "selectors": 2,
+   "engineMentions": 44,
+   "files": [
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "guide-indicator": {
+   "selectors": 3,
+   "engine": [
+    "help6Sync"
+   ],
+   "engineMentions": 1
+  },
+  "guide-select-fix": {
+   "selectors": 1,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "guide-state": {
+   "selectors": 1,
+   "engine": [
+    "help6Sync"
+   ],
+   "engineMentions": 1
+  },
+  "guide-toggle": {
+   "selectors": 4,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "guide7": {
+   "selectors": 8,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 90
+  },
+  "guide7-list": {
+   "selectors": 3,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 1
+  },
+  "guideexample9": {
+   "selectors": 1,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 1
+  },
+  "headingrow": {
+   "selectors": 5,
+   "engine": [
+    "carry5",
+    "containers5",
+    "graph4",
+    "library4",
+    "party4",
+    "presets5",
+    "rowList"
+   ],
+   "engineMentions": 8,
+   "files": [
+    "src/screens/CampaignHome.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "help": {
+   "selectors": 1,
+   "engine": [
+    "field2"
+   ],
+   "engineMentions": 8
+  },
+  "help6-marker": {
+   "selectors": 12,
+   "engine": [
+    "(boot)",
+    "help6Candidate",
+    "help6Decorate",
+    "help6Hide",
+    "help6Show",
+    "helpPlace13",
+    "openDropdownHelp11"
+   ],
+   "engineMentions": 11
+  },
+  "help6-off": {
+   "selectors": 3,
+   "engine": [
+    "help6Sync"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/AdvancementField.vue"
+   ]
+  },
+  "help6-title": {
+   "selectors": 1,
+   "engine": [
+    "help6Show"
+   ],
+   "engineMentions": 1
+  },
+  "hero": {
+   "selectors": 6,
+   "engineMentions": 5,
+   "files": [
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "hidden": {
+   "selectors": 1,
+   "engine": [
+    "toast"
+   ],
+   "engineMentions": 84,
+   "files": [
+    "src/App.vue",
+    "src/components/ArcanaTooltip.vue",
+    "src/components/AudioMiniPlayer.vue",
+    "src/components/SessionZeroReportPreview.vue",
+    "src/composables/reportPreferences.js",
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "hint": {
+   "selectors": 3,
+   "engine": [
+    "fieldHTML"
+   ],
+   "engineMentions": 10,
+   "files": [
+    "src/components/CampaignCoverField.vue",
+    "src/screens/WorldMapAttachment.vue"
+   ]
+  },
+  "home10": {
+   "selectors": 2,
+   "files": [
+    "src/screens/CampaignHome.vue"
+   ]
+  },
+  "home10-grid": {
+   "selectors": 7,
+   "files": [
+    "src/screens/CampaignHome.vue"
+   ]
+  },
+  "home10-intro": {
+   "selectors": 5,
+   "files": [
+    "src/screens/CampaignHome.vue"
+   ]
+  },
+  "home10-recent": {
+   "selectors": 4,
+   "files": [
+    "src/screens/CampaignHome.vue"
+   ]
+  },
+  "home10-seal": {
+   "selectors": 10,
+   "files": [
+    "src/screens/CampaignHome.vue"
+   ]
+  },
+  "hpbar18": {
+   "selectors": 6,
+   "engine": [
+    "hpHTML18"
+   ],
+   "engineMentions": 1
+  },
+  "hpfill18": {
+   "selectors": 2,
+   "engine": [
+    "hpDraw18",
+    "hpHTML18"
+   ],
+   "engineMentions": 2
+  },
+  "hpwrap18": {
+   "selectors": 5,
+   "engine": [
+    "hpHTML18"
+   ],
+   "engineMentions": 3
+  },
+  "ico10": {
+   "selectors": 1,
+   "files": [
+    "src/components/MemberCharacterSheet.vue",
+    "src/screens/CampaignHome.vue"
+   ]
+  },
+  "inline": {
+   "selectors": 9,
+   "engine": [
+    "(boot)",
+    "combatHTML18",
+    "content13",
+    "details13",
+    "field2",
+    "graph4",
+    "hpHTML18",
+    "journalHTML",
+    "legacyRelationHTML",
+    "library4",
+    "liveScreen13",
+    "mapDialog4",
+    "mapHTML18",
+    "party4",
+    "partyHTML",
+    "presetDialog5",
+    "presets5",
+    "resourcePlans5",
+    "review4",
+    "reviewImport11",
+    "rulesHTML",
+    "search7",
+    "story4",
+    "storyHTML",
+    "studio11",
+    "tracker21",
+    "worldHTML18",
+    "zeroBody"
+   ],
+   "engineMentions": 38,
+   "files": [
+    "src/components/PlayerPreparationKit.vue",
+    "src/components/SessionZeroReportPreview.vue",
+    "src/components/TurnTracker.vue",
+    "src/components/WritingStudio.vue",
+    "src/composables/writingDocument.js",
+    "src/composables/writingExport.js",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "kit11": {
+   "selectors": 5,
+   "files": [
+    "src/components/PlayerPreparationKit.vue"
+   ]
+  },
+  "knowledge18": {
+   "selectors": 2,
+   "engine": [
+    "resourceActions18"
+   ],
+   "engineMentions": 4
+  },
+  "knowledge4": {
+   "selectors": 4,
+   "engine": [
+    "knowledge4"
+   ],
+   "engineMentions": 6
+  },
+  "launch13": {
+   "selectors": 3,
+   "engineMentions": 21,
+   "files": [
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "launchgrid13": {
+   "selectors": 2,
+   "files": [
+    "src/screens/GameLaunch.vue"
+   ]
+  },
+  "library4": {
+   "selectors": 2,
+   "engine": [
+    "library4"
+   ],
+   "engineMentions": 27
+  },
+  "linklist4": {
+   "selectors": 1,
+   "engine": [
+    "resourceDialog4"
+   ],
+   "engineMentions": 1
+  },
+  "live13": {
+   "selectors": 5,
+   "engine": [
+    "liveScreen13"
+   ],
+   "engineMentions": 78,
+   "files": [
+    "src/screens/CampaignSessions.vue",
+    "src/screens/SessionLifecycleActions.vue"
+   ]
+  },
+  "liveactions18": {
+   "selectors": 1,
+   "engine": [
+    "resourceActions18"
+   ],
+   "engineMentions": 1
+  },
+  "livebody13": {
+   "selectors": 21,
+   "engine": [
+    "liveScreen13",
+    "mountSplit19"
+   ],
+   "engineMentions": 3
+  },
+  "livecontext13": {
+   "selectors": 16,
+   "engine": [
+    "liveScreen13",
+    "mountSplit19",
+    "refreshCards23"
+   ],
+   "engineMentions": 5
+  },
+  "livefoot13": {
+   "selectors": 10,
+   "engine": [
+    "liveScreen13",
+    "mountMini17"
+   ],
+   "engineMentions": 3
+  },
+  "livehead13": {
+   "selectors": 9,
+   "engine": [
+    "liveScreen13"
+   ],
+   "engineMentions": 2
+  },
+  "livenav13": {
+   "selectors": 10,
+   "engine": [
+    "liveScreen13",
+    "mountSplit19"
+   ],
+   "engineMentions": 4
+  },
+  "livework13": {
+   "selectors": 11,
+   "engine": [
+    "liveScreen13",
+    "mountMap18",
+    "mountSide22",
+    "refreshCards23"
+   ],
+   "engineMentions": 8
+  },
+  "magic23": {
+   "selectors": 2,
+   "engine": [
+    "castingHTML23"
+   ],
+   "engineMentions": 25,
+   "files": [
+    "src/characterSheets/readPDF.js",
+    "src/components/SpellResources.vue"
+   ]
+  },
+  "magicfields24": {
+   "selectors": 2,
+   "engine": [
+    "magicSetup23"
+   ],
+   "engineMentions": 1
+  },
+  "mapbar19": {
+   "selectors": 8,
+   "engine": [
+    "mapHTML18",
+    "migrateMapTools26",
+    "mountSide22"
+   ],
+   "engineMentions": 7
+  },
+  "mapbottom22": {
+   "selectors": 3,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 1
+  },
+  "maperr21": {
+   "selectors": 2,
+   "engine": [
+    "addCombat21",
+    "settings19"
+   ],
+   "engineMentions": 2
+  },
+  "mapmodal4": {
+   "selectors": 4,
+   "engine": [
+    "(boot)",
+    "mapDialog4"
+   ],
+   "engineMentions": 2
+  },
+  "mapstage4": {
+   "selectors": 4,
+   "engine": [
+    "mapDialog4"
+   ],
+   "engineMentions": 3
+  },
+  "mapsticky19": {
+   "selectors": 7,
+   "engine": [
+    "mapHTML18",
+    "mountMap18",
+    "mountSide22"
+   ],
+   "engineMentions": 3
+  },
+  "maptoken4": {
+   "selectors": 3,
+   "engine": [
+    "mapDialog4"
+   ],
+   "engineMentions": 1
+  },
+  "maptools18": {
+   "selectors": 1,
+   "engine": [
+    "mapHTML18",
+    "mountSide22"
+   ],
+   "engineMentions": 4
+  },
+  "mapviewport18": {
+   "selectors": 6,
+   "engine": [
+    "mapHTML18"
+   ],
+   "engineMentions": 4
+  },
+  "matrix": {
+   "selectors": 1,
+   "engine": [
+    "journalHTML"
+   ],
+   "engineMentions": 2
+  },
+  "menugrid": {
+   "selectors": 2
+  },
+  "meta": {
+   "selectors": 1,
+   "engine": [
+    "reviewZero"
+   ],
+   "engineMentions": 11,
+   "files": [
+    "desktop/report-pdf.cjs",
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "mini17": {
+   "selectors": 15,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17actions": {
+   "selectors": 2,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17icon": {
+   "selectors": 3,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 3,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17info": {
+   "selectors": 1,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17name": {
+   "selectors": 1,
+   "engine": [
+    "mountMini17",
+    "syncMini17"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17row": {
+   "selectors": 2,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17state": {
+   "selectors": 1,
+   "engine": [
+    "mountMini17",
+    "syncMini17"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17stop": {
+   "selectors": 1,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17tracks": {
+   "selectors": 1,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mini17vol": {
+   "selectors": 9,
+   "engine": [
+    "mountMini17"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/AudioMiniPlayer.vue"
+   ]
+  },
+  "mode11": {
+   "selectors": 4,
+   "engine": [
+    "studio11"
+   ],
+   "engineMentions": 4
+  },
+  "move23": {
+   "selectors": 4,
+   "engine": [
+    "economyHTML23"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/TurnResources.vue"
+   ]
+  },
+  "muted": {
+   "selectors": 1,
+   "engine": [
+    "library4"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "navgroup10": {
+   "selectors": 11,
+   "engine": [
+    "render"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/components/PreparationNavigation.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "navstatus11": {
+   "selectors": 5,
+   "engine": [
+    "(boot)",
+    "render"
+   ],
+   "engineMentions": 3
+  },
+  "newcard": {
+   "selectors": 4,
+   "files": [
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "nexus-empty": {
+   "selectors": 1,
+   "engine": [
+    "nxRefresh",
+    "relationHTML"
+   ],
+   "engineMentions": 2
+  },
+  "nexus-help": {
+   "selectors": 1,
+   "engine": [
+    "relationHTML"
+   ],
+   "engineMentions": 1
+  },
+  "nexus-stage": {
+   "selectors": 5,
+   "engine": [
+    "nxRefresh",
+    "relationHTML"
+   ],
+   "engineMentions": 3,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "nexus-toolbar": {
+   "selectors": 3,
+   "engine": [
+    "relationHTML"
+   ],
+   "engineMentions": 2
+  },
+  "nexus-wide": {
+   "selectors": 2,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "no-scroll10": {
+   "selectors": 1
+  },
+  "node-main": {
+   "selectors": 1,
+   "engine": [
+    "nxGraphMarkup"
+   ],
+   "engineMentions": 1
+  },
+  "notice": {
+   "selectors": 2,
+   "engine": [
+    "continuity4",
+    "identity4",
+    "legacyRelationHTML",
+    "newSession",
+    "party4",
+    "relationHTML",
+    "resourceDialog4",
+    "review4",
+    "reviewHTML",
+    "reviewZero",
+    "wizardScreen",
+    "workspaceScreen"
+   ],
+   "engineMentions": 14,
+   "files": [
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue"
+   ]
+  },
+  "nxdetail": {
+   "selectors": 7,
+   "engine": [
+    "(boot)",
+    "nxNodeDialog"
+   ],
+   "engineMentions": 2
+  },
+  "nxedge": {
+   "selectors": 4,
+   "engine": [
+    "nxGraphMarkup"
+   ],
+   "engineMentions": 4
+  },
+  "nxkey": {
+   "selectors": 2,
+   "engine": [
+    "relationHTML"
+   ],
+   "engineMentions": 2
+  },
+  "nxnode": {
+   "selectors": 5,
+   "engine": [
+    "nxGraphMarkup"
+   ],
+   "engineMentions": 6
+  },
+  "nxport": {
+   "selectors": 2,
+   "engine": [
+    "nxGraphMarkup"
+   ],
+   "engineMentions": 2
+  },
+  "objectives": {
+   "selectors": 3,
+   "engineMentions": 19,
+   "files": [
+    "src/components/WritingStudio.vue",
+    "src/composables/campaignNarrative.js",
+    "src/composables/knowledgeMatrix.js",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue",
+    "src/screens/sectionCompletion.js"
+   ]
+  },
+  "optional": {
+   "selectors": 3,
+   "engine": [
+    "field2",
+    "fieldHTML",
+    "newCampaign"
+   ],
+   "engineMentions": 41,
+   "files": [
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/RelationshipEditor.vue",
+    "src/components/StoryRecordActions.vue",
+    "src/components/WritingStudio.vue",
+    "src/screens/CampaignLocations.vue",
+    "src/screens/SessionZeroWorkspace.vue",
+    "src/screens/WorldMapAttachment.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "ornament": {
+   "selectors": 5,
+   "files": [
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/SessionZeroWelcome.vue"
+   ]
+  },
+  "overview10": {
+   "selectors": 5
+  },
+  "p15actions": {
+   "selectors": 2,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "p15body": {
+   "selectors": 2,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "p15head": {
+   "selectors": 2,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "p15labels": {
+   "selectors": 2,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "p15previewbutton": {
+   "selectors": 1,
+   "engine": [
+    "assetButtons13"
+   ],
+   "engineMentions": 1
+  },
+  "p15stage": {
+   "selectors": 4,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "p15status": {
+   "selectors": 1,
+   "engine": [
+    "liveScreen13"
+   ],
+   "engineMentions": 1
+  },
+  "partysmall13": {
+   "selectors": 2,
+   "engine": [
+    "liveScreen13",
+    "mountSide22"
+   ],
+   "engineMentions": 2
+  },
+  "phase18": {
+   "selectors": 5,
+   "engine": [
+    "liveScreen13"
+   ],
+   "engineMentions": 1
+  },
+  "phasegap18": {
+   "selectors": 1,
+   "engine": [
+    "liveScreen13"
+   ],
+   "engineMentions": 1
+  },
+  "pill": {
+   "selectors": 3,
+   "engine": [
+    "combatHTML18",
+    "liveScreen13",
+    "resourceActions18",
+    "workspaceScreen"
+   ],
+   "engineMentions": 5,
+   "files": [
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "plus": {
+   "selectors": 1,
+   "files": [
+    "src/screens/CampaignLibrary.vue"
+   ]
+  },
+  "prepcoach8": {
+   "selectors": 3,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 2
+  },
+  "prepcompass8": {
+   "selectors": 7,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 2
+  },
+  "preserve13": {
+   "selectors": 3,
+   "engine": [
+    "content13",
+    "details13",
+    "liveScreen13",
+    "rulesHTML18"
+   ],
+   "engineMentions": 9,
+   "files": [
+    "src/screens/SessionReport.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "preview12-head": {
+   "selectors": 1,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "preview12-name": {
+   "selectors": 1,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "preview12-stage": {
+   "selectors": 5,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "preview12-status": {
+   "selectors": 2,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 2
+  },
+  "preview12-tools": {
+   "selectors": 5,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 1
+  },
+  "previewimg": {
+   "selectors": 1,
+   "engine": [
+    "fieldHTML"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/CampaignCoverField.vue"
+   ]
+  },
+  "primary": {
+   "selectors": 3,
+   "engine": [
+    "(boot)",
+    "containerDialog5",
+    "dialog18",
+    "edgeDialog4",
+    "endDialog14",
+    "enemyDialog4",
+    "importReport18",
+    "library4",
+    "liveScreen13",
+    "localDialog5",
+    "mapDialog4",
+    "newCampaign",
+    "newSession",
+    "nxNodeDialog",
+    "planReport4",
+    "presentMap18",
+    "presetDialog5",
+    "previewReport",
+    "report5",
+    "resourceDialog4",
+    "reviewImport11",
+    "sheetDialog5",
+    "studio11",
+    "variation5",
+    "wizardScreen",
+    "workspaceScreen"
+   ],
+   "engineMentions": 42,
+   "files": [
+    "src/components/ContentBoundaries.vue",
+    "src/components/ScheduleField.vue",
+    "src/components/SessionChronometer.vue",
+    "src/components/SessionZeroReportPreview.vue",
+    "src/components/WeekdayField.vue",
+    "src/designSystem.js",
+    "src/screens/CampaignHome.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionLifecycleActions.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "profile13": {
+   "selectors": 2,
+   "engineMentions": 10,
+   "files": [
+    "src/screens/GameLaunch.vue"
+   ]
+  },
+  "progress": {
+   "selectors": 6,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 11,
+   "files": [
+    "src/components/AttachmentProgress.vue",
+    "src/screens/CampaignHome.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "progresscopy12": {
+   "selectors": 1,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "reading18": {
+   "selectors": 1,
+   "engine": [
+    "liveScreen13"
+   ],
+   "engineMentions": 1
+  },
+  "refcard13": {
+   "selectors": 3,
+   "engine": [
+    "card13",
+    "rulesHTML18"
+   ],
+   "engineMentions": 5
+  },
+  "refdetail13": {
+   "selectors": 3,
+   "engine": [
+    "details13"
+   ],
+   "engineMentions": 2
+  },
+  "reportgrid13": {
+   "selectors": 2,
+   "files": [
+    "src/screens/SessionReport.vue"
+   ]
+  },
+  "reportlist": {
+   "selectors": 2,
+   "engine": [
+    "reportCenter"
+   ],
+   "engineMentions": 1
+  },
+  "reportpreview": {
+   "selectors": 3,
+   "engine": [
+    "planReport4",
+    "previewReport",
+    "report5"
+   ],
+   "engineMentions": 3,
+   "files": [
+    "src/components/SessionZeroReportPreview.vue"
+   ]
+  },
+  "resrow4": {
+   "selectors": 8,
+   "engine": [
+    "carry5",
+    "checkMarkup5",
+    "containerDialog5",
+    "containers5",
+    "continuity4",
+    "encounter4",
+    "enemyDialog4",
+    "historyRows5",
+    "library4",
+    "linkManuscript11",
+    "party4",
+    "presets5",
+    "renderManuscriptLinks11",
+    "resourcePlans5",
+    "search7",
+    "story4"
+   ],
+   "engineMentions": 17
+  },
+  "review": {
+   "selectors": 1,
+   "engine": [
+    "reviewHTML"
+   ],
+   "engineMentions": 21,
+   "files": [
+    "src/components/PlayerPreparationKit.vue",
+    "src/components/WritingStudio.vue"
+   ]
+  },
+  "review11": {
+   "selectors": 3,
+   "engine": [
+    "reviewImport11"
+   ],
+   "engineMentions": 1
+  },
+  "reviewitem": {
+   "selectors": 5,
+   "engine": [
+    "review4",
+    "reviewHTML"
+   ],
+   "engineMentions": 3,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "roster21": {
+   "selectors": 2,
+   "engine": [
+    "combatHTML18"
+   ],
+   "engineMentions": 1
+  },
+  "rule18": {
+   "selectors": 1,
+   "engine": [
+    "(boot)",
+    "rulesHTML18"
+   ],
+   "engineMentions": 5
+  },
+  "scene13": {
+   "selectors": 2,
+   "engine": [
+    "content13"
+   ],
+   "engineMentions": 6,
+   "files": [
+    "src/components/SessionChronometer.vue"
+   ]
+  },
+  "scenegrid13": {
+   "selectors": 1,
+   "engine": [
+    "content13"
+   ],
+   "engineMentions": 1
+  },
+  "scope10": {
+   "selectors": 3
+  },
+  "search": {
+   "selectors": 1,
+   "engine": [
+    "content13",
+    "library4",
+    "linkManuscript11",
+    "resourceDialog4"
+   ],
+   "engineMentions": 12,
+   "files": [
+    "src/components/AdvancementField.vue",
+    "src/components/Spellbook.vue",
+    "src/components/WritingStudio.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "searchfilters8": {
+   "selectors": 2,
+   "engine": [
+    "search7"
+   ],
+   "engineMentions": 1
+  },
+  "searchrow10": {
+   "selectors": 2,
+   "engine": [
+    "search7"
+   ],
+   "engineMentions": 2
+  },
+  "sectionbody": {
+   "selectors": 5,
+   "engine": [
+    "panel",
+    "wizardScreen"
+   ],
+   "engineMentions": 7
+  },
+  "sectionpanel": {
+   "selectors": 13,
+   "engine": [
+    "(boot)",
+    "carry5",
+    "combatHTML18",
+    "containers5",
+    "content13",
+    "continuity4",
+    "enemyDialog4",
+    "graph4",
+    "help6Decorate",
+    "history14",
+    "journalHTML",
+    "legacyRelationHTML",
+    "map4",
+    "panel",
+    "party4",
+    "partyHTML",
+    "presetDialog5",
+    "presetHTML18",
+    "presets5",
+    "readHistory5",
+    "resourceDialog4",
+    "review4",
+    "reviewZero",
+    "rulesHTML",
+    "rulesHTML18",
+    "story4",
+    "tokenContext18",
+    "wizardScreen",
+    "worldHTML18",
+    "zeroBody"
+   ],
+   "engineMentions": 59,
+   "files": [
+    "src/screens/CampaignLocations.vue",
+    "src/screens/CharacterKnowledgeMatrix.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/LocationConnections.vue",
+    "src/screens/PartyManagement.vue",
+    "src/screens/RelationshipFilters.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWorkspace.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "sessionlist": {
+   "selectors": 2,
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "sessionno": {
+   "selectors": 3,
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "sessionrow": {
+   "selectors": 13,
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "sessiontools10": {
+   "selectors": 5,
+   "files": [
+    "src/screens/CampaignSessions.vue"
+   ]
+  },
+  "sheet-suggestion": {
+   "selectors": 1,
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "sheet-tools": {
+   "selectors": 3,
+   "files": [
+    "src/components/MemberCharacterSheet.vue"
+   ]
+  },
+  "sheetstatus25": {
+   "selectors": 2,
+   "engine": [
+    "sheetStatusHTML25"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/SpellResources.vue"
+   ]
+  },
+  "shell": {
+   "selectors": 1,
+   "files": [
+    "desktop/campaign-backup.cjs",
+    "desktop/main.cjs",
+    "desktop/report-pdf.cjs",
+    "src/App.vue"
+   ]
+  },
+  "shield23": {
+   "selectors": 1,
+   "engine": [
+    "hpHTML18"
+   ],
+   "engineMentions": 1
+  },
+  "sideControls22": {
+   "selectors": 2,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 2
+  },
+  "sideInit22": {
+   "selectors": 1,
+   "engine": [
+    "sideRow22"
+   ],
+   "engineMentions": 1
+  },
+  "sideMeta22": {
+   "selectors": 1,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 2
+  },
+  "sideName22": {
+   "selectors": 4,
+   "engine": [
+    "sideRow22",
+    "syncSideSelection22"
+   ],
+   "engineMentions": 2
+  },
+  "sideOrder22": {
+   "selectors": 1,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 1
+  },
+  "sideParty22": {
+   "selectors": 3,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 2
+  },
+  "sideSet22": {
+   "selectors": 2,
+   "engine": [
+    "sideRow22"
+   ],
+   "engineMentions": 1
+  },
+  "sideTracker22": {
+   "selectors": 3,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 2
+  },
+  "sideUnit22": {
+   "selectors": 10,
+   "engine": [
+    "sideRow22",
+    "syncSideSelection22"
+   ],
+   "engineMentions": 2
+  },
+  "sidebar": {
+   "selectors": 24,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 3,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "sidebar-head": {
+   "selectors": 28,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "sigil": {
+   "selectors": 16,
+   "engine": [
+    "sigil"
+   ],
+   "engineMentions": 3,
+   "files": [
+    "src/components/ArcanaHeader.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWelcome.vue"
+   ]
+  },
+  "skip10": {
+   "selectors": 3,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 7
+  },
+  "slotline23": {
+   "selectors": 1,
+   "engine": [
+    "castingHTML23"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/SpellResources.vue"
+   ]
+  },
+  "slotpool23": {
+   "selectors": 3,
+   "engine": [
+    "castingHTML23"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/SpellResources.vue"
+   ]
+  },
+  "small": {
+   "selectors": 13,
+   "engine": [
+    "(boot)",
+    "action18",
+    "addCombat21",
+    "carry5",
+    "cast23",
+    "castingHTML23",
+    "checkMarkup5",
+    "combatHTML18",
+    "containerDialog5",
+    "containers5",
+    "content13",
+    "continuity4",
+    "economyHTML23",
+    "encounter4",
+    "enemyDialog4",
+    "graph4",
+    "historyRows5",
+    "hpHTML18",
+    "identity4",
+    "importReport18",
+    "knowledge4",
+    "legacyRelationHTML",
+    "library4",
+    "linkManuscript11",
+    "liveScreen13",
+    "magicSetup23",
+    "mapDialog4",
+    "mapHTML18",
+    "mountSide22",
+    "party4",
+    "prepBody4",
+    "presetHTML18",
+    "presets5",
+    "renderManuscriptLinks11",
+    "resourceDialog4",
+    "resourcePlans5",
+    "reviewImport11",
+    "rowList",
+    "rulesHTML",
+    "rulesHTML18",
+    "search7",
+    "settings19",
+    "sheetDialog5",
+    "spellCards23",
+    "studio11",
+    "tokenContext18",
+    "tracker21",
+    "wizardScreen",
+    "worldHTML18"
+   ],
+   "engineMentions": 167,
+   "files": [
+    "src/components/AttachmentProgress.vue",
+    "src/components/ContentBoundaries.vue",
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/PlayerPreparationKit.vue",
+    "src/components/RelationshipEditor.vue",
+    "src/components/SessionChronometer.vue",
+    "src/components/SpellResources.vue",
+    "src/components/Spellbook.vue",
+    "src/components/TurnResources.vue",
+    "src/components/TurnTracker.vue",
+    "src/components/WeekdayField.vue",
+    "src/components/WritingStudio.vue",
+    "src/screens/CampaignHome.vue",
+    "src/screens/CampaignLocations.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/SessionZeroWorkspace.vue",
+    "src/screens/WorldMapAttachment.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "smartanchor11": {
+   "selectors": 1
+  },
+  "smartarrow11": {
+   "selectors": 12,
+   "engine": [
+    "enhanceSmart11",
+    "openDropdownHelp11"
+   ],
+   "engineMentions": 6
+  },
+  "smartcheck11": {
+   "selectors": 3,
+   "engine": [
+    "smartDraw11"
+   ],
+   "engineMentions": 3
+  },
+  "smartdesc11": {
+   "selectors": 4,
+   "engine": [
+    "smartDraw11"
+   ],
+   "engineMentions": 3
+  },
+  "smartempty11": {
+   "selectors": 1,
+   "engine": [
+    "smartDraw11"
+   ],
+   "engineMentions": 1
+  },
+  "smartmenu11": {
+   "selectors": 15,
+   "engine": [
+    "dropdownHelpTarget11",
+    "enhanceSmart11",
+    "smartOpen11"
+   ],
+   "engineMentions": 8
+  },
+  "smartmulti11": {
+   "selectors": 8,
+   "engine": [
+    "enhanceSmart11"
+   ],
+   "engineMentions": 1
+  },
+  "smartoption11": {
+   "selectors": 13,
+   "engine": [
+    "smartDraw11"
+   ],
+   "engineMentions": 6
+  },
+  "smartopttext11": {
+   "selectors": 4,
+   "engine": [
+    "smartDraw11"
+   ],
+   "engineMentions": 2
+  },
+  "smartselect11": {
+   "selectors": 17,
+   "engine": [
+    "dropdownField11",
+    "dropdownHelpTarget11",
+    "enhanceSmart11",
+    "openDropdownHelp11"
+   ],
+   "engineMentions": 12
+  },
+  "smarttrigger11": {
+   "selectors": 1
+  },
+  "smartwrap11": {
+   "selectors": 25,
+   "engine": [
+    "(boot)",
+    "dropdownField11",
+    "dropdownHelpTarget11",
+    "enhanceSmart11",
+    "openDropdownHelp11"
+   ],
+   "engineMentions": 15
+  },
+  "spellcard23": {
+   "selectors": 4,
+   "engine": [
+    "spellCards23"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/Spellbook.vue"
+   ]
+  },
+  "spellgrid23": {
+   "selectors": 1,
+   "engine": [
+    "spellCards23"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/Spellbook.vue"
+   ]
+  },
+  "split19": {
+   "selectors": 8,
+   "engineMentions": 1
+  },
+  "status": {
+   "selectors": 7,
+   "engineMentions": 179,
+   "files": [
+    "desktop/campaign-backup.cjs",
+    "desktop/individual-reports.cjs",
+    "desktop/main.cjs",
+    "desktop/report-pdf.cjs",
+    "src/App.vue",
+    "src/components/ArcanaHeader.vue",
+    "src/components/AudioMiniPlayer.vue",
+    "src/components/CampaignCoverField.vue",
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/RelationshipEditor.vue",
+    "src/components/SessionZeroReportPreview.vue",
+    "src/components/WritingStudio.vue",
+    "src/composables/attachmentFormats.js",
+    "src/composables/knowledgeMatrix.js",
+    "src/composables/relationshipFilters.js",
+    "src/composables/relationshipHistory.js",
+    "src/composables/saveQueue.js",
+    "src/composables/workspacePlanning.js",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/CharacterKnowledgeMatrix.vue",
+    "src/screens/PartyManagement.vue",
+    "src/screens/RelationshipFilters.vue",
+    "src/screens/SessionLifecycleActions.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWorkspace.vue",
+    "src/screens/WorldMapAttachment.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "stepcheck": {
+   "selectors": 5,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 4,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "stepindex": {
+   "selectors": 5,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 2,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "stepnav": {
+   "selectors": 34,
+   "engine": [
+    "help6Decorate",
+    "render",
+    "wizardScreen"
+   ],
+   "engineMentions": 7,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "studio11": {
+   "selectors": 14,
+   "engine": [
+    "(boot)",
+    "editorUpdate11",
+    "render",
+    "studio11"
+   ],
+   "engineMentions": 16
+  },
+  "summary4": {
+   "selectors": 8,
+   "engine": [
+    "review4"
+   ],
+   "engineMentions": 2
+  },
+  "tabletop22": {
+   "selectors": 46,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 1
+  },
+  "tablewrap10": {
+   "selectors": 1,
+   "engine": [
+    "render"
+   ],
+   "engineMentions": 2
+  },
+  "tabs": {
+   "selectors": 2,
+   "engine": [
+    "partyHTML"
+   ],
+   "engineMentions": 1
+  },
+  "tiny18": {
+   "selectors": 1,
+   "engine": [
+    "combatHTML18"
+   ],
+   "engineMentions": 2
+  },
+  "toast": {
+   "selectors": 1,
+   "engineMentions": 93,
+   "files": [
+    "src/App.vue"
+   ]
+  },
+  "tokenDrawer22": {
+   "selectors": 1,
+   "engine": [
+    "mountSide22"
+   ],
+   "engineMentions": 1
+  },
+  "top": {
+   "selectors": 18,
+   "engine": [
+    "(boot)",
+    "header10",
+    "helpPlace13"
+   ],
+   "engineMentions": 34,
+   "files": [
+    "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaTooltip.vue"
+   ]
+  },
+  "topright": {
+   "selectors": 49,
+   "engine": [
+    "(boot)"
+   ],
+   "engineMentions": 16,
+   "files": [
+    "src/components/ArcanaHeader.vue"
+   ]
+  },
+  "tracker21": {
+   "selectors": 3,
+   "engine": [
+    "tracker21"
+   ],
+   "engineMentions": 4,
+   "files": [
+    "src/components/TurnTracker.vue"
+   ]
+  },
+  "trackerhead21": {
+   "selectors": 4,
+   "engine": [
+    "tracker21"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/TurnTracker.vue"
+   ]
+  },
+  "turn18": {
+   "selectors": 1,
+   "engineMentions": 2
+  },
+  "turnchip21": {
+   "selectors": 5,
+   "engine": [
+    "tracker21"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/TurnTracker.vue"
+   ]
+  },
+  "turnstrip21": {
+   "selectors": 1,
+   "engine": [
+    "tracker21"
+   ],
+   "engineMentions": 1,
+   "files": [
+    "src/components/TurnTracker.vue"
+   ]
+  },
+  "warn": {
+   "selectors": 1,
+   "engineMentions": 1
+  },
+  "warn19": {
+   "selectors": 1,
+   "engine": [
+    "fogStatus19"
+   ],
+   "engineMentions": 2
+  },
+  "welcome": {
+   "selectors": 7,
+   "engineMentions": 4,
+   "files": [
+    "src/components/PlayerPreparationKit.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/screenOutlet.js"
+   ]
+  },
+  "wide19": {
+   "selectors": 5,
+   "engine": [
+    "mountSplit19"
+   ],
+   "engineMentions": 1
+  },
+  "wide4": {
+   "selectors": 7,
+   "engine": [
+    "(boot)",
+    "enemyDialog4",
+    "mapDialog4",
+    "resourceDialog4",
+    "reviewImport11"
+   ],
+   "engineMentions": 5
+  },
+  "wizard": {
+   "selectors": 16,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 44,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "workfoot": {
+   "selectors": 13,
+   "engine": [
+    "helpPlace13",
+    "render",
+    "wizardScreen"
+   ],
+   "engineMentions": 5,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "workhead": {
+   "selectors": 9,
+   "engine": [
+    "focusNav10",
+    "wizardScreen"
+   ],
+   "engineMentions": 5,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "workmain": {
+   "selectors": 16,
+   "engine": [
+    "help6Decorate",
+    "redraw",
+    "render",
+    "smartOpen11",
+    "wizardScreen"
+   ],
+   "engineMentions": 14,
+   "files": [
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "workspace": {
+   "selectors": 8,
+   "engine": [
+    "wizardScreen"
+   ],
+   "engineMentions": 12,
+   "files": [
+    "src/screens/CampaignHome.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "workspace10-actions": {
+   "selectors": 4
+  },
+  "workspacecards": {
+   "selectors": 4,
+   "engine": [
+    "workspaceScreen"
+   ],
+   "engineMentions": 1
+  },
+  "wrap": {
+   "selectors": 3,
+   "engine": [
+    "liveScreen13",
+    "workspaceScreen"
+   ],
+   "engineMentions": 20,
+   "files": [
+    "src/components/ContentBoundaries.vue",
+    "src/components/WeekdayField.vue",
+    "src/components/WritingStudio.vue",
+    "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue",
+    "src/screens/GameLaunch.vue",
+    "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWelcome.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  },
+  "wrapline": {
+   "selectors": 1,
+   "engine": [
+    "(boot)",
+    "combatHTML18",
+    "content13",
+    "details13",
+    "graph4",
+    "hpHTML18",
+    "legacyRelationHTML",
+    "library4",
+    "liveScreen13",
+    "mapDialog4",
+    "mapHTML18",
+    "party4",
+    "partyHTML",
+    "presetDialog5",
+    "resourcePlans5",
+    "rulesHTML",
+    "search7",
+    "story4",
+    "studio11",
+    "tracker21",
+    "worldHTML18",
+    "zeroBody"
+   ],
+   "engineMentions": 31,
+   "files": [
+    "src/components/PlayerPreparationKit.vue",
+    "src/components/TurnTracker.vue",
+    "src/screens/WritingWizard.vue"
+   ]
+  }
+ },
+ "cssClassesNotFoundInCode": [
+  "bad",
+  "button10",
+  "fogshape20",
+  "good",
+  "menugrid",
+  "no-scroll10",
+  "overview10",
+  "scope10",
+  "smartanchor11",
+  "smarttrigger11",
+  "workspace10-actions"
+ ],
+ "patchLayers": {
+  "2": [
+   "field2"
+  ],
+  "4": [
+   "add4",
+   "all4",
+   "baseFinalize4",
+   "continuity4",
+   "createSession4",
+   "defs4",
+   "edgeDialog4",
+   "edges4",
+   "encounter4",
+   "enemyDialog4",
+   "fileRows4",
+   "find4",
+   "graph4",
+   "graphCamera4",
+   "graphDraw4",
+   "graphFit4",
+   "graphGesture4",
+   "graphMarkup4",
+   "graphMode4",
+   "graphNodes4",
+   "graphPoint4",
+   "graphSelected4",
+   "graphTransform4",
+   "graphZoom4",
+   "identity4",
+   "kind4",
+   "knowledge4",
+   "label4",
+   "lib4",
+   "library4",
+   "map4",
+   "mapDialog4",
+   "mapDrag4",
+   "mapUrls4",
+   "note4",
+   "npc4",
+   "oldZeroBody4",
+   "opt4",
+   "originalWizard4",
+   "party4",
+   "planReport4",
+   "prepBody4",
+   "qchoice4",
+   "qinput4",
+   "qtext4",
+   "relationPreview4",
+   "resourceDialog4",
+   "returnPrep4",
+   "review4",
+   "select4",
+   "selected4",
+   "story4",
+   "storyView4",
+   "type4",
+   "upload4"
+  ],
+  "5": [
+   "actual5",
+   "audio5",
+   "baseEnsure5",
+   "carry5",
+   "checkMarkup5",
+   "checks5",
+   "containerDialog5",
+   "containers5",
+   "defaultTitle5",
+   "earlier5",
+   "fmt5",
+   "historyRows5",
+   "labelSession5",
+   "lastRecorded5",
+   "localDialog5",
+   "oldBody5",
+   "oldContinuity5",
+   "oldFinalize5",
+   "oldIdentity5",
+   "oldKnowledge5",
+   "oldLibrary5",
+   "oldParty5",
+   "oldReview5",
+   "origCreate5",
+   "planNote5",
+   "presetDialog5",
+   "presets5",
+   "prevIds5",
+   "previousPlan5",
+   "readHistory5",
+   "record5",
+   "report5",
+   "reports5",
+   "resourcePlans5",
+   "reuse5",
+   "sheetDialog5",
+   "snapshot5",
+   "stopAudio5",
+   "variation5"
+  ],
+  "7": [
+   "guide7",
+   "openSession7",
+   "search7",
+   "searchButton7"
+  ],
+  "8": [
+   "assetRefs8",
+   "audioEpoch8",
+   "budget8",
+   "closure8",
+   "coach8",
+   "importing8",
+   "merge8",
+   "rank8",
+   "recovery8",
+   "validPackage8",
+   "wiz8",
+   "xpTable8"
+  ],
+  "9": [
+   "conflict9",
+   "digestAssets9",
+   "guideMode9",
+   "guideSelect9",
+   "guideSync9",
+   "helpExamples9",
+   "id9",
+   "object9",
+   "pending9",
+   "safeTree9",
+   "savedRaw9",
+   "validCampaign9",
+   "validDatabase9",
+   "validateAssets9",
+   "verifyDigests9"
+  ],
+  "10": [
+   "focusNav10",
+   "header10",
+   "labelControls10",
+   "skip10",
+   "status10",
+   "syncStatus10",
+   "ui10"
+  ],
+  "11": [
+   "addResource11",
+   "antagonistNpcChoices11",
+   "briefingWritingFields11",
+   "campaignFrameworkFields11",
+   "campaignLocations11",
+   "candidates11",
+   "characterBriefingHTML11",
+   "docText11",
+   "docxMime11",
+   "downloadTemplate11",
+   "dropdownField11",
+   "dropdownHelpTarget11",
+   "editRelationship11",
+   "editorHistory11",
+   "editorSet11",
+   "editorUpdate11",
+   "enhanceRender11",
+   "enhanceSmart11",
+   "helpSchedule11",
+   "helpShow11",
+   "knowledgeModel11",
+   "linkManuscript11",
+   "linkWritingSelection11",
+   "loadRelationshipPortrait11",
+   "manuscriptLinkPath11",
+   "mapLocationModel11",
+   "markdownStudio11",
+   "meaning11",
+   "meanings11",
+   "networkFilters11",
+   "oldRedraw11",
+   "oldRender11",
+   "openDropdownHelp11",
+   "optionMeaning11",
+   "packageIndividualReports11",
+   "parseTemplate11",
+   "partyHTML11",
+   "partyManagement11",
+   "pathFor11",
+   "pendingRelationship11",
+   "picking11",
+   "prepWizard11",
+   "previewMarkdown11",
+   "privateReportArtwork11",
+   "privateStoryFields11",
+   "privateStoryWriting11",
+   "publishUploadProgress11",
+   "relationshipDossiers11",
+   "relationshipFilterModel11",
+   "renderManuscriptLinks11",
+   "reportRequest11",
+   "reportWriting11",
+   "resourceFields11",
+   "reviewDashboard11",
+   "reviewImport11",
+   "saveWritingDocument11",
+   "sessionZeroWorkspace11",
+   "singleUploadProgress11",
+   "smart11",
+   "smartClose11",
+   "smartDraw11",
+   "smartKey11",
+   "smartOpen11",
+   "smartPick11",
+   "smartSerial11",
+   "startingLocation11",
+   "storyListFields11",
+   "storyRecordActions11",
+   "studio11",
+   "studioConfig11",
+   "suppress11",
+   "template11",
+   "updateStoryRecord11",
+   "uploadAttachmentInput11",
+   "writingImage11",
+   "writingResources11",
+   "writingTarget11",
+   "zeroBody11"
+  ],
+  "12": [
+   "activeImports12",
+   "baseMeaning12",
+   "cleanupPreview12",
+   "dl12",
+   "extraMeaning12",
+   "fitPreview12",
+   "guideFields12",
+   "guideTypes12",
+   "locationMeaning12",
+   "name12",
+   "openAttachment12",
+   "preview12",
+   "previewBase12",
+   "previewBlob12",
+   "previewImg12",
+   "previewOrigin12",
+   "previewRun12",
+   "previewScale12",
+   "previewURL12",
+   "setZoom12",
+   "sheetReadRun12",
+   "smartOptions12",
+   "stage12",
+   "status12",
+   "zoomControls12"
+  ],
+  "13": [
+   "assetButtons13",
+   "beginLaunch13",
+   "card13",
+   "chooseScene13",
+   "clockTick13",
+   "clockUI13",
+   "closePlayer13",
+   "content13",
+   "details13",
+   "finish13",
+   "format13",
+   "helpPlace13",
+   "initialRaw13",
+   "launch13",
+   "launchBusy13",
+   "launchNow13",
+   "launchScreen13",
+   "liveKinds13",
+   "liveQuery13",
+   "liveSave13",
+   "liveScreen13",
+   "log13",
+   "metaDB13",
+   "metaOpen13",
+   "metaRead13",
+   "metaWrite13",
+   "mode13",
+   "nav13",
+   "newLive13",
+   "oldSnapshot13",
+   "oldWorkspace13",
+   "openPlayer13",
+   "player13",
+   "playerOwner13",
+   "previousGo13",
+   "previousOpenSession13",
+   "previousRender13",
+   "privateText13",
+   "profiles13",
+   "recover13",
+   "report13",
+   "reportScreen13",
+   "resources13",
+   "resume13",
+   "saveQueue13",
+   "scenes13",
+   "snapshotFor13",
+   "storageError13",
+   "timeView13"
+  ],
+  "14": [
+   "archiveRun14",
+   "endDialog14",
+   "history14",
+   "laterGuard14",
+   "reopen14",
+   "replayLaunch14",
+   "suspend14"
+  ],
+  "15": [
+   "catalog15",
+   "clearPreview15",
+   "clearPublic15",
+   "connected15",
+   "dialog15",
+   "hint15",
+   "kind15",
+   "node15",
+   "oldAssetButtons15",
+   "oldClose15",
+   "oldLiveScreen15",
+   "oldOpen15",
+   "openControl15",
+   "openingPlayer15",
+   "present15",
+   "presentMime15",
+   "preview15",
+   "previewOwner15",
+   "previewURL15",
+   "publicAsset15",
+   "publicURL15",
+   "sel15",
+   "selected15",
+   "serial15",
+   "show15",
+   "stage15",
+   "status15"
+  ],
+  "16": [
+   "audioDialog16",
+   "audioEl16",
+   "audioEpoch16",
+   "audioOwner16",
+   "audioTypes16",
+   "baseAssets16",
+   "baseGo16",
+   "baseLive16",
+   "catalog16",
+   "ensureOwner16",
+   "isAudio16",
+   "openAudio16",
+   "playAudio16",
+   "release16",
+   "stopAll16",
+   "syncAudio16",
+   "tracks16"
+  ],
+  "17": [
+   "baseLive17",
+   "baseSync17",
+   "miniIcon17",
+   "miniIcons17",
+   "mountMini17",
+   "syncMini17"
+  ],
+  "18": [
+   "action18",
+   "activatePreset18",
+   "actualTools18",
+   "addToken18",
+   "attribution18",
+   "baseReport18",
+   "btn18",
+   "combatHTML18",
+   "combatStart18",
+   "combatant18",
+   "conditions18",
+   "dialog18",
+   "drawMap18",
+   "exportWord18",
+   "fogAll18",
+   "healthChange18",
+   "hpDrag18",
+   "hpDraw18",
+   "hpHTML18",
+   "hpPosition18",
+   "importReport18",
+   "knowledge18",
+   "loadImage18",
+   "mapCell18",
+   "mapDraft18",
+   "mapGrid18",
+   "mapHTML18",
+   "mapInfo18",
+   "mapMode18",
+   "mapPublic18",
+   "mapRuntime18",
+   "mapSelected18",
+   "mapSerial18",
+   "mapZoom18",
+   "mapZoomLevel18",
+   "mergeRows18",
+   "modern18",
+   "mountMap18",
+   "num18",
+   "oldContent18",
+   "oldContinuity18",
+   "oldDetails18",
+   "oldLive18",
+   "oldSnapshot18",
+   "oldSnapshotFor18",
+   "party18",
+   "pc18",
+   "pendingRevelations18",
+   "phases18",
+   "presentMap18",
+   "presetHTML18",
+   "record18",
+   "redrawPublicMap18",
+   "renderMap18",
+   "reportLines18",
+   "resourceActions18",
+   "revealLinkedSecret18",
+   "rules18",
+   "rulesHTML18",
+   "saveLinkedCharacterKnowledge18",
+   "snap18",
+   "sorted18",
+   "state18",
+   "stateLabel18",
+   "statuses18",
+   "syncMapControls18",
+   "syncPC18",
+   "targetOptions18",
+   "tokenAction18",
+   "tokenCatalog18",
+   "tokenContext18",
+   "tools18",
+   "undo18",
+   "unitForToken18",
+   "visibleCell18",
+   "wireMap18",
+   "worldHTML18",
+   "wrapAction18",
+   "wrapContent18",
+   "zip18"
+  ],
+  "19": [
+   "baseAction19",
+   "baseControls19",
+   "baseDraw19",
+   "baseFogAll19",
+   "baseGrid19",
+   "baseInfo19",
+   "baseMapHTML19",
+   "baseMount19",
+   "basePresent19",
+   "fogCell19",
+   "fogGrid19",
+   "fogRects19",
+   "fogStatus19",
+   "fogVisible19",
+   "gridDraw19",
+   "layout19",
+   "mapView19",
+   "mountSplit19",
+   "paintRuler19",
+   "panelState19",
+   "previousLive19",
+   "previousRender19",
+   "renderDepth19",
+   "renderedKey19",
+   "restoreView19",
+   "ruler19",
+   "rulerValue19",
+   "saveView19",
+   "screenKey19",
+   "scrollMemory19",
+   "settings19",
+   "snapPoint19"
+  ],
+  "20": [
+   "act20",
+   "condText20",
+   "conditionCards20",
+   "controls20",
+   "effective20",
+   "fogCoverage20",
+   "fogMask20",
+   "hp20",
+   "implied20",
+   "mount20",
+   "toolbarObs20"
+  ],
+  "21": [
+   "action21",
+   "addCombat21",
+   "mapConfig21",
+   "nextCombat21",
+   "tracker21"
+  ],
+  "22": [
+   "action22",
+   "context22",
+   "focusToken22",
+   "mount22",
+   "mountSide22",
+   "pendingFocus22",
+   "sideRow22",
+   "syncSideSelection22",
+   "tokenMatch22"
+  ],
+  "23": [
+   "applyDamage23",
+   "attr23",
+   "cast23",
+   "castingHTML23",
+   "change23",
+   "damageCalc23",
+   "economyHTML23",
+   "hpBase23",
+   "localDialog23",
+   "magic23",
+   "magicSetup23",
+   "moveLimit23",
+   "parseSlotRows23",
+   "parseSpellRows23",
+   "patch23",
+   "previousAction23",
+   "readMagic23",
+   "refreshCards23",
+   "resetTurn23",
+   "slotRows23",
+   "speed23",
+   "spellCards23",
+   "spellRows23",
+   "unitFor23"
+  ],
+  "24": [
+   "advanceTurn24"
+  ],
+  "25": [
+   "mergePools25",
+   "mergeSheet25",
+   "oldLive25",
+   "queueSheets25",
+   "readMagicFields25",
+   "sheetJobs25",
+   "sheetStatusHTML25"
+  ],
+  "26": [
+   "existingLive26",
+   "island26",
+   "legacyMapControls26",
+   "legacyRender26",
+   "migrateMapTools26"
+  ]
+ },
+ "engineTests": {
+  "tests/advancement-regression.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "prep",
+    "session",
+    "zero"
+   ]
+  },
+  "tests/attachment-workflows.test.cjs": {
+   "lineStartLookup": true,
+   "names": [
+    "add4",
+    "data",
+    "importFiles",
+    "members",
+    "ready",
+    "save",
+    "select4",
+    "singleUploadProgress11",
+    "tokenArtwork",
+    "uploadAttachmentInput11",
+    "zero"
+   ]
+  },
+  "tests/campaign-backup.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "campaign",
+    "downloadBlob",
+    "id9",
+    "importReport18",
+    "object9",
+    "safeTree9",
+    "save",
+    "session"
+   ]
+  },
+  "tests/character-status.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "initZero",
+    "newPlayerCharacter",
+    "party4",
+    "partyManagement11",
+    "roster"
+   ]
+  },
+  "tests/engine-regression.test.cjs": {
+   "lineStartLookup": true,
+   "names": [
+    "advanceTurn24",
+    "clockTick13",
+    "damageCalc23",
+    "mergePools25",
+    "mergeSheet25",
+    "mode13",
+    "nextCombat21",
+    "resetTurn23",
+    "sorted18",
+    "timeView13"
+   ]
+  },
+  "tests/game-revelation-integration.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "action18",
+    "assetRefs8",
+    "base64Size9",
+    "campaign",
+    "data",
+    "digestAssets9",
+    "editRelationship11",
+    "exportCampaign",
+    "id9",
+    "importCampaign",
+    "importing8",
+    "loadRelationshipPortrait11",
+    "log13",
+    "nxBuild",
+    "nxModel",
+    "nxOriginalWizard",
+    "nxPortraitId",
+    "nxPortraitMarkup",
+    "object9",
+    "pack",
+    "pendingRelationship11",
+    "pendingRevelations18",
+    "relationshipDossiers11",
+    "relationshipFilterModel11",
+    "route",
+    "safeTree9",
+    "step",
+    "tools18",
+    "validCampaign9",
+    "validPackage8",
+    "validateAssets9",
+    "verifyDigests9",
+    "zero"
+   ]
+  },
+  "tests/knowledge-relationships.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "fields",
+    "privateStoryWriting11",
+    "updateStoryRecord11",
+    "zero"
+   ]
+  },
+  "tests/persistence-queue.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "metaWrite13",
+    "narrative",
+    "save"
+   ]
+  },
+  "tests/report-pdf.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "audiences",
+    "data",
+    "fields",
+    "integrity",
+    "members",
+    "previewReport",
+    "privateReportArtwork11",
+    "reportContent",
+    "reportDocument",
+    "reportHTML",
+    "session"
+   ]
+  },
+  "tests/session-zero-completion.test.cjs": {
+   "lineStartLookup": false,
+   "names": []
+  },
+  "tests/stabilization-ui.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "data",
+    "step",
+    "template11"
+   ]
+  },
+  "tests/story-records.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "privateStoryWriting11",
+    "updateStoryRecord11",
+    "zero"
+   ]
+  },
+  "tests/unit/engine-map.spec.js": {
+   "lineStartLookup": false,
+   "names": [
+    "app",
+    "btn",
+    "data",
+    "opts",
+    "render",
+    "route",
+    "storageKey"
+   ]
+  },
+  "tests/workspace-planning.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "campaign",
+    "data",
+    "discussion",
+    "fields",
+    "integrity",
+    "reviewDashboard11",
+    "reviewZero",
+    "sessionZeroWorkspace11",
+    "setStep",
+    "step"
+   ]
+  },
+  "tests/world-map-import.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "attachments",
+    "campaign",
+    "data",
+    "importCampaign",
+    "importFiles",
+    "save",
+    "session"
+   ]
+  },
+  "tests/writing-studio.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "data",
+    "saveWritingDocument11",
+    "studio11",
+    "writingImage11",
+    "writingTarget11",
+    "zero"
+   ]
+  }
+ }
+}

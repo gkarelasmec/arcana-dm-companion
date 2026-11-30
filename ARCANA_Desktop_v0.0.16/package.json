@@ -13,6 +13,8 @@
     "dist:portable": "npm run build && electron-builder --win portable --x64 --publish never",
     "test": "node --test tests/*.test.cjs",
     "check": "node scripts/check.mjs",
+    "map:engine": "node scripts/engine-map/run.mjs",
+    "map:check": "node scripts/engine-map/run.mjs --check",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:electron": "npm run build && playwright test --config playwright.electron.config.js",

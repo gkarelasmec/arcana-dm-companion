@@ -6,12 +6,13 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 0 (Safety net), pull request 4 of 4. Step 0 is complete when it is merged. Step 1 isn't started and needs
-  the owner's approval.
-- **Repository:** `gkarelasmec/arcana-dm-companion`, local remote name `gkarelasmec`.
-- **Integration branch:** `migration/vue-vuetify`, at `ed8b7f6` (merge of pull request #6).
-- **Work branch:** `migration/step-0-backups`.
-- **`main` check:** still `1a49ce3` on November 30, 2026, the commit the plan reflects.
+- **Step:** 1 (Engine map), pull request 1 of 2. Step 0 is complete: pull request #7 was merged on November 29, 2026.
+- **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
+  that no longer resolves); the older remote name `gkarelasmec` points to the same place.
+- **Integration branch:** `migration/vue-vuetify`, at `4e5ff7f` (merge of pull request #7).
+- **Work branch:** `migration/step-1-engine-map`.
+- **`main` check:** still `1a49ce3` on November 30, 2026, the commit the plan reflects. App code (`src/`, `desktop/`) on
+  the integration branch is unchanged from it.
 
 ## Approved step 0 plan
 
@@ -23,7 +24,7 @@ next one starts, and each updates this file.
 | 1  | `migration/step-0-ci`      | Migration docs, this file, CI for check, test and build on Linux and Windows                | Merged, #4 |
 | 2  | `migration/step-0-lint`    | ESLint (old engine skipped) and Prettier (new files only), added to CI                      | Merged, #5 |
 | 3  | `migration/step-0-smoke`   | Vitest, Vue Test Utils, Playwright smoke tests, one isolated Electron launch                | Merged, #6 |
-| 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Open, #7   |
+| 4  | `migration/step-0-backups` | Made-up sample backups; import, export and reload tests; behavior record and known failures | Merged, #7 |
 
 Decisions:
 
@@ -40,9 +41,49 @@ Decisions:
 - From `big-bang-migration-BOOOM` (`61ccffe`), reuse test flows and made-up seed data, rewritten for Playwright. Don't
   copy its custom browser client or saved comparison results.
 
+## Approved step 1 plan
+
+Approved on November 30, 2026, with the additions below. Done when the migration checklist lives in the repository.
+
+| PR | Branch                        | Work                                                                                     | State      |
+|----|-------------------------------|------------------------------------------------------------------------------------------|------------|
+| 1  | `migration/step-1-engine-map` | Engine map scripts, generated map, unit tests, `map:check` in CI, plan figures rechecked | Local      |
+| 2  | to be named                   | `docs/ENGINE_MAP.md`: the migration checklist, one section per feature                   | Not started |
+
+Decisions:
+
+- The local commit that recorded pull request #7 (`507ab0e` on `migration/step-0-backups`, never pushed) was
+  cherry-picked onto the step 1 branch, then brought up to date here.
+- The generated map is committed, and `npm run map:check` in CI fails when it is out of date.
+- No new package: the scripts use `parseAst` from Vite, a direct dependency, and their own tree walker. The `big-bang`
+  scripts relied on `rollup/parseAst` and `estree-walker`, which are installed only as dependencies of Vite and Vue.
+- Each binding and override layer records character offsets, so code is read by slice, not by line. A small slice
+  helper stays outside the repository; `docs/engine-map/README.md` shows a one-line equivalent.
+- From `big-bang-migration-BOOOM` (`61ccffe`), `scripts/analyze-engine.mjs` and `scripts/inventory-identifiers.mjs`
+  were reviewed and run on the current code without merging the branch or using its documents. The owner's local copy
+  of the branch has 8 more commits; none touches these scripts.
+- The feature checklist (pull request 2) groups engine code by plan steps 4 to 10, plus shell and shared code, using
+  entry points the owner reviews. Code shared by several features is flagged, not forced into one.
+
+## Review of the `big-bang` engine scripts
+
+Both ran on the current code (output to a temporary folder): 708 bindings, 391 functions, 89 called pure; 401
+function names, 165 data attributes, 297 CSS class tokens, 7 storage keys. They weren't copied, because:
+
+- `analyze-engine.mjs` keys bindings by name and skips reassignments, so it has no override chains, the main thing step 1
+  needs. It also misses the 14 statements inside the top-level `if (vueUI) { ... }` block, where the Vue island layers
+  are.
+- Its scope handling treats any name declared in a nested function as local to the whole function.
+- `inventory-identifiers.mjs` reads a fixed list of 10 Vue files (there are 44), counts every regular-expression match
+  in the stylesheet, not only selectors, and has no file or engine cross-references.
+- Neither records events, storage writes, desktop calls, offsets or tests.
+
+`scripts/engine-map/` replaces both and keeps their useful parts: per-binding references, browser access, mutable
+state, purity, data attributes, classes and storage keys.
+
 ## Packages
 
-All development packages added by step 0, at exact versions.
+All development packages added by step 0, at exact versions. Step 1 adds none.
 
 | Package                                        | Why                                                                          | Alternatives considered                |
 |------------------------------------------------|------------------------------------------------------------------------------|----------------------------------------|
@@ -78,6 +119,13 @@ All development packages added by step 0, at exact versions.
 - No app code and no test that existed before the migration changed. Two files added in pull request 3 changed:
   `tests/e2e/arcana.js` can accept an expected browser dialog, and the desktop launch test now shares
   `tests/electron/desktop.js`.
+- **Step 1, pull request 1 (local, not pushed):**
+  - `scripts/engine-map/` (`analyze.mjs`, `inventory.mjs`, `run.mjs`) and `npm run map:engine` / `map:check`.
+  - `docs/engine-map/`: `engine-analysis.json`, `identifier-inventory.json` and a `README.md` explaining every field and
+    its limits.
+  - `tests/unit/engine-map.spec.js`: 11 tests on a made-up engine snippet.
+  - `map:check` added to the CI checks job; the generated JSON added to `.prettierignore`.
+  - No app code changed.
 
 Running the tests for the first time on a machine:
 
@@ -151,19 +199,71 @@ Pull request 4, local, November 30, 2026, after a clean `npm ci`:
   desktop runs. During development a failing desktop test left temporary profiles behind; they were deleted and the
   test's cleanup was fixed.
 - The sample files were searched for email addresses and local paths; none were found.
+- CI for [pull request #7](https://github.com/gkarelasmec/arcana-dm-companion/pull/7):
+  [run 46323795187](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46323795187) at `8547a3f` passed all
+  five jobs, and so did the push run for the merge `4e5ff7f`
+  ([run 46324260980](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46324260980)).
+
+Step 1, pull request 1, local, November 30, 2026:
+
+| Check                  | Result                                                    |
+|------------------------|-----------------------------------------------------------|
+| `npm run lint`         | Passed with the baseline                                  |
+| `npm run format:check` | Passed                                                    |
+| `npm run check`        | Passed: 94 JS/CJS/MJS files, 44 Vue files                 |
+| `npm run map:check`    | Passed                                                    |
+| `npm test`             | 101 of 101 passed                                         |
+| `npm run test:unit`    | 23 of 23 passed, 11 of them new                           |
+| `npm run build`        | Passed; same large-chunk warning                          |
+
+- `map:check` was also seen to fail on a changed output file, and to pass on a copy with Windows line endings.
+- The browser and desktop tests weren't run, because no app code changed.
+- One new test expectation was wrong while writing it (it expected a handler that only assigns `route` to list it as
+  read); the test was corrected, not the code. A second failure found that `await f()` at boot was classed as "other";
+  the code was fixed to class it as a call.
+
+## Step 1 findings
+
+Plan figures rechecked on the current code (app code identical to `1a49ce3`):
+
+| Plan says                                         | Found                                                                                                  |
+|---------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| About 66 names reassigned about 115 times         | 65 top-level names, 113 times at boot. The other name is a local variable (`open`, lines 1626–1627) assigned twice inside a function, not an override |
+| `render` wrapped 9 times                          | 9 overrides, 10 versions in all                                                                        |
+| 402 named function declarations by pattern       | 402 by the same pattern; 392 top-level function declarations                                           |
+| 855 matches for common HTML opening tags          | Not reproduced: the plan doesn't give its pattern. 1,575 opening tags in string literals; 951 to 1,399 with lists of common tags |
+| 78 `innerHTML` assignments, 40 `showModal`        | Match                                                                                                  |
+| `uiBridge.js` registers 21 island types           | 21, and the engine creates or looks up all 21                                                           |
+| No Pinia, no central `vuetify/styles`, no Vite plugin | Match                                                                                              |
+| `arcana.css` about 160 KB, no layers, heavy `!important` | 160,490 bytes, no `@layer`, 135 `!important`                                                    |
+| 15 of 26 test files mention the engine            | Match (26 `tests/*.test.cjs`); none of the newer tests read it                                         |
+| `big-bang` 6 ahead, 8 behind; trial merge conflicts in six files | Match: `package.json`, `package-lock.json`, `chronometerBridge.js` (deleted there, changed on `main`), `uiBridge.js`, `arcana-engine.js`, `main.js` |
+
+What the map shows that the checklist (pull request 2) must account for:
+
+- 23 of the 113 overrides don't call the version before them, so they replace it. 21 names have versions that can no
+  longer run once boot finishes, many of them in maps and the Player Screen (`renderMap18`, `redrawPublicMap18`,
+  `presentMap18`, `wireMap18`, `fogStatus19`) and in turn resources (`tracker21`, `economyHTML23`, `castingHTML23`,
+  `spellCards23`).
+- The longest chains: `render` 9, `liveScreen13` 8, `wizardScreen` 8, `action18` 6.
+- 14 statements, including the Vue island layers, run only inside `if (vueUI) { ... }` at the end of the engine.
+- 121 bindings are shared state; 85 functions are pure by the map's conservative rule.
+- 34 data attributes are used in Vue files and handled by the engine, including `data-tool18` in five Vue components and
+  `data-action` in eight. Those Vue files still depend on the engine.
+- The engine uses three desktop members directly: `saveCampaignBackup`, `persistenceDiagnostics`, `onPrepareClose`.
+- 11 stylesheet classes weren't found by name in any code. Some may be built at run time; none is confirmed unused.
 
 ## Not verified
 
-- CI for [pull request #7](https://github.com/gkarelasmec/arcana-dm-companion/pull/7):
-  [run 46323795187](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46323795187) at `8547a3f` had all
-  five jobs in progress when last read.
 - The number of tests run in CI; job logs weren't read, only step results.
+- CI for step 1. Nothing is pushed yet.
+- The engine map is static analysis. Its limits are listed in `docs/engine-map/README.md`; results were spot-checked
+  on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
+  verified line by line.
 - Linux outside CI.
 - Windows installer and portable builds, and the installed app.
 - Import of backups from real use. The samples are made up.
 - Everything listed under "Not covered" in `BASELINE.md`.
-- Plan figures not rechecked: override counts, HTML tag count, island type count, trial merge conflicts. The other
-  figures checked (engine size, line counts, `innerHTML`, `showModal`, Vue files, test files, TipTap packages) match.
 
 ## Known limits
 
@@ -174,10 +274,12 @@ Pull request 4, local, November 30, 2026, after a clean `npm ci`:
 
 - A restored campaign refuses its earlier session reports (see `BASELINE.md`). Is that intended, or a bug to fix as
   separate work? Step 3 moves backup code and must keep or change this knowingly.
+- The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
+  the plan, or is the map's count enough?
 
 ## Next task
 
-1. Read the finished CI run for pull request #7 and record it here.
-2. The owner merges pull request #7.
-3. After the merge, step 0 is done. Step 1 (engine map) starts only with the owner's approval. The plan suggests
-   Opus 5.5 for it.
+1. The owner approves the first push of this session; push `migration/step-1-engine-map` and open its pull request into
+   `migration/vue-vuetify`. Read its CI run and record it here.
+2. The owner merges it.
+3. Pull request 2 of step 1, after approval: `docs/ENGINE_MAP.md`, the feature checklist built from the map.

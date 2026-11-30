@@ -8,6 +8,7 @@
 /playwright-report/
 /eslint-suppressions.json
 /package-lock.json
+/docs/engine-map/*.json
 *.md
 
 # Files that existed at 1a49ce3, the commit the migration started from
