@@ -14,6 +14,8 @@
 
 ## 0. How to use this document
 
+**Implementation authorization.** The Product Feature Branch Workflow in [AGENTS.md](AGENTS.md) governs the start of isolated product UI work. References in this draft to joint authorization before implementation apply where an architectural dependency or boundary change requires coordination. Unapproved product proposals, migration gates and required human merge approval retain their existing status.
+
 This is the consolidated product specification for the November 30 hands-on UX review. It records intended behavior, not a claim that the behavior is already shipped. The previous `DEVELOPMENT_BACKLOG.md` (QA-001–QA-041), functional F01–F20 work and stabilization records remain valid historical references and regression obligations. The UX identifiers below are a separate namespace; equal numerical suffixes do not imply equal requirements. Earlier implementation/audit summaries reused some UX identifiers for different changes. Do not mark anything complete using those summaries alone. Reconcile by requirement meaning, code owner and evidence, not by number.
 
 Approval labels:

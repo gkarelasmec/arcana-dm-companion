@@ -2,6 +2,8 @@
 
 ## Executive Summary
 
+**Workflow clarification.** This report records the P0 baseline and its recommendation at the time of review. For current implementation authorization, follow the Product Feature Branch Workflow in [AGENTS.md](AGENTS.md). Its distinction between existing Vue-only work and architecture-dependent work supersedes the report's blanket P1 start hold. Keep the technical findings and applicable gates.
+
 **GO for joint P0 review. NO-GO for P1 implementation pending baseline and scope approval.** The current checkout has targeted repairs and partial UX changes. The single-root and CSS work exists on separate published migration refs. Neither changes the current checkout’s ownership of campaign data.
 
 **The DM owns the campaign. ARCANA never dictates it.**
