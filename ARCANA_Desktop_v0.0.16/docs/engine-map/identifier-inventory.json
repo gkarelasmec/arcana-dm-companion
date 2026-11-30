@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 94,
-  "testFiles": 62,
+  "testFiles": 63,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -2861,6 +2861,7 @@
     "src/composables/uiBridge.js",
     "src/domain/backupValidation.js",
     "src/screens/CampaignLibrary.vue",
+    "src/screens/CampaignSessions.vue",
     "src/screens/sectionCompletion.js"
    ]
   },
@@ -3013,6 +3014,7 @@
     "src/composables/uiBridge.js",
     "src/composables/writingExport.js",
     "src/screens/CampaignLocations.vue",
+    "src/screens/CampaignSessions.vue",
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
     "src/screens/WritingWizard.vue",
