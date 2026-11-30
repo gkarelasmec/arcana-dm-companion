@@ -1,4 +1,6 @@
-export function regionalLocale(value = globalThis.arcanaDesktop?.regionalLocale) {
+import { desktop } from '../services/desktop.js'
+
+export function regionalLocale(value = desktop.regionalLocale) {
   try {
     return Intl.getCanonicalLocales(value)[0]
   } catch {

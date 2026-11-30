@@ -6,12 +6,13 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 3 (Rules and storage), pull request 3 of 4; pull requests 1 (#18) and 2 (#19) are merged. Steps 0, 1
-  and 2 are complete. The owner's Windows check after step 3 is done and went smoothly.
+- **Step:** 3 (Rules and storage), pull request 4 of 4; pull requests 1 (#18), 2 (#19) and 3 (#21) are merged.
+  Pull request 4 is #22: open, reviewed, review findings fixed, waiting for the owner to merge it.
+  Steps 0, 1 and 2 are complete. The owner's Windows check after step 3 was done on pull request 3 and went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `84f3582` (merge of pull request #19).
-- **Work branch:** `migration/step-3-repository`.
+- **Integration branch:** `migration/vue-vuetify`, at `03ce194` (merge of pull request #21).
+- **Work branch:** `migration/step-3-assets-backup`.
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It doesn't include
   #13 or later; bringing it up to date is the owner's call. It has no commits of its own to bring in.
 
@@ -123,8 +124,8 @@ next starts; none changes behavior, storage names or formats.
 |----|-----------------------------------|--------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
 | 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Merged, #19 |
-| 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write; conflict and recovery state deferred to step 4 | Open, #21  |
-| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Not started |
+| 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write; conflict and recovery state deferred to step 4 | Merged, #21 |
+| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Open, #22   |
 
 Decisions:
 
@@ -287,8 +288,58 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 3 ([#21](https://github.com/gkarelasmec/arcana-dm-companion/pull/21), open, reviewed twice,
-  all seven CI jobs passed at `0c47a5c`):**
+- **Step 3, pull request 4 ([#22](https://github.com/gkarelasmec/arcana-dm-companion/pull/22), `migration/step-3-assets-backup`, open, reviewed, all seven CI
+  jobs passed at `4eb1807`):**
+  - `src/services/attachmentRepository.js`: `openAttachmentDatabase` (the engine's `assetDB` and `openAssets`, with the
+    cached connection that is dropped after a failed open or another window's upgrade), `attachmentOperation` (the
+    transaction in `assetOp`) and `storeAttachments` (the batch write in `importCampaign`). Database
+    `arcana.dm.assets.v002` and store `files` are unchanged. The engine imports `openAssets` under its old name;
+    `assetOp` is a one-line wrapper.
+  - `src/services/campaignBackup.js`: `createCampaignPackage` (the body of `pack`), `readCampaignPackage` (the package
+    part of `importCampaign`: parse, validate, verify checksums, keep map keys, new IDs, update references) and
+    `importedCampaignName`. The `.arcana` format is unchanged. `pack` and `importCampaign` stay in the engine as
+    wrappers; `importCampaign` keeps its guard, saving, navigation and every notification text.
+    `createCampaignPackage` takes a reader factory, because Node has no `FileReader`; the engine passes
+    `() => new FileReader()`, the same reader as before.
+  - `src/services/fileDownload.js`: `downloadFile` (the engine's `downloadBlob`, imported under its old name).
+  - `src/services/desktop.js`: `desktop`, the one wrapper for the desktop bridge: `has(name)`, the
+    `persistenceDiagnostics` and `regionalLocale` settings, the six calls, and `onPrepareClose`. It looks the bridge up
+    on each use, as the code it replaces did. Every use of `window.arcanaDesktop` outside it now goes through it: the
+    engine (backup save, diagnostics, close handler), `WritingStudio.vue`, `SessionZeroReportPreview.vue`,
+    `WritingWizard.vue` and `regionalLocale.js`. `desktop/preload.cjs` and the desktop side are unchanged.
+  - Stay in the engine: `exportCampaign` (notifications, the `arcana.lastBackup.<id>` record), `saveSnapshot` (needs
+    the engine's `zero`), and `attachments` (HTML for an attachment field; it moves with its feature).
+  - The engine no longer imports `validPackage8`, `verifyDigests9`, `digestAssets9` or `preserveMapKeys`, which only
+    the moved code used. `validCampaign9`, `base64Size9` and `validateAssets9` were already unused since pull request
+    2 and are left as they are.
+  - Engine map: `scripts/engine-map/analyze.mjs` also records desktop calls made through the wrapper (`desktop.x`,
+    `desktop.has('x')`), so the map lists the same three engine desktop uses as before; `features.mjs` drops the moved
+    names; map regenerated; `docs/engine-map/README.md`, `ENGINE_MAP.md` and `FEATURE_GUIDE.md` updated (Vue code calls
+    the desktop only through `desktop.js` and checks `has()` first).
+  - New tests: `tests/unit/attachment-repository.spec.js` (7), `campaign-backup.spec.js` (6), `desktop.spec.js` (4),
+    one in `engine-map.spec.js`, and `tests/electron/desktop-exports.spec.js` (the Session Zero report PDF and a backup
+    saved through the desktop dialog and shown in their folder; Vue's desktop calls had no desktop test before).
+  - Older tests, setup only, assertions unchanged:
+    - `persistence-queue.test.cjs` (close handler) and `game-revelation-integration.test.cjs` (2 tests) get the
+      desktop wrapper over their stand-in bridge instead of `window.arcanaDesktop`; the close-handler test finds the
+      engine line by its new start, `desktop.onPrepareClose(`.
+    - `tests/support/moved-engine-code.mjs` gains the new functions.
+    - `world-map-import.test.cjs`: its sandbox gets the moved functions instead of stubbing `validPackage8` and
+      `verifyDigests9`, because those now run inside `readCampaignPackage`. Its made-up package therefore had to be
+      valid, so it gained `format`, `version`, a campaign name and a session number and status. The test now also
+      goes through the real validators.
+  - After the review of #22, tests only (no `src/` change):
+    - New `tests/import-order.test.cjs` (3): runs the engine's `importCampaign` line with the moved code; when the
+      attachment transaction aborts or errors, `save` and `go` are never called, the campaign list is unchanged, the
+      only notification is "Import failed: <database error>" and `importing8` is reset; a successful import stores
+      the attachments before it saves.
+    - `campaign-backup.spec.js` (+3, now 9): an Atmosphere preset layer's `file` gets the attachment's new ID; a
+      record that only shares an attachment's ID (no numeric `size`) keeps it; without Web Crypto the package has no
+      `integrity9` and building it doesn't throw.
+    - `attachment-repository.spec.js` (+1, now 8): `storeAttachments` rejects with the transaction's own error.
+    - Engine map regenerated for the new test file.
+- **Step 3, pull request 3 ([#21](https://github.com/gkarelasmec/arcana-dm-companion/pull/21), merged as `03ce194`,
+  reviewed twice, all seven CI jobs passed at `0c47a5c` and `a1eaa64`):**
   - `src/services/metadataRepository.js`: `openMetadataDatabase` (the engine's `metaOpen13`), `readMetadata` and
     `writeMetadata` (the IndexedDB work of `metaRead13` and `metaWrite13`): open with store creation, read, and the
     read-compare-write transaction with conflict detection between windows, the 12-second abort request and the
@@ -563,6 +614,49 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
+- Step 3, pull request 4 (#22), local runs at `4eb1807`, November 30, 2026:
+  - Before committing, a one-time script ran the engine code from `03ce194` (`openAssets`, `assetOp`, `pack`,
+    `downloadBlob`, `exportCampaign`, `importCampaign`) and the new wrappers plus modules on the same stand-ins, and
+    compared the old `window.arcanaDesktop` expressions with the wrapper. It compared database opens, stores created,
+    connections closed and reused, transactions, reads and writes, files stored, packages built (keys and contents),
+    the campaign list after import, IDs given out, saves, navigation, every notification text, the stored last-backup
+    record, download calls, returned results, and how each promise settled, including error messages. 885 cases. The
+    only differences, 13, are the wording of the TypeError when a bridge lacks a function (V8 quotes the call, so it
+    says `bridge(...)` instead of `w.arcanaDesktop`); every caller checks `has()` first or replaces the error with its
+    own message, so no user sees it. Eight planted mistakes were all caught (after adding a one-attachment package,
+    which the first run lacked). One limit: the old `pack` read the page's `crypto`, the module reads its own realm's;
+    in the app they are the same object. The script lives outside the repository.
+  - Lint, format check, check and `map:check` passed (690 engine bindings). `npm test` 101 of 101, unit 95 of 95 (18
+    new), build passed, `npm run test:e2e` 40 of 40, `npm run test:electron` 3 of 3, `npm run test:visual` 9 of 9
+    against `03ce194`.
+  - The new desktop test failed when `revealCampaignBackup` was pointed at the wrong desktop call, and the new map test
+    failed when the wrapper detection was broken.
+  - Not covered: the Writing Studio PDF export and the individual reports ZIP in the desktop app (the wrapper passes
+    them through like the report PDF, which is covered), and "Open File" for the report PDF.
+- Review of #22 by a fresh session (read only), November 30, 2026: no correctness or data-safety bug, #22 can be
+  merged. Its own equivalence check (old engine lines from `03ce194` against the new lines plus modules) found no
+  difference in 672 cases and caught all 10 planted mistakes. Its findings were test gaps and stale wording:
+  - Nothing protected "store attachments before save" in `importCampaign`: moving the store after `save()` passed
+    every test. A failed attachment write would then leave a saved campaign pointing at missing files.
+  - Two parts of the ID rewrite in `readCampaignPackage` were untested: the `file` remap (Atmosphere preset layers)
+    and the `typeof x.size === 'number'` guard.
+  - `storeAttachments` passing on the database's own error was untested.
+  - The no-Web-Crypto branch of `createCampaignPackage` was untested.
+  - This file still called pull request 4 unmerged and unopened.
+  - Not changed: the wrapper's TypeError wording for a missing bridge function (already recorded above; no user
+    sees it).
+- Done after the review of #22 (tests and this file only), local, November 30, 2026: the new tests listed under Done.
+  Each one failed against its planted mistake, and passed again once it was restored:
+  - Store after save: all 3 tests in `import-order.test.cjs` failed.
+  - `file` remap dropped: the Atmosphere preset test failed.
+  - Size guard dropped: the colliding-ID test failed.
+  - `storeAttachments` always using "Attachment transaction failed": the database-error test failed.
+  - `integrity9` always added: the no-Web-Crypto test failed (the digest throws without `crypto`).
+  - Lint, format check, check and `map:check` passed (after `npm run map:engine`). `npm test` 104 of 104 (3 new), unit
+    99 of 99 (4 new), build passed, `npx playwright test` 40 of 40, `npm run test:electron` 3 of 3. Not run:
+    `npm run test:visual` (no screen changed).
+- CI on #22 at `4eb1807`, November 30, 2026: all seven jobs passed (check, test and build, browser smoke tests and
+  screenshot comparison on Linux and Windows; desktop smoke test on Windows). Not yet run for the follow-up commit.
 - Review of #21 by a fresh Opus 5.5 session (read only): no correctness or data-safety bug; its own equivalence check
   matched on 617 cases and caught all 8 planted mutations; a real two-tab conflict was refused correctly. Done after it:
   `tests/e2e/storage-protection.spec.js` (two-tab conflict, recovery mode leaves stored data untouched, legacy
@@ -741,6 +835,8 @@ By feature (pull request 2):
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
   verified line by line.
 - Linux outside CI.
+- A real browser running out of space (or blocked) while a backup import stores its attachments.
+  `tests/import-order.test.cjs` uses a scripted transaction.
 - Windows installer and portable builds, and the installed app.
 - Import of backups from real use. The samples are made up.
 - Everything listed under "Not covered" in `BASELINE.md`.
@@ -770,9 +866,15 @@ By feature (pull request 2):
   the plan, or is the map's count enough?
 - The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`. Should it be looked
   into (possibly the missing Vuetify base styles), and when?
+- The plan's tooling table lists JSDoc with `// @ts-check` "from step 3, new modules". None of the step 3 modules
+  (pull requests 1 to 4) has `// @ts-check`, and nothing runs a type check. Add it now (editor checking only, which
+  may need some JSDoc types first), add a type-check step, or leave it for step 14?
+- `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
+  shared one when Writing Studio is migrated (step 7)?
 
 ## Next task
 
-1. Step 3, pull request 3 (#21): reviewed twice, CI passed, Windows check done; the owner merges it.
-2. After the owner's approval: step 3, pull request 4 (`migration/step-3-assets-backup`), reviewed by a fresh Opus 5.5
-   session.
+1. The owner merges #22 (`migration/step-3-assets-backup`) after CI passes on the review follow-up. That completes
+   step 3.
+2. After the owner's approval: step 4 (store pattern), starting with its plan. It must keep the conflict guard,
+   recovery mode and legacy `localStorage` loading (`tests/e2e/storage-protection.spec.js`).

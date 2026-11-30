@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import { VBtn } from 'vuetify/components/VBtn'
+import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
 import ArcanaTooltip from '../components/ArcanaTooltip.vue'
@@ -139,7 +140,7 @@ async function saveBackup() {
 
 async function revealBackup() {
   try {
-    if (await window.arcanaDesktop.revealCampaignBackup(backupReceipt.value.id)) return
+    if (await desktop.revealCampaignBackup(backupReceipt.value.id)) return
   } catch {}
   backupMessage.value = 'Could not open the backup location.'
 }

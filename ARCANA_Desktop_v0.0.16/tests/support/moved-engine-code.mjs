@@ -8,6 +8,8 @@ export async function movedEngineCode() {
   const backup = await import('../../src/domain/backupValidation.js')
   const integrity = await import('../../src/services/backupIntegrity.js')
   const metadata = await import('../../src/services/metadataRepository.js')
+  const attachments = await import('../../src/services/attachmentRepository.js')
+  const campaignBackup = await import('../../src/services/campaignBackup.js')
   return {
     sorted18: combat.sortByInitiative,
     nextCombat21: combat.findNextCombatant,
@@ -30,5 +32,12 @@ export async function movedEngineCode() {
     digestAssets9: integrity.digestAttachments,
     verifyDigests9: integrity.verifyAttachmentDigests,
     metaOpen13: metadata.openMetadataDatabase,
+    // The engine calls these under their own names, through its wrappers assetOp, pack and importCampaign.
+    // openAssets and downloadBlob aren't here: the tests that need them pass stand-ins.
+    attachmentOperation: attachments.attachmentOperation,
+    storeAttachments: attachments.storeAttachments,
+    createCampaignPackage: campaignBackup.createCampaignPackage,
+    readCampaignPackage: campaignBackup.readCampaignPackage,
+    importedCampaignName: campaignBackup.importedCampaignName,
   }
 }

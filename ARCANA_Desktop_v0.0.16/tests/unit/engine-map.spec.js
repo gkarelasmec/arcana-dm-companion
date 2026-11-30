@@ -95,6 +95,19 @@ describe('analyzeEngine', () => {
     expect(map.imports).toEqual({ '../composables/saveQueue.js': ['createSaveQueue'] })
   })
 
+  it('records desktop calls made through the desktop wrapper', () => {
+    const wrapped = analyzeEngine(`import { desktop } from '../services/desktop.js';
+export function bootArcana(vueClock, vueUI, screens) {
+  return (async function boot(){
+function backup(){if(desktop.has('saveCampaignBackup'))return desktop.saveCampaignBackup('a','b')}
+function close(){desktop.onPrepareClose(()=>true)}
+})();
+}
+`)
+    expect(wrapped.bindings.backup.desktop).toEqual(['saveCampaignBackup'])
+    expect(wrapped.bindings.close.desktop).toEqual(['onPrepareClose'])
+  })
+
   it('maps boot-time effects such as delegated listeners', () => {
     const listener = map.effects.find(e => e.kind === 'listener')
     expect(listener).toMatchObject({
