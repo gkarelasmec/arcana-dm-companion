@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils'
+import { createVuetify } from 'vuetify'
 import { describe, expect, it } from 'vitest'
 import CampaignSessions from '../../src/screens/CampaignSessions.vue'
 
@@ -14,6 +15,7 @@ const campaign = {
 }
 const render = (props = {}) =>
   mount(CampaignSessions, {
+    global: { plugins: [createVuetify()] },
     props: { campaign, ready: true, normalize: value => value.toLowerCase(), ...props },
   })
 const titles = screen => screen.findAll('.sessionrow h3').map(heading => heading.text())
