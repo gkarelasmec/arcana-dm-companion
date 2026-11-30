@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { mdiMenuDown } from '@mdi/js'
 import { VCombobox } from 'vuetify/components/VCombobox'
 import { VListItem } from 'vuetify/components/VList'
 import { norm8 } from '../composables/optionSearch.js'
@@ -93,6 +94,7 @@ async function navigateOptions(event) {
     <VCombobox
       id="x-progression"
       v-model:menu="menu"
+      :menu-icon="mdiMenuDown"
       :model-value="value"
       :items="items"
       :return-object="false"
@@ -152,8 +154,8 @@ async function navigateOptions(event) {
 .arcana-advancement :deep(.v-field__append-inner) {
   width: 42px;
   justify-content: center;
-  color: var(--gold2);
-  border-left: 1px solid var(--input-border10);
+  color: rgb(var(--v-theme-primary));
+  border-inline-start: 0;
 }
 
 :global(.arcana-dropdown-menu .v-list) {
