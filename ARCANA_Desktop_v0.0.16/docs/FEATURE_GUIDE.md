@@ -73,7 +73,8 @@ Adding a new channel changes the engine: a new island kind, a new `vueUI.start` 
 `screens.show` call or a new route. The plan allows only small adapter changes, so:
 
 - Ask the owner before changing the engine.
-- Put the behavior in Vue and `src/domain/`. Keep the engine change to a thin call.
+- Put the behavior in Vue and `src/domain/`. Keep the engine change to a thin call. To take existing code out of the
+  engine, follow "How to move engine code" below.
 - Never add HTML strings to the engine, or a new patch layer (`name = function () { ... }` wrapping an older
   version).
 - Never invent new `data-*` hooks for Vue code to talk to the engine. Use props, emits and `dispatch`.
@@ -160,6 +161,88 @@ focus working, and test narrow windows. Keep frequent actions visible and advanc
   place. Shared page names can change when their feature's migration removes the engine side; stored names only in a
   versioned data-format change with an upgrade path.
 
+## How to move engine code
+
+Moving code out of the engine is migration work. Do it only as part of an approved plan step or slice, or with the
+owner's agreement. A move changes where code lives, not what it does: fixes, redesigns and new behavior go in separate
+pull requests. Step 3 moved rules, validators and storage this way; follow the same method.
+
+### Choose what moves
+
+- Look the code up in `engine-map/FEATURES.md`: its callers, the state it reads and writes, its override chain and the
+  older tests that read it. If later layers override a name (`name = function () { ... }`), the last layer decides
+  what runs; ask the owner before moving any part of such a chain.
+- Move behavior, not state. A moved module holds no engine state: the engine passes in what it needs, and callbacks
+  for the moments it used to change its own variables. See `writeMetadata` in `src/services/metadataRepository.js`,
+  which takes `expected`, `onCommit` and `onCollision`. State that several features read stays in the engine until a
+  store owns it; moving it earlier creates a second owner.
+- Keep in the engine what belongs to the engine: notifications, navigation, saving, and HTML for legacy screens. The
+  moved code returns results or throws; the engine wrapper keeps its messages word for word.
+- Pure rules go to `src/domain/`. Code that touches IndexedDB, files, the page or the desktop app goes to
+  `src/services/`.
+
+### Move it without changing it
+
+1. Generate the module from the engine's exact lines with a throwaway script that renames identifiers only, then run
+   Prettier on it. Don't rewrite logic, reorder statements or tidy conditions: an exact copy is what the equivalence
+   check below can prove. Rename whole identifiers, never property names: a pattern such as
+   `(?<![\w$])(?<![^.]\.)name(?![\w$])` skips `x.name` but still renames `...name`.
+2. Keep every user-facing text, every error message and the order of side effects. Error messages often reach the
+   user (`'Import failed: ' + e.message`).
+3. Where tests need control or Node lacks something, take it as a parameter whose default is the old behavior: timers
+   and clocks (`schedule`, `cancel`, `now`), or a browser object such as `FileReader`, passed as a factory. Look
+   globals up when the code runs, not when the module loads, so a missing feature fails at the same moment and in the
+   same way as before (`(factory ?? indexedDB).open(...)` inside the promise).
+4. In the engine, delete the moved lines and import the new name under the old one:
+   `import { openMetadataDatabase as metaOpen13 } from '../services/metadataRepository.js'`. When the engine must
+   pass its own state, keep a one-line wrapper with the old name and signature, so no engine caller changes.
+5. Remove imports the engine no longer uses. Rename nothing else in the engine, and keep stored and shared names
+   (see Names). A module may export them as constants, such as `METADATA_DATABASE`, with the same values.
+
+### Prove it behaves the same
+
+- Before committing, write a one-time equivalence script outside the repository. It runs the original lines from the
+  base commit (`git show <base>:ARCANA_Desktop_v0.0.16/src/legacy/arcana-engine.js`) and the new wrapper plus module
+  side by side, in `node:vm` sandboxes with the same scripted stand-ins.
+- Compare everything observable: return values, how each promise settles and its error message, the calls made to
+  each stand-in and their order, stored data, notifications, navigation and the IDs handed out.
+- Cover combinations, not a few examples: every branch, every order of events (success, error then abort, a timeout),
+  and empty, single and many items. Step 3's checks ran from 201 cases (the metadata repository) to 3,600 (the
+  combat and clock rules).
+- Give each side its own copy of the inputs, because moved code often changes them. Objects that the module creates
+  come from Node's realm, not the sandbox's, so `instanceof` and prototype checks differ between sides; compare
+  serialized values.
+- Plant mistakes in the new code (flip a condition, drop a line, swap two calls) and check that the script reports
+  each one. If one slips through, add the case that was missing: in step 3, a missing single-attachment package only
+  showed up this way.
+- Report every difference in the pull request, with why it's harmless or what the owner must decide. A typical
+  harmless one: a `TypeError` message that quotes a different call expression.
+
+### Update the tests
+
+- 14 of the 15 older tests that read the engine source run slices of it in a `node:vm` sandbox, found by the start of
+  a line. Give them the moved code through `tests/support/moved-engine-code.mjs`, under the names the engine uses, with
+  `Object.assign(scope, await movedEngineCode())`.
+- Change their setup only, never their assertions, and list each changed test with the reason in the pull request.
+- `Object.assign` replaces any stand-in of the same name. Don't add a name to `moved-engine-code.mjs` that a test
+  replaces with its own stand-in.
+- If a test stubbed code that now runs inside the moved module, the test now runs the real code. Make its made-up data
+  valid; don't stub the module.
+- If a test finds an engine line by how it starts and that start changed, update the search.
+- Add unit tests for every new module in `tests/unit/`. For IndexedDB, a small hand-written stand-in is enough; don't
+  add a package. Add a browser or desktop test when an important path through the moved code has none.
+
+### Finish
+
+- Remove names the engine no longer declares from `scripts/engine-map/features.mjs` (`npm run map:check` lists them),
+  run `npm run map:engine` and commit the result. If the engine now reaches something through a new indirection the
+  map should still record, teach `scripts/engine-map/analyze.mjs` and add a case to `tests/unit/engine-map.spec.js`.
+- Tick the item in `ENGINE_MAP.md` with the new module and names, and update `MIGRATION_STATUS.md`.
+- Run every check under "Checks before a pull request", and `npm run test:electron` when storage or desktop code moved.
+- In the pull request, give: a table of old and new names, what stays in the engine and why, the equivalence result
+  (cases, differences, planted mistakes caught), each test change, and what isn't covered. Storage and data code gets
+  a review by a fresh session before it is merged.
+
 ## Text, dates and data
 
 - Interface text in professional US English, using official D&D 2024 terms. User-written text in any language and
@@ -193,7 +276,7 @@ Vue Router comes in step 5, not before. Keep TipTap for writing; packages are re
 - **Data:** made-up only. Never real campaign data in tests, fixtures, screenshots or commits.
 - Don't weaken, skip or delete a test to make checks pass. If a test must change, explain why in the pull request.
 - 15 older tests read the engine source text. Moving or renaming engine code can break them; `engine-map/FEATURES.md`
-  lists which tests read which feature.
+  lists which tests read which feature, and "How to move engine code" says how to update them.
 
 ## Checks before a pull request
 
