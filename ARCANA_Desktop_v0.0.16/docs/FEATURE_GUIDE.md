@@ -181,7 +181,10 @@ npm test
 npm run test:unit
 npm run build
 npm run test:e2e
+npm run test:visual
 ```
+
+The first time on a machine, the browser tests need `npx playwright install --only-shell chromium`.
 
 - `npm run check` doesn't compile Vue templates; `npm run build` does.
 - `npm run map:check` fails when the engine, `arcana.css`, a Vue file or a test changed without regenerating the
@@ -191,8 +194,13 @@ npm run test:e2e
 - Prettier checks new files. Files in `.prettierignore` aren't reformatted unless you rewrite them; then format them
   and remove them from the list.
 - Run `npm run test:electron` when desktop behavior is affected.
-- Once the screenshot comparison from step 2 is on your base branch, run `npm run test:visual`. Screens you didn't
-  mean to change must match. Explain intended differences in the pull request.
+- `npm run test:visual` builds your base branch and your working tree, screenshots the same scenes from both on your
+  machine, and compares them. The base is `origin/migration/vue-vuetify` unless you pass `--base <ref>`; fetch it
+  first. Screens you didn't mean to change must match. A screen you changed on purpose will differ: say which scenes
+  and why in the pull request, and check the report (`npx playwright show-report test-results/visual/report`).
+  CI runs the same comparison for every pull request on Linux and Windows, against the branch it targets.
+- A new screen can't be captured on a base that doesn't have it yet, and the base capture would fail. Add its scene to
+  `tests/visual/screens.spec.js` in a follow-up pull request, once the screen is on the base branch.
 - Report results exactly: what ran, what passed, what you didn't run. A Linux run doesn't verify Windows.
 
 ## Pull requests
