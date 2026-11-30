@@ -1,6 +1,6 @@
 <script setup>
 import { VSelect } from 'vuetify/components/VSelect'
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { measurePersistence } from '../composables/persistenceDiagnostics.js'
 import { desktop } from '../services/desktop.js'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
@@ -8,6 +8,7 @@ import AttachmentPicker from './AttachmentPicker.vue'
 import { docxWritingDocument, privateWritingDocxEntries, privateWritingHtml } from '../composables/writingExport.js'
 import { writingImageAccept } from '../composables/writingImages.js'
 import { VBtn } from 'vuetify/components/VBtn'
+import { VColorPicker } from 'vuetify/components/VColorPicker'
 import { VBtnGroup } from 'vuetify/components/VBtnGroup'
 import { VTextField } from 'vuetify/components/VTextField'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelTitle, VExpansionPanelText } from 'vuetify/components/VExpansionPanel'
@@ -46,6 +47,38 @@ const locked = ref(false)
 const conflict = ref(false)
 const resolving = ref(false)
 const imagePending = ref(false)
+const paint = shallowRef(null)
+const paintValue = ref('')
+let paintSelection
+const paintTools = [
+  { label: 'Text color', mark: 'textStyle', apply: 'setColor', clear: 'unsetColor', initial: '#EFE9DF' },
+  { label: 'Highlight', mark: 'highlight', apply: 'setHighlight', clear: 'unsetHighlight', initial: '#C3A568' },
+]
+
+function openPaint(tool, open) {
+  if (!open) {
+    if (paint.value === tool) paint.value = null
+    return
+  }
+  const { from, to } = editor.value.state.selection
+  paintSelection = { from, to, doc: editor.value.state.doc }
+  const value = editor.value.getAttributes(tool.mark).color
+  paintValue.value = /^#[\da-f]{6}$/i.test(value || '') ? value : tool.initial
+  paint.value = tool
+}
+
+async function applyPaint(tool, clear = false) {
+  const value = paintValue.value
+  if (!clear && !/^#[\da-f]{6}$/i.test(value)) return
+  paint.value = null
+  const selection = paintSelection
+  await nextTick()
+  const instance = editor.value
+  if (!instance || instance.isDestroyed || !instance.isEditable || !instance.state.doc.eq(selection.doc)) return
+  const chain = instance.chain().focus().setTextSelection({ from: selection.from, to: selection.to })
+  if (clear) chain[tool.clear]().run()
+  else chain[tool.apply](tool.mark === 'highlight' ? { color: value } : value).run()
+}
 const recovery = ref(props.model.record?.recovery)
 const expanded = ref(false)
 const panel = ref(null)
@@ -445,10 +478,10 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
     </div>
     <div v-if="advanced && editor && !locked && !reading" class="writing-toolbar tool-panel" :class="{ 'zero-writing-toolbar': sessionZeroToolbar }" :data-suppress-help="sessionZeroToolbar ? '' : undefined">
       <template v-if="advanced === 'table'">
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('insertTable', { rows: 3, cols: 3, withHeaderRow: true })">Insert table</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('addRowAfter')">Add table row</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('addColumnAfter')">Add table column</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('deleteTable')">Remove table</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="run('insertTable', { rows: 3, cols: 3, withHeaderRow: true })">Insert table</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="run('addRowAfter')">Add table row</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="run('addColumnAfter')">Add table column</VBtn>
+      <VBtn size="small" variant="tonal" color="#bd777b" @mousedown.prevent @click="run('deleteTable')">Remove table</VBtn>
       </template>
       <template v-if="advanced === 'style'">
       <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" @mousedown.prevent @click="run('unsetAllMarks')">Clear inline formatting</VBtn>
@@ -489,21 +522,37 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
           @update:model-value="run('setLineHeight', $event)"
         />
       </div>
-      <label class="studio-format-field">Text color <input type="color" @change="run('setColor', $event.target.value)"></label>
-      <label class="studio-format-field">Highlight <input type="color" @change="run('setHighlight', { color: $event.target.value })"></label>
+      <VMenu v-for="tool in paintTools" :key="tool.mark" :model-value="paint === tool"
+        :close-on-content-click="false" @update:model-value="openPaint(tool, $event)">
+        <template #activator="{ props: activator }">
+          <VBtn v-bind="activator" size="small" variant="tonal" color="primary" @mousedown.prevent>{{ tool.label }}</VBtn>
+        </template>
+        <div class="studio-paint" data-suppress-help>
+          <VColorPicker :model-value="/^#[\da-f]{6}$/i.test(paintValue) ? paintValue : tool.initial" mode="hex" :modes="['hex']" hide-inputs hide-sliders
+            @update:model-value="paintValue = $event" />
+          <VTextField v-model="paintValue" :aria-label="tool.label + ' hex value'" density="compact"
+            placeholder="#RRGGBB" variant="outlined" hide-details />
+          <div class="studio-paint-actions">
+            <VBtn size="small" variant="tonal" color="grey-lighten-1" @click="paint = null">Cancel</VBtn>
+            <VBtn size="small" variant="tonal" color="grey-lighten-1" @click="applyPaint(tool, true)">Clear</VBtn>
+            <VBtn size="small" variant="flat" color="primary" :disabled="!/^#[\da-f]{6}$/i.test(paintValue)"
+              @click="applyPaint(tool)">Apply</VBtn>
+          </div>
+        </div>
+      </VMenu>
       </template>
       <AttachmentPicker v-if="advanced === 'image'" label="Insert local image" :accept="writingImageAccept"
         formats="PNG, JPEG, or WebP up to 12 MB" :disabled="imagePending" @select="addImage" />
       <template v-if="advanced === 'link'">
       <VTextField v-model="link" label="Link URL" density="compact" hide-details />
-      <VBtn size="small" variant="text" @mousedown.prevent @click="applyLink">Apply link</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('unsetLink')">Remove link</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="applyLink">Apply link</VBtn>
+      <VBtn size="small" variant="tonal" color="#bd777b" @mousedown.prevent @click="run('unsetLink')">Remove link</VBtn>
       </template>
       <template v-if="advanced === 'search'">
       <VTextField v-model="query" label="Find text" data-studio-find density="compact" hide-details />
       <VTextField v-model="replacement" label="Replacement" density="compact" hide-details />
-      <VBtn size="small" variant="text" @mousedown.prevent @click="find()">Find next</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="find(true)">Replace match</VBtn>
+      <VBtn size="small" variant="tonal" color="grey-lighten-1" @mousedown.prevent @click="find()">Find next</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="find(true)">Replace match</VBtn>
       </template>
     </div>
     <EditorContent :editor="editor" />
@@ -533,16 +582,12 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
   min-inline-size: 7rem;
   font-size: 0.8rem;
 }
-.zero-writing-toolbar .studio-format-field select,
-.zero-writing-toolbar .studio-format-field input[type='color'] {
-  min-block-size: 34px;
-  padding: 4px 8px;
-  color: rgb(var(--v-theme-on-surface));
+.studio-paint {
+  padding: 8px;
+  max-width: min(320px, 85vw);
   background: rgb(var(--v-theme-surface));
-  border: 1px solid var(--line);
-  border-radius: 6px;
 }
-.zero-writing-toolbar .studio-format-field input[type='color'] { inline-size: 100%; }
+.studio-paint-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .zero-writing-toolbar.formatting-bar { gap: 8px; }
 .zero-writing-toolbar .format-group,
 .zero-writing-toolbar .zero-format-cluster {
