@@ -48,7 +48,7 @@ a Pinia store. New code must fit the target architecture without creating a seco
 | `src/components/` | Components several features use | Exists |
 | `src/stores/` | Pinia stores: shared state and actions | Pinia is installed (step 2); the first stores come in step 4. Don't create a store that copies engine-owned data. Outside components, pass the shared `pinia` from `src/designSystem.js`. |
 | `src/domain/` | Rules with no Vue, page or storage access: calculations, validation, merging | New. Put any new rule here, with unit tests. |
-| `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop bridge (`window.arcanaDesktop`) | New. Storage still goes through the engine until step 3. |
+| `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop wrapper (`desktop.js`) | Step 3 moved the metadata and attachment storage, backup packages, browser downloads and every desktop call here. The engine still decides when to save until stores own its state (step 4). |
 | `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. Until then, use the channels below. |
 | `src/composables/` | Existing shared helpers: `regionalLocale`, `notifications`, `saveQueue`, `scheduleValues` and others | Exists. Reuse them instead of writing new ones. |
 
@@ -68,6 +68,12 @@ Today's channels between the engine and Vue:
    component with two props: `model` (plain data) and `dispatch(action, id, value)`. `dispatch` calls the engine's
    `vueUI.start` handler, which knows 19 actions and returns a truthy value on success. See `ScheduleField.vue`.
 3. **The clock.** `chronometerBridge.js` projects the engine's clock one way. It never writes time.
+
+Desktop calls and downloads aren't campaign data, so Vue code may use them directly:
+
+- Call the desktop app only through `desktop` from `src/services/desktop.js`, never `window.arcanaDesktop`. Show a
+  desktop-only action only when `desktop.has('<call>')` is true; in a browser it's false.
+- Start a browser download with `downloadFile` from `src/services/fileDownload.js`.
 
 Adding a new channel changes the engine: a new island kind, a new `vueUI.start` action, a new `data-*` handler, a new
 `screens.show` call or a new route. The plan allows only small adapter changes, so:

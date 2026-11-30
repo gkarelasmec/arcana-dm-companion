@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 44,
-  "sourceFiles": 90,
-  "testFiles": 57,
+  "sourceFiles": 94,
+  "testFiles": 61,
   "testFilesReadingEngine": 15,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -392,9 +392,6 @@
     "mapLocationModel11",
     "reviewDashboard11",
     "wizardScreen"
-   ],
-   "preserveMapKeys": [
-    "importCampaign"
    ]
   },
   "../composables/writingImages.js": {
@@ -407,7 +404,6 @@
   },
   "../domain/backupValidation.js": {
    "assetRefs8": [
-    "pack",
     "reviewDashboard11",
     "wizardScreen"
    ],
@@ -427,9 +423,6 @@
    "validCampaign9": [],
    "validDatabase9": [
     "(boot)"
-   ],
-   "validPackage8": [
-    "importCampaign"
    ],
    "validateAssets9": []
   },
@@ -511,12 +504,41 @@
     "wizardScreen"
    ]
   },
-  "../services/backupIntegrity.js": {
-   "digestAssets9": [
+  "../services/attachmentRepository.js": {
+   "attachmentOperation": [
+    "assetOp"
+   ],
+   "openAssets": [
+    "assetOp",
+    "importCampaign"
+   ],
+   "storeAttachments": [
+    "importCampaign"
+   ]
+  },
+  "../services/campaignBackup.js": {
+   "createCampaignPackage": [
     "pack"
    ],
-   "verifyDigests9": [
+   "importedCampaignName": [
     "importCampaign"
+   ],
+   "readCampaignPackage": [
+    "importCampaign"
+   ]
+  },
+  "../services/desktop.js": {
+   "desktop": [
+    "(boot)",
+    "exportCampaign"
+   ]
+  },
+  "../services/fileDownload.js": {
+   "downloadBlob": [
+    "(boot)",
+    "downloadTemplate11",
+    "exportCampaign",
+    "exportWord18"
    ]
   },
   "../services/metadataRepository.js": {
@@ -541,9 +563,6 @@
    "src/legacy/arcana-engine.js",
    "src/services/metadataRepository.js"
   ],
-  "arcana.dm.assets.v002": [
-   "src/legacy/arcana-engine.js"
-  ],
   "arcana.lastBackup.": [
    "src/legacy/arcana-engine.js"
   ],
@@ -561,6 +580,9 @@
   ],
   "arcana.reportStudio.sections.": [
    "src/composables/reportPreferences.js"
+  ],
+  "arcana.dm.assets.v002": [
+   "src/services/attachmentRepository.js"
   ],
   "arcana.dm.metadata.v001": [
    "src/services/metadataRepository.js"
@@ -2977,7 +2999,7 @@
    "engine": [
     "newCampaign"
    ],
-   "engineMentions": 39,
+   "engineMentions": 35,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -2994,6 +3016,7 @@
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
     "src/screens/WritingWizard.vue",
+    "src/services/attachmentRepository.js",
     "src/services/metadataRepository.js"
    ]
   },
@@ -4564,7 +4587,8 @@
     "desktop/campaign-backup.cjs",
     "desktop/main.cjs",
     "desktop/report-pdf.cjs",
-    "src/App.vue"
+    "src/App.vue",
+    "src/services/desktop.js"
    ]
   },
   "shield23": {
@@ -5826,7 +5850,6 @@
    "lineStartLookup": false,
    "names": [
     "campaign",
-    "downloadBlob",
     "importReport18",
     "save",
     "session"

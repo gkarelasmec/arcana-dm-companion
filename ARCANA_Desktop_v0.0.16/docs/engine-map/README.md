@@ -84,7 +84,7 @@ Usage fields, on bindings, on each override and on each effect. Empty fields are
 | `vue`                         | Use of `vueClock`, `vueUI` and `screens`, with the members called                             |
 | `globals`, `writesGlobals`    | Other free names, such as `document`, `window`, `Math`                                        |
 | `windowWrites`                | Properties assigned on `window`                                                               |
-| `desktop`                     | Members of `window.arcanaDesktop` it uses                                                     |
+| `desktop`                     | Desktop bridge members it uses: `window.arcanaDesktop.x`, or `desktop.x` and `desktop.has('x')` through `src/services/desktop.js` |
 | `storage`                     | `localStorage.*`, `sessionStorage.*`, `indexedDB.*`, and `idb.*` for IndexedDB store calls    |
 | `listeners`                   | `target:event` for `addEventListener` calls and `on*` assignments                             |
 | `innerHTML`, `insertAdjacentHTML`, `showModal`, `htmlTags` | Counts of HTML written as text and dialogs opened                |

@@ -7,6 +7,7 @@ import { VRadioGroup } from 'vuetify/components/VRadioGroup'
 import { docxWritingDocument, docxEmbeddedImage, privateWritingDocxEntries } from '../composables/writingExport.js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { mdiFilePdfBox, mdiFolderOpenOutline, mdiOpenInNew, mdiPrinterOutline } from '@mdi/js'
+import { desktop } from '../services/desktop.js'
 
 const props = defineProps({ model: Object, dispatch: Function })
 const parsed = new DOMParser().parseFromString(props.model.html, 'text/html')
@@ -134,7 +135,6 @@ async function docxEntries(snapshot, documents = {}, images = {}) {
   }
   return privateWritingDocxEntries({ type: 'doc', content }, 'ARCANA | Session Zero')
 }
-const desktop = window.arcanaDesktop
 const busy = ref(false)
 const message = ref('')
 const receipt = ref(null)
@@ -210,11 +210,11 @@ async function reveal(action) {
     <VBtn v-if="receipt" :prepend-icon="mdiFolderOpenOutline" variant="text" @click="reveal('folder')">Open File Location</VBtn>
     <VBtn data-action="closeModal" :disabled="busy" variant="text">Close</VBtn>
     <VBtn :disabled="busy" variant="outlined" @click="exportDocx">Export DOCX</VBtn>
-    <VBtn v-if="desktop?.exportIndividualReports && model.individualCount" :disabled="busy" variant="outlined"
+    <VBtn v-if="desktop.has('exportIndividualReports') && model.individualCount" :disabled="busy" variant="outlined"
       title="Exports each character's authorized information using each audience's saved section selection"
       @click="exportIndividualReports">Export All Individual Reports (ZIP)</VBtn>
     <VBtn data-printreport @click="updateSnapshot" :disabled="busy" :prepend-icon="mdiPrinterOutline" variant="outlined">Print</VBtn>
-    <VBtn v-if="desktop?.exportReportPdf" :loading="busy" :disabled="busy" :prepend-icon="mdiFilePdfBox"
+    <VBtn v-if="desktop.has('exportReportPdf')" :loading="busy" :disabled="busy" :prepend-icon="mdiFilePdfBox"
       color="primary" variant="tonal" @click="exportPdf">Export PDF</VBtn>
   </div>
 </template>

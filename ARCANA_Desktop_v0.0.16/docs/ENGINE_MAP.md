@@ -138,13 +138,22 @@ ones:
       single JSON string format.
 - [ ] Protections to keep: `conflict9` and `savedRaw9` (conflicting windows), `storageOK`, `storageError13`, recovery
       (`recovery8`), `completionRevision`.
-- [ ] Backup and package code: `pack`, `exportCampaign`, `importCampaign` (pull request 4).
+- [x] Attachment storage: `assetDB` and `openAssets` moved to `src/services/attachmentRepository.js`
+      (`openAttachmentDatabase`), with the transactions of `assetOp` and of the batch write in `importCampaign`
+      (`attachmentOperation`, `storeAttachments`); `assetOp` stays as an engine wrapper (step 3, pull request 4).
+      Database `arcana.dm.assets.v002` and store `files` are unchanged.
+- [x] Backup and package code: the body of `pack` and the package part of `importCampaign` (validation, checksums,
+      new IDs, reference updates, the imported name) moved to `src/services/campaignBackup.js`
+      (`createCampaignPackage`, `readCampaignPackage`, `importedCampaignName`); `downloadBlob` to
+      `src/services/fileDownload.js` (`downloadFile`). `pack`, `importCampaign`, `exportCampaign` and `saveSnapshot`
+      stay as engine wrappers: they hold the engine's state, notifications and navigation (step 3, pull request 4).
 - [x] Validators `validPackage8`, `assetRefs8`, `validCampaign9`, `validDatabase9`, `validateAssets9`, `safeTree9`,
       `object9`, `id9`, `base64Size9` moved to `src/domain/backupValidation.js`, and `digestAssets9`, `verifyDigests9`
       to `src/services/backupIntegrity.js` (step 3, pull request 2). `merge8`, `closure8`, `pending9` and `rank8` are
       preparation, resource and search helpers and stay for their features' steps.
-- [ ] Desktop: `window.arcanaDesktop.saveCampaignBackup`. The engine also uses `persistenceDiagnostics` and
-      `onPrepareClose` at boot.
+- [x] Desktop: every call goes through `src/services/desktop.js` (step 3, pull request 4), in the engine
+      (`saveCampaignBackup`, and `persistenceDiagnostics` and `onPrepareClose` at boot) and in Vue (`WritingStudio`,
+      `SessionZeroReportPreview`, `WritingWizard`, `regionalLocale`). The engine map records calls through it.
 - [ ] Known limitation to keep or change knowingly: a restored campaign refuses its earlier session reports
       (`BASELINE.md`).
 

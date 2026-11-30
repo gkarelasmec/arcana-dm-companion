@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { measurePersistence } from '../composables/persistenceDiagnostics.js'
+import { desktop } from '../services/desktop.js'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
 import { VFileInput } from 'vuetify/components/VFileInput'
 import { docxWritingDocument, privateWritingDocxEntries, privateWritingHtml } from '../composables/writingExport.js'
@@ -28,7 +29,7 @@ function refreshNarrativeContext(panel) {
   }
 }
 const status = ref('')
-const nativePdf = Boolean(window.arcanaDesktop?.exportWritingPdf)
+const nativePdf = desktop.has('exportWritingPdf')
 const count = ref(0)
 const locked = ref(false)
 const conflict = ref(false)
@@ -307,7 +308,7 @@ async function exportPdf() {
       status.value = 'PDF exceeds the export limit. Use smaller images or export a shorter document.'
       return
     }
-    const result = await window.arcanaDesktop.exportWritingPdf(html)
+    const result = await desktop.exportWritingPdf(html)
     if (result.status === 'saved') status.value = 'Saved private PDF: ' + result.filename
     else if (result.status !== 'canceled') status.value = 'The private PDF could not be saved.'
   } catch {

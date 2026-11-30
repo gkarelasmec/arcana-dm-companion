@@ -119,10 +119,12 @@ test('actual IndexedDB write waits for terminal abort after an error and acknowl
 
 test('close handler refuses an acknowledgement while a newer revision remains unconfirmed', async () => {
   const source = readFileSync(require.resolve('../src/legacy/arcana-engine.js'), 'utf8')
-  const line = source.split(/\r?\n/).find(line => line.startsWith('window.arcanaDesktop?.onPrepareClose('))
+  const line = source.split(/\r?\n/).find(line => line.startsWith('desktop.onPrepareClose('))
+  // Desktop calls go through src/services/desktop.js since step 3; the sandbox gets it over a stand-in bridge.
+  const { createDesktop } = await import('../src/services/desktop.js')
   let handler, dirty = true, closed = 0
   runInNewContext(line, {
-    window: { arcanaDesktop: { onPrepareClose: value => { handler = value } } },
+    desktop: createDesktop(() => ({ onPrepareClose: value => { handler = value } })),
     launchBusy13: false, session: () => null, route: 'wizard', persistenceEvent() {},
     save: async () => true, saveQueue13: { isDirty: () => dirty },
     closePlayer13: () => { closed++ }, stopAll16() {},

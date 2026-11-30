@@ -22,6 +22,8 @@ test('Game Mode dispatch preserves linked revelation and character state through
   let activeLive = live
   let foundation = zero.data
   const listeners = new Map()
+  // Desktop calls go through src/services/desktop.js since step 3; the sandbox gets it over a stand-in bridge.
+  const { createDesktop } = await import('../src/services/desktop.js')
   let nextId = 0
   let persists = false
   let contents
@@ -32,7 +34,7 @@ test('Game Mode dispatch preserves linked revelation and character state through
     recordRevelation, editKnowledgeState, liveSave13: async () => persists, liveScreen13() {},
     uid: () => 'new-' + ++nextId, toast() {}, go() {}, save: async () => persists,
     campaign: () => campaign, clone: structuredClone, preserveMapKeys, Blob, crypto: webcrypto, TextEncoder,
-    window: { arcanaDesktop: { async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } } },
+    desktop: createDesktop(() => ({ async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } })),
     document: { addEventListener: (type, handler) => listeners.set(type, handler) },
   }
   // The backup validators moved out of the engine in step 3; the sandbox gets them under their engine names.
@@ -111,6 +113,8 @@ test('five-node graph and dossier share private edge edits through campaign reco
   let nextId = 0, contents, model, persists = true, metadataWrites = 0
   const files = new Map([['art', new Blob(['png'], { type: 'image/png' })]])
   const listeners = new Map()
+  // Desktop calls go through src/services/desktop.js since step 3; the sandbox gets it over a stand-in bridge.
+  const { createDesktop } = await import('../src/services/desktop.js')
   const modal = { open: false, showModal() { this.open = true }, close() { this.open = false } }
   const scope = {
     db, modal, route: 'wizard', step: 8, vueUI: { flush() {} }, relTypes: [],
@@ -130,7 +134,7 @@ test('five-node graph and dossier share private edge edits through campaign reco
       queueMicrotask(() => tx.oncomplete())
       return tx
     } }),
-    window: { arcanaDesktop: { async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } } },
+    desktop: createDesktop(() => ({ async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } })),
     document: { addEventListener: (type, listener) => listeners.set(type, listener) },
   }
   // The backup validators moved out of the engine in step 3; the sandbox gets them under their engine names.

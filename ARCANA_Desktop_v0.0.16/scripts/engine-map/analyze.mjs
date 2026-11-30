@@ -366,6 +366,8 @@ function describe(node, ctx) {
   const listeners = new Set()
   const storage = new Set()
   const desktop = new Set()
+  const isDesktopWrapper = name =>
+    !ctx.bindings.has(name) && /\/services\/desktop\.js$/.test(ctx.imports.get(name) ?? '')
   const windowWrites = new Set()
   const islands = new Set()
   let innerHTML = 0
@@ -415,6 +417,8 @@ function describe(node, ctx) {
         memberRoot(object) === 'window'
       )
         desktop.add(prop)
+      // Since step 3 the engine reaches the bridge through the desktop wrapper: `desktop.x` and `desktop.has('x')`.
+      if (object.type === 'Identifier' && isDesktopWrapper(object.name) && prop !== 'has') desktop.add(prop)
       if (object.type === 'Identifier' && ctx.bootParams.has(object.name)) vue.add(`${object.name}.${prop}`)
     }
     if (n.type === 'AssignmentExpression') {
@@ -438,6 +442,11 @@ function describe(node, ctx) {
         if (method === 'insertAdjacentHTML') insertAdjacentHTML++
         if (method === 'transaction' || method === 'objectStore') usesIdb = true
         if (IDB_METHODS.has(method)) idbCalls.add(method)
+        const target = unwrap(callee.object)
+        if (method === 'has' && target.type === 'Identifier' && isDesktopWrapper(target.name)) {
+          const first = n.arguments[0]
+          desktop.add(first?.type === 'Literal' ? String(first.value) : '?')
+        }
       }
       if (callee.type === 'Identifier' && ctx.islandHelpers.has(callee.name)) {
         const first = n.arguments[0]
