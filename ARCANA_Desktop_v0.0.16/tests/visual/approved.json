@@ -1,0 +1,30 @@
+{
+  "base": "c8617bc69fe04f1bede351b4d42ee5b581000a71",
+  "reason": "step 2: arcana.css moved into @layer legacy; small layout shifts in Vue parts, approved by the owner on November 30, 2026",
+  "screenshots": [
+    "zero-step-0",
+    "zero-step-3",
+    "zero-step-4",
+    "zero-step-5",
+    "zero-step-7",
+    "zero-step-8",
+    "zero-step-9",
+    "zero-step-10",
+    "prep-step-0",
+    "prep-step-1",
+    "prep-step-2",
+    "prep-step-3",
+    "prep-step-4",
+    "prep-step-5",
+    "prep-step-6",
+    "prep-step-7",
+    "prep-step-8",
+    "prep-step-9",
+    "prep-step-10",
+    "prep-step-11",
+    "relationship-dialog",
+    "relationship-menu",
+    "zero-advancement-menu",
+    "zero-connections-graph"
+  ]
+}

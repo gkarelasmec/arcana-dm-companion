@@ -132,10 +132,13 @@ layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dia
 ### Styles
 
 - Use `<style scoped>`. Don't add rules to `src/styles/arcana.css`, and avoid `!important`.
-- `arcana.css` has global rules for `button`, `input`, `select`, `textarea` and headings, and more than 200 rules for
-  nested elements. Some of them reach into Vuetify components. If your component looks wrong, fix it in scoped CSS
-  and say so in the pull request. Don't change global legacy rules: they affect every legacy screen. Step 2 confines
-  them.
+- `arcana.css` sits in the cascade layer `legacy`. Any unlayered rule, which includes Vuetify's styles and Vue
+  `<style scoped>` blocks, beats it whatever the specificity, so legacy rules for `button`, `input` or headings no
+  longer win over your components. Don't put your own CSS in a layer. Inside a layer `!important` works in reverse: a
+  legacy `!important` rule still beats an unlayered `!important` one, so use plain declarations to override legacy
+  styles. Don't change global legacy rules: they affect every legacy screen.
+- Ported Vue screens still use legacy classes on purpose (216 class rules match Vue elements; `npm run audit:css`
+  lists them). They keep working, because a legacy class rule applies wherever nothing unlayered overrides it.
 - The legacy DM Guide attaches help to controls. It skips anything inside `[data-suppress-help]` or
   `[data-vue-tooltip]`. Vue controls placed inside legacy screens carry `data-suppress-help`; follow that pattern.
 
@@ -208,6 +211,9 @@ The first time on a machine, the browser tests need `npx playwright install --on
   machine, and compares them. The base is `origin/migration/vue-vuetify` unless you pass `--base <ref>`; fetch it
   first. Screens you didn't mean to change must match. A screen you changed on purpose will differ: say which scenes
   and why in the pull request, and check the report (`npx playwright show-report test-results/visual/report`).
+  Once the owner approves the differences, list them in `tests/visual/approved.json` with the full base commit they
+  differ from (`git rev-parse origin/migration/vue-vuetify`). Those screenshots are then captured but not compared;
+  all others still are. The approval only counts for that exact base, so it stops applying once the base moves.
   CI runs the same comparison on Linux and Windows for pull requests into `migration/*` branches, against the branch
   they target. For a pull request into `main`, run it locally with `--base origin/main`.
 - A new screen can't be captured on a base that doesn't have it yet, and the base capture would fail. Add its scene to

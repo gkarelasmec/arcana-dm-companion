@@ -6,8 +6,8 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 2 (Foundation), pull request 3 of 3 (CSS). Pull requests 1 (#10) and 2 (#13) are merged. The measurement
-  is done; **confining `arcana.css` waits for the owner's decision** (see "Step 2 findings" and Open questions).
+- **Step:** 2 (Foundation), pull request 3 of 3 (CSS). Pull requests 1 (#10) and 2 (#13) are merged. `arcana.css`
+  now sits in `@layer legacy` (owner's choice, November 30, 2026); step 2 is complete when this pull request merges.
   Steps 0 and 1 are complete.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
@@ -76,7 +76,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Merged, #10 |
 | 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Open, #13   |
-| 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Measured    |
+| 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Local       |
 
 Decisions:
 
@@ -104,6 +104,12 @@ Decisions:
   `migration/*` branches (and `map:check` also on pushes to the integration branch); lint, format check, check, tests,
   build and the browser and desktop smoke tests run for every pull request.
 - The 19 `vueUI.start` actions stay where they are until each feature's slice.
+- CSS isolation (November 30, 2026, after the measurement): the owner chose to put all of `arcana.css` into
+  `@layer legacy` now rather than confine legacy CSS per feature slice, for time and token efficiency, and accepted the
+  resulting small layout shifts in 24 screenshots ("the layout shifts are not important"). Unlayered Vuetify and Vue
+  component styles now win over legacy rules; legacy-rendered screens are unchanged.
+- Intended screen changes: `tests/visual/approved.json` lists screenshots the owner approved to differ from one exact
+  base commit. The comparison captures them but doesn't compare them; an approval for another base is ignored.
 
 ## Review of the `big-bang` engine scripts
 
@@ -226,14 +232,17 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     `App.vue`), and generated field ids can repeat across parts.
   - `docs/FEATURE_GUIDE.md`: Pinia is installed; one Vue app; mount components with `mountInRoot`.
   - No stores yet; step 4 adds them. No screen changes intended or seen.
-- **Step 2, pull request 3 (in progress on `migration/step-2-css`, pushed, no pull request yet):**
+- **Step 2, pull request 3 (local, not pushed beyond the audit commit):**
   - `tests/visual/scenes.js`: the screenshot scenes, shared by the comparison and the audit. `screens.spec.js` now
     runs them; screenshot names and settings are unchanged.
   - `npm run audit:css` (`playwright.audit.config.js`, `vite.audit.config.js`, `tests/css-audit/legacy-css.spec.js`):
     builds an audit build where Vue tags its elements, walks the scenes, and reports which `arcana.css` rules match
     Vue-rendered elements, by component, with Vuetify and `!important` counts. Output in `test-results/css-audit/`; a
     copy of the report is in `docs/css-audit/legacy-css-report.md`. It reads pages only and is not part of CI.
-  - No CSS changed yet; that waits for the owner's decision.
+  - `src/styles/arcana.css`: wrapped in `@layer legacy { … }` with a comment; 5 lines added, no rule changed.
+  - `tests/visual/approved.json` and its handling in `scripts/visual/run.mjs` and `screens.spec.js` (see Decisions);
+    it approves the 24 changed screenshots against base `c8617bc`.
+  - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 
 Running the tests for the first time on a machine:
 
@@ -425,8 +434,14 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   [run 46340524684](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46340524684) at `2ac1a62` passed all
   seven jobs, including both screenshot jobs; the local base-capture interruption didn't recur in CI. #13 was merged as
   `c8617bc`; its push run was still running when last read.
-- Step 2, pull request 3 so far: the shared scenes give the same 50 screenshots, all matching the base (9 of 9); the
-  audit ran twice with the same result; the `@layer` trial was run once and undone (the stylesheet is byte-identical to
+- Step 2, pull request 3, local, after adding the layer: lint, format check, check, `map:check` passed; `npm test`
+  101 of 101; unit 35 of 35; build passed; `npm run test:e2e` 37 of 37 (in 1.6 minutes, slower than the usual
+  30 seconds); `npm run test:electron` 2 of 2. `npm run test:visual` changed exactly the 24 screenshots of the trial
+  and no others. With the approval file it passes 9 of 9 against `c8617bc`; against another base (`7ab24b1`) the
+  approval is ignored with a warning and the same 4 scenes fail, as intended. A first comparison run failed to start
+  because a local server Claude had left running inside `test-results/visual` locked the folder; it was stopped.
+- Step 2, pull request 3, before the layer: the shared scenes give the same 50 screenshots, all matching the base (9 of
+  9); the audit ran twice with the same result; the `@layer` trial was run once and undone (the stylesheet is byte-identical to
   the original).
 - Review of pull request #13 by a fresh Opus 5.5 session (read only), at `5c1f653`: no correctness bugs. `mountInRoot`
   matches the old per-part apps: same plugins and app-level provides, synchronous mounting, same unmount cleanup.
@@ -473,7 +488,8 @@ screenshot scenes. Report: `docs/css-audit/legacy-css-report.md`.
   it. Possibly the missing Vuetify base styles; not verified.
 - **Plan versus code:** the plan expects to "isolate CSS" in step 2 so old screens look unchanged. The code shows the
   Vue parts depend on legacy CSS by design; confining it to legacy areas changes how Vue parts look, which the owner's
-  step 2 decision says not to ship without review. Options are under Open questions.
+  step 2 decision says not to ship without review. The owner reviewed the 24 changed screenshots and chose the layer
+  (see Decisions).
 
 ## Step 1 findings
 
@@ -542,6 +558,9 @@ By feature (pull request 2):
 - Collaborators' branches made from `main` before the merge get the CI checks, the lint and format rules and
   `CLAUDE.md` when they bring in `main`. `package.json` and `package-lock.json` changed, so branches touching them
   will conflict there.
+- `arcana.css` is in `@layer legacy`: a legacy `!important` declaration beats an unlayered `!important` one (layers
+  reverse importance). Override legacy styles with plain declarations. 23 legacy rules that match Vue elements use
+  `!important`.
 
 ## Open questions
 
@@ -549,17 +568,12 @@ By feature (pull request 2):
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
-- **CSS isolation in step 2** (see "Step 2 findings"). Options:
-  1. Ship the measurement only and confine legacy CSS feature by feature: each slice in steps 4 to 10 rebuilds its Vue
-     parts with Vuetify and drops or scopes the legacy rules it used, checked with `npm run audit:css` and the
-     screenshot comparison. Step 2 ends with no visual change. (Claude's recommendation.)
-  2. Put `arcana.css` in `@layer legacy` now and accept the 24 changed screenshots after the owner reviews them.
-  3. Confine only the 20 rules that reach Vuetify components now. Not yet tried; it would also change how some Vuetify
-     fields look, and each change would need review.
+- The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`. Should it be looked
+  into (possibly the missing Vuetify base styles), and when?
 
 ## Next task
 
-1. The owner decides how CSS isolation proceeds (Open questions).
-2. Then finish step 2, pull request 3 on `migration/step-2-css`: the shared scenes, the audit and its report are
-   committed there; open the pull request, and have a fresh Opus 5.5 session review it.
-3. The owner's Windows check after step 2.
+1. Push step 2, pull request 3, open it, read its CI, and have a fresh Opus 5.5 session review it before the owner
+   merges it. Step 2 is then complete.
+2. The owner's short Windows check after step 2.
+3. Step 3 (rules and storage), after the owner's approval.
