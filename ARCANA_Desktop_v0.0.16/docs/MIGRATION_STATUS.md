@@ -162,7 +162,7 @@ before the next starts. None changes stored names or formats.
 
 | PR | Branch                              | Work                                                                                                                         | State    |
 |----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
-| 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Local    |
+| 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Open, #24 |
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Planned  |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Planned  |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Planned  |
@@ -341,7 +341,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 1 (`migration/step-4-shared-helpers`, not yet pushed):**
+- **Step 4, pull request 1 ([#24](https://github.com/gkarelasmec/arcana-dm-companion/pull/24), `migration/step-4-shared-helpers`, open):**
   - `src/services/ids.js`: `createId` (the engine's `uid`; Web Crypto's `randomUUID` when the page has it, looked up
     on each call, otherwise a time-and-random ID). `src/domain/campaign.js`: `sessionZeroOf` and `isCampaignReady`
     (the engine's `zero` and `ready`). Generated from the engine's exact lines with only identifiers renamed, then
@@ -693,7 +693,8 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Lint, format check, check and `map:check` passed (687 engine bindings, 3 fewer). `npm test` 104 of 104, unit 105
     of 105 (6 new), build passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `03362f8`,
     `npm run test:electron` 3 of 3.
-  - Not run: CI (nothing pushed yet).
+  - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI hadn't started when this
+    line was written.
 - Step 3, pull request 4 (#22), local runs at `4eb1807`, November 30, 2026:
   - Before committing, a one-time script ran the engine code from `03ce194` (`openAssets`, `assetOp`, `pack`,
     `downloadBlob`, `exportCampaign`, `importCampaign`) and the new wrappers plus modules on the same stand-ins, and
@@ -953,8 +954,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 1 (`migration/step-4-shared-helpers`): push after the owner's approval, open the pull request
-   into `migration/vue-vuetify`, read CI, and the owner merges it.
+1. Step 4, pull request 1 (#24, `migration/step-4-shared-helpers`): read CI; the owner merges it.
 2. After the owner's approval: step 4, pull request 2 (`migration/step-4-storage-store`), the adapter and the storage
    store. It must keep the conflict guard, recovery mode and legacy `localStorage` loading
    (`tests/e2e/storage-protection.spec.js`), and gets a review by a fresh Opus 5.5 session before it is merged.
