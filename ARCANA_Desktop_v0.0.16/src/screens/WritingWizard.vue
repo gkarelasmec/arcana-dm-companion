@@ -258,9 +258,9 @@ async function toggleFocus() {
               <p>{{ isDone(section) ? 'Completed' : 'Pending confirmation' }}<span v-if="needsReview(section)"> (edited since confirmation)</span></p>
             </div>
             <div class="completion-actions">
-              <VBtn variant="text" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
+              <VBtn variant="tonal" color="grey-lighten-1" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
+              <VBtn v-if="needsReview(section)" variant="tonal" color="grey-lighten-1" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
+              <VBtn variant="tonal" :color="isDone(section) ? 'grey-lighten-1' : 'primary'" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
                 {{ isDone(section) ? 'Reopen' : 'Confirm' }}
               </VBtn>
             </div>
@@ -272,7 +272,7 @@ async function toggleFocus() {
           <p class="small">Optional preparation and section confirmations do not block finalization.</p>
           <div v-for="item in reviewDashboard.checks.filter(item => !item.ok)" :key="item.label" class="reviewitem">
             <span>{{ item.critical ? 'Critical' : 'Attention' }} &middot; {{ item.label }}</span>
-            <VBtn variant="text" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
+            <VBtn variant="tonal" color="grey-lighten-1" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
           </div>
           <div v-if="reviewReferences?.artwork.length" class="inline wrapline">
             <img v-for="image in reviewReferences.artwork" :key="image.label" :src="image.src" :alt="image.label"
@@ -281,18 +281,18 @@ async function toggleFocus() {
           <p v-if="!reviewReferences" role="status">Checking local references…</p>
           <div v-for="issue in reviewReferences?.issues" :key="issue.label" class="reviewitem">
             <span>Attention &middot; {{ issue.label }}</span>
-            <VBtn variant="text" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
+            <VBtn variant="tonal" color="grey-lighten-1" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
           </div>
           <p v-if="reviewReferences && !reviewReferences.issues.length && reviewDashboard.checks.every(item => item.ok)">
             All current integrity checks passed.
           </p>
-          <VExpansionPanels variant="accordion">
+          <VExpansionPanels variant="accordion" class="review-disclosure">
             <VExpansionPanel>
-              <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
+              <VExpansionPanelTitle :ripple="false">Optional narrative preparation</VExpansionPanelTitle>
               <VExpansionPanelText>
                 <div v-for="item in reviewDashboard.readiness" :key="item.label" class="reviewitem">
                   <span>{{ item.label }} &middot; {{ item.ready ? 'Available' : 'Not recorded' }}</span>
-                  <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
+                  <VBtn variant="tonal" color="grey-lighten-1" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
                 </div>
               </VExpansionPanelText>
             </VExpansionPanel>
@@ -302,8 +302,8 @@ async function toggleFocus() {
           <h2>Optional campaign backup</h2>
           <p>This private backup includes campaign attachments and DM-only information.</p>
           <p v-if="lastBackup">Last confirmed backup: {{ lastBackup }}</p>
-          <VBtn variant="outlined" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</VBtn>
-          <VBtn v-if="backupReceipt" variant="text" @click="revealBackup">Open File Location</VBtn>
+          <VBtn variant="tonal" color="primary" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</VBtn>
+          <VBtn v-if="backupReceipt" variant="tonal" color="grey-lighten-1" @click="revealBackup">Open File Location</VBtn>
           <p v-if="backupReceipt || backupMessage" role="status">{{ backupMessage || ('Saved ' + backupReceipt.filename) }}</p>
         </section>
         <section v-if="campaignFramework" class="sectionpanel">
@@ -436,7 +436,8 @@ async function toggleFocus() {
         </div>
         <div>
           <template v-if="activeStep.id === finalStepId">
-            <button class="primary" data-action="finalize">{{ preparation ? 'Finalize Session Plan' : 'Complete Session Zero' }}</button>
+            <button v-if="preparation" class="primary" data-action="finalize">Finalize Session Plan</button>
+            <VBtn v-else variant="flat" color="primary" data-action="finalize">Complete Session Zero</VBtn>
           </template>
           <template v-else>
             <button class="ghost" data-skip>Skip Step</button>
@@ -521,5 +522,14 @@ async function toggleFocus() {
 .wizard-step-title {
   width: fit-content;
   max-width: 100%;
+}
+.review-disclosure :deep(.v-expansion-panel-title) {
+  background: rgb(var(--v-theme-surface));
+  color: var(--text);
+}
+
+.review-disclosure :deep(.v-expansion-panel-title:hover:not(:disabled)) {
+  background: var(--v-arcana-menu-active);
+  color: var(--text);
 }
 </style>
