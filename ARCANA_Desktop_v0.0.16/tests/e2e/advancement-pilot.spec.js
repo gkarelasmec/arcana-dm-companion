@@ -1,4 +1,4 @@
-﻿import { createCampaign, expect, openApp, test } from './arcana.js'
+import { createCampaign, expect, expectStored, openApp, openCampaign, test } from './arcana.js'
 
 test('Advancement keeps its indicator inside the same field', async ({ page }, testInfo) => {
   await openApp(page)
@@ -12,4 +12,33 @@ test('Advancement keeps its indicator inside the same field', async ({ page }, t
   await page.screenshot({ path: testInfo.outputPath('advancement-pilot.png') })
   await page.keyboard.press('Escape')
   await expect(page.getByRole('listbox', { name: 'Advancement options' })).toBeHidden()
+})
+
+test('Advancement supports keyboard selection and retains the chosen value after reload', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 720, height: 900 })
+  await openApp(page)
+  await createCampaign(page, 'Pilot Narrow Coast')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="3"]').click()
+  const field = page.getByRole('combobox', { name: 'Advancement' })
+  await field.press('ArrowDown')
+  const list = page.getByRole('listbox', { name: 'Advancement options' })
+  await expect(list.getByRole('option', { name: /Milestone/ })).toBeVisible()
+  await expect(list.locator('.arcana-dropdown-description').first()).not.toBeEmpty()
+  await expect(field).toHaveAttribute('aria-activedescendant', /x-progression-option-/)
+  await field.press('Enter')
+  await expect(field).toHaveValue('Milestone')
+  await expectStored(page, 'Milestone')
+  await page.reload()
+  await openCampaign(page, 'Pilot Narrow Coast')
+  await page.locator('[data-step="3"]').click()
+  await expect(field).toHaveValue('Milestone')
+  await field.click()
+  await expect(list.getByRole('option', { name: /Milestone/ })).toHaveAttribute('aria-selected', 'true')
+  await page.screenshot({ path: testInfo.outputPath('advancement-selected-narrow.png') })
+  await field.press('Escape')
+  await expect(list).toBeHidden()
+  await expect(field).toBeFocused()
 })
