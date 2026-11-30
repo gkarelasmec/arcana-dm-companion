@@ -1,4 +1,4 @@
-import { createArcanaApp } from '../designSystem.js'
+import { mountInRoot } from '../designSystem.js'
 import CampaignHome from './CampaignHome.vue'
 import CampaignLibrary from './CampaignLibrary.vue'
 import CampaignSessions from './CampaignSessions.vue'
@@ -30,8 +30,7 @@ export function createScreenOutlet(element) {
     show(screen, props) {
       clear()
       element.replaceChildren()
-      app = createArcanaApp(screens[screen], props)
-      app.mount(element)
+      app = mountInRoot(screens[screen], props, element)
     },
     showLegacy(html) {
       clear()

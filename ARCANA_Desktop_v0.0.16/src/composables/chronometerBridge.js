@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import { createArcanaApp } from '../designSystem.js'
+import { mountInRoot } from '../designSystem.js'
 import SessionChronometer from '../components/SessionChronometer.vue'
 
 // One-way projection of engine state; never a second clock or storage writer.
@@ -20,8 +20,7 @@ export function createChronometerBridge() {
     dispose()
     host = element
     update(values, paused)
-    app = createArcanaApp(SessionChronometer, { time })
-    app.mount(host)
+    app = mountInRoot(SessionChronometer, { time }, host)
   }
   return { mount, update, dispose }
 }
