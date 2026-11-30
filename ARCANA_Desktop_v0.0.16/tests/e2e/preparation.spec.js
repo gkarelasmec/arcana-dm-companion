@@ -22,6 +22,24 @@ test('walks through every Session Zero step', async ({ page }) => {
   }
 })
 
+test('Review & Finalize keeps optional actions separate from campaign completion', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Review Coast')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="10"]').click()
+  const complete = page.getByRole('button', { name: 'Complete Session Zero', exact: true })
+  await expect(complete).toHaveClass(/v-btn--variant-flat/)
+  await expect(complete).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Export campaign backup' })).toHaveClass(/v-btn--variant-tonal/)
+  const narrative = page.getByRole('button', { name: 'Optional narrative preparation' })
+  await narrative.hover()
+  await expect(narrative).toHaveCSS('color', 'rgb(239, 233, 223)')
+  await expect(narrative).not.toHaveCSS('background-color', 'rgb(239, 233, 223)')
+  await narrative.press('Enter')
+  await expect(narrative).toHaveAttribute('aria-expanded', 'true')
+  await expect(complete).toBeEnabled()
+})
+
 test('keeps Session Zero fields and Writing Studio text after a reload', async ({ page }) => {
   const premise = 'A made-up premise: Ο φάρος σβήνει 🕯'
   const manuscript = 'The lantern city sleeps.'
@@ -62,4 +80,32 @@ test('creates a session from scratch with its preparation steps', async ({ page 
   await expect(page.locator('.sessionrow')).toHaveCount(4)
   await expect(page.locator('.sessionrow').last()).toContainText('The Quiet Quay')
   await expect(page.locator('.sessionrow').last()).toContainText('Draft')
+})
+
+test('confirms and reopens a Session Zero section using the heading control', async ({ page }, testInfo) => {
+  await openApp(page)
+  await createCampaign(page, 'Lantern Checklist')
+  await page.locator('[data-action="beginZero"]').click()
+  const row = page.locator('.wizard-title-row')
+  const complete = row.getByRole('button', { name: 'Complete Section' })
+  const completed = row.getByRole('button', { name: 'Section Completed' })
+  await expect(row.getByRole('heading')).toHaveText('Campaign, World & Tone')
+  await expect(complete).toHaveAttribute('aria-pressed', 'false')
+  await row.screenshot({ path: testInfo.outputPath('section-incomplete.png') })
+  const initial = await complete.boundingBox()
+  await complete.press('Enter')
+  await expect(completed).toHaveAttribute('aria-pressed', 'true')
+  expect((await completed.boundingBox()).width).toBe(initial.width)
+  await expect(page.getByText('1 of 7 sections completed')).toBeVisible()
+
+  await page.reload()
+  await openCampaign(page, 'Lantern Checklist')
+  await expect(completed).toHaveAttribute('aria-pressed', 'true')
+  await page.setViewportSize({ width: 720, height: 900 })
+  await completed.scrollIntoViewIfNeeded()
+  await expect(completed).toBeInViewport()
+  await row.screenshot({ path: testInfo.outputPath('section-completed-narrow.png') })
+  await completed.press('Enter')
+  await expect(complete).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByText('0 of 7 sections completed')).toBeVisible()
 })

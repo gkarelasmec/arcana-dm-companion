@@ -10,6 +10,7 @@ import { calendarDateValue, displayScheduleValue, localCalendarDate, parseSchedu
 
 const props = defineProps({ model: Object, dispatch: Function })
 const kind = props.model.kind
+const sessionZeroField = ['zeroDate', 'actualStartTime'].includes(props.model.path)
 const saved = ref(props.model.value)
 const text = ref(displayScheduleValue(kind, saved.value))
 const dirty = ref(false)
@@ -57,7 +58,7 @@ function applyTime() {
 </script>
 
 <template>
-  <div ref="field" class="schedule-field" data-suppress-help>
+  <div ref="field" class="schedule-field" :class="{ 'schedule-field--zero': sessionZeroField }" data-suppress-help>
     <VTextField
       :id="model.id"
       :model-value="text"
@@ -81,7 +82,7 @@ function applyTime() {
     >
       <template #activator="{ props: activator }">
         <VBtn v-bind="activator" :icon="kind === 'date' ? mdiCalendar : mdiClockOutline"
-          :aria-label="pickerLabel + ' for ' + model.label" variant="outlined" density="compact" />
+          :aria-label="pickerLabel + ' for ' + model.label" :variant="sessionZeroField ? 'tonal' : 'outlined'" :color="sessionZeroField ? 'primary' : undefined" density="compact" class="schedule-picker-trigger" />
       </template>
       <VDatePicker v-if="kind === 'date'" :model-value="date" hide-header @update:model-value="chooseDate" />
       <div v-else class="schedule-time-menu">
@@ -95,6 +96,10 @@ function applyTime() {
 <style scoped>
 .schedule-field { display: flex; align-items: flex-start; gap: 6px; }
 .schedule-field .v-text-field { min-width: 0; }
+.schedule-field--zero .v-text-field { flex: 1 1 auto; }
+.schedule-field--zero :deep(.v-field) { background: var(--input10); }
+.schedule-field--zero :deep(input:focus-visible) { outline-offset: -2px; }
+.schedule-field--zero .schedule-picker-trigger { flex: 0 0 40px; width: 40px; height: 40px; }
 .schedule-field :deep(input) { background: transparent; border: none; box-shadow: none; }
 .schedule-time-menu { background: rgb(var(--v-theme-surface)); padding: 0 8px 8px; }
 </style>

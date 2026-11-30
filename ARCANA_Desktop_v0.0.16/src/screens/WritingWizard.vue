@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
+import { mdiArrowLeft, mdiCheckboxBlankOutline, mdiCheckboxMarked } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
@@ -185,7 +186,7 @@ async function toggleFocus() {
   props.onFocusChange(focused.value)
   await nextTick()
   const target = focused.value ? workspaceDock.value : sidebarDock.value
-  target?.$el.focus({ preventScroll: true })
+  target?.querySelector('.zero-dock, .dock-button')?.focus({ preventScroll: true })
 }
 </script>
 
@@ -193,9 +194,19 @@ async function toggleFocus() {
   <div class="wizard">
     <aside class="sidebar" data-suppress-help>
       <div class="sidebar-head wizard-sidebar-head">
-        <div class="wizard-sidebar-controls">
-          <button class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
-          <FocusModeButton ref="sidebarDock" :active="focused" @toggle="toggleFocus" />
+        <div ref="sidebarDock" class="wizard-sidebar-controls">
+          <VBtn
+            v-if="!preparation"
+            class="zero-back"
+            variant="tonal"
+            color="#b8b5bf"
+            :prepend-icon="mdiArrowLeft"
+            data-action="exitWizard"
+          >
+            Back to Sessions
+          </VBtn>
+          <button v-else class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
+          <FocusModeButton :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
         </div>
         <div class="eyebrow">{{ campaignName }}</div>
         <h2 class="wizard-session-title">{{ sessionLabel }}</h2>
@@ -230,25 +241,42 @@ async function toggleFocus() {
     </aside>
     <section class="workspace">
       <div class="workmain" :class="{ 'nexus-wide': wide }">
-        <div class="breadcrumb wizard-breadcrumb">
-          <FocusModeButton v-if="focused" ref="workspaceDock" :active="focused" @toggle="toggleFocus" />
+        <div ref="workspaceDock" class="breadcrumb wizard-breadcrumb">
+          <FocusModeButton v-if="focused" :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
           <span>Campaign / {{ campaignName }} / {{ sessionLabel }}</span>
         </div>
         <div class="workhead wizard-workhead">
           <div class="eyebrow">{{ activeStep.id === finalStepId ? (preparation ? 'SESSION FINALIZATION' : 'CAMPAIGN FINALIZATION') : `STEP ${activeStep.number} / ${sections.length}` }}</div>
-          <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
-            <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
-          </ArcanaTooltip>
-          <template v-if="updateCompletion && activeStep.id !== finalStepId">
-            <div v-for="section in sections.filter(section => section.id === activeStep.id)" :key="section.id" class="completion-actions">
-              <span v-if="isDone(section)">Completed</span>
-              <span v-if="needsReview(section)" class="small muted">Edited since confirmation</span>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" @click="updateSection(section, !isDone(section))">
-                {{ isDone(section) ? 'Reopen' : 'Mark as Done' }}
-              </VBtn>
-            </div>
-          </template>
+          <div class="wizard-title-row">
+            <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
+              <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
+            </ArcanaTooltip>
+            <template v-if="updateCompletion && activeStep.id !== finalStepId">
+              <div
+                v-for="section in sections.filter(section => section.id === activeStep.id)"
+                :key="section.id"
+                class="section-completion"
+                data-suppress-help
+              >
+                <VBtn
+                  class="section-completion-toggle"
+                  :class="{ 'text-background': isDone(section) && !savingCompletion }"
+                  :variant="isDone(section) ? 'flat' : 'tonal'"
+                  color="primary"
+                  :prepend-icon="isDone(section) ? mdiCheckboxMarked : mdiCheckboxBlankOutline"
+                  :aria-pressed="isDone(section)"
+                  :disabled="savingCompletion"
+                  @click="updateSection(section, !isDone(section))"
+                >
+                  {{ isDone(section) ? 'Section Completed' : 'Complete Section' }}
+                </VBtn>
+                <div v-if="needsReview(section)" class="completion-actions">
+                  <span class="small muted">Edited since confirmation</span>
+                  <VBtn variant="text" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</VBtn>
+                </div>
+              </div>
+            </template>
+          </div>
         </div>
         <section v-if="updateCompletion && activeStep.id === finalStepId" class="sectionpanel">
           <h2>Section Completion</h2>
@@ -258,9 +286,9 @@ async function toggleFocus() {
               <p>{{ isDone(section) ? 'Completed' : 'Pending confirmation' }}<span v-if="needsReview(section)"> (edited since confirmation)</span></p>
             </div>
             <div class="completion-actions">
-              <VBtn variant="text" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
+              <VBtn variant="tonal" color="grey-lighten-1" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
+              <VBtn v-if="needsReview(section)" variant="tonal" color="grey-lighten-1" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
+              <VBtn variant="tonal" :color="isDone(section) ? 'grey-lighten-1' : 'primary'" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
                 {{ isDone(section) ? 'Reopen' : 'Confirm' }}
               </VBtn>
             </div>
@@ -272,7 +300,7 @@ async function toggleFocus() {
           <p class="small">Optional preparation and section confirmations do not block finalization.</p>
           <div v-for="item in reviewDashboard.checks.filter(item => !item.ok)" :key="item.label" class="reviewitem">
             <span>{{ item.critical ? 'Critical' : 'Attention' }} &middot; {{ item.label }}</span>
-            <VBtn variant="text" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
+            <VBtn variant="tonal" color="grey-lighten-1" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
           </div>
           <div v-if="reviewReferences?.artwork.length" class="inline wrapline">
             <img v-for="image in reviewReferences.artwork" :key="image.label" :src="image.src" :alt="image.label"
@@ -281,18 +309,18 @@ async function toggleFocus() {
           <p v-if="!reviewReferences" role="status">Checking local references…</p>
           <div v-for="issue in reviewReferences?.issues" :key="issue.label" class="reviewitem">
             <span>Attention &middot; {{ issue.label }}</span>
-            <VBtn variant="text" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
+            <VBtn variant="tonal" color="grey-lighten-1" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
           </div>
           <p v-if="reviewReferences && !reviewReferences.issues.length && reviewDashboard.checks.every(item => item.ok)">
             All current integrity checks passed.
           </p>
-          <VExpansionPanels variant="accordion">
+          <VExpansionPanels variant="accordion" class="review-disclosure">
             <VExpansionPanel>
-              <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
+              <VExpansionPanelTitle :ripple="false">Optional narrative preparation</VExpansionPanelTitle>
               <VExpansionPanelText>
                 <div v-for="item in reviewDashboard.readiness" :key="item.label" class="reviewitem">
                   <span>{{ item.label }} &middot; {{ item.ready ? 'Available' : 'Not recorded' }}</span>
-                  <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
+                  <VBtn variant="tonal" color="grey-lighten-1" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
                 </div>
               </VExpansionPanelText>
             </VExpansionPanel>
@@ -302,8 +330,8 @@ async function toggleFocus() {
           <h2>Optional campaign backup</h2>
           <p>This private backup includes campaign attachments and DM-only information.</p>
           <p v-if="lastBackup">Last confirmed backup: {{ lastBackup }}</p>
-          <VBtn variant="outlined" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</VBtn>
-          <VBtn v-if="backupReceipt" variant="text" @click="revealBackup">Open File Location</VBtn>
+          <VBtn variant="tonal" color="primary" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</VBtn>
+          <VBtn v-if="backupReceipt" variant="tonal" color="grey-lighten-1" @click="revealBackup">Open File Location</VBtn>
           <p v-if="backupReceipt || backupMessage" role="status">{{ backupMessage || ('Saved ' + backupReceipt.filename) }}</p>
         </section>
         <section v-if="campaignFramework" class="sectionpanel">
@@ -354,11 +382,11 @@ async function toggleFocus() {
         <SessionZeroWorkspace v-if="zeroWorkspace" :model="zeroWorkspace">
           <section class="sectionpanel" v-html="zeroWorkspace.notes"></section>
         </SessionZeroWorkspace>
-        <VExpansionPanels v-if="zeroWorkspace" variant="accordion">
+        <VExpansionPanels v-if="zeroWorkspace" variant="accordion" class="journal-disclosures">
           <VExpansionPanel>
-            <VExpansionPanelTitle>Character Briefings</VExpansionPanelTitle>
+            <VExpansionPanelTitle :ripple="false">Character Briefings</VExpansionPanelTitle>
             <VExpansionPanelText>
-              <VAutocomplete v-model="briefingId" :items="zeroWorkspace.roster" item-title="label"
+              <VAutocomplete id="journal-briefing-character" v-model="briefingId" :items="zeroWorkspace.roster" item-title="label"
                 item-value="id" label="Character" clearable :disabled="briefingPending" @update:model-value="selectBriefing" />
               <template v-if="selectedBriefing" :key="briefingId">
                 <div v-html="selectedBriefing.primary"></div>
@@ -392,7 +420,7 @@ async function toggleFocus() {
             </VExpansionPanelText>
           </VExpansionPanel>
           <VExpansionPanel>
-            <VExpansionPanelTitle>Session details, knowledge, attachments and reports</VExpansionPanelTitle>
+            <VExpansionPanelTitle :ripple="false">Session details, knowledge, attachments and reports</VExpansionPanelTitle>
             <VExpansionPanelText eager><CharacterKnowledgeMatrix :model="zeroWorkspace.knowledge" /><div v-html="parts[0].html"></div></VExpansionPanelText>
           </VExpansionPanel>
         </VExpansionPanels>
@@ -436,7 +464,8 @@ async function toggleFocus() {
         </div>
         <div>
           <template v-if="activeStep.id === finalStepId">
-            <button class="primary" data-action="finalize">{{ preparation ? 'Finalize Session Plan' : 'Complete Session Zero' }}</button>
+            <button v-if="preparation" class="primary" data-action="finalize">Finalize Session Plan</button>
+            <VBtn v-else variant="flat" color="primary" data-action="finalize">Complete Session Zero</VBtn>
           </template>
           <template v-else>
             <button class="ghost" data-skip>Skip Step</button>
@@ -473,6 +502,20 @@ async function toggleFocus() {
 .wizard .wizard-sidebar-controls .ghost {
   min-height: 44px;
   height: 44px;
+}
+
+.wizard-sidebar-controls:has(.zero-dock) {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.wizard-sidebar-controls .zero-back.v-btn {
+  height: 36px;
+  padding-inline: 6px;
+  letter-spacing: normal;
+  text-transform: none;
+  background-color: transparent;
+  --v-theme-overlay-multiplier: 1;
 }
 
 .wizard-sidebar-controls .wizard-back {
@@ -518,8 +561,48 @@ async function toggleFocus() {
   padding-bottom: 14px;
 }
 
+.wizard-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.section-completion {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.section-completion .section-completion-toggle {
+  width: 14rem;
+  max-width: 100%;
+  --v-theme-overlay-multiplier: 1;
+}
+.section-completion .section-completion-toggle.v-btn--variant-tonal {
+  background-color: transparent;
+}
+
 .wizard-step-title {
   width: fit-content;
   max-width: 100%;
+}
+.review-disclosure :deep(.v-expansion-panel-title) {
+  background: rgb(var(--v-theme-surface));
+  color: var(--text);
+}
+
+.review-disclosure :deep(.v-expansion-panel-title:hover:not(:disabled)) {
+  background: var(--v-arcana-menu-active);
+  color: var(--text);
+}
+
+.journal-disclosures :deep(.v-expansion-panel-title) {
+  color: var(--text);
+}
+
+.journal-disclosures :deep(.v-expansion-panel-title:hover .v-expansion-panel-title__overlay) {
+  background: rgb(var(--v-theme-primary));
+  opacity: 0.1;
 }
 </style>

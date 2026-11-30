@@ -57,7 +57,9 @@ async function run(action, payload) {
   <section class="sectionpanel">
     <h2>Attendance</h2>
     <p>{{ confirmed ? 'Attendance confirmed.' : 'Attendance has not been confirmed.' }}</p>
-    <VCheckbox v-for="pc in model.roster" :key="pc.id" v-model="present" :value="pc.id" :label="pc.label" :disabled="pending" hide-details />
+    <div class="journal-roster">
+      <VCheckbox color="primary" density="compact" v-for="pc in model.roster" :key="pc.id" v-model="present" :value="pc.id" :label="pc.label" :disabled="pending" hide-details />
+    </div>
     <details v-if="model.attendanceHistory.length">
       <summary>Previously recorded attendance</summary>
       <p>These records refer to characters outside the current roster.</p>
@@ -72,21 +74,25 @@ async function run(action, payload) {
         Fill blank actual logistics
       </VBtn>
     </details>
-    <VBtn variant="text" :disabled="pending || !model.roster.length" @click="present = model.roster.map(pc => pc.id)">Mark all present</VBtn>
-    <VBtn variant="outlined" :disabled="pending" @click="run('attendance', present)">Confirm attendance</VBtn>
+    <div class="journal-actions">
+      <VBtn variant="tonal" color="grey-lighten-1" :disabled="pending || !model.roster.length" @click="present = model.roster.map(pc => pc.id)">Mark all present</VBtn>
+      <VBtn variant="flat" color="primary" :disabled="pending" @click="run('attendance', present)">Confirm attendance</VBtn>
+    </div>
   </section>
   <slot />
   <section class="sectionpanel">
     <h2>Before Session 1</h2>
-    <div v-for="task in tasks" :key="task.id">
-      <VCheckbox :label="task.title" :model-value="task.status === 'Completed'" :disabled="pending" hide-details
-        @update:model-value="run('toggleTask', { id: task.id, done: $event })" />
-      <VBtn variant="text" :disabled="pending" @click="taskDraft = { ...task }">Edit task</VBtn>
-      <VBtn v-if="deleteId !== task.id" variant="text" :disabled="pending" @click="deleteId = task.id">Delete task</VBtn>
-      <template v-else>
-        <VBtn variant="outlined" :disabled="pending" @click="run('deleteTask', task)">Confirm deletion</VBtn>
-        <VBtn variant="text" :disabled="pending" @click="deleteId = null">Cancel</VBtn>
-      </template>
+    <div v-for="task in tasks" :key="task.id" class="journal-task">
+      <div class="journal-actions">
+        <VCheckbox color="primary" density="compact" class="journal-task-label" :label="task.title" :model-value="task.status === 'Completed'" :disabled="pending" hide-details
+          @update:model-value="run('toggleTask', { id: task.id, done: $event })" />
+        <VBtn size="small" variant="tonal" color="grey-lighten-1" :disabled="pending" @click="taskDraft = { ...task }">Edit task</VBtn>
+        <VBtn v-if="deleteId !== task.id" size="small" variant="tonal" color="#bd777b" :disabled="pending" @click="deleteId = task.id">Delete task</VBtn>
+        <template v-else>
+          <VBtn size="small" variant="tonal" color="#bd777b" :disabled="pending" @click="run('deleteTask', task)">Confirm deletion</VBtn>
+          <VBtn variant="text" :disabled="pending" @click="deleteId = null">Cancel</VBtn>
+        </template>
+      </div>
       <form v-if="taskDraft?.id === task.id" @submit.prevent="run('editTask', taskDraft)">
         <VTextField v-model="taskDraft.title" label="Task title" :disabled="pending" />
         <details>
@@ -97,18 +103,18 @@ async function run(action, payload) {
           <p v-if="task.description">{{ task.description }}</p>
         </details>
         <VBtn type="submit" variant="outlined" :disabled="pending || !taskDraft.title.trim()">Save task</VBtn>
-        <VBtn variant="text" :disabled="pending" @click="taskDraft = null">Cancel</VBtn>
+        <VBtn size="small" variant="tonal" color="grey-lighten-1" :disabled="pending" @click="taskDraft = null">Cancel</VBtn>
       </form>
     </div>
-    <form @submit.prevent="run('addTask', title)">
-      <VTextField v-model="title" label="New optional task" :disabled="pending" />
-      <VBtn type="submit" variant="outlined" :disabled="pending || !title.trim()">Add task</VBtn>
+    <form class="journal-actions journal-add-task" @submit.prevent="run('addTask', title)">
+      <VTextField id="journal-new-task" v-model="title" label="New optional task" :disabled="pending" variant="outlined" density="compact" hide-details />
+      <VBtn type="submit" variant="tonal" color="primary" :disabled="pending || !title.trim()">Add task</VBtn>
     </form>
     <details>
       <summary>Discussion Guide</summary>
       <p>Mark topics as discussed after the conversation. Availability comes from existing preparation.</p>
       <div v-for="topic in discussion" :key="topic.title">
-        <VCheckbox :label="topic.title" :model-value="topic.discussed" :disabled="pending" hide-details
+        <VCheckbox color="primary" density="compact" :label="topic.title" :model-value="topic.discussed" :disabled="pending" hide-details
           @update:model-value="run('discuss', { title: topic.title, done: $event })" />
         <small v-if="topic.available">Related preparation available</small>
       </div>
@@ -124,3 +130,38 @@ async function run(action, payload) {
     <p v-if="error" role="alert">{{ error }}</p>
   </section>
 </template>
+
+<style scoped>
+.journal-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin-block: 4px 8px;
+}
+
+.journal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.journal-task {
+  padding-block: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.journal-task-label,
+.journal-add-task > :deep(.v-input) {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.journal-add-task {
+  margin-top: 12px;
+}
+
+.journal-support {
+  display: grid;
+  gap: 8px;
+}
+</style>

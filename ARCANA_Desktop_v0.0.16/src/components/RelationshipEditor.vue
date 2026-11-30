@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { mdiMenuDown } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VTextField } from 'vuetify/components/VTextField'
 import { VTextarea } from 'vuetify/components/VTextarea'
@@ -10,6 +11,16 @@ const draft = ref({ ...props.model.values })
 const pending = ref(false)
 const error = ref('')
 const confirm = ref(false)
+const nameMenu = ref(false)
+const visibilityMenu = ref(false)
+
+function dismissMenu(event) {
+  if (event.key !== 'Escape' || (!nameMenu.value && !visibilityMenu.value)) return
+  event.preventDefault()
+  event.stopPropagation()
+  nameMenu.value = false
+  visibilityMenu.value = false
+}
 
 async function save(remove = false) {
   if (pending.value) return
@@ -30,11 +41,23 @@ async function save(remove = false) {
 <template>
   <h2>{{ model.existing ? 'Edit' : 'Create' }} Relationship</h2>
   <p>{{ model.from }} &rarr; {{ model.to }}</p>
-  <form @submit.prevent="save()">
-    <VCombobox v-model="draft.type" :items="model.types" label="Relationship name" autofocus />
-    <VCombobox v-model="draft.visibility" :items="model.visibility" label="Character visibility" />
-    <VTextField v-model="draft.status" label="Status (optional)" />
-    <VTextarea v-model="draft.notes" label="Private relationship notes" />
+  <form class="relationship-form" @keydown.capture="dismissMenu" @submit.prevent="save()">
+    <div>
+      <label id="relationship-name-label" for="relationship-name">Relationship name</label>
+      <VCombobox id="relationship-name" v-model="draft.type" v-model:menu="nameMenu" :items="model.types" :menu-icon="mdiMenuDown" variant="outlined" density="compact" hide-details autofocus />
+    </div>
+    <div>
+      <label id="relationship-visibility-label" for="relationship-visibility">Character visibility</label>
+      <VCombobox id="relationship-visibility" v-model="draft.visibility" v-model:menu="visibilityMenu" :items="model.visibility" :menu-icon="mdiMenuDown" variant="outlined" density="compact" hide-details />
+    </div>
+    <div>
+      <label for="relationship-status">Status (optional)</label>
+      <VTextField id="relationship-status" v-model="draft.status" variant="outlined" density="compact" hide-details />
+    </div>
+    <div>
+      <label for="relationship-notes">Private relationship notes</label>
+      <VTextarea id="relationship-notes" v-model="draft.notes" variant="outlined" density="compact" rows="3" hide-details />
+    </div>
     <p class="small">Character visibility does not authorize publication.</p>
     <details v-if="model.history.length">
       <summary>Relationship history</summary>
@@ -56,10 +79,47 @@ async function save(remove = false) {
     </details>
     <p v-if="error" role="alert">{{ error }}</p>
     <div class="actions">
-      <VBtn data-action="closeModal" variant="text" :disabled="pending">Cancel</VBtn>
-      <VBtn v-if="model.existing && !confirm" variant="text" :disabled="pending" @click="confirm = true">Remove link</VBtn>
-      <VBtn v-if="confirm" variant="outlined" :disabled="pending" @click="save(true)">Confirm removal</VBtn>
-      <VBtn type="submit" variant="tonal" :disabled="pending || !draft.type?.trim()">Save Relationship</VBtn>
+      <VBtn data-action="closeModal" variant="tonal" color="grey-lighten-1" :disabled="pending">Cancel</VBtn>
+      <VBtn v-if="model.existing && !confirm" variant="tonal" color="#bd777b" :disabled="pending" @click="confirm = true">Remove link</VBtn>
+      <VBtn v-if="confirm" variant="tonal" color="#bd777b" :disabled="pending" @click="save(true)">Confirm removal</VBtn>
+      <VBtn type="submit" variant="flat" color="primary" :disabled="pending || !draft.type?.trim()">Save Relationship</VBtn>
     </div>
   </form>
 </template>
+
+<style scoped>
+.relationship-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.relationship-form label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.relationship-form :deep(.v-field) {
+  background: var(--input10);
+}
+
+.relationship-form :deep(.v-field--focused .v-field__outline) {
+  color: rgb(var(--v-theme-primary));
+}
+
+.relationship-form :deep(.v-field__input) {
+  color: var(--text);
+}
+
+.relationship-form :deep(.v-field input),
+.relationship-form :deep(.v-field textarea) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline-offset: -2px;
+}
+
+.relationship-form :deep(.v-field__append-inner) {
+  color: rgb(var(--v-theme-primary));
+}
+</style>

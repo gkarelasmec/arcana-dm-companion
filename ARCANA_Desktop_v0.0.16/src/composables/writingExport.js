@@ -85,7 +85,8 @@ function paragraph(node, depth, prefix, numbering, externalLink) {
   const bookmark = /^report-section-\d+$/.test(attributes.bookmark) ? attributes.bookmark.replaceAll('-', '_') : null
   const bookmarkId = bookmark?.split('_').at(-1)
   return '<w:p><w:pPr>' +
-    (numbering ? '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="' + numbering + '"/></w:numPr>' : '') +
+    (heading ? '<w:pStyle w:val="Heading' + Math.min(9, heading) + '"/>' : '') +
+    (numbering ? '<w:numPr><w:ilvl w:val="' + numbering.level + '"/><w:numId w:val="' + numbering.id + '"/></w:numPr>' : '') +
     (indent ? '<w:ind w:left="' + indent + '"/>' : '') +
     (/^[a-f0-9]{6}$/i.test(attributes.coverFill) ? '<w:shd w:fill="' + attributes.coverFill + '"/>' : '') +
     (alignment ? '<w:jc w:val="' + xml(alignment) + '"/>' : '') +
@@ -134,11 +135,12 @@ export function privateWritingDocxEntries(doc, editionLabel = 'ARCANA | DM Only'
       case 'orderedList':
       case 'taskList': {
         const type = node.type === 'orderedList' ? 'decimal' : 'bullet';
-        const numId = node.type === 'taskList' ? null : numbering.push({ type, start: Number(node.attrs?.start) || 1 });
+        const level = Math.min(8, depth);
+        const number = node.type === 'taskList' ? null : { level, id: numbering.push({ type, level, start: Number(node.attrs?.start) || 1 }) };
         return children.map(item => {
           const prefix = node.type === 'taskList' ? (item.attrs?.checked ? '[x] ' : '[ ] ') : '';
           const [first, ...rest] = item.content || [];
-          return writeParagraph(first || {}, depth + 1, prefix, numId) + rest.map(child => block(child, depth + 1)).join('');
+          return writeParagraph(first || {}, depth + 1, prefix, number) + rest.map(child => block(child, depth + 1)).join('');
         }).join('');
       }
       case 'codeBlock': return writeParagraph(node, depth, '')
@@ -147,18 +149,67 @@ export function privateWritingDocxEntries(doc, editionLabel = 'ARCANA | DM Only'
   }
   const body = paragraph({ content: [{ type: 'text', text: editionLabel }] }, 0, '') + block(doc)
   const numberingXml = '<w:numbering xmlns:w="' + wordNamespace + '">' +
-    numbering.map(({ type, start }, i) => '<w:abstractNum w:abstractNumId="' + i +
-      '"><w:lvl w:ilvl="0"><w:start w:val="' + start + '"/><w:numFmt w:val="' + type +
-      '"/><w:lvlText w:val="' + (type === 'bullet' ? '&#8226;' : '%1.') + '"/></w:lvl></w:abstractNum>').join('') +
+    numbering.map(({ type, start, level }, i) => '<w:abstractNum w:abstractNumId="' + i + '">' +
+      Array.from({ length: level + 1 }, (_, index) =>
+        '<w:lvl w:ilvl="' + index + '"><w:start w:val="' + (index === level ? start : 1) +
+        '"/><w:numFmt w:val="' + type + '"/><w:lvlText w:val="' +
+        (type === 'bullet' ? '&#8226;' : '%' + (index + 1) + '.') + '"/></w:lvl>',
+      ).join('') + '</w:abstractNum>').join('') +
     numbering.map((_, i) => '<w:num w:numId="' + (i + 1) + '"><w:abstractNumId w:val="' + i + '"/></w:num>').join('') + '</w:numbering>'
   return {
     ...media,
     'word/numbering.xml': numberingXml,
+    'word/styles.xml': '<w:styles xmlns:w="' + wordNamespace + '">' + Array.from({ length: 9 }, (_, i) =>
+      '<w:style w:type="paragraph" w:styleId="Heading' + (i + 1) + '"><w:name w:val="heading ' + (i + 1) +
+      '"/><w:qFormat/><w:pPr><w:keepNext/><w:outlineLvl w:val="' + i + '"/></w:pPr></w:style>',
+    ).join('') + '</w:styles>',
     'word/_rels/document.xml.rels': '<Relationships xmlns="' + relationships + '"><Relationship Id="rId1" Type="' +
-      relationshipType + '/numbering" Target="numbering.xml"/>' + imageRelationships.join('') + [...links].map(([url,id]) => '<Relationship Id="' + id + '" Type="' + relationshipType + '/hyperlink" Target="' + xml(url) + '" TargetMode="External"/>').join('') + '</Relationships>',
-    '[Content_Types].xml': '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+      relationshipType + '/numbering" Target="numbering.xml"/><Relationship Id="styles" Type="' + relationshipType + '/styles" Target="styles.xml"/>' + imageRelationships.join('') + [...links].map(([url,id]) => '<Relationship Id="' + id + '" Type="' + relationshipType + '/hyperlink" Target="' + xml(url) + '" TargetMode="External"/>').join('') + '</Relationships>',
+    '[Content_Types].xml': '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
     '_rels/.rels': '<Relationships xmlns="' + relationships + '"><Relationship Id="rId1" Type="' + relationshipType + '/officeDocument" Target="word/document.xml"/></Relationships>',
     'word/document.xml': '<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="' + wordNamespace + '" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:r="' + relationshipType + '" xml:lang="en-US"><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>',
+  }
+}
+
+function projectedInline(node, marks = []) {
+  if (node.nodeType === 3) return [{ type: 'text', text: node.textContent, marks }]
+  if (node.nodeType !== 1 || ['OL', 'UL'].includes(node.tagName)) return []
+  if (node.tagName === 'BR') return [{ type: 'hardBreak' }]
+  if (node.tagName === 'A') marks = [...marks, { type: 'link', attrs: { href: node.getAttribute('href') } }]
+  const emphasis = { STRONG: 'bold', B: 'bold', EM: 'italic', I: 'italic' }[node.tagName]
+  if (emphasis) marks = [...marks, { type: emphasis }]
+  return Array.from(node.childNodes).flatMap(child => projectedInline(child, marks))
+}
+
+export function docxReportList(list) {
+  const ordered = list.tagName === 'OL'
+  return {
+    type: ordered ? 'orderedList' : 'bulletList',
+    attrs: ordered ? { start: list.start } : undefined,
+    content: Array.from(list.children).filter(item => item.tagName === 'LI').map(item => ({
+      type: 'listItem',
+      content: [
+        { type: 'paragraph', content: Array.from(item.childNodes).flatMap(node => projectedInline(node)) },
+        ...Array.from(item.children).filter(child => ['OL', 'UL'].includes(child.tagName)).map(docxReportList),
+      ],
+    })),
+  }
+}
+
+export function docxReportTable(table) {
+  return {
+    type: 'table',
+    content: Array.from(table.rows, row => ({
+      type: 'tableRow',
+      content: Array.from(row.cells, cell => ({
+        type: cell.tagName === 'TH' ? 'tableHeader' : 'tableCell',
+        content: [{ type: 'paragraph', content: [{
+          type: 'text',
+          text: cell.textContent.trim(),
+          ...(cell.tagName === 'TH' ? { marks: [{ type: 'bold' }] } : {}),
+        }] }],
+      })),
+    })),
   }
 }
 
