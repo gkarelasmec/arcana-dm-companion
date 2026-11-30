@@ -17,6 +17,7 @@ test('report preview fits narrow windows and explains an empty public edition', 
   expect((await dialog.boundingBox()).width).toBeLessThan(720)
   const scale = dialog.getByRole('group', { name: 'Report preview scale' })
   const paper = dialog.getByRole('region', { name: 'Report document' }).locator('.report-paper')
+  await expect(paper.locator('header p').first()).toHaveCSS('color', 'rgb(245, 234, 215)')
   const original = await paper.innerHTML()
   await scale.getByRole('button', { name: '125%' }).press('Enter')
   await expect(scale.getByRole('button', { name: '125%' })).toHaveAttribute('aria-pressed', 'true')

@@ -59,6 +59,7 @@ function compose(parsed, selection, artwork) {
   for (const node of parsed.body.children) {
     if (node.tagName !== 'SECTION') cover.append(node.cloneNode(true))
   }
+  for (const paragraph of cover.querySelectorAll('p')) paragraph.style.color = 'inherit'
   for (const asset of artwork || []) {
     const img = parsed.createElement('img')
     img.src = asset.src
