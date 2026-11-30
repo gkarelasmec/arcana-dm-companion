@@ -180,7 +180,8 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - CI: a `visual` job on Linux and Windows for pull requests, comparing with the target branch.
   - `BASELINE.md`: the "Not covered" note on screenshots updated.
   - No app code changed. The engine map's inventory counts one more test file.
-- **Feature guide (local, requested by the owner, outside the step plan):** `docs/FEATURE_GUIDE.md` tells agents and
+- **Feature guide ([#11](https://github.com/gkarelasmec/arcana-dm-companion/pull/11), open; requested by the owner,
+  outside the step plan):** `docs/FEATURE_GUIDE.md` tells agents and
   contributors how to build new features in Vue and Vuetify during the migration: where code goes, how to work with the
   engine without a second data owner, Vuetify, icon, dialog and style rules, text and data rules, packages, tests and
   checks, and when to ask. Nothing points to it yet from `AGENTS.md`.
@@ -417,5 +418,5 @@ By feature (pull request 2):
 
 ## Next task
 
-1. The owner merges the feature guide's pull request.
+1. The owner merges pull request #11 (the feature guide).
 2. Step 2, pull request 2 (`migration/step-2-app-root`), after the owner's approval.
