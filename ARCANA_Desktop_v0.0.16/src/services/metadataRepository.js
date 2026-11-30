@@ -8,9 +8,11 @@ export const METADATA_DATABASE = 'arcana.dm.metadata.v001'
 export const METADATA_STORE = 'metadata'
 
 /** Opens the metadata database, creating its store on first use. */
-export function openMetadataDatabase(factory = globalThis.indexedDB) {
+export function openMetadataDatabase(factory) {
   return new Promise((resolve, reject) => {
-    let r = factory.open(METADATA_DATABASE, 1)
+    // The global is named inside the promise, as before, so a missing IndexedDB rejects with
+    // "indexedDB is not defined" rather than throwing.
+    let r = (factory ?? indexedDB).open(METADATA_DATABASE, 1)
     r.onupgradeneeded = () => {
       if (!r.result.objectStoreNames.contains(METADATA_STORE)) r.result.createObjectStore(METADATA_STORE)
     }

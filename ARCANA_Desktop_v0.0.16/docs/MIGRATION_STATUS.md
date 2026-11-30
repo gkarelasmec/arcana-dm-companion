@@ -123,7 +123,7 @@ next starts; none changes behavior, storage names or formats.
 |----|-----------------------------------|--------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
 | 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Merged, #19 |
-| 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write, save queue, conflicts, recovery              | Local       |
+| 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write; conflict and recovery state deferred to step 4 | Open, #21  |
 | 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Not started |
 
 Decisions:
@@ -135,6 +135,10 @@ Decisions:
   any fix is separate work.
 - The owner does one Windows check, after step 3 (the plan asks for one after steps 2 and 3).
 - No new packages: repository tests use a small hand-written IndexedDB stand-in and the existing browser tests.
+- Scope change confirmed by the owner (November 30, 2026, after the review of #21): the storage state (`db`, `storageOK`,
+  `savedRaw9`, `conflict9`, `recovery8`, `storageError13`) and the boot lines that decide recovery mode stay in the
+  engine; they move to a store in step 4, which must keep the conflict guard, recovery mode and legacy `localStorage`
+  loading. `tests/e2e/storage-protection.spec.js` protects all three.
 - **Naming rule:**
   - Code moving out of the engine gets clear names in its new module. The engine imports it under the old name
     (`import { sortByInitiative as sorted18 }`).
@@ -280,7 +284,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 3 (local, not pushed):**
+- **Step 3, pull request 3 ([#21](https://github.com/gkarelasmec/arcana-dm-companion/pull/21), open, reviewed):**
   - `src/services/metadataRepository.js`: `openMetadataDatabase` (the engine's `metaOpen13`), `readMetadata` and
     `writeMetadata` (the IndexedDB work of `metaRead13` and `metaWrite13`): open with store creation, read, and the
     read-compare-write transaction with conflict detection between windows, the 12-second abort request and the
@@ -553,6 +557,13 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
+- Review of #21 by a fresh Opus 5.5 session (read only): no correctness or data-safety bug; its own equivalence check
+  matched on 617 cases and caught all 8 planted mutations; a real two-tab conflict was refused correctly. Done after it:
+  `tests/e2e/storage-protection.spec.js` (two-tab conflict, recovery mode leaves stored data untouched, legacy
+  `localStorage` data loads and moves to IndexedDB; 3 runs passed; disabling the conflict check or the recovery guard
+  made the matching test fail); 2 unit tests (the database's own abort error is kept, the 12-second delay and the abort
+  call); `openMetadataDatabase` looks up `indexedDB` inside the promise, so a missing IndexedDB rejects with the
+  original message. Not rerun after these changes: the full browser, desktop and screenshot suites (CI runs them).
 - Step 3, pull request 3, local, November 30, 2026:
   - Before committing, a one-time script ran the original `metaOpen13`, `metaRead13` and `metaWrite13` from `84f3582`
     and the new wrappers plus module on the same scripted IndexedDB stand-in, comparing the transactions opened, reads,

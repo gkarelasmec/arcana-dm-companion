@@ -32,13 +32,13 @@ function fakeConnection(stored, { abortThrows = false } = {}) {
 }
 
 function writeWith(world, raw, saved) {
-  const state = { saved, conflict: false, events: [], timer: null }
+  const state = { saved, conflict: false, events: [], timer: null, delay: null }
   const promise = writeMetadata(world.connection, 'made-up-key', raw, 3, {
     expected: () => state.saved,
     onCommit: () => (state.saved = raw),
     onCollision: () => (state.conflict = true),
     onEvent: name => state.events.push(name),
-    schedule: fn => ((state.timer = fn), 'timer'),
+    schedule: (fn, ms) => ((state.timer = fn), (state.delay = ms), 'timer'),
     cancel: () => state.events.push('timer-cleared'),
     now: () => 0,
   })
@@ -161,7 +161,9 @@ describe('writeMetadata', () => {
     const world = fakeConnection('old', { abortThrows: true })
     const { state, promise } = writeWith(world, 'new', 'old')
     world.request().onsuccess()
+    expect(state.delay).toBe(12000)
     expect(() => state.timer()).not.toThrow()
+    expect(world.calls).toContain('abort')
     world.tx().oncomplete()
     await promise
     expect(state.saved).toBe('new')
@@ -171,5 +173,18 @@ describe('writeMetadata', () => {
       'timer-cleared',
       'transaction-complete',
     ])
+  })
+
+  // The save status shows this error: "Local save failed — QuotaExceededError: …".
+  it("keeps the database's own error when a write is aborted", async () => {
+    const world = fakeConnection('old')
+    const { state, promise } = writeWith(world, 'new', 'old')
+    world.request().onsuccess()
+    const quota = Object.assign(Error('The quota has been exceeded.'), { name: 'QuotaExceededError' })
+    world.tx().error = quota
+    world.tx().onerror()
+    world.tx().onabort()
+    await expect(promise).rejects.toBe(quota)
+    expect(state.conflict).toBe(false)
   })
 })
