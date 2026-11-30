@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 94,
-  "testFiles": 62,
+  "testFiles": 63,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -732,6 +732,7 @@
   ],
   "data-suppress-help": [
    "src/components/AdvancementField.vue",
+   "src/components/FocusModeButton.vue",
    "src/components/ScheduleField.vue",
    "src/components/WeekdayField.vue",
    "src/screens/WritingWizard.vue"
@@ -2308,6 +2309,7 @@
    ],
    "files": [
     "src/components/AdvancementField.vue",
+    "src/components/FocusModeButton.vue",
     "src/components/ScheduleField.vue",
     "src/components/WeekdayField.vue",
     "src/screens/WritingWizard.vue"
@@ -4670,6 +4672,7 @@
    ],
    "engineMentions": 3,
    "files": [
+    "src/components/FocusModeButton.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -4782,6 +4785,7 @@
    "files": [
     "src/components/AttachmentProgress.vue",
     "src/components/ContentBoundaries.vue",
+    "src/components/FocusModeButton.vue",
     "src/components/MemberCharacterSheet.vue",
     "src/components/PlayerPreparationKit.vue",
     "src/components/RelationshipEditor.vue",
