@@ -4,7 +4,7 @@ import { numberReportSection, readReportExclusions, reportPreferenceKey, selecte
 import { VCheckbox } from 'vuetify/components/VCheckbox'
 import { VRadio } from 'vuetify/components/VRadio'
 import { VRadioGroup } from 'vuetify/components/VRadioGroup'
-import { docxWritingDocument, docxEmbeddedImage, privateWritingDocxEntries } from '../composables/writingExport.js'
+import { docxWritingDocument, docxEmbeddedImage, docxReportTable, privateWritingDocxEntries } from '../composables/writingExport.js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { mdiFilePdfBox, mdiFolderOpenOutline, mdiOpenInNew, mdiPrinterOutline } from '@mdi/js'
 import { desktop } from '../services/desktop.js'
@@ -13,7 +13,7 @@ const props = defineProps({ model: Object, dispatch: Function })
 const parsed = new DOMParser().parseFromString(props.model.html, 'text/html')
 function reportSections(document) {
   return [...document.body.children]
-    .filter(node => node.tagName === 'SECTION' && (node.querySelector('img') || [...node.querySelectorAll('p')].some(p => p.textContent.trim())))
+    .filter(node => node.tagName === 'SECTION' && (node.querySelector('img, table') || [...node.querySelectorAll('p')].some(p => p.textContent.trim())))
     .map(node => ({ node, key: node.dataset.reportKey }))
 }
 const sections = reportSections(parsed)
@@ -110,7 +110,8 @@ async function docxEntries(snapshot, documents = {}, images = {}) {
   const current = new DOMParser().parseFromString(snapshot, 'text/html')
   const content = []
   let wasCover = false
-  for (const node of current.querySelectorAll('h1,h2,h3,h4,p,nav ol,header img')) {
+  for (const node of current.querySelectorAll('h1,h2,h3,h4,p,nav ol,header img,main table')) {
+    if (node.parentElement?.closest('table')) continue
     const inCover = Boolean(node.closest('header'))
     if (wasCover && !inCover) content.push({ type: 'pageBreak' })
     wasCover = inCover
@@ -130,6 +131,10 @@ async function docxEntries(snapshot, documents = {}, images = {}) {
     }
     const rich = node.closest('[data-report-rich]')
     if (rich && node !== rich.querySelector(':scope > h3')) continue
+    if (node.tagName === 'TABLE') {
+      content.push(docxReportTable(node))
+      continue
+    }
     const heading = /^H[1-4]$/.test(node.tagName)
     const [coverFill, coverText] = wordColors[theme.value]
     content.push({

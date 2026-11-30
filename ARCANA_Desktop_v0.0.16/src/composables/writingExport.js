@@ -162,6 +162,23 @@ export function privateWritingDocxEntries(doc, editionLabel = 'ARCANA | DM Only'
   }
 }
 
+export function docxReportTable(table) {
+  return {
+    type: 'table',
+    content: Array.from(table.rows, row => ({
+      type: 'tableRow',
+      content: Array.from(row.cells, cell => ({
+        type: cell.tagName === 'TH' ? 'tableHeader' : 'tableCell',
+        content: [{ type: 'paragraph', content: [{
+          type: 'text',
+          text: cell.textContent.trim(),
+          ...(cell.tagName === 'TH' ? { marks: [{ type: 'bold' }] } : {}),
+        }] }],
+      })),
+    })),
+  }
+}
+
 export async function docxEmbeddedImage(src, label, maxWidth = 500) {
   const image = new Image()
   image.src = src
