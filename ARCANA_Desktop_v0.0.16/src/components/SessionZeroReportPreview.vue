@@ -4,7 +4,7 @@ import { numberReportSection, readReportExclusions, reportPreferenceKey, selecte
 import { VCheckbox } from 'vuetify/components/VCheckbox'
 import { VRadio } from 'vuetify/components/VRadio'
 import { VRadioGroup } from 'vuetify/components/VRadioGroup'
-import { docxWritingDocument, docxEmbeddedImage, docxReportTable, privateWritingDocxEntries } from '../composables/writingExport.js'
+import { docxWritingDocument, docxEmbeddedImage, docxReportTable, docxReportList, privateWritingDocxEntries } from '../composables/writingExport.js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { mdiFilePdfBox, mdiFolderOpenOutline, mdiOpenInNew, mdiPrinterOutline } from '@mdi/js'
 import { desktop } from '../services/desktop.js'
@@ -13,7 +13,7 @@ const props = defineProps({ model: Object, dispatch: Function })
 const parsed = new DOMParser().parseFromString(props.model.html, 'text/html')
 function reportSections(document) {
   return [...document.body.children]
-    .filter(node => node.tagName === 'SECTION' && (node.querySelector('img, table') || [...node.querySelectorAll('p')].some(p => p.textContent.trim())))
+    .filter(node => node.tagName === 'SECTION' && (node.querySelector('img, table, li') || [...node.querySelectorAll('p')].some(p => p.textContent.trim())))
     .map(node => ({ node, key: node.dataset.reportKey }))
 }
 const sections = reportSections(parsed)
@@ -110,8 +110,8 @@ async function docxEntries(snapshot, documents = {}, images = {}) {
   const current = new DOMParser().parseFromString(snapshot, 'text/html')
   const content = []
   let wasCover = false
-  for (const node of current.querySelectorAll('h1,h2,h3,h4,p,nav ol,header img,main table')) {
-    if (node.parentElement?.closest('table')) continue
+  for (const node of current.querySelectorAll('h1,h2,h3,h4,p,nav ol,header img,main table,main ol,main ul')) {
+    if (node.parentElement?.closest('table, ol, ul')) continue
     const inCover = Boolean(node.closest('header'))
     if (wasCover && !inCover) content.push({ type: 'pageBreak' })
     wasCover = inCover
@@ -119,18 +119,12 @@ async function docxEntries(snapshot, documents = {}, images = {}) {
       content.push(await docxEmbeddedImage(node.src, node.alt, node.alt === 'Campaign artwork' ? 500 : 135))
       continue
     }
-    if (node.tagName === 'OL') {
-      content.push({ type: 'orderedList', content: [...node.children].map(item => ({
-        type: 'listItem',
-        content: [{ type: 'paragraph', content: [{
-          type: 'text', text: item.textContent,
-          marks: [{ type: 'link', attrs: { href: item.querySelector('a')?.getAttribute('href') } }],
-        }] }],
-      })) })
-      continue
-    }
     const rich = node.closest('[data-report-rich]')
     if (rich && node !== rich.querySelector(':scope > h3')) continue
+    if (node.tagName === 'OL' || node.tagName === 'UL') {
+      content.push(docxReportList(node))
+      continue
+    }
     if (node.tagName === 'TABLE') {
       content.push(docxReportTable(node))
       continue
