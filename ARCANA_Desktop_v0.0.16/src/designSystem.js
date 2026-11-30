@@ -1,5 +1,6 @@
 import { regionalLocale } from './composables/regionalLocale.js'
-import { createApp } from 'vue'
+import { createApp, createVNode, render } from 'vue'
+import { createPinia } from 'pinia'
 import { createVuetify } from 'vuetify'
 import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 
@@ -33,6 +34,28 @@ const vuetify = createVuetify({
   },
 })
 
+// Shared state for every Vue part. Stores used outside components (such as the future engine adapter) pass it in.
+export const pinia = createPinia()
+
+let root = null
+
+// The one Vue app. Everything else mounts into its context with mountInRoot, so all parts share its plugins
+// (Vuetify, Pinia), app-level provides and error handling.
 export function createArcanaApp(component, props) {
-  return createApp(component, props).use(vuetify)
+  if (root) throw new Error('The ARCANA root app already exists; mount other parts with mountInRoot.')
+  root = createApp(component, props).use(vuetify).use(pinia)
+  return root
+}
+
+// Mounts a component into an element inside the root app's context. Unlike Teleport, it renders immediately: the engine
+// calls vueUI.flush() and then opens dialogs or reads the page, so islands must exist before it continues.
+// It prepares the element the way app.mount() did: emptied first, marked with data-v-app.
+export function mountInRoot(component, props, element) {
+  if (!root) throw new Error('Create the ARCANA root app with createArcanaApp before mounting other parts.')
+  const vnode = createVNode(component, props)
+  vnode.appContext = root._context
+  element.textContent = ''
+  render(vnode, element)
+  element.setAttribute('data-v-app', '')
+  return { unmount: () => render(null, element) }
 }

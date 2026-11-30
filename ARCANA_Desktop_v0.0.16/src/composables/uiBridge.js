@@ -1,5 +1,5 @@
 import {reactive} from 'vue'
-import {createArcanaApp} from '../designSystem.js'
+import {mountInRoot} from '../designSystem.js'
 import AttachmentProgress from '../components/AttachmentProgress.vue'
 import AdvancementField from '../components/AdvancementField.vue'
 import WeekdayField from '../components/WeekdayField.vue'
@@ -35,8 +35,8 @@ export function createUIBridge(){
    let entry=mounts.get(el);if(entry?.raw===raw)continue
    let data;try{data=JSON.parse(raw)}catch(e){console.error('ARCANA Vue projection',e);continue}
    if(entry){Object.assign(entry.model,data);entry.raw=raw;continue}
-   const model=reactive(data);const app=createArcanaApp(components[kind],{model,dispatch:(...args)=>dispatch(...args)})
-   app.mount(el);mounts.set(el,{kind,raw,app,model})
+   const model=reactive(data);const app=mountInRoot(components[kind],{model,dispatch:(...args)=>dispatch(...args)},el)
+   mounts.set(el,{kind,raw,app,model})
   }
  }
  function schedule(){if(!scheduled){scheduled=true;queueMicrotask(flush)}}

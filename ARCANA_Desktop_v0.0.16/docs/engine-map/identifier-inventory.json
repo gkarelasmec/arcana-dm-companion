@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 84,
-  "testFiles": 49,
+  "testFiles": 50,
   "testFilesReadingEngine": 15,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -2902,6 +2902,7 @@
     "src/components/StoryRecordActions.vue",
     "src/composables/uiBridge.js",
     "src/composables/writingExport.js",
+    "src/designSystem.js",
     "src/screens/CampaignLocations.vue",
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
