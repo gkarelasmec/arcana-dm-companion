@@ -6,12 +6,12 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 1 (Engine map), pull request 2 of 2. Step 1 is complete when it is merged. Step 0 is complete: pull
-  request #7 was merged on November 29, 2026.
+- **Step:** 2 (Foundation), pull request 1 of 3. Steps 0 and 1 are complete: pull request #9, the last of step 1, was
+  merged on November 30, 2026.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `a0eb81d` (merge of pull request #8).
-- **Work branch:** `migration/step-1-checklist`.
+- **Integration branch:** `migration/vue-vuetify`, at `ca890a1` (merge of pull request #9).
+- **Work branch:** `migration/step-2-visual`.
 - **`main` check:** still `1a49ce3` on November 30, 2026, the commit the plan reflects. App code (`src/`, `desktop/`) on
   the integration branch is unchanged from it.
 
@@ -49,7 +49,7 @@ Approved on November 30, 2026, with the additions below. Done when the migration
 | PR | Branch                        | Work                                                                                     | State      |
 |----|-------------------------------|------------------------------------------------------------------------------------------|------------|
 | 1  | `migration/step-1-engine-map` | Engine map scripts, generated map, unit tests, `map:check` in CI, plan figures rechecked | Merged, #8 |
-| 2  | `migration/step-1-checklist`  | Feature rules and assignment; `docs/ENGINE_MAP.md`, the migration checklist              | Open, #9   |
+| 2  | `migration/step-1-checklist`  | Feature rules and assignment; `docs/ENGINE_MAP.md`, the migration checklist              | Merged, #9 |
 
 Decisions:
 
@@ -65,6 +65,35 @@ Decisions:
   of the branch has 8 more commits; none touches these scripts.
 - The feature checklist (pull request 2) groups engine code by plan steps 4 to 10, plus shell and shared code, using
   entry points the owner reviews. Code shared by several features is flagged, not forced into one.
+- The owner merged the feature rules without changes; they are treated as accepted.
+
+## Approved step 2 plan
+
+Approved on November 30, 2026. Done when all Vue parts share plugins and old screens look unchanged.
+
+| PR | Branch                       | Work                                                                                    | State       |
+|----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
+| 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Open, #10   |
+| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Not started |
+| 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Not started |
+
+Decisions:
+
+- **Departure from the plan:** islands are not hosted with `Teleport` in step 2. The engine calls `vueUI.flush()` and
+  then immediately `modal.showModal()` in 5 places, and reads the page after render layers flush, so islands must mount
+  synchronously. Teleport renders on Vue's next update. Screens, islands and the clock mount in the root app's context
+  instead, which shares its plugins and keeps mounting synchronous. Teleport comes in each feature's slice, once the
+  engine no longer waits for the island.
+- Packages for pull request 2: `pinia` 4.1.0 with its required peer `@vue/devtools-api` 8.2.1 (brings `nostics`), exact
+  versions. Alternatives considered: Pinia 3.0.4, plain reactive modules.
+- Not added: `vite-plugin-vuetify` (components are imported one by one), a Vue DevTools package (the browser extension
+  works with `npm run dev`), Vuetify's global base styles (their reset would change legacy screens).
+- The screenshot comparison runs locally and in CI on Linux and Windows.
+- CSS isolation keeps the current look of Vue components that pick up legacy styles; any visible change is listed for
+  the owner instead of shipped.
+- A fresh Opus 5.5 session reviews pull requests 2 and 3 before they are merged. The owner does a short Windows check
+  after step 2.
+- The 19 `vueUI.start` actions stay where they are until each feature's slice.
 
 ## Review of the `big-bang` engine scripts
 
@@ -127,9 +156,9 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - `tests/unit/engine-map.spec.js`: 11 tests on a made-up engine snippet.
   - `map:check` added to the CI checks job; the generated JSON added to `.prettierignore`.
   - No app code changed.
-- **Step 1, pull request 2 ([#9](https://github.com/gkarelasmec/arcana-dm-companion/pull/9), open):**
+- **Step 1, pull request 2 ([#9](https://github.com/gkarelasmec/arcana-dm-companion/pull/9), merged):**
   - `scripts/engine-map/features.mjs`: hand-written rules that assign engine names to the eight plan features
-    (storage, library, shell, preparation, resources, live, combat, maps). **Needs the owner's review.**
+    (storage, library, shell, preparation, resources, live, combat, maps).
   - `scripts/engine-map/assign.mjs` and `report.mjs`: derive the rest of the assignment and, per feature, entry
     points, dependencies, override chains, shared state, storage and desktop use, islands, Vue dependents and tests.
   - `docs/engine-map/features.json` and `FEATURES.md`, generated; `map:check` now also fails when a rule names code
@@ -139,6 +168,18 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - The unit test builds the engine path from two parts. In pull request 1 the inventory had counted it as a test
     that reads the engine (16 files instead of 15); the generated inventory is corrected.
   - No app code changed.
+- **Step 2, pull request 1 ([#10](https://github.com/gkarelasmec/arcana-dm-companion/pull/10), open):**
+  - `npm run test:visual` (`scripts/visual/run.mjs`): extracts the base ref's app folder with a temporary git index,
+    builds it and the working tree, screenshots both with `playwright.visual.config.js`, and compares. Default base:
+    `origin/migration/vue-vuetify`; `--base <ref>` picks another. Output and report: `test-results/visual/`.
+  - `tests/visual/screens.spec.js`: 9 scenes, 50 screenshots, made-up data only, with a fixed date and time. Main menu,
+    library, campaign sessions, new campaign dialog, Session Zero welcome and its 8 steps, an open Vuetify menu in a
+    legacy step, the Party Connections graph and relationship dialog with its menu, session preparation and its 12
+    steps, the launch screen, the 14 live sections of a populated session, the end-of-session dialog and report, a
+    Digital session and its Player Screen.
+  - CI: a `visual` job on Linux and Windows for pull requests, comparing with the target branch.
+  - `BASELINE.md`: the "Not covered" note on screenshots updated.
+  - No app code changed. The engine map's inventory counts one more test file.
 
 Running the tests for the first time on a machine:
 
@@ -262,6 +303,33 @@ Step 1, pull request 2, local, November 30, 2026:
   delegated handlers were credited to every feature they touch. Such handlers are now listed separately.
 - The checklist's statements were checked against the generated data; four were corrected before commit (`render`
   version numbers, which Vue-block layers replace their predecessor, handler descriptions, `uid` not being pure).
+- CI for [pull request #9](https://github.com/gkarelasmec/arcana-dm-companion/pull/9):
+  [run 46329834370](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46329834370) at `09b1008` passed all
+  five jobs. The run for `6cd6bc8` was cancelled by the next push. The push run for the merge `ca890a1`
+  ([run 46330535666](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46330535666)) passed.
+
+Step 2, pull request 1, local, November 30, 2026:
+
+| Check                  | Result                                                    |
+|------------------------|-----------------------------------------------------------|
+| `npm run lint`         | Passed with the baseline                                  |
+| `npm run format:check` | Passed                                                    |
+| `npm run check`        | Passed: 99 JS/CJS/MJS files, 44 Vue files                 |
+| `npm run map:check`    | Passed, after regenerating for the new test file          |
+| `npm test`             | 101 of 101 passed                                         |
+| `npm run test:unit`    | 28 of 28 passed                                           |
+| `npm run build`        | Passed; same large-chunk warning                          |
+| `npm run test:visual`  | 9 of 9 scenes matched the base, in 4 clean runs           |
+
+- The comparison was checked against a deliberate change: a red outline appended to `arcana.css` in the working tree
+  was reported in 37 screenshots, then removed. A first try changed a rule that a later rule overrides; it made no
+  visible difference and wasn't detected, as expected.
+- Screenshot checks are soft, so a test reports every differing scene, not only the first.
+- During development the scene script opened the library twice (a test mistake, fixed), and Git Bash's `tar` couldn't
+  read Windows paths, so the base is extracted with `git read-tree` and `git checkout-index` instead.
+- The browser smoke tests and desktop tests weren't run, because no app code changed. The new CI job hasn't run yet.
+- The captures show a current layout clash: in the relationship dialog the "Relationship name" label overlaps
+  "Character visibility". It's today's look, recorded for the CSS work in pull request 3, not changed.
 
 ## Step 1 findings
 
@@ -308,8 +376,8 @@ By feature (pull request 2):
 ## Not verified
 
 - The number of tests run in CI; job logs weren't read, only step results.
-- CI for [pull request #9](https://github.com/gkarelasmec/arcana-dm-companion/pull/9); its result hasn't been read yet.
-- The feature rules are judgment calls and haven't been reviewed by the owner.
+- The screenshot comparison in CI. It compares within one machine, so it says nothing about how Linux and Windows
+  differ from each other, only whether a branch changed either.
 - The engine map is static analysis. Its limits are listed in `docs/engine-map/README.md`; results were spot-checked
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
   verified line by line.
@@ -329,13 +397,9 @@ By feature (pull request 2):
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
-- Are the feature rules in `scripts/engine-map/features.mjs` right? Judgment calls: character sheet import (`*25`)
-  under preparation, audio presets (`presets5`, `presetHTML18`) under live, prep world map (`map4`) under preparation
-  rather than maps.
-- Should step 2 move the 19 `vueUI.start` actions behind the adapter, or leave each for its feature's slice?
 
 ## Next task
 
-1. Read the CI run for pull request #9 and record it here.
-2. The owner reviews the feature rules and merges pull request #9. Step 1 is then complete.
-3. Step 2 (foundation) starts only with the owner's approval. The plan suggests Opus 5.5 for it.
+1. Read the CI run for pull request #10, including the new `visual` job, and record it here.
+2. The owner merges pull request #10.
+3. Step 2, pull request 2 (`migration/step-2-app-root`), after approval.

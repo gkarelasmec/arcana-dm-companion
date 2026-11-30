@@ -120,6 +120,7 @@ rest dialogs, adding and removing combatants, and combat pause.
 - Attachment handling beyond backups, character sheet PDF field reading, Writing Studio imports and exports.
 - Report PDF and Word exports, individual player reports.
 - Maps, fog, tokens and ruler; audio playback; content presented on the Player Screen.
-- Screenshot comparison. None exists yet; step 2 needs it to show that old screens look unchanged.
+- Screenshots as a stored record. Since step 2, `npm run test:visual` compares a branch with its base on the same
+  machine (`tests/visual/`), but no reference images are kept.
 - Backups from real use, which may hold shapes that the made-up samples don't. None with real data should be added here.
 - Windows installer and portable builds, upgrade over an installed version.
