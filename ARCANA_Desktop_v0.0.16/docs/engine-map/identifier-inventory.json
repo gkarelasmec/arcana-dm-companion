@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 94,
-  "testFiles": 62,
+  "testFiles": 64,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -732,6 +732,7 @@
   ],
   "data-suppress-help": [
    "src/components/AdvancementField.vue",
+   "src/components/CampaignCoverField.vue",
    "src/components/ScheduleField.vue",
    "src/components/WeekdayField.vue",
    "src/screens/WritingWizard.vue"
@@ -2308,6 +2309,7 @@
    ],
    "files": [
     "src/components/AdvancementField.vue",
+    "src/components/CampaignCoverField.vue",
     "src/components/ScheduleField.vue",
     "src/components/WeekdayField.vue",
     "src/screens/WritingWizard.vue"
@@ -3297,6 +3299,7 @@
    "selectors": 2,
    "engineMentions": 44,
    "files": [
+    "src/components/CampaignCoverField.vue",
     "src/screens/CampaignLibrary.vue",
     "src/screens/WritingWizard.vue"
    ]
@@ -3422,6 +3425,7 @@
     "src/App.vue",
     "src/components/ArcanaTooltip.vue",
     "src/components/AudioMiniPlayer.vue",
+    "src/components/CampaignCoverField.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/composables/reportPreferences.js",
     "src/screens/CampaignSessions.vue"
@@ -3434,7 +3438,6 @@
    ],
    "engineMentions": 10,
    "files": [
-    "src/components/CampaignCoverField.vue",
     "src/screens/WorldMapAttachment.vue"
    ]
   },
@@ -4233,10 +4236,7 @@
    "engine": [
     "fieldHTML"
    ],
-   "engineMentions": 1,
-   "files": [
-    "src/components/CampaignCoverField.vue"
-   ]
+   "engineMentions": 1
   },
   "primary": {
    "selectors": 3,
@@ -4270,6 +4270,7 @@
    ],
    "engineMentions": 42,
    "files": [
+    "src/components/CampaignCoverField.vue",
     "src/components/ContentBoundaries.vue",
     "src/components/ScheduleField.vue",
     "src/components/SessionChronometer.vue",
@@ -5220,6 +5221,7 @@
    ],
    "engineMentions": 18,
    "files": [
+    "src/components/CampaignCoverField.vue",
     "src/components/ContentBoundaries.vue",
     "src/components/WeekdayField.vue",
     "src/components/WritingStudio.vue",
