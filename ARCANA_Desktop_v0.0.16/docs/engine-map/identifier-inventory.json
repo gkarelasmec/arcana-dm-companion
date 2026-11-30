@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 44,
-  "sourceFiles": 87,
-  "testFiles": 53,
+  "sourceFiles": 89,
+  "testFiles": 55,
   "testFilesReadingEngine": 15,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -405,6 +405,34 @@
     "writingImage11"
    ]
   },
+  "../domain/backupValidation.js": {
+   "assetRefs8": [
+    "pack",
+    "reviewDashboard11",
+    "wizardScreen"
+   ],
+   "base64Size9": [],
+   "id9": [
+    "assetButtons13",
+    "catalog15",
+    "catalog16",
+    "importReport18"
+   ],
+   "object9": [
+    "importReport18"
+   ],
+   "safeTree9": [
+    "importReport18"
+   ],
+   "validCampaign9": [],
+   "validDatabase9": [
+    "(boot)"
+   ],
+   "validPackage8": [
+    "importCampaign"
+   ],
+   "validateAssets9": []
+  },
   "../domain/characterSheet.js": {
    "mergePools25": [
     "magicSetup23"
@@ -481,6 +509,14 @@
    ],
    "zeroStepSkipped": [
     "wizardScreen"
+   ]
+  },
+  "../services/backupIntegrity.js": {
+   "digestAssets9": [
+    "pack"
+   ],
+   "verifyDigests9": [
+    "importCampaign"
    ]
   },
   "vue": {
@@ -2782,13 +2818,14 @@
   },
   "cover": {
    "selectors": 8,
-   "engineMentions": 32,
+   "engineMentions": 29,
    "files": [
     "src/components/CampaignCoverField.vue",
     "src/components/RelationshipPortrait.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/composables/coverImage.js",
     "src/composables/uiBridge.js",
+    "src/domain/backupValidation.js",
     "src/screens/CampaignLibrary.vue",
     "src/screens/sectionCompletion.js"
    ]
@@ -3505,7 +3542,10 @@
    "engine": [
     "library4"
    ],
-   "engineMentions": 27
+   "engineMentions": 23,
+   "files": [
+    "src/domain/backupValidation.js"
+   ]
   },
   "linklist4": {
    "selectors": 1,
@@ -4837,7 +4877,7 @@
   },
   "status": {
    "selectors": 7,
-   "engineMentions": 179,
+   "engineMentions": 177,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -4857,6 +4897,7 @@
     "src/composables/relationshipHistory.js",
     "src/composables/saveQueue.js",
     "src/composables/workspacePlanning.js",
+    "src/domain/backupValidation.js",
     "src/screens/CampaignSessions.vue",
     "src/screens/CharacterKnowledgeMatrix.vue",
     "src/screens/PartyManagement.vue",
@@ -5309,7 +5350,6 @@
    "searchButton7"
   ],
   "8": [
-   "assetRefs8",
    "audioEpoch8",
    "budget8",
    "closure8",
@@ -5318,26 +5358,17 @@
    "merge8",
    "rank8",
    "recovery8",
-   "validPackage8",
    "wiz8",
    "xpTable8"
   ],
   "9": [
    "conflict9",
-   "digestAssets9",
    "guideMode9",
    "guideSelect9",
    "guideSync9",
    "helpExamples9",
-   "id9",
-   "object9",
    "pending9",
-   "safeTree9",
-   "savedRaw9",
-   "validCampaign9",
-   "validDatabase9",
-   "validateAssets9",
-   "verifyDigests9"
+   "savedRaw9"
   ],
   "10": [
    "focusNav10",
@@ -5783,10 +5814,7 @@
    "names": [
     "campaign",
     "downloadBlob",
-    "id9",
     "importReport18",
-    "object9",
-    "safeTree9",
     "save",
     "session"
    ]
@@ -5811,14 +5839,10 @@
    "lineStartLookup": false,
    "names": [
     "action18",
-    "assetRefs8",
-    "base64Size9",
     "campaign",
     "data",
-    "digestAssets9",
     "editRelationship11",
     "exportCampaign",
-    "id9",
     "importCampaign",
     "importing8",
     "loadRelationshipPortrait11",
@@ -5828,20 +5852,14 @@
     "nxOriginalWizard",
     "nxPortraitId",
     "nxPortraitMarkup",
-    "object9",
     "pack",
     "pendingRelationship11",
     "pendingRevelations18",
     "relationshipDossiers11",
     "relationshipFilterModel11",
     "route",
-    "safeTree9",
     "step",
     "tools18",
-    "validCampaign9",
-    "validPackage8",
-    "validateAssets9",
-    "verifyDigests9",
     "zero"
    ]
   },

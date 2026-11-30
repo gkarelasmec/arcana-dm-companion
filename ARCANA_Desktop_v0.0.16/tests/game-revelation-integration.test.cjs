@@ -35,9 +35,12 @@ test('Game Mode dispatch preserves linked revelation and character state through
     window: { arcanaDesktop: { async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } } },
     document: { addEventListener: (type, handler) => listeners.set(type, handler) },
   }
+  // The backup validators moved out of the engine in step 3; the sandbox gets them under their engine names.
+  const { movedEngineCode } = await import('./support/moved-engine-code.mjs')
+  Object.assign(scope, await movedEngineCode())
   const slice = (start, end) => engine.slice(engine.indexOf(start), engine.indexOf(end, engine.indexOf(start)))
   const helpers = engine.split(/\r?\n/).filter(line =>
-    /^(?:async )?function (object9|id9|safeTree9|validCampaign9|base64Size9|validateAssets9|digestAssets9|verifyDigests9|assetRefs8|validPackage8|tools18|log13)\(/.test(line))
+    /^(?:async )?function (tools18|log13)\(/.test(line))
   const api = runInNewContext([
     ...helpers,
     slice('async function pack(c)', '\n'),
@@ -130,8 +133,11 @@ test('five-node graph and dossier share private edge edits through campaign reco
     window: { arcanaDesktop: { async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } } },
     document: { addEventListener: (type, listener) => listeners.set(type, listener) },
   }
+  // The backup validators moved out of the engine in step 3; the sandbox gets them under their engine names.
+  const { movedEngineCode } = await import('./support/moved-engine-code.mjs')
+  Object.assign(scope, await movedEngineCode())
   const helpers = lines.filter(line =>
-    /^(?:async )?function (object9|id9|safeTree9|validCampaign9|base64Size9|validateAssets9|digestAssets9|verifyDigests9|assetRefs8|validPackage8|pack|importCampaign)\(/.test(line))
+    /^(?:async )?function (pack|importCampaign)\(/.test(line))
   const dossier = lines.find(line => line.includes("relationshipDossiers: step === 8")).trim()
   const api = runInNewContext([
     ...helpers, 'let importing8=false;',

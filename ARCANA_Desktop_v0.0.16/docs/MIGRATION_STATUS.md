@@ -6,14 +6,14 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 3 (Rules and storage), pull request 1 of 4. Steps 0, 1 and 2 are complete (step 2's last pull request,
+- **Step:** 3 (Rules and storage), pull request 2 of 4 (pull request 1, #18, is merged). Steps 0, 1 and 2 are complete (step 2's last pull request,
   #17, merged on November 30, 2026). The owner's Windows check is planned once, after step 3.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `ce7b644` (merge of pull request #17).
-- **Work branch:** `migration/step-3-domain`.
+- **Integration branch:** `migration/vue-vuetify`, at `0c63502` (merge of pull request #18).
+- **Work branch:** `migration/step-3-validation`.
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It doesn't include
-  #13, #14 or #17; bringing it up to date is the owner's call. It had no commits of its own to bring in.
+  #13, #14, #17 or #18; bringing it up to date is the owner's call. It has no commits of its own to bring in.
 
 ## Approved step 0 plan
 
@@ -121,8 +121,8 @@ next starts; none changes behavior, storage names or formats.
 
 | PR | Branch                            | Work                                                                                 | State       |
 |----|-----------------------------------|--------------------------------------------------------------------------------------|-------------|
-| 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Local       |
-| 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Not started |
+| 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
+| 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Local       |
 | 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write, save queue, conflicts, recovery              | Not started |
 | 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Not started |
 
@@ -280,7 +280,24 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 1 (local, not pushed):**
+- **Step 3, pull request 2 (local, not pushed):**
+  - `src/domain/backupValidation.js`: `isPlainObject`, `isSafeId`, `isSafeTree`, `isValidCampaign`, `isValidDatabase`,
+    `base64ByteLength`, `validateAttachments`, `attachmentReferences`, `validateCampaignPackage` (the engine's
+    `object9`, `id9`, `safeTree9`, `validCampaign9`, `validDatabase9`, `base64Size9`, `validateAssets9`, `assetRefs8`,
+    `validPackage8`). `src/services/backupIntegrity.js`: `digestAttachments`, `verifyAttachmentDigests`
+    (`digestAssets9`, `verifyDigests9`; they use the platform's SHA-256). Generated from the engine's exact lines with
+    only identifiers renamed. Error messages and the stored `integrity9` manifest are unchanged.
+  - `src/legacy/arcana-engine.js`: those 11 one-line declarations removed; 2 import lines bring them back under their
+    old names. `merge8`, `closure8`, `pending9` and `rank8` stay in the engine: they are preparation, resource and
+    search helpers, not backup code.
+  - `tests/support/moved-engine-code.mjs`: maps the engine names of everything moved so far to the new functions, for
+    older tests that run engine slices in a sandbox. `campaign-backup.test.cjs` (1 test) and
+    `game-revelation-integration.test.cjs` (2 tests) now pass the moved functions into their sandboxes instead of
+    cutting them out of the engine; their assertions are unchanged.
+  - `tests/unit/backup-validation.spec.js`: 17 tests on the three sample backups and damaged copies.
+  - Feature rules: the 11 moved names removed. `ENGINE_MAP.md`: the validators item ticked.
+- **Step 3, pull request 1 ([#18](https://github.com/gkarelasmec/arcana-dm-companion/pull/18), merged as
+  `0c63502`, all seven CI jobs passed after the scene fix):**
   - `src/domain/combat.js` (`sortByInitiative`, `findNextCombatant`, `resetTurnEconomy`, `advanceTurn`,
     `applyHitPointChange`), `src/domain/sessionClock.js` (`advanceSessionClock`, `sessionClockTotals`) and
     `src/domain/characterSheet.js` (`mergeSlotPools`, `mergeImportedSheet`): the engine's `sorted18`, `nextCombat21`,
@@ -518,6 +535,19 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
+- Step 3, pull request 2, local, November 30, 2026:
+  - Before the engine changed, a one-time script compared each of the 11 engine originals with its new version on
+    800 cases: the three sample backups and 20 damaged variants of each (wrong format or version, changed or missing
+    checksums, cut or malformed attachments, unsafe ids, duplicate or missing sessions, deep nesting, wrong sizes), plus
+    edge-case ids and base64 strings. Results and error messages matched in every case; 75 of the cases ended in an
+    error and 86 in `false`, so the refusal paths were covered. The script lives outside the repository.
+  - After the move, the 3 older tests that sandbox these functions failed as expected, and passed again once given the
+    moved functions.
+  - Lint, format check, check and `map:check` passed (694 engine bindings, 11 fewer). `npm test` 101 of 101, unit 63 of
+    63 (17 new), build passed, `npm run test:e2e` 37 of 37 (including the 19 backup and session package tests: the
+    Hotfix 7, `aa42808` and `1a49ce3` samples import, survive a reload, export and re-import; damaged packages are
+    refused), `npm run test:electron` 2 of 2 (including the desktop backup save), `npm run test:visual` 9 of 9 against
+    `0c63502`.
 - Step 3, pull request 1, local, November 30, 2026:
   - Before the engine changed, a one-time script ran each of the 9 engine originals and its new module version on
     3,600 generated inputs (400 per function), comparing both results and the changes made to the inputs: no
@@ -670,6 +700,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 3, pull request 1: push, open it, read its CI; the owner merges it (no review session, per the plan above).
-2. Step 3, pull request 2 (`migration/step-3-validation`), then 3 and 4, each reviewed by a fresh Opus 5.5 session.
+1. Step 3, pull request 2: push, open it, have a fresh Opus 5.5 session review it, then the owner merges it.
+2. Step 3, pull requests 3 (`migration/step-3-repository`) and 4, each reviewed by a fresh Opus 5.5 session.
 3. The owner's Windows check after step 3.
