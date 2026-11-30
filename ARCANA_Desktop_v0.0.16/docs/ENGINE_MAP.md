@@ -1,0 +1,232 @@
+# Engine migration checklist
+
+The migration checklist for plan steps 2 to 11 ([VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN.md)). It names, per
+feature, what a slice must preserve or decide before it moves code out of `src/legacy/arcana-engine.js`.
+
+Facts here come from the engine map at `1a49ce3` (app code unchanged since). The full lists are generated:
+
+- [engine-map/FEATURES.md](engine-map/FEATURES.md): per feature, every binding, entry point, dependency, override
+  chain, shared state, Vue dependent and test.
+- [engine-map/README.md](engine-map/README.md): what each field means and the limits of the analysis.
+- `scripts/engine-map/features.mjs`: the hand-written rules that assign engine code to features. **Review these
+  first**; everything feature-related is derived from them.
+
+## How to use it
+
+Before each slice:
+
+- [ ] Check what changed on `main` and on the integration branch. Run `npm run map:check`; if it fails, run
+      `npm run map:engine` and read the diff of `docs/engine-map/`.
+- [ ] Read the feature's section here and in `engine-map/FEATURES.md`.
+- [ ] For each override chain, read every version (offsets are in `engine-analysis.json`) and write down the behavior
+      the last version produces. The behavior is the whole chain, not the first declaration.
+- [ ] Before dropping an "unreachable" version, confirm boot code doesn't call it before its override runs.
+- [ ] List the Vue files that still send events to engine handlers (`vueDependents`). They move with the slice.
+- [ ] List the tests that read the engine source for this feature. Moving code breaks them; update them in the same
+      pull request and say why.
+
+After each slice: tick the items, run `npm run map:engine`, and note here what moved and what is left.
+
+## How code was assigned
+
+714 top-level bindings: 476 assigned by name, 141 by name pattern, 74 as aliases of an assigned function, and 23 by
+the code that uses them. 19 are used by several features and are listed as shared. None is unused.
+
+- Names were assigned by reading what the code does, not only by its patch-layer suffix. Some calls are judgment, for
+  example character sheet import (`*25`) under preparation and audio presets (`presets5`, `presetHTML18`) under live.
+- A binding used by several features is shared, not forced into one.
+- Boot-time handlers whose code reaches several features are listed separately below. They have to be split.
+
+## Cross-cutting items
+
+These affect several steps. Most belong in step 2 (foundation) or must be tracked until step 11.
+
+### The render chain and the Vue block
+
+- [ ] `render` has 10 versions (lines 188 to 2461), numbered from 0. Each wraps the one before. Version 1 adds the
+      main screen, 2 the search button, 3 focus mode and table wrapping, 4 the smart dropdowns, 5 Writing Studio
+      links, 6 the launch, live and report routes, 7 saves and restores scroll and layout (`saveView19`,
+      `renderDepth19`), 8 disposes the clock outside live play, 9 turns the preparation navigation into a Vue island.
+- [ ] `go` has 3 versions.
+- [ ] 14 statements run only inside `if (vueUI) { ... }` at lines 2450 to 2464: the Vue layers for the turn tracker,
+      turn resources, spells, audio player, map tools, preparation and live navigation, then `vueUI.start(...)`.
+      `tracker21`, `economyHTML23`, `castingHTML23`, `spellCards23`, `mountMini17` and `syncMini17` replace the
+      version before them; `render`, `liveScreen13` and `syncMapControls18` wrap it.
+
+### Boot-time handlers to split
+
+35 handlers registered at boot reach more than one feature. The largest:
+
+| Line | Event | Features | Notes |
+|---|---|---|---|
+| 190 | click | library, preparation, shell, storage | Main menu and wizard buttons: `data-action`, `data-open-c`, `data-open-s`, `data-delete-c`, `data-step` |
+| 720 | change | preparation, resources, shell, storage | Session Zero fields, character sheets, attachments, import: `data-attach`, `data-p`, `data-check`, `data-refresh` |
+| 721 | click | preparation, resources, shell, storage | Wizard rows, attachments, export and import, reports, graph view: 17 attributes, including `data-action` and `data-viewasset` |
+| 1043 | click | 5 features | Session preparation: new session, enemies, map, story graph, resource picker (`data-create4`, `data-map4`, `data-r-*` and others) |
+| 1097 | click | 5 features | Session plan continuity, treasure containers, audio presets, history, sheets (`data-draft5`, `data-preset5` and others) |
+| 2062 | click | 6 features | Launch, live navigation, end of session: `data-launch13`, `data-resume13`, `data-report13`, `data-l13`, `data-section13` |
+| 2068 | pagehide | live, maps, shell, storage | Saves live play when the page closes |
+| 2221 | click (capture) | live, shell | Every `data-tool18` button goes to `action18` |
+| 2222 | change | combat, live, resources, shell | Live tool fields (`data-init18`, `data-pc18`, `data-know18` and others) |
+| 2463 | `vueUI.start` | 5 features | The Vue-to-engine action list, below |
+| 2466 | `onPrepareClose` | live, maps, shell, storage | Desktop close waits for the last save |
+
+The full list is in `engine-map/FEATURES.md`.
+
+- [ ] `vueUI.start` handles 19 actions from Vue islands: `relationshipPortrait`, `campaignNarrativeContext`,
+      `editRelationship`, `storyRecord`, `reportStudioSnapshot`, `individualReportSnapshots`,
+      `packageIndividualReports`, `downloadSessionZeroDocx`, `storeWritingImage`, `loadWritingImage`,
+      `downloadWritingDocx`, `saveWritingDocument`, `linkWritingSelection`, `contentBoundary`, `reuseMemberArtwork`,
+      `campaignCover`, `schedule`, `toggleWeekday`, `advancement`. Each becomes a store action or service call in its
+      feature's slice; the list shrinks to empty by step 11.
+
+### Vue files that still depend on the engine
+
+34 data attributes are written by Vue files and handled by engine code. Those files aren't migrated yet. The main
+ones:
+
+- [ ] `data-action`: `CampaignHome`, `CampaignLibrary`, `CampaignSessions`, `SessionZeroWelcome`, `WritingWizard`,
+      `RelationshipEditor`, `SessionZeroReportPreview`, `Spellbook`.
+- [ ] `data-tool18`, `data-ref18`: `TurnTracker`, `TurnResources`, `SpellResources`, `Spellbook`, `MapToolButtons`
+      (through `action18`). `data-value18` and `data-combat18` in the three resource components.
+- [ ] `data-open-c`, `data-open-s`, `data-launch13`, `data-resume13`, `data-report13`, `data-reporttool18`:
+      `CampaignHome`, `CampaignLibrary`, `CampaignSessions`, `SessionReport`.
+- [ ] `data-l13`, `data-profile13`, `data-section13`: `SessionChronometer`, `GameLaunch`, `SessionReport`,
+      `LiveNavigation`.
+- [ ] `data-attach`, `data-p`: `MemberCharacterSheet`.
+- [ ] `data-suppress-help`, `data-vue-tooltip`: `AdvancementField`, `ScheduleField`, `WeekdayField`, `WritingWizard`,
+      `ArcanaTooltip` (help system).
+
+### Shared helpers and state
+
+- [ ] 19 shared helpers: `$`, `app`, `modal`, `esc`, `uid`, `clone`, `campaign`, `session`, `zero`, `data`, `get`,
+      `put`, `array`, `members`, `step`, `defaultsFor`, `cname`, `nameFor`, `btn18`. Data accessors (`campaign`,
+      `session`, `zero`, `data`, `get`, `put`, `members`) belong in the adapter and then the stores (steps 2 to 4).
+      Pure ones (`esc`, `clone`) can move to `src/domain` or utilities early; `uid` uses a browser global.
+- [ ] State used by several features: `modal` (one dialog element for all eight features), `app`, `step`. Each
+      feature's own state (`*13` live variables, `*15` presentation, `*18`/`*19` map runtime) is listed per feature.
+      One owner per kind of data: decide the owner before moving the writers.
+
+### Tests that read the engine source
+
+15 test files (`tests/*.test.cjs`) read the engine. Two search by the start of a line:
+
+- [ ] `engine-regression.test.cjs` loads `sorted18`, `nextCombat21`, `resetTurn23`, `advanceTurn24`, `damageCalc23`
+      (combat), `mergePools25`, `mergeSheet25` (preparation) and `clockTick13`, `timeView13`, `mode13` (live) by
+      their first line. Moving any of them requires pointing the test at the new module.
+- [ ] `attachment-workflows.test.cjs` also searches by line start.
+- [ ] The other 13 match text in the engine. Per-feature lists are in `engine-map/FEATURES.md`; they are found by
+      name and can include false matches.
+
+### Lines that can no longer run
+
+- [ ] 21 functions have versions that no other code reaches after boot. Most are in maps and combat. Don't port
+      them, but confirm each is dead (not called during boot before its override) and remove it with its feature.
+
+## Step 3: storage
+
+41 own bindings, 30 called from other features. No override chains.
+
+- [ ] Writers: `save` → `saveQueue13` (from `createSaveQueue`) → `metaWrite13` (IndexedDB `get` and `put`).
+      `exportCampaign` and `setCampaign` (library) call `localStorage.setItem`. Keep database names, keys and the
+      single JSON string format.
+- [ ] Protections to keep: `conflict9` and `savedRaw9` (conflicting windows), `storageOK`, `storageError13`, recovery
+      (`recovery8`), `completionRevision`.
+- [ ] Backup and package code: `pack`, `exportCampaign`, `importCampaign`, `validPackage8`, `assetRefs8`, `merge8`,
+      validators `validCampaign9`, `validDatabase9`, `validateAssets9`, `digestAssets9`, `verifyDigests9`.
+- [ ] Desktop: `window.arcanaDesktop.saveCampaignBackup`. The engine also uses `persistenceDiagnostics` and
+      `onPrepareClose` at boot.
+- [ ] Known limitation to keep or change knowingly: a restored campaign refuses its earlier session reports
+      (`BASELINE.md`).
+
+## Step 4: library, home and sessions
+
+15 own bindings.
+
+- [ ] `setCampaign` has 4 versions. `newSession` has 3; versions 0 and 1 are replaced and unreachable. `openSession`
+      has 4; version 0 is unreachable.
+- [ ] Its Vue screens (`CampaignHome`, `CampaignLibrary`, `CampaignSessions`) send `data-open-c`, `data-open-s` and
+      `data-action` to the main click handler (line 190), and `data-launch13`, `data-resume13`, `data-report13` to the
+      live handler (line 2062). Both handlers must keep working for the other features until they move.
+- [ ] Uses `screens.show` for the Vue screens it already has. `setCampaign` writes to `localStorage`.
+
+## Step 5: shell
+
+92 own bindings: rendering, navigation, help (`help6*`), guide (`guide7`, `guideMode9`), search (`search7`),
+smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
+
+- [ ] `render` and `go` chains (above). Routing moves to Vue Router in step 5.
+- [ ] `data-action` is handled in shell code as well as at line 190.
+- [ ] Help and tooltips: `data-suppress-help` and `data-vue-tooltip` from five Vue components.
+- [ ] Notifications already go through `recordNotification`.
+
+## Step 6: Session Zero and preparation
+
+The largest feature: 211 own bindings, 26 `innerHTML` writes, 11 dialogs, 637 HTML tags, 11 islands, 40 names
+imported from new modules.
+
+- [ ] `wizardScreen` has 9 versions, `finalize` 4, `zeroBody` 3, `continuity4` 3, `snapshot5` 3. `review4`'s
+      version 0 is replaced and unreachable.
+- [ ] Islands it creates: `advancement`, `attachmentProgress`, `boundaries`, `characterdetails`, `cover`,
+      `membersheet`, `relationshipEditor`, `relationshipPortrait`, `schedule`, `storyRecord`, `weekdays`.
+- [ ] Relationship graph (`nx*`) and story graph (`graph4`) keep their own camera and gesture state.
+- [ ] `MemberCharacterSheet` sends `data-attach` and `data-p`.
+- [ ] Tests: `workspace-planning`, `game-revelation-integration`, `character-status` and others match its code.
+
+## Step 7: resources, writing and reports
+
+87 own bindings: the resource library (`*4`), import (`importFiles`, `reviewImport11`), templates, Writing Studio
+(`studio11`, `editor*11`), attachment preview (`*12`), reports, Word export (`exportWord18`).
+
+- [ ] `importFiles` version 0 is replaced and unreachable.
+- [ ] Islands: `attachmentProgress`, `reportPreview`, `writingStudio`. Writing actions arrive through `vueUI.start`.
+- [ ] `data-reporttool18` from `CampaignSessions` and `SessionReport`.
+- [ ] Private content: reports are marked DM only (`reportLines18`). Keep them out of anything players see.
+
+## Step 8: audio and live session
+
+107 own bindings: launch (`launchScreen13`), clock (`clockTick13`, `clockUI13`), scenes, journal, live tools
+(`state18`, `tools18`, `action18`, `undo18`), audio (`*16`, `*17`), end of session (`finish13`, `*14`).
+
+- [ ] `liveScreen13` has 9 versions; the last runs only inside the Vue block. `action18` has 7 and dispatches every
+      `data-tool18` button. `assetButtons13` and `content13` have 3.
+- [ ] `finish13` version 0 is unreachable. `mountMini17` and `syncMini17` are replaced inside the Vue block.
+- [ ] The live screen hosts combat and maps: its code uses 25 combat and 27 map bindings.
+- [ ] Clock: `vueClock.mount`, `update` and `dispose`. `data-l13` from `SessionChronometer`, `GameLaunch`,
+      `SessionReport`; `data-section13` from `LiveNavigation`.
+- [ ] Page close (line 2068) saves live play.
+
+## Step 9: combat
+
+46 own bindings, 17 pure.
+
+- [ ] `hpHTML18` has 3 versions. `healthChange18` and `combatHTML18` are replaced once; version 0 is unreachable.
+- [ ] `tracker21`, `economyHTML23`, `castingHTML23` and `spellCards23` are replaced inside the Vue block by the
+      `tracker`, `economy`, `magic` and `spellbook` islands.
+- [ ] Buttons go through `data-tool18` → `action18` (live). `data-combat18` from `SpellResources`, `Spellbook`,
+      `TurnResources`.
+- [ ] Rules already loaded by `engine-regression.test.cjs`: `sorted18`, `nextCombat21`, `resetTurn23`,
+      `advanceTurn24`, `damageCalc23`. They are pure and can move to `src/domain` first.
+
+## Step 10: maps and Player Screen
+
+96 own bindings, 25 of them its own state (map runtime, fog, ruler, presentation).
+
+- [ ] The Player Screen is a blank popup (`window.open('')`) that the DM window writes into: `openPlayer13` writes
+      the page and `#playerStage15`; `present15` puts a handout in it (image, PDF or text); `presentMap18` adds a
+      canvas that `redrawPublicMap18` draws.
+- [ ] The public map is drawn by the same `renderMap18` as the DM map, with `pub = true` deciding what players see
+      (fog mask, grid). It receives the whole map state. Step 10 must replace this with an explicit list of public
+      data.
+- [ ] Replaced and unreachable versions: `renderMap18` 0; `redrawPublicMap18` 0 and 1; `presentMap18` 1;
+      `mapInfo18` 1; `wireMap18`, `addToken18`, `fogStatus19`, `settings19` 0.
+- [ ] `mountMap18` and `syncMapControls18` have 4 versions; the last of `syncMapControls18` feeds the `maptools`
+      island (`MapToolButtons`).
+- [ ] `data-tool18`, `data-ref18`, `data-value18` are shared with the combat components.
+
+## Open questions
+
+- Are the feature rules in `scripts/engine-map/features.mjs` right? The judgment calls are listed under "How code was
+  assigned".
+- Step 2 joins the Vue mounts into one app. The `if (vueUI)` block and `vueUI.start` are its main engine touch
+  points; should step 2 also move the 19 actions behind the adapter, or leave them for each feature slice?

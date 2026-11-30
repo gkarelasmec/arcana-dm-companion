@@ -7,14 +7,38 @@ text. They never run the engine, and they change no app code.
 |-----------------------------|----------------------------------------------------------------------------------------------------|
 | `engine-analysis.json`      | Every top-level binding of `src/legacy/arcana-engine.js`, its override chain and boot-time effects |
 | `identifier-inventory.json` | Class names, data attributes, islands, storage keys and tests, cross-referenced across the code    |
+| `features.json`             | Each binding assigned to a plan feature, and per feature what a slice has to account for          |
+| `FEATURES.md`               | `features.json` as readable tables, one section per feature                                       |
 
 ```
-npm run map:engine   # rewrite both files from the current code
-npm run map:check    # fail if either file is out of date (runs in CI)
+npm run map:engine   # rewrite all four files from the current code
+npm run map:check    # fail if any is out of date, or the feature rules name missing code (runs in CI)
 ```
 
-Change the engine, the stylesheet, a Vue file or a test that reads the engine, and `map:check` fails until you run
-`map:engine` and commit the result. Scripts: `scripts/engine-map/`. Tests: `tests/unit/engine-map.spec.js`.
+Change the engine, the stylesheet, a Vue file, a test that reads the engine or the feature rules, and `map:check`
+fails until you run `map:engine` and commit the result. Scripts: `scripts/engine-map/`. Tests:
+`tests/unit/engine-map.spec.js`. The checklist built on this data is [ENGINE_MAP.md](../ENGINE_MAP.md).
+
+## Feature rules
+
+`scripts/engine-map/features.mjs` is written by hand. It lists, per plan feature, the engine names it owns, and
+optional name patterns. Everything else is derived:
+
+1. A listed name belongs to that feature; then patterns are tried in feature order; an alias follows the function it
+   captures.
+2. Any other binding takes the features of the code that uses it (bindings, override layers and boot-time effects),
+   repeated until nothing changes. One feature: it belongs there. Several: it's shared. None: it's unused.
+3. A boot-time effect belongs to the features of the listed or patterned names it uses, or to `shell` if none.
+
+When the engine changes, `map:check` fails if a listed name no longer exists or appears in two features.
+
+In `features.json`, per feature: `own` (bindings only it uses) and `shared` (bindings it shares, with their
+features); `entryPoints` (own code that other features or `(boot)` effects call); `dependsOn` (code owned by another
+single feature that its own code uses; shared helpers are left out); `overrideChains` (with `replacedBy`,
+`unreachableVersions`, `conditionalVersions` and `layersReach`, the features each layer reaches besides its own);
+`sharedState`; usage fields collected from its own code; `effects`; `vueDependents` (Vue files using attributes its
+own code or its single-feature effects handle); `tests`. `crossFeatureEffects` lists boot-time effects that reach
+several features.
 
 ## Offsets
 
