@@ -1,6 +1,6 @@
 # Session Zero master implementation backlog
 
-Local product baseline: c9c1985d8e4d6b34ea5163f24f7c366fea2aea88 on architecture 03362f83183dc5c3d8dd411f50bb979be6a95ff4. Product remote remains 18d7763ee51c443efe7a45d584939d0e9dbf1e0d. The UX-001?045 evidence and acceptance descriptions are carried forward from the alignment inspection with updates for preserved feature slices. This initial reconciliation does not certify fresh manual results for the rebased baseline. Proposed behavior requires separate product approval. See SESSION_ZERO_ACCEPTANCE_COORDINATION.md.
+Local product baseline: c9c1985d8e4d6b34ea5163f24f7c366fea2aea88 on architecture 03362f83183dc5c3d8dd411f50bb979be6a95ff4. The local and remote product branches are synchronized at this revision. The UX-001 through UX-045 evidence and acceptance descriptions are carried forward from the alignment inspection with updates for preserved feature slices. This initial reconciliation does not certify fresh manual results for the rebased baseline. Proposed behavior requires separate product approval. See SESSION_ZERO_ACCEPTANCE_COORDINATION.md.
 
 | ID | Requirement | Section | Approval / status | Implementation evidence | Manual evidence | Architecture dependency | Branch | Required validation / next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -68,6 +68,6 @@ The combined acceptance worktree uses the synchronized product base c9c1985 and 
 
 The Campaign Sessions Hub cover is a separate branch, feature/sz-campaign-hub-cover. It reuses the saved cover from the existing campaign prop and keeps the sigil for a missing or invalid cover. Its browser regression covers upload, replacement, removal, aspect ratio and the Session 1 gate. It was validated separately from the running combined build.
 
-The previous acceptance instance acknowledged its final save. A new copy of the isolated profile was checked against the source with SHA-256 across 114 files before relaunch. The running renderer loaded both hashed entry assets from the new production build. STAB-001 still requires controlled manual acceptance. No remote branches were updated.
+The previous acceptance instance acknowledged its final save. A new copy of the isolated profile was checked against the source with SHA-256 across 114 files before relaunch. The running renderer loaded both hashed entry assets from the new production build. STAB-001 still requires controlled manual acceptance. These checks preceded remote synchronization.
 
 Next, review the three visual comparison groups, including the graph scene. Approve Advancement before broader rollout. Agree on the documented architecture contracts before changing engine-owned projections. Obtain the supplied QA evidence bundle for document-by-document review.

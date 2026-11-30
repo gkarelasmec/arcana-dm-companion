@@ -10,7 +10,7 @@ The screenshot examples for campaign title, description, cover, Additional Detai
 
 ## Synchronized architecture baseline
 
-Local product c9c1985 inherits architecture 03362f8, including layered CSS, the Vue root, attachment and backup service extraction, and the relocated Feature Guide. Keep product components inside the existing integration contracts. The remote product branch still diverges. A documentation pull request from this baseline would include architecture commits until maintainers agree how to synchronize the remote product branch.
+Local product c9c1985 inherits architecture 03362f8, including layered CSS, the Vue root, attachment and backup service extraction, and the relocated Feature Guide. Keep product components inside the existing integration contracts. Local and remote product now match. The controlled update moved the remote product ref from 18d7763ee51c443efe7a45d584939d0e9dbf1e0d to c9c1985d8e4d6b34ea5163f24f7c366fea2aea88 with an explicit lease. Git range-diff matched all four product patches, and the old merge commits had no unique resolutions. The prior remote tip is preserved in refs/checkpoints/sz-master/pre-sync/remote-product-session-zero. All eight current Session Zero feature branches descend from the synchronized baseline.
 
 | Requirement | Remaining boundary | Decision or acceptance |
 | --- | --- | --- |
