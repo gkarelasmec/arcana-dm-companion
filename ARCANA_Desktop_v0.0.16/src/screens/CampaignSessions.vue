@@ -8,6 +8,14 @@ const props = defineProps({
   normalize: { type: Function, required: true },
 })
 
+const unreadableCover = ref('')
+const savedCover = computed(() => {
+  const cover = props.campaign.cover
+  return typeof cover === 'string' && /^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(cover)
+    ? cover
+    : ''
+})
+
 const query = ref('')
 const status = ref('')
 const statuses = ['Draft', 'Planned', 'Completed', 'Paused', 'In Progress']
@@ -44,7 +52,15 @@ function openLabel(session) {
         <h1>{{ campaign.name }}</h1>
         <p>{{ campaign.description }}</p>
       </div>
-      <span class="sigil" aria-hidden="true"></span>
+      <img
+        v-if="savedCover && savedCover !== unreadableCover"
+        :key="savedCover"
+        :src="savedCover"
+        class="campaign-cover"
+        alt="Campaign cover"
+        @error="unreadableCover = savedCover"
+      >
+      <span v-else class="sigil" aria-hidden="true"></span>
     </div>
     <div class="headingrow">
       <div>
@@ -102,3 +118,13 @@ function openLabel(session) {
     <p v-if="!matches.length" class="empty10">No sessions match. Clear the search or change the status filter.</p>
   </div>
 </template>
+
+<style scoped>
+.campaign-cover {
+  flex: 0 0 auto;
+  width: 5rem;
+  max-width: 24%;
+  height: 6rem;
+  object-fit: contain;
+}
+</style>
