@@ -149,6 +149,9 @@ Decisions:
     and translate in one place.
   - Shared page names become renamable at each feature's switch-over.
   - Stored names only change in a versioned format change with an upgrade path, ideally decided in step 13.
+- "How to move engine code" in `docs/FEATURE_GUIDE.md` (owner's request, November 30, 2026; deferred during pull
+  request 3): the method step 3 used, written down for later steps. It's a docs-only pull request from
+  `migration/step-3-move-guide`, independent of pull request 4; checked with Prettier and `map:check` only.
 
 ## Review of the `big-bang` engine scripts
 
