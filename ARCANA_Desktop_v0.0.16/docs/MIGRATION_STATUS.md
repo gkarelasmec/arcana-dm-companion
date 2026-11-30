@@ -7,7 +7,7 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 ## Current position
 
 - **Step:** 3 (Rules and storage), pull request 3 of 4; pull requests 1 (#18) and 2 (#19) are merged. Steps 0, 1
-  and 2 are complete. The owner's Windows check is planned once, after step 3.
+  and 2 are complete. The owner's Windows check after step 3 is done and went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
 - **Integration branch:** `migration/vue-vuetify`, at `84f3582` (merge of pull request #19).
@@ -284,7 +284,8 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 3 ([#21](https://github.com/gkarelasmec/arcana-dm-companion/pull/21), open, reviewed):**
+- **Step 3, pull request 3 ([#21](https://github.com/gkarelasmec/arcana-dm-companion/pull/21), open, reviewed twice,
+  all seven CI jobs passed at `0c47a5c`):**
   - `src/services/metadataRepository.js`: `openMetadataDatabase` (the engine's `metaOpen13`), `readMetadata` and
     `writeMetadata` (the IndexedDB work of `metaRead13` and `metaWrite13`): open with store creation, read, and the
     read-compare-write transaction with conflict detection between windows, the 12-second abort request and the
@@ -298,7 +299,9 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     a store in step 4. The save queue (`createSaveQueue`) was already a module and is reused unchanged.
   - `tests/persistence-queue.test.cjs`: the sandbox for `metaWrite13` also gets `writeMetadata`; assertions unchanged.
     `tests/support/moved-engine-code.mjs` gains `metaOpen13`.
-  - `tests/unit/metadata-repository.spec.js`: 9 tests with a scripted IndexedDB stand-in (no new package).
+  - `tests/unit/metadata-repository.spec.js`: 10 tests with a scripted IndexedDB stand-in (no new package).
+  - `tests/e2e/storage-protection.spec.js`: 3 browser tests (two-tab conflict, recovery mode, legacy `localStorage`
+    data).
   - Feature rules, engine map and `ENGINE_MAP.md` (storage section) updated.
 - **Step 3, pull request 2 ([#19](https://github.com/gkarelasmec/arcana-dm-companion/pull/19), merged as `84f3582`,
   all seven CI jobs passed):**
@@ -563,7 +566,14 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   `localStorage` data loads and moves to IndexedDB; 3 runs passed; disabling the conflict check or the recovery guard
   made the matching test fail); 2 unit tests (the database's own abort error is kept, the 12-second delay and the abort
   call); `openMetadataDatabase` looks up `indexedDB` inside the promise, so a missing IndexedDB rejects with the
-  original message. Not rerun after these changes: the full browser, desktop and screenshot suites (CI runs them).
+  original message. Not rerun locally after these changes: the full browser, desktop and screenshot suites; CI ran
+  them (below).
+- Second review of #21 by a fresh session, after the follow-up: same verdict, no correctness or data-safety bug, #21
+  can be merged. Its two findings were documentation only and are fixed: the unit test counts (10 new, 77 in total,
+  not 9 and 76) and the stale "Not covered" line (the storage-protection spec does cover a second window).
+- CI on #21 at `0c47a5c`, November 30, 2026: all seven jobs passed (check, test and build, browser smoke tests and
+  screenshot comparison on Linux and Windows; desktop smoke test on Windows).
+- The owner's manual Windows check after step 3, November 30, 2026: everything went smoothly.
 - Step 3, pull request 3, local, November 30, 2026:
   - Before committing, a one-time script ran the original `metaOpen13`, `metaRead13` and `metaWrite13` from `84f3582`
     and the new wrappers plus module on the same scripted IndexedDB stand-in, comparing the transactions opened, reads,
@@ -574,12 +584,12 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     the repository.
   - After the change, the one older test that sandboxes `metaWrite13` failed as expected and passed again once given
     `writeMetadata`.
-  - Lint, format check, check and `map:check` passed (693 engine bindings). `npm test` 101 of 101, unit 76 of 76 (9 new),
+  - Lint, format check, check and `map:check` passed (693 engine bindings). `npm test` 101 of 101, unit 77 of 77 (10 new),
     build passed, `npm run test:e2e` 37 of 37 (every test opens, reads, saves and many reload through the real IndexedDB
     and the new module), `npm run test:electron` 2 of 2 (including the save before close), `npm run test:visual` 9 of
     9 against `84f3582`.
-  - Not covered: a second window really changing the database (the conflict path is covered by the stand-in and the
-    equivalence check only), and a real 12-second timeout.
+  - Not covered: a real 12-second timeout (the stand-in drives the timer). A second window really changing the
+    database is covered by `tests/e2e/storage-protection.spec.js`.
 - Step 3, pull request 2, local, November 30, 2026:
   - Before the engine changed, a one-time script compared each of the 11 engine originals with its new version on
     800 cases: the three sample backups and 20 damaged variants of each (wrong format or version, changed or missing
@@ -760,6 +770,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 3, pull request 3: push, open it, have a fresh Opus 5.5 session review it, then the owner merges it.
-2. Step 3, pull request 4 (`migration/step-3-assets-backup`), reviewed by a fresh Opus 5.5 session.
-3. The owner's Windows check after step 3.
+1. Step 3, pull request 3 (#21): reviewed twice, CI passed, Windows check done; the owner merges it.
+2. After the owner's approval: step 3, pull request 4 (`migration/step-3-assets-backup`), reviewed by a fresh Opus 5.5
+   session.
