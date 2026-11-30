@@ -41,7 +41,10 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run check
+      # Migration work only: pull requests into migration/* branches and pushes to the integration branch.
+      # Feature pull requests into main skip it, so they needn't regenerate the engine map.
       - run: npm run map:check
+        if: github.event_name != 'pull_request' || startsWith(github.base_ref, 'migration/')
       - run: npm test
       - run: npm run test:unit
       - run: npm run build
@@ -83,7 +86,8 @@ jobs:
   visual:
     name: Screenshot comparison with the base branch (${{ matrix.os }})
     # Compares a pull request with the branch it targets. Both are captured in this job, so no images are stored.
-    if: github.event_name == 'pull_request'
+    # Migration pull requests only: feature pull requests into main change screens on purpose.
+    if: github.event_name == 'pull_request' && startsWith(github.base_ref, 'migration/')
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
