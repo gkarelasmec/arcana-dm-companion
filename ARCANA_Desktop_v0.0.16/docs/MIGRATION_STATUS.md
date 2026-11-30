@@ -73,7 +73,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 
 | PR | Branch                       | Work                                                                                    | State       |
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
-| 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Local       |
+| 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Open, #10   |
 | 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Not started |
 | 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Not started |
 
@@ -168,7 +168,7 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - The unit test builds the engine path from two parts. In pull request 1 the inventory had counted it as a test
     that reads the engine (16 files instead of 15); the generated inventory is corrected.
   - No app code changed.
-- **Step 2, pull request 1 (local, not pushed):**
+- **Step 2, pull request 1 ([#10](https://github.com/gkarelasmec/arcana-dm-companion/pull/10), open):**
   - `npm run test:visual` (`scripts/visual/run.mjs`): extracts the base ref's app folder with a temporary git index,
     builds it and the working tree, screenshots both with `playwright.visual.config.js`, and compares. Default base:
     `origin/migration/vue-vuetify`; `--base <ref>` picks another. Output and report: `test-results/visual/`.
@@ -400,7 +400,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Push `migration/step-2-visual`, open its pull request into `migration/vue-vuetify`, read its CI run (including the
-   new `visual` job) and record it here.
-2. The owner merges it.
+1. Read the CI run for pull request #10, including the new `visual` job, and record it here.
+2. The owner merges pull request #10.
 3. Step 2, pull request 2 (`migration/step-2-app-root`), after approval.
