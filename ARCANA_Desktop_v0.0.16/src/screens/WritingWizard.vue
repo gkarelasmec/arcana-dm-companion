@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
+import { mdiArrowLeft } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
@@ -185,7 +186,7 @@ async function toggleFocus() {
   props.onFocusChange(focused.value)
   await nextTick()
   const target = focused.value ? workspaceDock.value : sidebarDock.value
-  target?.$el.focus({ preventScroll: true })
+  target?.querySelector('.zero-dock, .dock-button')?.focus({ preventScroll: true })
 }
 </script>
 
@@ -193,9 +194,19 @@ async function toggleFocus() {
   <div class="wizard">
     <aside class="sidebar" data-suppress-help>
       <div class="sidebar-head wizard-sidebar-head">
-        <div class="wizard-sidebar-controls">
-          <button class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
-          <FocusModeButton ref="sidebarDock" :active="focused" @toggle="toggleFocus" />
+        <div ref="sidebarDock" class="wizard-sidebar-controls">
+          <VBtn
+            v-if="!preparation"
+            class="zero-back"
+            variant="tonal"
+            color="#b8b5bf"
+            :prepend-icon="mdiArrowLeft"
+            data-action="exitWizard"
+          >
+            Back to Sessions
+          </VBtn>
+          <button v-else class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
+          <FocusModeButton :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
         </div>
         <div class="eyebrow">{{ campaignName }}</div>
         <h2 class="wizard-session-title">{{ sessionLabel }}</h2>
@@ -230,8 +241,8 @@ async function toggleFocus() {
     </aside>
     <section class="workspace">
       <div class="workmain" :class="{ 'nexus-wide': wide }">
-        <div class="breadcrumb wizard-breadcrumb">
-          <FocusModeButton v-if="focused" ref="workspaceDock" :active="focused" @toggle="toggleFocus" />
+        <div ref="workspaceDock" class="breadcrumb wizard-breadcrumb">
+          <FocusModeButton v-if="focused" :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
           <span>Campaign / {{ campaignName }} / {{ sessionLabel }}</span>
         </div>
         <div class="workhead wizard-workhead">
@@ -473,6 +484,20 @@ async function toggleFocus() {
 .wizard .wizard-sidebar-controls .ghost {
   min-height: 44px;
   height: 44px;
+}
+
+.wizard-sidebar-controls:has(.zero-dock) {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.wizard-sidebar-controls .zero-back.v-btn {
+  height: 36px;
+  padding-inline: 6px;
+  letter-spacing: normal;
+  text-transform: none;
+  background-color: transparent;
+  --v-theme-overlay-multiplier: 1;
 }
 
 .wizard-sidebar-controls .wizard-back {

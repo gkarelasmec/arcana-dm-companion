@@ -1730,6 +1730,7 @@
     ],
     "data-suppress-help": [
      "src/components/AdvancementField.vue",
+     "src/components/FocusModeButton.vue",
      "src/components/ScheduleField.vue",
      "src/components/WeekdayField.vue",
      "src/screens/WritingWizard.vue"
