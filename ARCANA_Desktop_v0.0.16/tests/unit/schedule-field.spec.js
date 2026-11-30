@@ -26,6 +26,9 @@ describe('ScheduleField', () => {
     const dispatch = vi.fn(() => true)
     const field = render(dispatch)
     expect(field.find('input').element.value).toBe('3/4/2026')
+    const picker = field.get('button[aria-label="Open calendar for Session Date"]')
+    expect(picker.classes()).toContain('v-btn--variant-tonal')
+    expect(picker.attributes('aria-expanded')).toBe('false')
 
     await type(field, '12/31/2026')
 

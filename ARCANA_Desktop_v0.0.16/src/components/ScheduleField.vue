@@ -81,7 +81,7 @@ function applyTime() {
     >
       <template #activator="{ props: activator }">
         <VBtn v-bind="activator" :icon="kind === 'date' ? mdiCalendar : mdiClockOutline"
-          :aria-label="pickerLabel + ' for ' + model.label" variant="outlined" density="compact" />
+          :aria-label="pickerLabel + ' for ' + model.label" variant="tonal" color="primary" density="compact" class="schedule-picker-trigger" />
       </template>
       <VDatePicker v-if="kind === 'date'" :model-value="date" hide-header @update:model-value="chooseDate" />
       <div v-else class="schedule-time-menu">
@@ -94,7 +94,10 @@ function applyTime() {
 
 <style scoped>
 .schedule-field { display: flex; align-items: flex-start; gap: 6px; }
-.schedule-field .v-text-field { min-width: 0; }
+.schedule-field .v-text-field { flex: 1 1 auto; min-width: 0; }
+.schedule-field :deep(.v-field) { background: var(--input10); }
+.schedule-field :deep(input:focus-visible) { outline-offset: -2px; }
+.schedule-field .schedule-picker-trigger { flex: 0 0 40px; width: 40px; height: 40px; }
 .schedule-field :deep(input) { background: transparent; border: none; box-shadow: none; }
 .schedule-time-menu { background: rgb(var(--v-theme-surface)); padding: 0 8px 8px; }
 </style>
