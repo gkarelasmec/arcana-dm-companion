@@ -16,7 +16,8 @@ import {
 import { digestAttachments, verifyAttachmentDigests } from '../../src/services/backupIntegrity.js'
 
 const samples = ['hotfix7', 'aa42808', '1a49ce3']
-const load = name => JSON.parse(readFileSync(`tests/fixtures/${name}.arcana`, 'utf8'))
+// Resolved from this file, so the test runs from any working folder.
+const load = name => JSON.parse(readFileSync(new URL(`../fixtures/${name}.arcana`, import.meta.url), 'utf8'))
 
 describe.each(samples)('sample backup %s', name => {
   it('passes package validation and its checksums', async () => {
@@ -60,9 +61,39 @@ describe('backup validation', () => {
     expect(() => validateCampaignPackage({ ...pkg, version: 1 })).toThrow('Invalid or unsupported campaign package')
   })
 
+  // These messages are shown to users when an import is refused.
+  it('refuses a cover image in an unsupported format', () => {
+    const pkg = load('1a49ce3')
+    pkg.campaign.cover = 'data:image/bmp;base64,AAAA'
+    expect(() => validateCampaignPackage(pkg)).toThrow('Unsupported cover image')
+  })
+
+  it('refuses attachment data that is not a base64 data string', () => {
+    const pkg = load('1a49ce3')
+    const id = Object.keys(pkg.assets)[0]
+    pkg.assets[id] = 42
+    expect(() => validateCampaignPackage(pkg)).toThrow('Invalid attachment data')
+  })
+
+  it('refuses an attachment with invalid base64 padding', () => {
+    const pkg = load('1a49ce3')
+    const id = Object.keys(pkg.assets)[0]
+    pkg.assets[id] = 'data:image/png;base64,AB=='
+    expect(() => validateCampaignPackage(pkg)).toThrow(`Malformed attachment: ${id}`)
+  })
+
+  it('refuses a package that leaves out an attachment the campaign refers to', () => {
+    const pkg = load('1a49ce3')
+    const id = Object.keys(pkg.assets)[0]
+    delete pkg.assets[id]
+    expect(() => validateCampaignPackage(pkg)).toThrow(`Missing attachment: ${id}`)
+  })
+
   it('accepts a legacy package without checksums, and refuses a malformed checksum manifest', async () => {
     const pkg = load('1a49ce3')
-    await expect(verifyAttachmentDigests({ ...pkg, integrity9: undefined })).resolves.toBeUndefined()
+    const legacy = structuredClone(pkg)
+    delete legacy.integrity9
+    await expect(verifyAttachmentDigests(legacy)).resolves.toBeUndefined()
     await expect(verifyAttachmentDigests({ ...pkg, integrity9: { only: 'x' } })).rejects.toThrow(
       'Invalid attachment integrity manifest',
     )

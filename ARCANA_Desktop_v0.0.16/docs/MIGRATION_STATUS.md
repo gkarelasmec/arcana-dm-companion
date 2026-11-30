@@ -6,8 +6,8 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 3 (Rules and storage), pull request 2 of 4 (pull request 1, #18, is merged). Steps 0, 1 and 2 are complete (step 2's last pull request,
-  #17, merged on November 30, 2026). The owner's Windows check is planned once, after step 3.
+- **Step:** 3 (Rules and storage), pull request 2 of 4 (#19, open, reviewed); pull request 1 (#18) is merged. Steps
+  0, 1 and 2 are complete. The owner's Windows check is planned once, after step 3.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
 - **Integration branch:** `migration/vue-vuetify`, at `0c63502` (merge of pull request #18).
@@ -122,7 +122,7 @@ next starts; none changes behavior, storage names or formats.
 | PR | Branch                            | Work                                                                                 | State       |
 |----|-----------------------------------|--------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
-| 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Local       |
+| 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Open, #19   |
 | 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write, save queue, conflicts, recovery              | Not started |
 | 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Not started |
 
@@ -280,7 +280,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 2 (local, not pushed):**
+- **Step 3, pull request 2 ([#19](https://github.com/gkarelasmec/arcana-dm-companion/pull/19), open):**
   - `src/domain/backupValidation.js`: `isPlainObject`, `isSafeId`, `isSafeTree`, `isValidCampaign`, `isValidDatabase`,
     `base64ByteLength`, `validateAttachments`, `attachmentReferences`, `validateCampaignPackage` (the engine's
     `object9`, `id9`, `safeTree9`, `validCampaign9`, `validDatabase9`, `base64Size9`, `validateAssets9`, `assetRefs8`,
@@ -294,7 +294,8 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     older tests that run engine slices in a sandbox. `campaign-backup.test.cjs` (1 test) and
     `game-revelation-integration.test.cjs` (2 tests) now pass the moved functions into their sandboxes instead of
     cutting them out of the engine; their assertions are unchanged.
-  - `tests/unit/backup-validation.spec.js`: 17 tests on the three sample backups and damaged copies.
+  - `tests/unit/backup-validation.spec.js`: 21 tests on the three sample backups and damaged copies (4 added after the
+    review, for user-visible refusal messages).
   - Feature rules: the 11 moved names removed. `ENGINE_MAP.md`: the validators item ticked.
 - **Step 3, pull request 1 ([#18](https://github.com/gkarelasmec/arcana-dm-companion/pull/18), merged as
   `0c63502`, all seven CI jobs passed after the scene fix):**
@@ -548,6 +549,21 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     Hotfix 7, `aa42808` and `1a49ce3` samples import, survive a reload, export and re-import; damaged packages are
     refused), `npm run test:electron` 2 of 2 (including the desktop backup save), `npm run test:visual` 9 of 9 against
     `0c63502`.
+  - Review by a fresh Opus 5.5 session (read only), at `bc37efd`: no correctness or data-safety bug. Its own
+    equivalence check ran the engine lines from `0c63502` against the modules: 12,345 comparisons (the three samples,
+    55 hand-made and 400 random damaged copies of each, 29 single values), 0 differences, every reachable refusal
+    triggered. No engine code assigns to the imported names; the modules load no cycle; the older tests still run the
+    engine's real `pack`, `importCampaign` and `importReport18`. Its runs passed: lint, format check, check,
+    `map:check`, `npm test` 101 of 101, unit 63 of 63, build, e2e 37 of 37, desktop 2 of 2, screenshot comparison 9 of
+    9. Not run by it: the installer build and CI. Findings and what was done:
+    - Low: "Unsupported cover image", "Invalid attachment data" and "Malformed attachment" weren't covered by any
+      test. Added a test for each, plus "Missing attachment".
+    - Low: the unit test found its samples only from the app folder. Now resolved from the test file; it also passed
+      when Vitest was started from `C:\`.
+    - Nits: stale lines here (fixed); the no-checksum test now deletes `integrity9` instead of setting it to
+      `undefined`.
+    - Noted, not changed: "Invalid or duplicate session records" and "Invalid package identifier or key" can't be
+      reached, because an earlier check refuses those inputs first. That was already so in the engine.
 - Step 3, pull request 1, local, November 30, 2026:
   - Before the engine changed, a one-time script ran each of the 9 engine originals and its new module version on
     3,600 generated inputs (400 per function), comparing both results and the changes made to the inputs: no
