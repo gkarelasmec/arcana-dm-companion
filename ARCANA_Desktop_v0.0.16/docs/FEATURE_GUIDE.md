@@ -188,7 +188,8 @@ The first time on a machine, the browser tests need `npx playwright install --on
 
 - `npm run check` doesn't compile Vue templates; `npm run build` does.
 - `npm run map:check` fails when the engine, `arcana.css`, a Vue file or a test changed without regenerating the
-  engine map. Run `npm run map:engine` and commit the result.
+  engine map. Run `npm run map:engine` and commit the result. CI enforces it only for pull requests into `migration/*`
+  branches, but keeping the map current on every branch saves the next migration step from a stale map.
 - Lint has a baseline of old findings. If your change removes one, run `npm run lint -- --prune-suppressions`. Never
   use `--suppress-all` to get new code through.
 - Prettier checks new files. Files in `.prettierignore` aren't reformatted unless you rewrite them; then format them
@@ -198,7 +199,8 @@ The first time on a machine, the browser tests need `npx playwright install --on
   machine, and compares them. The base is `origin/migration/vue-vuetify` unless you pass `--base <ref>`; fetch it
   first. Screens you didn't mean to change must match. A screen you changed on purpose will differ: say which scenes
   and why in the pull request, and check the report (`npx playwright show-report test-results/visual/report`).
-  CI runs the same comparison for every pull request on Linux and Windows, against the branch it targets.
+  CI runs the same comparison on Linux and Windows for pull requests into `migration/*` branches, against the branch
+  they target. For a pull request into `main`, run it locally with `--base origin/main`.
 - A new screen can't be captured on a base that doesn't have it yet, and the base capture would fail. Add its scene to
   `tests/visual/screens.spec.js` in a follow-up pull request, once the screen is on the base branch.
 - Report results exactly: what ran, what passed, what you didn't run. A Linux run doesn't verify Windows.

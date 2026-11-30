@@ -10,10 +10,11 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
   Steps 0 and 1 are complete.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `4803eaa` (merge of pull request #10).
-- **Work branch:** `migration/feature-guide` (the feature guide, outside the step plan, requested by the owner).
-- **`main` check:** still `1a49ce3` on November 30, 2026, the commit the plan reflects. App code (`src/`, `desktop/`) on
-  the integration branch is unchanged from it.
+- **Integration branch:** `migration/vue-vuetify`, at `954d6b1` (merge of pull request #11).
+- **Work branch:** `migration/step-2-ci-scope`, which limits two CI checks to migration pull requests before the
+  integration branch goes to `main`.
+- **`main`:** `1a49ce3` until the owner-requested merge of the integration branch (November 30, 2026). The integration
+  branch was 32 commits ahead and 0 behind, with no app code (`src/`, `desktop/`) changed, so `main` can fast-forward.
 
 ## Approved step 0 plan
 
@@ -97,6 +98,11 @@ Decisions:
   PyCharm. Claude sessions work in the git worktree `C:\Users\takis\PycharmProjects\arcana-dm-companion-claude`, which
   shares the repository but has its own checkout and `node_modules`. Git won't check out one branch in both folders.
   This followed branch switches in the shared folder during the feature guide work, made by the owner in PyCharm.
+- Merging into `main` (owner's request, November 30, 2026): `migration/vue-vuetify` goes to `main` once this CI change
+  is on it, by fast-forward so both branches stay identical. `CLAUDE.md` goes to `main` unchanged, so its migration
+  rules apply to every Claude session there. The screenshot comparison and `map:check` run only for pull requests into
+  `migration/*` branches (and `map:check` also on pushes to the integration branch); lint, format check, check, tests,
+  build and the browser and desktop smoke tests run for every pull request.
 - The 19 `vueUI.start` actions stay where they are until each feature's slice.
 
 ## Review of the `big-bang` engine scripts
@@ -184,7 +190,7 @@ All development packages added by step 0, at exact versions. Step 1 adds none.
   - CI: a `visual` job on Linux and Windows for pull requests, comparing with the target branch.
   - `BASELINE.md`: the "Not covered" note on screenshots updated.
   - No app code changed. The engine map's inventory counts one more test file.
-- **Feature guide ([#11](https://github.com/gkarelasmec/arcana-dm-companion/pull/11), open; requested by the owner,
+- **Feature guide ([#11](https://github.com/gkarelasmec/arcana-dm-companion/pull/11), merged; requested by the owner,
   outside the step plan):** `docs/FEATURE_GUIDE.md` tells agents and
   contributors how to build new features in Vue and Vuetify during the migration: where code goes, how to work with the
   engine without a second data owner, Vuetify, icon, dialog and style rules, text and data rules, packages, tests and
@@ -347,6 +353,13 @@ Step 2, pull request 1, local, November 30, 2026:
   job doesn't run on pushes.
 - The feature guide's links and file paths were checked against the repository. It changes no code; the checks below
   weren't rerun for it beyond `map:check` and `format:check`.
+- CI for [pull request #11](https://github.com/gkarelasmec/arcana-dm-companion/pull/11):
+  [run 46336243472](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46336243472) at `5102748` passed all
+  seven jobs; the earlier run at `1b22794` passed too, and the one at `c7b2662` was cancelled by the next push. The push
+  run for the merge `954d6b1` ([run 46336939235](https://github.com/gkarelasmec/arcana-dm-companion/actions/runs/46336939235))
+  passed. The push run for the merge of #10 (`4803eaa`) was superseded and not read.
+- CI scope change: the workflow was parsed with the `yaml` package to confirm it is valid and that both conditions
+  read as intended. GitHub evaluates them only in a real run.
 
 ## Step 1 findings
 
@@ -395,7 +408,8 @@ By feature (pull request 2):
 - The number of tests run in CI; job logs weren't read, only step results.
 - How Linux and Windows differ from each other. The screenshot comparison compares within one machine, so it only says
   whether a branch changed either.
-- The push run for the merge of pull request #10 (`4803eaa`).
+- The CI conditions for pull requests into `main` (screenshot comparison and `map:check` skipped). They take effect
+  for the first such pull request.
 - The engine map is static analysis. Its limits are listed in `docs/engine-map/README.md`; results were spot-checked
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
   verified line by line.
@@ -406,8 +420,10 @@ By feature (pull request 2):
 
 ## Known limits
 
-- A pull request into `main` gets no CI run until the workflow file is on `main` or on that pull request's branch.
-- `main` has no workflow; this migration doesn't push to it.
+- CI runs on pushes to `migration/vue-vuetify` only, not on pushes to `main`. Pull requests into either run it.
+- Collaborators' branches made from `main` before the merge get the CI checks, the lint and format rules and
+  `CLAUDE.md` when they bring in `main`. `package.json` and `package-lock.json` changed, so branches touching them
+  will conflict there.
 
 ## Open questions
 
@@ -415,12 +431,9 @@ By feature (pull request 2):
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
-- Merging `migration/vue-vuetify` into `main` (raised by the owner on November 30, 2026). If it happens, should the
-  screenshot comparison and `map:check` run only for pull requests into `migration/*` branches, so feature pull requests
-  into `main` aren't blocked by intended screen changes or a stale engine map? Should `CLAUDE.md`'s migration rules go
-  to `main` too?
 
 ## Next task
 
-1. The owner merges pull request #11 (the feature guide).
-2. Step 2, pull request 2 (`migration/step-2-app-root`), after the owner's approval.
+1. Merge the CI scope pull request into `migration/vue-vuetify` once its CI passes, then fast-forward `main` to it
+   (owner's request).
+2. Step 2, pull request 2 (`migration/step-2-app-root`): one root app with Vuetify and Pinia.
