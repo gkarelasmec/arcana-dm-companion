@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
+import { mdiCheckboxBlankOutline, mdiCheckboxMarked } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
@@ -236,19 +237,36 @@ async function toggleFocus() {
         </div>
         <div class="workhead wizard-workhead">
           <div class="eyebrow">{{ activeStep.id === finalStepId ? (preparation ? 'SESSION FINALIZATION' : 'CAMPAIGN FINALIZATION') : `STEP ${activeStep.number} / ${sections.length}` }}</div>
-          <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
-            <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
-          </ArcanaTooltip>
-          <template v-if="updateCompletion && activeStep.id !== finalStepId">
-            <div v-for="section in sections.filter(section => section.id === activeStep.id)" :key="section.id" class="completion-actions">
-              <span v-if="isDone(section)">Completed</span>
-              <span v-if="needsReview(section)" class="small muted">Edited since confirmation</span>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" @click="updateSection(section, !isDone(section))">
-                {{ isDone(section) ? 'Reopen' : 'Mark as Done' }}
-              </VBtn>
-            </div>
-          </template>
+          <div class="wizard-title-row">
+            <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
+              <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
+            </ArcanaTooltip>
+            <template v-if="updateCompletion && activeStep.id !== finalStepId">
+              <div
+                v-for="section in sections.filter(section => section.id === activeStep.id)"
+                :key="section.id"
+                class="section-completion"
+                data-suppress-help
+              >
+                <VBtn
+                  class="section-completion-toggle"
+                  :class="{ 'text-background': isDone(section) && !savingCompletion }"
+                  :variant="isDone(section) ? 'flat' : 'tonal'"
+                  color="primary"
+                  :prepend-icon="isDone(section) ? mdiCheckboxMarked : mdiCheckboxBlankOutline"
+                  :aria-pressed="isDone(section)"
+                  :disabled="savingCompletion"
+                  @click="updateSection(section, !isDone(section))"
+                >
+                  {{ isDone(section) ? 'Section Completed' : 'Complete Section' }}
+                </VBtn>
+                <div v-if="needsReview(section)" class="completion-actions">
+                  <span class="small muted">Edited since confirmation</span>
+                  <VBtn variant="text" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</VBtn>
+                </div>
+              </div>
+            </template>
+          </div>
         </div>
         <section v-if="updateCompletion && activeStep.id === finalStepId" class="sectionpanel">
           <h2>Section Completion</h2>
@@ -516,6 +534,28 @@ async function toggleFocus() {
 .wizard .wizard-workhead {
   margin-bottom: 16px;
   padding-bottom: 14px;
+}
+
+.wizard-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.section-completion {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.section-completion .section-completion-toggle {
+  width: 14rem;
+  max-width: 100%;
+  --v-theme-overlay-multiplier: 1;
+}
+.section-completion .section-completion-toggle.v-btn--variant-tonal {
+  background-color: transparent;
 }
 
 .wizard-step-title {
