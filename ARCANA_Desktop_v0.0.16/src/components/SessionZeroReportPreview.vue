@@ -192,9 +192,10 @@ async function reveal(action) {
 </script>
 
 <template>
+  <section class="sz-report-shell" aria-label="Session Zero report preview" data-suppress-help>
   <h2>Report Preview</h2>
   <p>Verify the audience and content before export. Approved titles and text will be visible. Keep secrets out of released titles.</p>
-  <VBtn variant="text" @click="options = !options">{{ options ? 'Hide report options' : 'Customize report' }}</VBtn>
+  <VBtn color="primary" variant="tonal" @click="options = !options">{{ options ? 'Hide report options' : 'Customize report' }}</VBtn>
   <div v-if="options">
     <VRadioGroup v-model="theme" label="Report theme" inline>
       <VRadio label="ARCANA Classic" value="classic" />
@@ -204,22 +205,39 @@ async function reveal(action) {
     <VCheckbox v-for="(label, index) in headings" :key="index" v-model="chosen" :value="index" :label="label" hide-details />
   </div>
   <div class="reportpreview" v-html="html"></div>
+  <p v-if="model.audience !== 'dm' && !sections.length" role="status">No content has been released for this audience. Private material is excluded.</p>
   <p v-if="message" role="status">{{ message }}</p>
   <div class="actions">
     <VBtn v-if="receipt" :prepend-icon="mdiOpenInNew" variant="text" @click="reveal('open')">Open File</VBtn>
     <VBtn v-if="receipt" :prepend-icon="mdiFolderOpenOutline" variant="text" @click="reveal('folder')">Open File Location</VBtn>
-    <VBtn data-action="closeModal" :disabled="busy" variant="text">Close</VBtn>
-    <VBtn :disabled="busy" variant="outlined" @click="exportDocx">Export DOCX</VBtn>
-    <VBtn v-if="desktop.has('exportIndividualReports') && model.individualCount" :disabled="busy" variant="outlined"
+    <VBtn data-action="closeModal" :disabled="busy" color="#b8b5bf" variant="tonal">Close</VBtn>
+    <VBtn :disabled="busy" color="primary" variant="tonal" @click="exportDocx">Export DOCX</VBtn>
+    <VBtn v-if="desktop.has('exportIndividualReports') && model.individualCount" :disabled="busy" color="primary" variant="tonal"
       title="Exports each character's authorized information using each audience's saved section selection"
       @click="exportIndividualReports">Export All Individual Reports (ZIP)</VBtn>
-    <VBtn data-printreport @click="updateSnapshot" :disabled="busy" :prepend-icon="mdiPrinterOutline" variant="outlined">Print</VBtn>
+    <VBtn data-printreport @click="updateSnapshot" :disabled="busy" :prepend-icon="mdiPrinterOutline" color="primary" variant="tonal">Print</VBtn>
     <VBtn v-if="desktop.has('exportReportPdf')" :loading="busy" :disabled="busy" :prepend-icon="mdiFilePdfBox"
       color="primary" variant="tonal" @click="exportPdf">Export PDF</VBtn>
   </div>
+  </section>
 </template>
 
 <style scoped>
+:global(#modal:has(.sz-report-shell)) {
+  width: min(940px, calc(100vw - 32px));
+}
+.sz-report-shell .reportpreview {
+  max-height: min(55vh, 620px);
+  color: #24211d;
+  background: #f8f3eb;
+}
+.sz-report-shell .reportpreview :deep(h1),
+.sz-report-shell .reportpreview :deep(h2),
+.sz-report-shell .reportpreview :deep(h3),
+.sz-report-shell .reportpreview :deep(a) { color: #594325; }
+.sz-report-shell .reportpreview :deep(header h1) { color: inherit; }
+.sz-report-shell .actions { row-gap: 8px; }
+.sz-report-shell .v-btn { background-color: transparent; --v-theme-overlay-multiplier: 1; }
 .reportpreview :deep(main table) { width: 100%; border-collapse: collapse; }
 .reportpreview :deep(main td), .reportpreview :deep(main th) { border: 1px solid #9d8b77; padding: 4px 8px; }
 .reportpreview :deep(main th) { font-weight: bold; }
