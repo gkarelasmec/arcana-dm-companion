@@ -17,6 +17,7 @@
     "map:check": "node scripts/engine-map/run.mjs --check",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "test:visual": "node scripts/visual/run.mjs",
     "test:electron": "npm run build && playwright test --config playwright.electron.config.js",
     "lint": "eslint .",
     "format": "prettier --write .",
