@@ -100,8 +100,9 @@ function openLabel(session) {
           <span class="pill" :class="{ done: session.status === 'Completed' }">{{ session.status }}</span>
         </div>
         <div class="actions">
-          <button
-            :class="{ ghost: session.number === 0, primary: session.number !== 0 && !(session.status === 'Completed' && session.data.report13) }"
+          <VBtn v-if="session.number === 0" size="small" variant="tonal" color="primary" :data-open-s="session.id">{{ openLabel(session) }}</VBtn>
+          <button v-else
+            :class="{ primary: !(session.status === 'Completed' && session.data.report13) }"
             :data-open-s="session.id"
             :hidden="session.number !== 0 && inProgress(session)"
           >{{ openLabel(session) }}</button>

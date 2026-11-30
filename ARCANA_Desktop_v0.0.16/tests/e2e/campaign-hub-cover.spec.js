@@ -9,7 +9,11 @@ test('the sessions hub reuses the saved cover and restores its sigil after remov
   await openApp(page)
   await createCampaign(page, 'Hub Cover')
   const goToHub = () => page.locator('[data-action="exitWizard"]').filter({ visible: true }).first().click()
-  const resume = () => page.locator('.sessionrow [data-open-s]').click()
+  const resume = async () => {
+    const setup = page.locator('.sessionrow [data-open-s]')
+    await expect(setup).toHaveClass(/v-btn--variant-tonal/)
+    await setup.click()
+  }
   const thumbnail = page.locator('.banner img.campaign-cover')
   const sigil = page.locator('.banner .sigil')
   const upload = async data => {
