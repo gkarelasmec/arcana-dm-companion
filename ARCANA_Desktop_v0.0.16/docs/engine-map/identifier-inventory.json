@@ -12,8 +12,8 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 94,
-  "testFiles": 61,
-  "testFilesReadingEngine": 15,
+  "testFiles": 62,
+  "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
   "dataAttributes": 183,
@@ -5897,6 +5897,18 @@
     "step",
     "tools18",
     "zero"
+   ]
+  },
+  "tests/import-order.test.cjs": {
+   "lineStartLookup": false,
+   "names": [
+    "attachments",
+    "campaign",
+    "data",
+    "importCampaign",
+    "put",
+    "save",
+    "session"
    ]
   },
   "tests/knowledge-relationships.test.cjs": {

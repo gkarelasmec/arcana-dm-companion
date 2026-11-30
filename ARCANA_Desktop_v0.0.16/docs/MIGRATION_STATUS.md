@@ -7,6 +7,7 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 ## Current position
 
 - **Step:** 3 (Rules and storage), pull request 4 of 4; pull requests 1 (#18), 2 (#19) and 3 (#21) are merged.
+  Pull request 4 is #22: open, reviewed, review findings fixed, waiting for the owner to merge it.
   Steps 0, 1 and 2 are complete. The owner's Windows check after step 3 was done on pull request 3 and went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
@@ -124,7 +125,7 @@ next starts; none changes behavior, storage names or formats.
 | 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
 | 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Merged, #19 |
 | 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write; conflict and recovery state deferred to step 4 | Merged, #21 |
-| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | In review   |
+| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Open, #22   |
 
 Decisions:
 
@@ -284,7 +285,8 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 4 (`migration/step-3-assets-backup`, not yet merged):**
+- **Step 3, pull request 4 ([#22](https://github.com/gkarelasmec/arcana-dm-companion/pull/22), `migration/step-3-assets-backup`, open, reviewed, all seven CI
+  jobs passed at `4eb1807`):**
   - `src/services/attachmentRepository.js`: `openAttachmentDatabase` (the engine's `assetDB` and `openAssets`, with the
     cached connection that is dropped after a failed open or another window's upgrade), `attachmentOperation` (the
     transaction in `assetOp`) and `storeAttachments` (the batch write in `importCampaign`). Database
@@ -323,6 +325,16 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
       `verifyDigests9`, because those now run inside `readCampaignPackage`. Its made-up package therefore had to be
       valid, so it gained `format`, `version`, a campaign name and a session number and status. The test now also
       goes through the real validators.
+  - After the review of #22, tests only (no `src/` change):
+    - New `tests/import-order.test.cjs` (3): runs the engine's `importCampaign` line with the moved code; when the
+      attachment transaction aborts or errors, `save` and `go` are never called, the campaign list is unchanged, the
+      only notification is "Import failed: <database error>" and `importing8` is reset; a successful import stores
+      the attachments before it saves.
+    - `campaign-backup.spec.js` (+3, now 9): an Atmosphere preset layer's `file` gets the attachment's new ID; a
+      record that only shares an attachment's ID (no numeric `size`) keeps it; without Web Crypto the package has no
+      `integrity9` and building it doesn't throw.
+    - `attachment-repository.spec.js` (+1, now 8): `storeAttachments` rejects with the transaction's own error.
+    - Engine map regenerated for the new test file.
 - **Step 3, pull request 3 ([#21](https://github.com/gkarelasmec/arcana-dm-companion/pull/21), merged as `03ce194`,
   reviewed twice, all seven CI jobs passed at `0c47a5c` and `a1eaa64`):**
   - `src/services/metadataRepository.js`: `openMetadataDatabase` (the engine's `metaOpen13`), `readMetadata` and
@@ -599,7 +611,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
-- Step 3, pull request 4, local, November 30, 2026:
+- Step 3, pull request 4 (#22), local runs at `4eb1807`, November 30, 2026:
   - Before committing, a one-time script ran the engine code from `03ce194` (`openAssets`, `assetOp`, `pack`,
     `downloadBlob`, `exportCampaign`, `importCampaign`) and the new wrappers plus modules on the same stand-ins, and
     compared the old `window.arcanaDesktop` expressions with the wrapper. It compared database opens, stores created,
@@ -618,6 +630,30 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     failed when the wrapper detection was broken.
   - Not covered: the Writing Studio PDF export and the individual reports ZIP in the desktop app (the wrapper passes
     them through like the report PDF, which is covered), and "Open File" for the report PDF.
+- Review of #22 by a fresh session (read only), November 30, 2026: no correctness or data-safety bug, #22 can be
+  merged. Its own equivalence check (old engine lines from `03ce194` against the new lines plus modules) found no
+  difference in 672 cases and caught all 10 planted mistakes. Its findings were test gaps and stale wording:
+  - Nothing protected "store attachments before save" in `importCampaign`: moving the store after `save()` passed
+    every test. A failed attachment write would then leave a saved campaign pointing at missing files.
+  - Two parts of the ID rewrite in `readCampaignPackage` were untested: the `file` remap (Atmosphere preset layers)
+    and the `typeof x.size === 'number'` guard.
+  - `storeAttachments` passing on the database's own error was untested.
+  - The no-Web-Crypto branch of `createCampaignPackage` was untested.
+  - This file still called pull request 4 unmerged and unopened.
+  - Not changed: the wrapper's TypeError wording for a missing bridge function (already recorded above; no user
+    sees it).
+- Done after the review of #22 (tests and this file only), local, November 30, 2026: the new tests listed under Done.
+  Each one failed against its planted mistake, and passed again once it was restored:
+  - Store after save: all 3 tests in `import-order.test.cjs` failed.
+  - `file` remap dropped: the Atmosphere preset test failed.
+  - Size guard dropped: the colliding-ID test failed.
+  - `storeAttachments` always using "Attachment transaction failed": the database-error test failed.
+  - `integrity9` always added: the no-Web-Crypto test failed (the digest throws without `crypto`).
+  - Lint, format check, check and `map:check` passed (after `npm run map:engine`). `npm test` 104 of 104 (3 new), unit
+    99 of 99 (4 new), build passed, `npx playwright test` 40 of 40, `npm run test:electron` 3 of 3. Not run:
+    `npm run test:visual` (no screen changed).
+- CI on #22 at `4eb1807`, November 30, 2026: all seven jobs passed (check, test and build, browser smoke tests and
+  screenshot comparison on Linux and Windows; desktop smoke test on Windows). Not yet run for the follow-up commit.
 - Review of #21 by a fresh Opus 5.5 session (read only): no correctness or data-safety bug; its own equivalence check
   matched on 617 cases and caught all 8 planted mutations; a real two-tab conflict was refused correctly. Done after it:
   `tests/e2e/storage-protection.spec.js` (two-tab conflict, recovery mode leaves stored data untouched, legacy
@@ -796,6 +832,8 @@ By feature (pull request 2):
   on known functions (the regression test's pure combat and clock rules, `render`, `save`, the main click handler), not
   verified line by line.
 - Linux outside CI.
+- A real browser running out of space (or blocked) while a backup import stores its attachments.
+  `tests/import-order.test.cjs` uses a scripted transaction.
 - Windows installer and portable builds, and the installed app.
 - Import of backups from real use. The samples are made up.
 - Everything listed under "Not covered" in `BASELINE.md`.
@@ -833,7 +871,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 3, pull request 4 (`migration/step-3-assets-backup`): open it, CI, a fresh Opus 5.5 session reviews it, then
-   the owner merges it. That completes step 3.
+1. The owner merges #22 (`migration/step-3-assets-backup`) after CI passes on the review follow-up. That completes
+   step 3.
 2. After the owner's approval: step 4 (store pattern), starting with its plan. It must keep the conflict guard,
    recovery mode and legacy `localStorage` loading (`tests/e2e/storage-protection.spec.js`).

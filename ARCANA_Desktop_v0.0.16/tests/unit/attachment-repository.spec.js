@@ -137,4 +137,13 @@ describe('storeAttachments', () => {
     world.tx().onabort()
     await expect(failed).rejects.toThrow('Attachment transaction failed')
   })
+
+  it('rejects with the database error when the transaction has one', async () => {
+    const world = fakeConnection()
+    const failed = storeAttachments(world.connection, [['a', 'one']])
+    const quota = Object.assign(Error('The quota has been exceeded.'), { name: 'QuotaExceededError' })
+    world.tx().error = quota
+    world.tx().onerror()
+    await expect(failed).rejects.toBe(quota)
+  })
 })

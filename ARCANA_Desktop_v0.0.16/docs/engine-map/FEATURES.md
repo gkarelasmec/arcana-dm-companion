@@ -118,6 +118,7 @@ _None._
 - `tests/attachment-workflows.test.cjs`: `data`, `members`, `save`, `zero`
 - `tests/campaign-backup.test.cjs`: `campaign`, `save`, `session`
 - `tests/game-revelation-integration.test.cjs`: `campaign`, `data`, `exportCampaign`, `importCampaign`, `importing8`, `pack`, `step`, `zero`
+- `tests/import-order.test.cjs`: `attachments`, `campaign`, `data`, `importCampaign`, `put`, `save`, `session`
 - `tests/knowledge-relationships.test.cjs`: `zero`
 - `tests/persistence-queue.test.cjs`: `metaWrite13`, `save`
 - `tests/report-pdf.test.cjs`: `data`, `members`, `session`
@@ -172,6 +173,7 @@ Library, home and sessions.
 - `tests/attachment-workflows.test.cjs`: `ready`, `zero`
 - `tests/campaign-backup.test.cjs`: `campaign`, `session`
 - `tests/game-revelation-integration.test.cjs`: `campaign`, `step`, `zero`
+- `tests/import-order.test.cjs`: `campaign`, `session`
 - `tests/knowledge-relationships.test.cjs`: `zero`
 - `tests/report-pdf.test.cjs`: `session`
 - `tests/stabilization-ui.test.cjs`: `step`
@@ -236,6 +238,7 @@ Shell: navigation, rendering, dialogs, help, search, notifications.
 - `tests/attachment-workflows.test.cjs`: `data`, `members`, `zero`
 - `tests/campaign-backup.test.cjs`: `campaign`, `session`
 - `tests/game-revelation-integration.test.cjs`: `campaign`, `data`, `route`, `step`, `zero`
+- `tests/import-order.test.cjs`: `campaign`, `data`, `put`, `session`
 - `tests/knowledge-relationships.test.cjs`: `zero`
 - `tests/report-pdf.test.cjs`: `data`, `members`, `session`
 - `tests/stabilization-ui.test.cjs`: `data`, `step`
@@ -306,6 +309,7 @@ Session Zero and preparation: wizard, workspace, party, relationships, locations
 - `tests/campaign-backup.test.cjs`: `campaign`, `session`
 - `tests/character-status.test.cjs`: `initZero`, `newPlayerCharacter`, `party4`, `partyManagement11`, `roster`
 - `tests/game-revelation-integration.test.cjs`: `campaign`, `data`, `editRelationship11`, `loadRelationshipPortrait11`, `nxBuild`, `nxModel`, `nxOriginalWizard`, `nxPortraitId`, `nxPortraitMarkup`, `pendingRelationship11`, `relationshipDossiers11`, `relationshipFilterModel11`, `step`, `zero`
+- `tests/import-order.test.cjs`: `campaign`, `data`, `put`, `session`
 - `tests/knowledge-relationships.test.cjs`: `fields`, `updateStoryRecord11`, `zero`
 - `tests/persistence-queue.test.cjs`: `narrative`
 - `tests/report-pdf.test.cjs`: `audiences`, `data`, `fields`, `integrity`, `members`, `session`
@@ -361,6 +365,7 @@ Resources, writing and reports: import, templates, Writing Studio, attachments, 
 - `tests/attachment-workflows.test.cjs`: `add4`, `data`, `importFiles`, `members`, `select4`, `singleUploadProgress11`, `uploadAttachmentInput11`, `zero`
 - `tests/campaign-backup.test.cjs`: `campaign`, `importReport18`, `session`
 - `tests/game-revelation-integration.test.cjs`: `campaign`, `data`, `step`, `zero`
+- `tests/import-order.test.cjs`: `campaign`, `data`, `put`, `session`
 - `tests/knowledge-relationships.test.cjs`: `privateStoryWriting11`, `zero`
 - `tests/report-pdf.test.cjs`: `data`, `members`, `previewReport`, `privateReportArtwork11`, `reportContent`, `reportDocument`, `reportHTML`, `session`
 - `tests/stabilization-ui.test.cjs`: `data`, `step`, `template11`
@@ -428,6 +433,7 @@ Audio and live session: launch, clock, scenes, journal, live tools, end of sessi
 - `tests/campaign-backup.test.cjs`: `campaign`, `session`
 - `tests/engine-regression.test.cjs`: `mode13`
 - `tests/game-revelation-integration.test.cjs`: `action18`, `campaign`, `data`, `log13`, `pendingRevelations18`, `step`, `tools18`
+- `tests/import-order.test.cjs`: `campaign`, `data`, `put`, `session`
 - `tests/report-pdf.test.cjs`: `data`, `members`, `session`
 - `tests/stabilization-ui.test.cjs`: `data`, `step`
 - `tests/workspace-planning.test.cjs`: `campaign`, `data`, `step`
@@ -543,6 +549,7 @@ Maps and Player Screen: canvas, fog, grid, tokens, ruler, presentation.
 - `tests/advancement-regression.test.cjs`: `session`
 - `tests/campaign-backup.test.cjs`: `campaign`, `session`
 - `tests/game-revelation-integration.test.cjs`: `campaign`
+- `tests/import-order.test.cjs`: `campaign`, `session`
 - `tests/report-pdf.test.cjs`: `session`
 - `tests/workspace-planning.test.cjs`: `campaign`
 - `tests/world-map-import.test.cjs`: `campaign`, `session`

@@ -617,6 +617,15 @@
      "step",
      "zero"
     ],
+    "tests/import-order.test.cjs": [
+     "attachments",
+     "campaign",
+     "data",
+     "importCampaign",
+     "put",
+     "save",
+     "session"
+    ],
     "tests/knowledge-relationships.test.cjs": [
      "zero"
     ],
@@ -1112,6 +1121,10 @@
      "campaign",
      "step",
      "zero"
+    ],
+    "tests/import-order.test.cjs": [
+     "campaign",
+     "session"
     ],
     "tests/knowledge-relationships.test.cjs": [
      "zero"
@@ -3516,6 +3529,12 @@
      "step",
      "zero"
     ],
+    "tests/import-order.test.cjs": [
+     "campaign",
+     "data",
+     "put",
+     "session"
+    ],
     "tests/knowledge-relationships.test.cjs": [
      "zero"
     ],
@@ -5090,6 +5109,12 @@
      "step",
      "zero"
     ],
+    "tests/import-order.test.cjs": [
+     "campaign",
+     "data",
+     "put",
+     "session"
+    ],
     "tests/knowledge-relationships.test.cjs": [
      "fields",
      "updateStoryRecord11",
@@ -6322,6 +6347,12 @@
      "step",
      "zero"
     ],
+    "tests/import-order.test.cjs": [
+     "campaign",
+     "data",
+     "put",
+     "session"
+    ],
     "tests/knowledge-relationships.test.cjs": [
      "privateStoryWriting11",
      "zero"
@@ -7507,6 +7538,12 @@
      "pendingRevelations18",
      "step",
      "tools18"
+    ],
+    "tests/import-order.test.cjs": [
+     "campaign",
+     "data",
+     "put",
+     "session"
     ],
     "tests/report-pdf.test.cjs": [
      "data",
@@ -8959,6 +8996,10 @@
     ],
     "tests/game-revelation-integration.test.cjs": [
      "campaign"
+    ],
+    "tests/import-order.test.cjs": [
+     "campaign",
+     "session"
     ],
     "tests/report-pdf.test.cjs": [
      "session"
