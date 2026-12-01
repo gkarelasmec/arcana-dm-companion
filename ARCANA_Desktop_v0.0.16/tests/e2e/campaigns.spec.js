@@ -64,3 +64,52 @@ test('deletes a campaign only after confirmation', async ({ page }) => {
   await expect(page.getByRole('article')).toHaveCount(1)
   await expect(campaignCard(page, 'Crimson House')).toBeVisible()
 })
+
+test('offers to continue the last opened campaign, also after a reload', async ({ page }) => {
+  await openApp(page)
+  const recent = page.locator('.home10-recent')
+  await expect(recent).toHaveCount(0)
+
+  // A new campaign isn't remembered until it is opened.
+  await createCampaign(page, name)
+  await expectStored(page, name)
+  await page.locator('#homeBtn').click()
+  await expect(recent).toHaveCount(0)
+
+  await openCampaign(page, name)
+  await expect(page.locator('[data-action="beginZero"]')).toBeVisible()
+  await page.locator('#homeBtn').click()
+  await expect(recent).toContainText(name)
+  const id = await recent.locator('[data-open-c]').getAttribute('data-open-c')
+  expect(await page.evaluate(() => localStorage.getItem('arcana.ui10.recent'))).toBe(id)
+
+  await expectSaved(page)
+  await page.reload()
+  await expect(recent).toContainText(name)
+  await recent.getByRole('button', { name: /Continue campaign/ }).click()
+  await expect(page.locator('[data-action="beginZero"]')).toBeVisible()
+})
+
+test('resets the party member and the story graph view when a campaign opens', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, name)
+  await page.locator('[data-action="beginZero"]').click()
+
+  await page.locator('[data-step="4"]').click()
+  const previous = page.getByRole('button', { name: '← Previous' })
+  await expect(previous).toBeDisabled()
+  await page.getByRole('button', { name: 'Next Character →' }).click()
+  await expect(previous).toBeEnabled()
+
+  await page.locator('[data-step="8"]').click()
+  const world = page.locator('#nxworld')
+  const before = await world.getAttribute('transform')
+  await page.locator('[data-nxzoom=".2"]').click()
+  await expect(world).not.toHaveAttribute('transform', before)
+
+  await page.locator('#homeBtn').click()
+  await openCampaign(page, name)
+  await expect(world).toHaveAttribute('transform', before)
+  await page.locator('[data-step="4"]').click()
+  await expect(previous).toBeDisabled()
+})
