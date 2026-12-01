@@ -54,9 +54,10 @@ export const scenes = [
       await page.locator('#newName').fill('   ')
       await page.getByRole('button', { name: /Create & Begin Session 0/ }).click()
       await expect(dialog).toContainText('Enter a campaign title.')
-      // Move to the same neutral position on each build and wait for the guide to dismiss naturally.
-      await page.mouse.move(2, 2)
-      await expect(guide).toBeHidden()
+      // Capture the same confirmed guidance state after the validation message appears.
+      await dialog.getByRole('button', { name: /Create & Begin Session 0/ }).hover()
+      await expect(guide).toContainText('Create a campaign and open its foundation.')
+      await expect(guide).toBeVisible()
       await capture(page, 'new-campaign-dialog-blank-title', { fullPage: false })
     },
   },
