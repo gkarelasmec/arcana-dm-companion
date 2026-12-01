@@ -24,8 +24,9 @@ If two documents disagree, or the code disagrees with one of them, stop and ask 
 Most of the app still runs on a legacy engine, `src/legacy/arcana-engine.js`: one large function, patched in layers,
 that builds much of the interface as HTML text. Vue parts live inside it: 7 full screens shown by
 `src/screens/screenOutlet.js`, 21 kinds of "islands" mounted by `src/composables/uiBridge.js`, the session clock,
-and the header and footer. **The engine owns all campaign data** until a feature's migration slice moves that data into
-a Pinia store. New code must fit the target architecture without creating a second owner of the data.
+and the header and footer. Since step 4 the storage store (`src/stores/storage.js`) holds the saved campaign database
+and saves it, but **the engine still decides what is in it** until a feature's migration slice moves that data into
+the feature's store. New code must fit the target architecture without creating a second owner of the data.
 
 ## Before you start
 
@@ -46,18 +47,18 @@ a Pinia store. New code must fit the target architecture without creating a seco
 |---|---|---|
 | `src/features/<feature>/` | Screens and components that belong to one feature | New. Create it for new feature code. Existing screens stay in `src/screens/` and `src/components/` until their slice moves them. |
 | `src/components/` | Components several features use | Exists |
-| `src/stores/` | Pinia stores: shared state and actions | Pinia is installed (step 2); the first stores come in step 4. Don't create a store that copies engine-owned data. Outside components, pass the shared `pinia` from `src/designSystem.js`. |
+| `src/stores/` | Pinia stores: shared state and actions | Step 4 added `storage` (the saved database, the storage state and saving). Don't create a store that copies engine-owned data. Outside components, pass the shared `pinia` from `src/designSystem.js`. |
 | `src/domain/` | Rules with no Vue, page or storage access: calculations, validation, merging | New. Put any new rule here, with unit tests. |
-| `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop wrapper (`desktop.js`) | Step 3 moved the metadata and attachment storage, backup packages, browser downloads and every desktop call here. The engine still decides when to save until stores own its state (step 4). |
-| `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. Until then, use the channels below. |
+| `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop wrapper (`desktop.js`) | Step 3 moved the metadata and attachment storage, backup packages, browser downloads and every desktop call here. Since step 4 the storage store reaches stored campaign data only through `campaignRepository.js`. |
+| `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. The engine gets the storage store from it; the channels below still carry everything else. |
 | `src/composables/` | Existing shared helpers: `regionalLocale`, `notifications`, `saveQueue`, `scheduleValues` and others | Exists. Reuse them instead of writing new ones. |
 
 Keep form-only state inside its component. Keep files, audio objects and canvases out of stores.
 
 ## Working with the engine
 
-The engine owns campaign data. Vue code must not read or write IndexedDB or `localStorage` itself, keep its own copy
-of campaign data, or save anything by another route.
+The engine decides what campaign data contains, and the storage store keeps and saves it. Vue code must not read or
+write IndexedDB or `localStorage` itself, keep its own copy of campaign data, or save anything by another route.
 
 Today's channels between the engine and Vue:
 
