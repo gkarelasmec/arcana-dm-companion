@@ -71,7 +71,7 @@ export const sessionRow = (page, title) => page.locator('.sessionrow').filter({ 
 // Starts the planned session of the built-in example campaign.
 export async function startExampleSession(page, profile = 'Traditional') {
   await openCampaign(page, 'Crimson House')
-  await sessionRow(page, 'Shadows of the Past').locator('[data-launch13]').click()
+  await sessionRow(page, 'Shadows of the Past').getByRole('button', { name: 'Start Session' }).click()
   await page.locator(`[data-profile13="${profile}"]`).click()
   await page.locator('[data-l13="start"]').click()
   await expect(page.locator('.live13')).toBeVisible()

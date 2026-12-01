@@ -101,7 +101,7 @@ export const scenes = [
     async run({ page }, capture) {
       await openApp(page)
       await openCampaign(page, 'Crimson House')
-      await page.locator('[data-action="newSession"]').click()
+      await page.getByRole('button', { name: /New Session/ }).click()
       await capture(page, 'prep-create', { fullPage: false })
       await page.locator('[data-create4="Create from Scratch"]').click()
       const steps = page.locator('[data-step]')
@@ -118,7 +118,7 @@ export const scenes = [
     async run({ page }, capture) {
       await openApp(page)
       await openCampaign(page, 'Crimson House')
-      await sessionRow(page, 'Shadows of the Past').locator('[data-launch13]').click()
+      await sessionRow(page, 'Shadows of the Past').getByRole('button', { name: 'Start Session' }).click()
       await expect(page.locator('[data-profile13="Traditional"]')).toBeVisible()
       await capture(page, 'launch')
       // openPopulatedSession navigates to the app again. Navigating while a save is still pending makes the app ask

@@ -165,16 +165,17 @@
      ]
     },
     {
-     "line": 120,
+     "line": 119,
      "kind": "call",
      "features": [
       "library",
+      "live",
       "shell",
       "storage"
      ]
     },
     {
-     "line": 130,
+     "line": 129,
      "kind": "assignment",
      "features": [
       "shell",
@@ -185,10 +186,9 @@
      ]
     },
     {
-     "line": 131,
+     "line": 130,
      "kind": "listener",
      "features": [
-      "library",
       "preparation",
       "shell",
       "storage"
@@ -199,12 +199,11 @@
      "handles": [
       "data-action",
       "data-clear-image",
-      "data-open-s",
       "data-step"
      ]
     },
     {
-     "line": 623,
+     "line": 622,
      "kind": "assignment",
      "features": [
       "shell",
@@ -215,7 +214,7 @@
      ]
     },
     {
-     "line": 654,
+     "line": 653,
      "kind": "listener",
      "features": [
       "preparation",
@@ -234,7 +233,7 @@
      ]
     },
     {
-     "line": 655,
+     "line": 654,
      "kind": "listener",
      "features": [
       "preparation",
@@ -267,7 +266,7 @@
      ]
     },
     {
-     "line": 779,
+     "line": 778,
      "kind": "listener",
      "features": [
       "preparation",
@@ -291,7 +290,7 @@
      ]
     },
     {
-     "line": 782,
+     "line": 781,
      "kind": "listener",
      "features": [
       "preparation",
@@ -305,7 +304,7 @@
      ]
     },
     {
-     "line": 974,
+     "line": 973,
      "kind": "listener",
      "features": [
       "preparation",
@@ -319,7 +318,7 @@
      ]
     },
     {
-     "line": 977,
+     "line": 976,
      "kind": "listener",
      "features": [
       "library",
@@ -347,7 +346,7 @@
      ]
     },
     {
-     "line": 978,
+     "line": 977,
      "kind": "listener",
      "features": [
       "preparation",
@@ -362,7 +361,7 @@
      ]
     },
     {
-     "line": 979,
+     "line": 978,
      "kind": "listener",
      "features": [
       "preparation",
@@ -377,7 +376,7 @@
      ]
     },
     {
-     "line": 1031,
+     "line": 1030,
      "kind": "listener",
      "features": [
       "live",
@@ -391,7 +390,6 @@
      ],
      "handles": [
       "data-container5",
-      "data-draft5",
       "data-hid5",
       "data-history5",
       "data-local5",
@@ -404,7 +402,7 @@
      ]
     },
     {
-     "line": 1032,
+     "line": 1031,
      "kind": "listener",
      "features": [
       "preparation",
@@ -421,7 +419,7 @@
      ]
     },
     {
-     "line": 1470,
+     "line": 1469,
      "kind": "assignment",
      "features": [
       "shell",
@@ -434,7 +432,7 @@
      ]
     },
     {
-     "line": 1479,
+     "line": 1478,
      "kind": "listener",
      "features": [
       "storage"
@@ -444,14 +442,14 @@
      ]
     },
     {
-     "line": 1556,
+     "line": 1555,
      "kind": "call",
      "features": [
       "storage"
      ]
     },
     {
-     "line": 1986,
+     "line": 1985,
      "kind": "call",
      "features": [
       "live",
@@ -460,7 +458,7 @@
      ]
     },
     {
-     "line": 1988,
+     "line": 1987,
      "kind": "listener",
      "features": [
       "live",
@@ -473,7 +471,7 @@
      ]
     },
     {
-     "line": 2376,
+     "line": 2375,
      "kind": "call",
      "features": [
       "live",
@@ -488,7 +486,7 @@
      ]
     },
     {
-     "line": 2379,
+     "line": 2378,
      "kind": "call",
      "features": [
       "live",
@@ -498,7 +496,7 @@
      ]
     },
     {
-     "line": 2380,
+     "line": 2379,
      "kind": "call",
      "features": [
       "storage"
@@ -840,41 +838,22 @@
    ],
    "imports": [
     "campaignsForEngine",
-    "norm8",
     "ready",
     "uid"
    ],
    "effects": [
     {
-     "line": 120,
+     "line": 119,
      "kind": "call",
      "features": [
       "library",
+      "live",
       "shell",
       "storage"
      ]
     },
     {
-     "line": 131,
-     "kind": "listener",
-     "features": [
-      "library",
-      "preparation",
-      "shell",
-      "storage"
-     ],
-     "listeners": [
-      "document:click"
-     ],
-     "handles": [
-      "data-action",
-      "data-clear-image",
-      "data-open-s",
-      "data-step"
-     ]
-    },
-    {
-     "line": 778,
+     "line": 777,
      "kind": "call",
      "features": [
       "library",
@@ -882,7 +861,7 @@
      ]
     },
     {
-     "line": 977,
+     "line": 976,
      "kind": "listener",
      "features": [
       "library",
@@ -910,14 +889,14 @@
      ]
     },
     {
-     "line": 1482,
+     "line": 1481,
      "kind": "call",
      "features": [
       "library"
      ]
     },
     {
-     "line": 1982,
+     "line": 1981,
      "kind": "listener",
      "features": [
       "library",
@@ -934,7 +913,6 @@
       "data-launch13",
       "data-profile13",
       "data-report13",
-      "data-resume13",
       "data-scene13",
       "data-section13"
      ]
@@ -1508,8 +1486,8 @@
      "src/components/SessionZeroReportPreview.vue",
      "src/components/Spellbook.vue",
      "src/features/library/CampaignHome.vue",
+     "src/features/library/CampaignSessions.vue",
      "src/features/library/SessionZeroWelcome.vue",
-     "src/screens/CampaignSessions.vue",
      "src/screens/WritingWizard.vue"
     ],
     "data-open-c": [
@@ -1517,7 +1495,7 @@
      "src/features/library/CampaignLibrary.vue"
     ],
     "data-open-s": [
-     "src/screens/CampaignSessions.vue"
+     "src/features/library/CampaignSessions.vue"
     ],
     "data-step": [
      "src/screens/WritingWizard.vue"
@@ -1555,16 +1533,17 @@
      ]
     },
     {
-     "line": 120,
+     "line": 119,
      "kind": "call",
      "features": [
       "library",
+      "live",
       "shell",
       "storage"
      ]
     },
     {
-     "line": 130,
+     "line": 129,
      "kind": "assignment",
      "features": [
       "shell",
@@ -1575,10 +1554,9 @@
      ]
     },
     {
-     "line": 131,
+     "line": 130,
      "kind": "listener",
      "features": [
-      "library",
       "preparation",
       "shell",
       "storage"
@@ -1589,12 +1567,11 @@
      "handles": [
       "data-action",
       "data-clear-image",
-      "data-open-s",
       "data-step"
      ]
     },
     {
-     "line": 132,
+     "line": 131,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1609,21 +1586,21 @@
      ]
     },
     {
-     "line": 623,
+     "line": 622,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 623,
+     "line": 622,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 623,
+     "line": 622,
      "kind": "assignment",
      "features": [
       "shell",
@@ -1634,7 +1611,7 @@
      ]
     },
     {
-     "line": 654,
+     "line": 653,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1653,7 +1630,7 @@
      ]
     },
     {
-     "line": 655,
+     "line": 654,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1686,7 +1663,7 @@
      ]
     },
     {
-     "line": 779,
+     "line": 778,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1710,7 +1687,7 @@
      ]
     },
     {
-     "line": 785,
+     "line": 784,
      "kind": "listener",
      "features": [
       "preparation",
@@ -1724,7 +1701,7 @@
      ]
     },
     {
-     "line": 864,
+     "line": 863,
      "kind": "listener",
      "features": [
       "shell"
@@ -1735,7 +1712,7 @@
      ]
     },
     {
-     "line": 977,
+     "line": 976,
      "kind": "listener",
      "features": [
       "library",
@@ -1763,7 +1740,7 @@
      ]
     },
     {
-     "line": 1031,
+     "line": 1030,
      "kind": "listener",
      "features": [
       "live",
@@ -1777,7 +1754,6 @@
      ],
      "handles": [
       "data-container5",
-      "data-draft5",
       "data-hid5",
       "data-history5",
       "data-local5",
@@ -1790,13 +1766,48 @@
      ]
     },
     {
-     "line": 1306,
+     "line": 1305,
      "kind": "block",
      "features": [
       "shell"
      ]
     },
     {
+     "line": 1306,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1306,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1306,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1306,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1307,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
      "line": 1307,
      "kind": "assignment",
      "features": [
@@ -1818,42 +1829,7 @@
      ]
     },
     {
-     "line": 1307,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1308,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1308,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1308,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1308,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1311,
+     "line": 1310,
      "kind": "listener",
      "features": [
       "shell"
@@ -1863,14 +1839,14 @@
      ]
     },
     {
-     "line": 1311,
+     "line": 1310,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1349,
+     "line": 1348,
      "kind": "listener",
      "features": [
       "shell"
@@ -1880,7 +1856,7 @@
      ]
     },
     {
-     "line": 1350,
+     "line": 1349,
      "kind": "listener",
      "features": [
       "shell"
@@ -1890,7 +1866,7 @@
      ]
     },
     {
-     "line": 1350,
+     "line": 1349,
      "kind": "listener",
      "features": [
       "shell"
@@ -1900,7 +1876,7 @@
      ]
     },
     {
-     "line": 1351,
+     "line": 1350,
      "kind": "listener",
      "features": [
       "shell"
@@ -1910,7 +1886,7 @@
      ]
     },
     {
-     "line": 1352,
+     "line": 1351,
      "kind": "listener",
      "features": [
       "shell"
@@ -1920,7 +1896,7 @@
      ]
     },
     {
-     "line": 1352,
+     "line": 1351,
      "kind": "listener",
      "features": [
       "shell"
@@ -1930,7 +1906,7 @@
      ]
     },
     {
-     "line": 1352,
+     "line": 1351,
      "kind": "listener",
      "features": [
       "shell"
@@ -1940,7 +1916,7 @@
      ]
     },
     {
-     "line": 1352,
+     "line": 1351,
      "kind": "listener",
      "features": [
       "shell"
@@ -1950,7 +1926,7 @@
      ]
     },
     {
-     "line": 1352,
+     "line": 1351,
      "kind": "listener",
      "features": [
       "shell"
@@ -1960,35 +1936,35 @@
      ]
     },
     {
-     "line": 1354,
+     "line": 1353,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1359,
+     "line": 1358,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1359,
+     "line": 1358,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1359,
+     "line": 1358,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1359,
+     "line": 1358,
      "kind": "assignment",
      "features": [
       "shell"
@@ -1998,14 +1974,14 @@
      ]
     },
     {
-     "line": 1359,
+     "line": 1358,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1359,
+     "line": 1358,
      "kind": "listener",
      "features": [
       "preparation",
@@ -2013,6 +1989,13 @@
      ],
      "listeners": [
       "document:keydown"
+     ]
+    },
+    {
+     "line": 1361,
+     "kind": "call",
+     "features": [
+      "shell"
      ]
     },
     {
@@ -2597,14 +2580,7 @@
      ]
     },
     {
-     "line": 1445,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1467,
+     "line": 1466,
      "kind": "listener",
      "features": [
       "preparation",
@@ -2615,28 +2591,28 @@
      ]
     },
     {
-     "line": 1470,
+     "line": 1469,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1470,
+     "line": 1469,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1470,
+     "line": 1469,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1470,
+     "line": 1469,
      "kind": "assignment",
      "features": [
       "shell",
@@ -2649,7 +2625,14 @@
      ]
     },
     {
-     "line": 1474,
+     "line": 1473,
+     "kind": "block",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1473,
      "kind": "block",
      "features": [
       "shell"
@@ -2657,62 +2640,55 @@
     },
     {
      "line": 1474,
-     "kind": "block",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1475,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "assignment",
      "features": [
       "shell"
@@ -2722,7 +2698,7 @@
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "listener",
      "features": [
       "shell"
@@ -2732,14 +2708,14 @@
      ]
     },
     {
-     "line": 1475,
+     "line": 1474,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1496,
+     "line": 1495,
      "kind": "listener",
      "features": [
       "shell"
@@ -2755,13 +2731,27 @@
      ]
     },
     {
-     "line": 1498,
+     "line": 1497,
      "kind": "assignment",
      "features": [
       "shell"
      ],
      "listeners": [
       "searchButton7:click"
+     ]
+    },
+    {
+     "line": 1499,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1500,
+     "kind": "call",
+     "features": [
+      "shell"
      ]
     },
     {
@@ -2773,7 +2763,21 @@
     },
     {
      "line": 1501,
-     "kind": "call",
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1501,
+     "kind": "assignment",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1501,
+     "kind": "assignment",
      "features": [
       "shell"
      ]
@@ -2786,42 +2790,14 @@
      ]
     },
     {
-     "line": 1502,
+     "line": 1501,
      "kind": "assignment",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1502,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1502,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1502,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1502,
-     "kind": "assignment",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1502,
+     "line": 1501,
      "kind": "assignment",
      "features": [
       "shell"
@@ -2831,14 +2807,21 @@
      ]
     },
     {
-     "line": 1503,
+     "line": 1502,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1503,
+     "line": 1502,
+     "kind": "call",
+     "features": [
+      "shell"
+     ]
+    },
+    {
+     "line": 1507,
      "kind": "call",
      "features": [
       "shell"
@@ -2883,6 +2866,7 @@
      "line": 1513,
      "kind": "call",
      "features": [
+      "preparation",
       "shell"
      ]
     },
@@ -2890,7 +2874,6 @@
      "line": 1514,
      "kind": "call",
      "features": [
-      "preparation",
       "shell"
      ]
     },
@@ -2993,21 +2976,14 @@
      ]
     },
     {
-     "line": 1529,
+     "line": 1530,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1531,
-     "kind": "call",
-     "features": [
-      "shell"
-     ]
-    },
-    {
-     "line": 1540,
+     "line": 1539,
      "kind": "listener",
      "features": [
       "shell"
@@ -3017,7 +2993,7 @@
      ]
     },
     {
-     "line": 1540,
+     "line": 1539,
      "kind": "listener",
      "features": [
       "shell"
@@ -3027,7 +3003,7 @@
      ]
     },
     {
-     "line": 1552,
+     "line": 1551,
      "kind": "listener",
      "features": [
       "shell"
@@ -3037,7 +3013,7 @@
      ]
     },
     {
-     "line": 1552,
+     "line": 1551,
      "kind": "listener",
      "features": [
       "shell"
@@ -3047,7 +3023,7 @@
      ]
     },
     {
-     "line": 1552,
+     "line": 1551,
      "kind": "listener",
      "features": [
       "shell"
@@ -3057,7 +3033,7 @@
      ]
     },
     {
-     "line": 1552,
+     "line": 1551,
      "kind": "listener",
      "features": [
       "shell"
@@ -3067,14 +3043,14 @@
      ]
     },
     {
-     "line": 1555,
+     "line": 1554,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1555,
+     "line": 1554,
      "kind": "listener",
      "features": [
       "shell"
@@ -3084,7 +3060,7 @@
      ]
     },
     {
-     "line": 1794,
+     "line": 1793,
      "kind": "listener",
      "features": [
       "resources",
@@ -3106,14 +3082,14 @@
      ]
     },
     {
-     "line": 1827,
+     "line": 1826,
      "kind": "call",
      "features": [
       "shell"
      ]
     },
     {
-     "line": 1828,
+     "line": 1827,
      "kind": "listener",
      "features": [
       "shell"
@@ -3123,7 +3099,7 @@
      ]
     },
     {
-     "line": 1982,
+     "line": 1981,
      "kind": "listener",
      "features": [
       "library",
@@ -3140,13 +3116,12 @@
       "data-launch13",
       "data-profile13",
       "data-report13",
-      "data-resume13",
       "data-scene13",
       "data-section13"
      ]
     },
     {
-     "line": 1983,
+     "line": 1982,
      "kind": "listener",
      "features": [
       "live",
@@ -3157,7 +3132,7 @@
      ]
     },
     {
-     "line": 1986,
+     "line": 1985,
      "kind": "call",
      "features": [
       "live",
@@ -3166,7 +3141,7 @@
      ]
     },
     {
-     "line": 1987,
+     "line": 1986,
      "kind": "listener",
      "features": [
       "shell"
@@ -3176,7 +3151,7 @@
      ]
     },
     {
-     "line": 1988,
+     "line": 1987,
      "kind": "listener",
      "features": [
       "live",
@@ -3189,7 +3164,7 @@
      ]
     },
     {
-     "line": 2022,
+     "line": 2021,
      "kind": "call",
      "features": [
       "maps",
@@ -3197,7 +3172,7 @@
      ]
     },
     {
-     "line": 2140,
+     "line": 2139,
      "kind": "listener",
      "features": [
       "live",
@@ -3211,7 +3186,7 @@
      ]
     },
     {
-     "line": 2141,
+     "line": 2140,
      "kind": "listener",
      "features": [
       "combat",
@@ -3233,7 +3208,7 @@
      ]
     },
     {
-     "line": 2142,
+     "line": 2141,
      "kind": "listener",
      "features": [
       "shell"
@@ -3246,7 +3221,7 @@
      ]
     },
     {
-     "line": 2186,
+     "line": 2185,
      "kind": "listener",
      "features": [
       "live",
@@ -3258,7 +3233,7 @@
      ]
     },
     {
-     "line": 2353,
+     "line": 2352,
      "kind": "listener",
      "features": [
       "preparation",
@@ -3269,7 +3244,7 @@
      ]
     },
     {
-     "line": 2376,
+     "line": 2375,
      "kind": "call",
      "features": [
       "live",
@@ -3284,7 +3259,7 @@
      ]
     },
     {
-     "line": 2379,
+     "line": 2378,
      "kind": "call",
      "features": [
       "live",
@@ -3294,7 +3269,7 @@
      ]
     },
     {
-     "line": 2380,
+     "line": 2379,
      "kind": "call",
      "features": [
       "shell"
@@ -4312,10 +4287,9 @@
    },
    "effects": [
     {
-     "line": 131,
+     "line": 130,
      "kind": "listener",
      "features": [
-      "library",
       "preparation",
       "shell",
       "storage"
@@ -4326,12 +4300,11 @@
      "handles": [
       "data-action",
       "data-clear-image",
-      "data-open-s",
       "data-step"
      ]
     },
     {
-     "line": 132,
+     "line": 131,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4344,7 +4317,7 @@
      ]
     },
     {
-     "line": 132,
+     "line": 131,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4359,7 +4332,7 @@
      ]
     },
     {
-     "line": 653,
+     "line": 652,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4372,7 +4345,7 @@
      ]
     },
     {
-     "line": 654,
+     "line": 653,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4391,7 +4364,7 @@
      ]
     },
     {
-     "line": 655,
+     "line": 654,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4424,7 +4397,7 @@
      ]
     },
     {
-     "line": 778,
+     "line": 777,
      "kind": "call",
      "features": [
       "library",
@@ -4432,7 +4405,7 @@
      ]
     },
     {
-     "line": 779,
+     "line": 778,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4456,7 +4429,7 @@
      ]
     },
     {
-     "line": 780,
+     "line": 779,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4471,7 +4444,7 @@
      ]
     },
     {
-     "line": 781,
+     "line": 780,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4485,7 +4458,7 @@
      ]
     },
     {
-     "line": 782,
+     "line": 781,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4499,7 +4472,7 @@
      ]
     },
     {
-     "line": 783,
+     "line": 782,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4509,7 +4482,7 @@
      ]
     },
     {
-     "line": 783,
+     "line": 782,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4522,7 +4495,7 @@
      ]
     },
     {
-     "line": 783,
+     "line": 782,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4532,7 +4505,7 @@
      ]
     },
     {
-     "line": 785,
+     "line": 784,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4546,14 +4519,14 @@
      ]
     },
     {
-     "line": 789,
+     "line": 788,
      "kind": "call",
      "features": [
       "preparation"
      ]
     },
     {
-     "line": 901,
+     "line": 900,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4564,7 +4537,7 @@
      ]
     },
     {
-     "line": 972,
+     "line": 971,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4580,7 +4553,7 @@
      ]
     },
     {
-     "line": 973,
+     "line": 972,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4594,7 +4567,7 @@
      ]
     },
     {
-     "line": 974,
+     "line": 973,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4608,7 +4581,7 @@
      ]
     },
     {
-     "line": 975,
+     "line": 974,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4618,7 +4591,7 @@
      ]
     },
     {
-     "line": 975,
+     "line": 974,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4632,7 +4605,7 @@
      ]
     },
     {
-     "line": 975,
+     "line": 974,
      "kind": "listener",
      "features": [
       "preparation"
@@ -4642,7 +4615,7 @@
      ]
     },
     {
-     "line": 977,
+     "line": 976,
      "kind": "listener",
      "features": [
       "library",
@@ -4670,7 +4643,7 @@
      ]
     },
     {
-     "line": 978,
+     "line": 977,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4685,7 +4658,7 @@
      ]
     },
     {
-     "line": 979,
+     "line": 978,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4700,7 +4673,7 @@
      ]
     },
     {
-     "line": 1031,
+     "line": 1030,
      "kind": "listener",
      "features": [
       "live",
@@ -4714,7 +4687,6 @@
      ],
      "handles": [
       "data-container5",
-      "data-draft5",
       "data-hid5",
       "data-history5",
       "data-local5",
@@ -4727,7 +4699,7 @@
      ]
     },
     {
-     "line": 1032,
+     "line": 1031,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4744,7 +4716,7 @@
      ]
     },
     {
-     "line": 1359,
+     "line": 1358,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4755,7 +4727,7 @@
      ]
     },
     {
-     "line": 1465,
+     "line": 1464,
      "kind": "call",
      "features": [
       "preparation",
@@ -4763,7 +4735,7 @@
      ]
     },
     {
-     "line": 1467,
+     "line": 1466,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4774,7 +4746,7 @@
      ]
     },
     {
-     "line": 1514,
+     "line": 1513,
      "kind": "call",
      "features": [
       "preparation",
@@ -4782,7 +4754,7 @@
      ]
     },
     {
-     "line": 1999,
+     "line": 1998,
      "kind": "listener",
      "features": [
       "live",
@@ -4801,7 +4773,7 @@
      ]
     },
     {
-     "line": 2353,
+     "line": 2352,
      "kind": "listener",
      "features": [
       "preparation",
@@ -4812,7 +4784,7 @@
      ]
     },
     {
-     "line": 2376,
+     "line": 2375,
      "kind": "call",
      "features": [
       "live",
@@ -5704,13 +5676,13 @@
      "src/components/MemberCharacterSheet.vue"
     ],
     "data-reporttool18": [
-     "src/screens/CampaignSessions.vue",
+     "src/features/library/CampaignSessions.vue",
      "src/screens/SessionReport.vue"
     ]
    },
    "effects": [
     {
-     "line": 654,
+     "line": 653,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5729,7 +5701,7 @@
      ]
     },
     {
-     "line": 655,
+     "line": 654,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5762,7 +5734,7 @@
      ]
     },
     {
-     "line": 975,
+     "line": 974,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5776,7 +5748,7 @@
      ]
     },
     {
-     "line": 977,
+     "line": 976,
      "kind": "listener",
      "features": [
       "library",
@@ -5804,7 +5776,7 @@
      ]
     },
     {
-     "line": 1031,
+     "line": 1030,
      "kind": "listener",
      "features": [
       "live",
@@ -5818,7 +5790,6 @@
      ],
      "handles": [
       "data-container5",
-      "data-draft5",
       "data-hid5",
       "data-history5",
       "data-local5",
@@ -5831,7 +5802,7 @@
      ]
     },
     {
-     "line": 1032,
+     "line": 1031,
      "kind": "listener",
      "features": [
       "preparation",
@@ -5848,7 +5819,7 @@
      ]
     },
     {
-     "line": 1465,
+     "line": 1464,
      "kind": "call",
      "features": [
       "preparation",
@@ -5856,7 +5827,7 @@
      ]
     },
     {
-     "line": 1793,
+     "line": 1792,
      "kind": "listener",
      "features": [
       "resources"
@@ -5866,7 +5837,7 @@
      ]
     },
     {
-     "line": 1794,
+     "line": 1793,
      "kind": "listener",
      "features": [
       "resources",
@@ -5888,35 +5859,35 @@
      ]
     },
     {
-     "line": 1829,
+     "line": 1828,
      "kind": "assignment",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1829,
+     "line": 1828,
      "kind": "call",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1829,
+     "line": 1828,
      "kind": "assignment",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1829,
+     "line": 1828,
      "kind": "call",
      "features": [
       "resources"
      ]
     },
     {
-     "line": 1834,
+     "line": 1833,
      "kind": "listener",
      "features": [
       "resources"
@@ -5926,7 +5897,7 @@
      ]
     },
     {
-     "line": 1834,
+     "line": 1833,
      "kind": "assignment",
      "features": [
       "resources"
@@ -5936,7 +5907,7 @@
      ]
     },
     {
-     "line": 1834,
+     "line": 1833,
      "kind": "assignment",
      "features": [
       "resources"
@@ -5946,7 +5917,7 @@
      ]
     },
     {
-     "line": 1837,
+     "line": 1836,
      "kind": "assignment",
      "features": [
       "resources"
@@ -5956,7 +5927,7 @@
      ]
     },
     {
-     "line": 1837,
+     "line": 1836,
      "kind": "assignment",
      "features": [
       "resources"
@@ -5966,7 +5937,7 @@
      ]
     },
     {
-     "line": 1837,
+     "line": 1836,
      "kind": "assignment",
      "features": [
       "resources"
@@ -5976,7 +5947,7 @@
      ]
     },
     {
-     "line": 1982,
+     "line": 1981,
      "kind": "listener",
      "features": [
       "library",
@@ -5993,13 +5964,12 @@
       "data-launch13",
       "data-profile13",
       "data-report13",
-      "data-resume13",
       "data-scene13",
       "data-section13"
      ]
     },
     {
-     "line": 2141,
+     "line": 2140,
      "kind": "listener",
      "features": [
       "combat",
@@ -6021,7 +5991,7 @@
      ]
     },
     {
-     "line": 2184,
+     "line": 2183,
      "kind": "listener",
      "features": [
       "resources"
@@ -6034,7 +6004,7 @@
      ]
     },
     {
-     "line": 2376,
+     "line": 2375,
      "kind": "call",
      "features": [
       "live",
@@ -6924,7 +6894,17 @@
    },
    "effects": [
     {
-     "line": 1027,
+     "line": 119,
+     "kind": "call",
+     "features": [
+      "library",
+      "live",
+      "shell",
+      "storage"
+     ]
+    },
+    {
+     "line": 1026,
      "kind": "listener",
      "features": [
       "live"
@@ -6934,7 +6914,7 @@
      ]
     },
     {
-     "line": 1031,
+     "line": 1030,
      "kind": "listener",
      "features": [
       "live",
@@ -6948,7 +6928,6 @@
      ],
      "handles": [
       "data-container5",
-      "data-draft5",
       "data-hid5",
       "data-history5",
       "data-local5",
@@ -6961,7 +6940,7 @@
      ]
     },
     {
-     "line": 1982,
+     "line": 1981,
      "kind": "listener",
      "features": [
       "library",
@@ -6978,13 +6957,12 @@
       "data-launch13",
       "data-profile13",
       "data-report13",
-      "data-resume13",
       "data-scene13",
       "data-section13"
      ]
     },
     {
-     "line": 1983,
+     "line": 1982,
      "kind": "listener",
      "features": [
       "live",
@@ -6995,7 +6973,7 @@
      ]
     },
     {
-     "line": 1986,
+     "line": 1985,
      "kind": "call",
      "features": [
       "live",
@@ -7004,7 +6982,7 @@
      ]
     },
     {
-     "line": 1988,
+     "line": 1987,
      "kind": "listener",
      "features": [
       "live",
@@ -7017,7 +6995,7 @@
      ]
     },
     {
-     "line": 1999,
+     "line": 1998,
      "kind": "listener",
      "features": [
       "live",
@@ -7036,35 +7014,35 @@
      ]
     },
     {
-     "line": 2030,
+     "line": 2029,
      "kind": "assignment",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2030,
+     "line": 2029,
      "kind": "assignment",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2030,
+     "line": 2029,
      "kind": "assignment",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2030,
+     "line": 2029,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2038,
+     "line": 2037,
      "kind": "block",
      "features": [
       "live"
@@ -7077,7 +7055,7 @@
      ]
     },
     {
-     "line": 2039,
+     "line": 2038,
      "kind": "assignment",
      "features": [
       "live"
@@ -7087,7 +7065,7 @@
      ]
     },
     {
-     "line": 2039,
+     "line": 2038,
      "kind": "assignment",
      "features": [
       "live"
@@ -7097,7 +7075,7 @@
      ]
     },
     {
-     "line": 2043,
+     "line": 2042,
      "kind": "listener",
      "features": [
       "live"
@@ -7110,7 +7088,7 @@
      ]
     },
     {
-     "line": 2044,
+     "line": 2043,
      "kind": "listener",
      "features": [
       "live"
@@ -7120,28 +7098,28 @@
      ]
     },
     {
-     "line": 2096,
+     "line": 2095,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2096,
+     "line": 2095,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2096,
+     "line": 2095,
      "kind": "call",
      "features": [
       "live"
      ]
     },
     {
-     "line": 2140,
+     "line": 2139,
      "kind": "listener",
      "features": [
       "live",
@@ -7155,7 +7133,7 @@
      ]
     },
     {
-     "line": 2141,
+     "line": 2140,
      "kind": "listener",
      "features": [
       "combat",
@@ -7177,7 +7155,7 @@
      ]
     },
     {
-     "line": 2186,
+     "line": 2185,
      "kind": "listener",
      "features": [
       "live",
@@ -7189,7 +7167,7 @@
      ]
     },
     {
-     "line": 2376,
+     "line": 2375,
      "kind": "call",
      "features": [
       "live",
@@ -7204,7 +7182,7 @@
      ]
     },
     {
-     "line": 2379,
+     "line": 2378,
      "kind": "call",
      "features": [
       "live",
@@ -7785,7 +7763,7 @@
    },
    "effects": [
     {
-     "line": 2141,
+     "line": 2140,
      "kind": "listener",
      "features": [
       "combat",
@@ -7807,7 +7785,7 @@
      ]
     },
     {
-     "line": 2145,
+     "line": 2144,
      "kind": "listener",
      "features": [
       "combat"
@@ -7820,7 +7798,7 @@
      ]
     },
     {
-     "line": 2145,
+     "line": 2144,
      "kind": "listener",
      "features": [
       "combat"
@@ -7830,7 +7808,7 @@
      ]
     },
     {
-     "line": 2145,
+     "line": 2144,
      "kind": "listener",
      "features": [
       "combat"
@@ -7844,7 +7822,7 @@
      ]
     },
     {
-     "line": 2145,
+     "line": 2144,
      "kind": "listener",
      "features": [
       "combat"
@@ -7854,7 +7832,7 @@
      ]
     },
     {
-     "line": 2145,
+     "line": 2144,
      "kind": "listener",
      "features": [
       "combat"
@@ -8493,7 +8471,7 @@
    },
    "effects": [
     {
-     "line": 1982,
+     "line": 1981,
      "kind": "listener",
      "features": [
       "library",
@@ -8510,13 +8488,12 @@
       "data-launch13",
       "data-profile13",
       "data-report13",
-      "data-resume13",
       "data-scene13",
       "data-section13"
      ]
     },
     {
-     "line": 1988,
+     "line": 1987,
      "kind": "listener",
      "features": [
       "live",
@@ -8529,35 +8506,35 @@
      ]
     },
     {
-     "line": 2006,
+     "line": 2005,
      "kind": "assignment",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2006,
+     "line": 2005,
      "kind": "assignment",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2006,
+     "line": 2005,
      "kind": "assignment",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2006,
+     "line": 2005,
      "kind": "call",
      "features": [
       "maps"
      ]
     },
     {
-     "line": 2018,
+     "line": 2017,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8567,7 +8544,7 @@
      ]
     },
     {
-     "line": 2018,
+     "line": 2017,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8577,7 +8554,7 @@
      ]
     },
     {
-     "line": 2018,
+     "line": 2017,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8587,7 +8564,7 @@
      ]
     },
     {
-     "line": 2018,
+     "line": 2017,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8597,7 +8574,7 @@
      ]
     },
     {
-     "line": 2018,
+     "line": 2017,
      "kind": "assignment",
      "features": [
       "maps"
@@ -8607,7 +8584,7 @@
      ]
     },
     {
-     "line": 2018,
+     "line": 2017,
      "kind": "listener",
      "features": [
       "maps"
@@ -8617,7 +8594,7 @@
      ]
     },
     {
-     "line": 2021,
+     "line": 2020,
      "kind": "listener",
      "features": [
       "maps"
@@ -8630,7 +8607,7 @@
      ]
     },
     {
-     "line": 2022,
+     "line": 2021,
      "kind": "call",
      "features": [
       "maps",
@@ -8638,7 +8615,7 @@
      ]
     },
     {
-     "line": 2186,
+     "line": 2185,
      "kind": "listener",
      "features": [
       "live",
@@ -8650,7 +8627,7 @@
      ]
     },
     {
-     "line": 2379,
+     "line": 2378,
      "kind": "call",
      "features": [
       "live",
@@ -8859,17 +8836,18 @@
  },
  "crossFeatureEffects": [
   {
-   "line": 120,
+   "line": 119,
    "kind": "call",
    "features": [
     "library",
+    "live",
     "shell",
     "storage"
    ],
    "summary": "connectEngine({newSession:()=>newSession(),openSession:id=>openSession(id),showC"
   },
   {
-   "line": 130,
+   "line": 129,
    "kind": "assignment",
    "features": [
     "shell",
@@ -8881,10 +8859,9 @@
    ]
   },
   {
-   "line": 131,
+   "line": 130,
    "kind": "listener",
    "features": [
-    "library",
     "preparation",
     "shell",
     "storage"
@@ -8896,7 +8873,6 @@
    "handles": [
     "data-action",
     "data-clear-image",
-    "data-open-s",
     "data-step"
    ],
    "vueDependents": {
@@ -8905,12 +8881,9 @@
      "src/components/SessionZeroReportPreview.vue",
      "src/components/Spellbook.vue",
      "src/features/library/CampaignHome.vue",
+     "src/features/library/CampaignSessions.vue",
      "src/features/library/SessionZeroWelcome.vue",
-     "src/screens/CampaignSessions.vue",
      "src/screens/WritingWizard.vue"
-    ],
-    "data-open-s": [
-     "src/screens/CampaignSessions.vue"
     ],
     "data-step": [
      "src/screens/WritingWizard.vue"
@@ -8918,7 +8891,7 @@
    }
   },
   {
-   "line": 132,
+   "line": 131,
    "kind": "listener",
    "features": [
     "preparation",
@@ -8934,7 +8907,7 @@
    ]
   },
   {
-   "line": 623,
+   "line": 622,
    "kind": "assignment",
    "features": [
     "shell",
@@ -8946,7 +8919,7 @@
    ]
   },
   {
-   "line": 654,
+   "line": 653,
    "kind": "listener",
    "features": [
     "preparation",
@@ -8974,7 +8947,7 @@
    }
   },
   {
-   "line": 655,
+   "line": 654,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9012,8 +8985,8 @@
      "src/components/SessionZeroReportPreview.vue",
      "src/components/Spellbook.vue",
      "src/features/library/CampaignHome.vue",
+     "src/features/library/CampaignSessions.vue",
      "src/features/library/SessionZeroWelcome.vue",
-     "src/screens/CampaignSessions.vue",
      "src/screens/WritingWizard.vue"
     ],
     "data-delrow": [
@@ -9033,7 +9006,7 @@
    }
   },
   {
-   "line": 778,
+   "line": 777,
    "kind": "call",
    "features": [
     "library",
@@ -9042,7 +9015,7 @@
    "summary": "campaigns.setOpenHook(()=>{nxCamera={x:0,y:0,k:1};nxSelected='';nxTool='move';op"
   },
   {
-   "line": 779,
+   "line": 778,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9084,7 +9057,7 @@
    }
   },
   {
-   "line": 782,
+   "line": 781,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9099,7 +9072,7 @@
    ]
   },
   {
-   "line": 785,
+   "line": 784,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9119,7 +9092,7 @@
    }
   },
   {
-   "line": 974,
+   "line": 973,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9134,7 +9107,7 @@
    ]
   },
   {
-   "line": 975,
+   "line": 974,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9149,7 +9122,7 @@
    ]
   },
   {
-   "line": 977,
+   "line": 976,
    "kind": "listener",
    "features": [
     "library",
@@ -9178,7 +9151,7 @@
    ]
   },
   {
-   "line": 978,
+   "line": 977,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9199,7 +9172,7 @@
    }
   },
   {
-   "line": 979,
+   "line": 978,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9220,7 +9193,7 @@
    }
   },
   {
-   "line": 1031,
+   "line": 1030,
    "kind": "listener",
    "features": [
     "live",
@@ -9235,7 +9208,6 @@
    ],
    "handles": [
     "data-container5",
-    "data-draft5",
     "data-hid5",
     "data-history5",
     "data-local5",
@@ -9245,15 +9217,10 @@
     "data-sheet5",
     "data-usepreset5",
     "data-variation5"
-   ],
-   "vueDependents": {
-    "data-draft5": [
-     "src/screens/CampaignSessions.vue"
-    ]
-   }
+   ]
   },
   {
-   "line": 1032,
+   "line": 1031,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9271,7 +9238,7 @@
    ]
   },
   {
-   "line": 1359,
+   "line": 1358,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9283,7 +9250,7 @@
    ]
   },
   {
-   "line": 1465,
+   "line": 1464,
    "kind": "call",
    "features": [
     "preparation",
@@ -9292,7 +9259,7 @@
    "summary": "reports5.push(['Flexible preparation',()=>[['Opening',prep().opening8],['Possibl"
   },
   {
-   "line": 1467,
+   "line": 1466,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9304,7 +9271,7 @@
    ]
   },
   {
-   "line": 1470,
+   "line": 1469,
    "kind": "assignment",
    "features": [
     "shell",
@@ -9318,7 +9285,7 @@
    ]
   },
   {
-   "line": 1514,
+   "line": 1513,
    "kind": "call",
    "features": [
     "preparation",
@@ -9327,7 +9294,7 @@
    "summary": "Object.assign(meaning11,safetyInfo,{'Dungeons & Dragons 5e — 2024':'The revised "
   },
   {
-   "line": 1794,
+   "line": 1793,
    "kind": "listener",
    "features": [
     "resources",
@@ -9355,7 +9322,7 @@
    }
   },
   {
-   "line": 1982,
+   "line": 1981,
    "kind": "listener",
    "features": [
     "library",
@@ -9373,7 +9340,6 @@
     "data-launch13",
     "data-profile13",
     "data-report13",
-    "data-resume13",
     "data-scene13",
     "data-section13"
    ],
@@ -9383,17 +9349,8 @@
      "src/screens/GameLaunch.vue",
      "src/screens/SessionReport.vue"
     ],
-    "data-launch13": [
-     "src/screens/CampaignSessions.vue"
-    ],
     "data-profile13": [
      "src/screens/GameLaunch.vue"
-    ],
-    "data-report13": [
-     "src/screens/CampaignSessions.vue"
-    ],
-    "data-resume13": [
-     "src/screens/CampaignSessions.vue"
     ],
     "data-section13": [
      "src/components/LiveNavigation.vue"
@@ -9401,7 +9358,7 @@
    }
   },
   {
-   "line": 1983,
+   "line": 1982,
    "kind": "listener",
    "features": [
     "live",
@@ -9413,7 +9370,7 @@
    ]
   },
   {
-   "line": 1986,
+   "line": 1985,
    "kind": "call",
    "features": [
     "live",
@@ -9423,7 +9380,7 @@
    "summary": "setInterval(()=>{if(route!=='live13')return;clockUI13();let l=session()?.data.li"
   },
   {
-   "line": 1988,
+   "line": 1987,
    "kind": "listener",
    "features": [
     "live",
@@ -9437,7 +9394,7 @@
    ]
   },
   {
-   "line": 1999,
+   "line": 1998,
    "kind": "listener",
    "features": [
     "live",
@@ -9468,7 +9425,7 @@
    }
   },
   {
-   "line": 2022,
+   "line": 2021,
    "kind": "call",
    "features": [
     "maps",
@@ -9477,7 +9434,7 @@
    "summary": "setInterval(()=>{if(route==='live13'||dialog15.open||publicAsset15)status15()},6"
   },
   {
-   "line": 2140,
+   "line": 2139,
    "kind": "listener",
    "features": [
     "live",
@@ -9501,7 +9458,7 @@
    }
   },
   {
-   "line": 2141,
+   "line": 2140,
    "kind": "listener",
    "features": [
     "combat",
@@ -9524,7 +9481,7 @@
    ]
   },
   {
-   "line": 2186,
+   "line": 2185,
    "kind": "listener",
    "features": [
     "live",
@@ -9537,7 +9494,7 @@
    ]
   },
   {
-   "line": 2353,
+   "line": 2352,
    "kind": "listener",
    "features": [
     "preparation",
@@ -9549,7 +9506,7 @@
    ]
   },
   {
-   "line": 2376,
+   "line": 2375,
    "kind": "call",
    "features": [
     "live",
@@ -9565,7 +9522,7 @@
    ]
   },
   {
-   "line": 2379,
+   "line": 2378,
    "kind": "call",
    "features": [
     "live",

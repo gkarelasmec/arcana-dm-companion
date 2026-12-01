@@ -16,8 +16,8 @@
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
-  "dataAttributes": 182,
-  "dataAttributesHandledByEngineInVue": 33,
+  "dataAttributes": 181,
+  "dataAttributesHandledByEngineInVue": 29,
   "islandKindsRegistered": 21,
   "islandKindsUsedByEngine": 21,
   "storageKeys": 9,
@@ -303,7 +303,6 @@
     "rank8",
     "resourceDialog4",
     "resources13",
-    "sessionScreen",
     "smartDraw11",
     "smartPick11",
     "wizardScreen"
@@ -418,8 +417,7 @@
   "../domain/campaign.js": {
    "ready": [
     "(boot)",
-    "newSession",
-    "sessionScreen"
+    "newSession"
    ],
    "zero": [
     "(boot)",
@@ -678,8 +676,8 @@
    "src/components/SessionZeroReportPreview.vue",
    "src/components/Spellbook.vue",
    "src/features/library/CampaignHome.vue",
+   "src/features/library/CampaignSessions.vue",
    "src/features/library/SessionZeroWelcome.vue",
-   "src/screens/CampaignSessions.vue",
    "src/screens/WritingWizard.vue"
   ],
   "data-apply-field": [
@@ -699,9 +697,6 @@
   "data-delrow": [
    "src/components/MemberCharacterSheet.vue"
   ],
-  "data-draft5": [
-   "src/screens/CampaignSessions.vue"
-  ],
   "data-filename": [
    "src/components/MemberCharacterSheet.vue",
    "src/screens/WorldMapAttachment.vue"
@@ -717,15 +712,12 @@
    "src/screens/GameLaunch.vue",
    "src/screens/SessionReport.vue"
   ],
-  "data-launch13": [
-   "src/screens/CampaignSessions.vue"
-  ],
   "data-open-c": [
    "src/features/library/CampaignHome.vue",
    "src/features/library/CampaignLibrary.vue"
   ],
   "data-open-s": [
-   "src/screens/CampaignSessions.vue"
+   "src/features/library/CampaignSessions.vue"
   ],
   "data-p": [
    "src/components/MemberCharacterSheet.vue"
@@ -752,15 +744,9 @@
   "data-replay14": [
    "src/screens/SessionLifecycleActions.vue"
   ],
-  "data-report13": [
-   "src/screens/CampaignSessions.vue"
-  ],
   "data-reporttool18": [
-   "src/screens/CampaignSessions.vue",
+   "src/features/library/CampaignSessions.vue",
    "src/screens/SessionReport.vue"
-  ],
-  "data-resume13": [
-   "src/screens/CampaignSessions.vue"
   ],
   "data-section13": [
    "src/components/LiveNavigation.vue"
@@ -849,8 +835,8 @@
     "src/components/SessionZeroReportPreview.vue",
     "src/components/Spellbook.vue",
     "src/features/library/CampaignHome.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -1139,14 +1125,8 @@
    ]
   },
   "data-draft5": {
-   "engine": [
-    "(boot)"
-   ],
-   "engineHandles": [
-    "(boot)"
-   ],
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "data-edge4": {
@@ -1182,7 +1162,7 @@
     "review4"
    ],
    "files": [
-    "src/screens/CampaignSessions.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/screens/SessionReport.vue"
    ]
   },
@@ -1460,9 +1440,6 @@
    ],
    "engineHandles": [
     "(boot)"
-   ],
-   "files": [
-    "src/screens/CampaignSessions.vue"
    ]
   },
   "data-layer5": {
@@ -1739,7 +1716,7 @@
     "(boot)"
    ],
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "data-open7": {
@@ -2052,9 +2029,6 @@
    ],
    "engineHandles": [
     "(boot)"
-   ],
-   "files": [
-    "src/screens/CampaignSessions.vue"
    ]
   },
   "data-report5": {
@@ -2079,19 +2053,8 @@
     "(boot)"
    ],
    "files": [
-    "src/screens/CampaignSessions.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/screens/SessionReport.vue"
-   ]
-  },
-  "data-resume13": {
-   "engine": [
-    "(boot)"
-   ],
-   "engineHandles": [
-    "(boot)"
-   ],
-   "files": [
-    "src/screens/CampaignSessions.vue"
    ]
   },
   "data-return4": {
@@ -2637,7 +2600,7 @@
     "src/components/WritingStudio.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
-    "src/screens/CampaignSessions.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/stores/campaigns.js",
@@ -2692,7 +2655,7 @@
    ],
    "engineMentions": 1,
    "files": [
-    "src/screens/CampaignSessions.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue"
    ]
@@ -2731,8 +2694,8 @@
    ],
    "engineMentions": 2,
    "files": [
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/WritingWizard.vue"
@@ -2912,7 +2875,7 @@
   "dash10": {
    "selectors": 3,
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "dialog": {
@@ -3030,7 +2993,7 @@
   "empty10": {
    "selectors": 1,
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "error": {
@@ -3087,8 +3050,8 @@
    "files": [
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/WritingWizard.vue"
@@ -3301,8 +3264,8 @@
     "src/components/TurnResources.vue",
     "src/components/TurnTracker.vue",
     "src/features/library/CampaignLibrary.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/WritingWizard.vue"
    ]
@@ -3406,7 +3369,7 @@
    "files": [
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "help": {
@@ -3417,7 +3380,8 @@
    "engineMentions": 8,
    "files": [
     "src/features/library/CampaignHome.vue",
-    "src/features/library/CampaignLibrary.vue"
+    "src/features/library/CampaignLibrary.vue",
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "help6-marker": {
@@ -3469,7 +3433,7 @@
     "src/components/AudioMiniPlayer.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/composables/reportPreferences.js",
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "hint": {
@@ -3643,7 +3607,7 @@
    ],
    "engineMentions": 78,
    "files": [
-    "src/screens/CampaignSessions.vue",
+    "src/domain/campaign.js",
     "src/screens/SessionLifecycleActions.vue"
    ]
   },
@@ -4038,7 +4002,7 @@
    ],
    "engineMentions": 14,
    "files": [
-    "src/screens/CampaignSessions.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/screens/GameLaunch.vue"
    ]
   },
@@ -4200,7 +4164,7 @@
    "engineMentions": 5,
    "files": [
     "src/features/library/CampaignLibrary.vue",
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "plus": {
@@ -4321,9 +4285,9 @@
     "src/designSystem.js",
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/NewCampaignDialog.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionLifecycleActions.vue",
     "src/screens/SessionReport.vue",
@@ -4508,7 +4472,7 @@
     "src/components/Spellbook.vue",
     "src/components/WritingStudio.vue",
     "src/features/library/CampaignLibrary.vue",
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "searchfilters8": {
@@ -4583,25 +4547,25 @@
   "sessionlist": {
    "selectors": 2,
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "sessionno": {
    "selectors": 3,
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "sessionrow": {
    "selectors": 13,
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "sessiontools10": {
    "selectors": 5,
    "files": [
-    "src/screens/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue"
    ]
   },
   "sheet-suggestion": {
@@ -4739,8 +4703,8 @@
    "files": [
     "src/components/ArcanaHeader.vue",
     "src/features/library/CampaignLibrary.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue"
    ]
@@ -4840,9 +4804,9 @@
     "src/components/WeekdayField.vue",
     "src/components/WritingStudio.vue",
     "src/features/library/CampaignHome.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/SessionZeroWelcome.vue",
     "src/screens/CampaignLocations.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWorkspace.vue",
@@ -4962,7 +4926,7 @@
   },
   "status": {
    "selectors": 7,
-   "engineMentions": 172,
+   "engineMentions": 170,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -4984,7 +4948,7 @@
     "src/composables/workspacePlanning.js",
     "src/domain/backupValidation.js",
     "src/domain/campaign.js",
-    "src/screens/CampaignSessions.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/screens/CharacterKnowledgeMatrix.vue",
     "src/screens/PartyManagement.vue",
     "src/screens/RelationshipFilters.vue",
@@ -4993,6 +4957,7 @@
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
     "src/screens/WritingWizard.vue",
+    "src/stores/sessions.js",
     "src/stores/storage.js"
    ]
   },
@@ -5280,10 +5245,10 @@
     "src/components/WritingStudio.vue",
     "src/domain/combat.js",
     "src/features/library/CampaignLibrary.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/DeleteCampaignDialog.vue",
     "src/features/library/NewCampaignDialog.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/WritingWizard.vue",

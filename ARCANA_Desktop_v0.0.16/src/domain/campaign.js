@@ -1,5 +1,5 @@
-// Campaign rules, moved from the legacy engine in step 4 (zero, ready, the new campaign record, and what the library
-// and the main menu show). They touch no storage or page: they read the campaign passed in, or build a new one with IDs
+// Campaign rules, moved from the legacy engine in step 4 (zero, ready, the new campaign record, and what the library,
+// the main menu and the sessions screen show). They touch no storage or page: they read the campaign passed in, or build a new one with IDs
 // from the caller.
 
 /** The campaign's Session Zero (the session numbered 0), or undefined. */
@@ -52,4 +52,23 @@ export const summarizeForHome = c => ({
   name: c.name,
   sessionCount: c.sessions.length,
   ready: isCampaignReady(c),
+})
+
+/**
+ * What the sessions screen shows for a session (step 4; the screen read the stored record before). `live` and
+ * `hasReport` say whether the session has live play and a report. `lifecycle` is what `SessionLifecycleActions`
+ * reads, in the record's shape, as a new object each time, so the component updates after a change in place.
+ */
+export const summarizeForSessionList = s => ({
+  id: s.id,
+  number: s.number,
+  title: s.title,
+  status: s.status,
+  live: Boolean(s.data.live13),
+  hasReport: Boolean(s.data.report13),
+  lifecycle: {
+    id: s.id,
+    status: s.status,
+    data: { live13: s.data.live13, playSnapshot13: s.data.playSnapshot13, runHistory14: s.data.runHistory14 },
+  },
 })
