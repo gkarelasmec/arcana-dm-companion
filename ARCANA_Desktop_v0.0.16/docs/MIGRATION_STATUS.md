@@ -165,7 +165,7 @@ before the next starts. None changes stored names or formats.
 | 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
-| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | In progress, awaiting screenshot approval |
+| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Open     |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
 | 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
 
@@ -341,8 +341,12 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 4 (`migration/step-4-library-screens`, not yet pushed; the owner approves the screenshots
-  first):**
+- **Step 4, pull request 4 (`migration/step-4-library-screens`, open):**
+  - Owner's decisions (December 1, 2026): the dialog screenshots are approved as they are, without the DM Guide "?"
+    markers until the help moves in step 5. The visible Vuetify glitches (field outlines, the focus ring, the label)
+    come from Vuetify's base styles not being loaded; they are fixed app-wide in a separate pull request right after
+    this one, which also removes the dialogs' local workarounds. `tests/visual/approved.json` approves
+    `new-campaign-dialog` against base `72a5cd5`; delete it once this pull request is merged.
   - Screens: `CampaignHome.vue`, `CampaignLibrary.vue` and `SessionZeroWelcome.vue` moved from `src/screens/` to
     `src/features/library/` and read the campaigns store instead of props: the library's `libraryList`, the main
     menu's `homeRecent` and `list`, and the welcome's `current`. The summaries are `summarizeForLibrary` and
@@ -812,8 +816,8 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     for focus to enter the dialog (before, it pressed Escape too early to tell).
   - Lint, format check, check and `map:check` passed (671 bindings). `npm test` 104 of 104, unit 147 of 147, build
     passed, `npx playwright test` 42 of 42, `npm run test:electron` 3 of 3. `npm run test:visual -- --base 72a5cd5`: 8
-    of 9 scenes match; "new campaign dialog" differs, as planned, pending the owner's approval. Main menu, library and
-    welcome match the base.
+    of 9 scenes match; "new campaign dialog" differs, as planned, and the owner approved it. Main menu, library and
+    welcome match the base. With the approval recorded, the comparison passes 9 of 9.
   - One full browser run had two tests time out loading the page while three extra local servers were running; with
     them stopped, all 42 passed.
 - Step 4, pull request 3, local, December 1, 2026, on Windows 11 with Node 24.14.0:
@@ -1169,16 +1173,15 @@ By feature (pull request 2):
   Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
   shared one when Writing Studio is migrated (step 7)?
-- The New Campaign and Delete dialogs (step 4, pull request 4) have no DM Guide "?" markers: the engine adds them only
-  inside the native `<dialog>` (`help6Decorate`). Hover and focus help still work. Accept until the help moves in step
-  5, or widen the engine's selector now?
-- Vuetify's base styles aren't loaded (step 2), and this shows: `--v-theme-overlay-multiplier` is unset, so a hovered
-  `VBtn` anywhere in the app (for example in the relationship dialog) turns into an opaque block, and outlined fields
-  have small gaps in their outline. The two new dialogs work around it locally. Fix it app-wide as separate work?
 
 ## Next task
 
-1. Step 4, pull request 4 (`migration/step-4-library-screens`): the owner approves the dialog screenshots and decides
-   on the DM Guide markers; then record the approval in `tests/visual/approved.json`, push and open the pull request.
-2. After the owner merges it: step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the
-   stores. Reviewed by a fresh Opus 5.5 session before it is merged.
+1. Step 4, pull request 4 (`migration/step-4-library-screens`): read CI; the owner merges it.
+2. Approved by the owner (December 1, 2026): the Vuetify base styles fix (`migration/step-4-vuetify-base-styles`).
+   Vuetify's base styles aren't loaded (step 2), so `--v-theme-overlay-multiplier` is unset (a hovered `VBtn` anywhere
+   turns into an opaque block, for example in the relationship dialog), outlined fields have gaps in their outline,
+   and the legacy focus outline doubles Vuetify's. Load what Vuetify's components need without changing legacy
+   screens, compare every scene, and remove the two dialogs' local workarounds and `approved.json` once pull request
+   4 is merged.
+3. Then step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the stores. Reviewed by a
+   fresh Opus 5.5 session before it is merged.
