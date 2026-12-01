@@ -5,8 +5,11 @@
 // Temporary, while features are still in the engine: actions change the database in place and don't save; the engine
 // saves right after, as before. The open campaign's route, session (`sid`) and step stay in the engine.
 //
-// Getters return fresh copies (a new array, a new top-level object) each time the database is saved or the current or
-// recent campaign changes, so screens see changes made in place. Read them; change data only through actions.
+// Getters return fresh copies of the top level only (a new array, a new campaign object) each time the database is
+// saved or the current or recent campaign changes, so a screen that reads them sees changes made in place. The records
+// inside are the stored objects: the campaigns in `list` and the sessions of `current` keep their identity after a
+// change. Vue doesn't re-render a child component whose prop is the same object, so don't pass a nested stored record
+// to a child as a prop; pass values, or an object built from them. Read getters; change data only through actions.
 
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'

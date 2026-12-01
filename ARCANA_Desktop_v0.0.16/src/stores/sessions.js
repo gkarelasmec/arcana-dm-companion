@@ -2,8 +2,14 @@
 // database; actions call the engine through the adapter's entry points, because the current session (`sid`), the
 // preparation step and the route stay in the engine during step 4. It holds no current session yet.
 //
-// Getters return fresh copies (a new array, a new top-level object) each time the database is saved or another
-// campaign opens, so screens see changes made in place. Read them; change data only through actions.
+// Getters return fresh copies of the top level only (a new array, a new Session Zero object) each time the database is
+// saved or another campaign opens, so a screen that reads them sees changes made in place. The sessions in `list` and
+// the nested data of `sessionZero` are the stored objects and keep their identity after a change. Vue doesn't
+// re-render a child component whose prop is the same object, so don't pass a nested stored record to a child as a
+// prop; pass values, or an object built from them. Read getters; change data only through actions.
+//
+// Pinia wraps actions: when the engine function returns a promise (opening a session in progress or paused does),
+// `create` and `open` return a promise that settles a few microtasks later than the engine's.
 
 import { defineStore } from 'pinia'
 import { computed } from 'vue'

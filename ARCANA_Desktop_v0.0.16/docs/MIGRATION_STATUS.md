@@ -368,6 +368,11 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - Tests: `tests/unit/campaigns-store.spec.js` (13) and two more in `legacy-adapter.spec.js`. No older test changed.
   - Feature rules: `cid` replaced by `campaigns`. Map regenerated: 673 bindings (3 fewer), 110 overrides (3 fewer).
     `ENGINE_MAP.md` (step 4 library items) and `FEATURE_GUIDE.md` (the stores and the entry points) updated.
+  - Review fixes: the store comments and the `FEATURE_GUIDE.md` stores row now say that getters copy only the top
+    level, so a child component must get values or an object built from them, not a nested stored record; the sessions
+    store's comment notes that Pinia delays a promise the engine returns. Four unit tests and two browser tests added
+    (below). `ENGINE_MAP.md`: the main click handler is at line 138 and the live handler at 1993 (they said 190 and
+    2062).
 - **Step 4, pull request 2 ([#26](https://github.com/gkarelasmec/arcana-dm-companion/pull/26), `migration/step-4-storage-store`, merged as `68b6d66`):**
   - `src/services/campaignRepository.js`: `createCampaignRepository`, the minimal repository interface (`load`,
     `loadLegacy`, `save`, `subscribe`, `connected`) over the step 3 `metadataRepository.js`. It holds the connection
@@ -767,7 +772,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     engine state at that moment, so the order of the remembering and the resets shows), navigation, saves (with the
     database), dialogs, toasts, screen props, errors thrown, and after every step the open campaign, the remembered
     one, `sid`, `step`, the route, the reset preparation and story graph state, the database and the dialog error.
-    No difference. The other 2,384 engine lines are identical to the base. 27 planted mistakes (10 in the store, 3 in
+    No difference. The other 2,383 engine lines are identical to the base. 27 planted mistakes (10 in the store, 3 in
     the service, 4 in the record, 10 in the new engine lines) were reported, except one: calling the hook after making
     the campaign current changes nothing the engine can see, because the hook doesn't read it. The unit test that
     checks the hook runs first fails on it. Two other planted mistakes were replaced first, because their changes
@@ -779,6 +784,28 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Pushed as `0a6b828` (the remote branch was checked to point to it) and opened as #27.
   - Not covered: the new getters and the sessions store's actions aren't used by any screen yet (pull requests 4 and
     5), so only the unit tests run them.
+  - CI on `edb7250`: all seven jobs passed.
+  - Review by a fresh Opus 5.5 session, read-only at `edb7250`: can be merged, no behavior difference. Its own
+    equivalence script (720 cases: three databases, one with duplicate IDs; eight starts, including `localStorage`
+    blocked when the global is read; 30 random sequences each, with HTML-special titles and view state changed before
+    reopening) found no difference, and the store getters matched direct database reads after every step. Its script
+    caught 36 of its 37 planted mistakes (the miss is the hook order, as above); the pull request's unit tests caught
+    24. It reran every local check with the same results. Findings: (1) getters copy only the top level, so a child
+    component given a nested stored record as a prop doesn't re-render after a change in place (shown in a real Vue
+    tree), while the comments said screens see changes made in place; (2) test gaps: `sessionZero` returning the
+    stored record, the `localStorage` lookup at call time, removing with duplicate IDs, and no browser test for
+    "Continue campaign" after a reload or for the resets on opening; (3) Pinia delays a promise the session actions
+    return; (4) "2,384 identical engine lines" was 2,383; (5) `ENGINE_MAP.md` gave old handler lines. All fixed as
+    listed under Done.
+  - After the review fixes, local, same machine: new unit tests for `sessionZero` through a dependent computed, the
+    `localStorage` lookup on each call (also with a global that throws when read), removing every campaign with a
+    duplicate ID, and the one-level copy; new browser tests "offers to continue the last opened campaign, also after a
+    reload" and "resets the party member and the story graph view when a campaign opens". Each was checked against a
+    planted mistake: `sessionZero` not copied, storage looked up at import time (two forms), removing only the first
+    match, no camera reset, no party member reset, no `localStorage` write, no boot read. Every one failed its test,
+    and all passed after restoring. Lint, format check, check and `map:check` passed (673 bindings), `npm test` 104
+    of 104, unit 139 of 139, build passed, `npx playwright test` 42 of 42, `npm run test:visual` 9 of 9 against
+    `68b6d66`, `npm run test:electron` 3 of 3.
 - Step 4, pull request 2, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script ran the engine's storage lines from `d76c62f` (state, `metaRead13`,
     `metaWrite13`, the boot lines, the save queue and `save()`, the recovery reset, the unsaved-changes prompt, the
@@ -1052,6 +1079,9 @@ By feature (pull request 2):
   can't be serialized, the recovery "Replace" button, and the `#saveStatus` texts. The rewritten IndexedDB write test
   in `tests/persistence-queue.test.cjs` passes its own callbacks, so the store's wiring of them is covered by the unit
   tests only.
+- Campaigns store (step 4, pull request 3): the browser test covers the party member and story graph camera resets
+  when a campaign opens, not the open panels, relationship focus, selected graph item or graph tool; the equivalence
+  scripts cover those.
 
 ## Known limits
 
@@ -1082,10 +1112,13 @@ By feature (pull request 2):
   Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
   shared one when Writing Studio is migrated (step 7)?
+- Store getters copy only the top level (step 4, pull request 3). For pull request 4: should screens get values (or
+  objects built for the screen) from the getters, or should the getters copy deeper? Decide before the Home and
+  Library screens read them.
 
 ## Next task
 
-1. Step 4, pull request 3 (#27, `migration/step-4-campaigns-store`): read CI, and have a fresh Opus 5.5 session review it
-   before the owner merges it.
+1. Step 4, pull request 3 (#27, `migration/step-4-campaigns-store`): reviewed, review findings fixed; read CI on the
+   fix commit, then the owner merges it.
 2. After the owner's approval: step 4, pull request 4 (`migration/step-4-library-screens`): Home, Library and the
    Session Zero welcome on the stores, the New Campaign and Delete dialogs in Vuetify (owner approves the screenshots).

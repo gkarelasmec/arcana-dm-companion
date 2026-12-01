@@ -4359,7 +4359,8 @@
     "src/components/AttachmentProgress.vue",
     "src/screens/CampaignHome.vue",
     "src/screens/SessionZeroWelcome.vue",
-    "src/screens/WritingWizard.vue"
+    "src/screens/WritingWizard.vue",
+    "src/stores/sessions.js"
    ]
   },
   "progresscopy12": {
@@ -5106,7 +5107,9 @@
    "engineMentions": 34,
    "files": [
     "src/components/ArcanaHeader.vue",
-    "src/components/ArcanaTooltip.vue"
+    "src/components/ArcanaTooltip.vue",
+    "src/stores/campaigns.js",
+    "src/stores/sessions.js"
    ]
   },
   "topright": {

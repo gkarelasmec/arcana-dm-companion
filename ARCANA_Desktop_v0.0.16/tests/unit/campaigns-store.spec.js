@@ -63,6 +63,29 @@ describe('last opened campaign', () => {
     expect(readRecentCampaign(blocked)).toBe(null)
     expect(() => writeRecentCampaign('c1', blocked)).not.toThrow()
   })
+
+  // Reading the `localStorage` global itself throws when the browser blocks storage, so the default looks it up on
+  // each call, inside the try.
+  it('looks up localStorage on each call by default, and treats a blocked global as blocked', () => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+    const use = value => Object.defineProperty(globalThis, 'localStorage', { configurable: true, ...value })
+    try {
+      const first = memoryStorage({ [RECENT_CAMPAIGN_KEY]: 'c1' })
+      use({ value: first })
+      expect(readRecentCampaign()).toBe('c1')
+      const second = memoryStorage({ [RECENT_CAMPAIGN_KEY]: 'c2' })
+      use({ value: second })
+      expect(readRecentCampaign()).toBe('c2')
+      writeRecentCampaign('c3')
+      expect([first.calls.length, second.calls.at(-1)]).toEqual([1, ['set', RECENT_CAMPAIGN_KEY, 'c3']])
+      use({ get: blocked })
+      expect(readRecentCampaign()).toBe(null)
+      expect(() => writeRecentCampaign('c4')).not.toThrow()
+    } finally {
+      if (descriptor) Object.defineProperty(globalThis, 'localStorage', descriptor)
+      else delete globalThis.localStorage
+    }
+  })
 })
 
 describe('campaigns store', () => {
@@ -140,6 +163,12 @@ describe('campaigns store', () => {
     ])
   })
 
+  it('removes every campaign with the ID, as the filter did', () => {
+    storage.database.campaigns.push(campaignRecord('c1', 'Harbor copy', []))
+    campaigns.remove('c1')
+    expect(storage.database.campaigns.map(campaign => campaign.name)).toEqual(['Mire'])
+  })
+
   it('gives screens fresh copies after each save request, so changes made in place show', () => {
     campaigns.open('c1', { write() {} })
     const name = computed(() => campaigns.current?.name)
@@ -151,6 +180,9 @@ describe('campaigns store', () => {
     expect([name.value, count.value]).toEqual(['Harbor renamed', 3])
     expect(campaigns.current).not.toBe(storage.database.campaigns[0])
     expect(campaigns.list).not.toBe(storage.database.campaigns)
+    // Only the top level is copied: the records inside are the stored objects (see the store's header comment).
+    expect(campaigns.list[0]).toBe(storage.database.campaigns[0])
+    expect(campaigns.current.sessions).toBe(storage.database.campaigns[0].sessions)
   })
 })
 
@@ -191,6 +223,19 @@ describe('sessions store', () => {
     campaign.sessions.push(sessionRecord('z1', 1, 'Draft'))
     storage.revision++
     expect([ready.value, count.value, sessions.sessionZero.status]).toEqual([true, 2, 'Completed'])
+  })
+
+  it('gives a fresh Session Zero copy after a save request, so a screen reading it sees the change', () => {
+    campaigns.open('c2', { write() {} })
+    const status = computed(() => sessions.sessionZero?.status)
+    expect(status.value).toBe('Draft')
+    const zero = storage.database.campaigns[1].sessions[0]
+    zero.status = 'Completed'
+    storage.revision++
+    expect(status.value).toBe('Completed')
+    expect(sessions.sessionZero).not.toBe(zero)
+    // Only the top level is copied: the sessions in the list are the stored objects (see the store's header comment).
+    expect(sessions.list[0]).toBe(zero)
   })
 
   it("calls the engine's current entry points to add and open sessions", () => {

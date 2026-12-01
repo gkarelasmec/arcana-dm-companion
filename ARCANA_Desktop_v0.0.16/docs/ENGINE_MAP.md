@@ -186,8 +186,9 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
 - [ ] `setCampaign` has 1 version since step 4, pull request 3 (it had 4). `newSession` has 3; versions 0 and 1 are
       replaced and unreachable. `openSession` has 4; version 0 is unreachable.
 - [ ] Its Vue screens (`CampaignHome`, `CampaignLibrary`, `CampaignSessions`) send `data-open-c`, `data-open-s` and
-      `data-action` to the main click handler (line 190), and `data-launch13`, `data-resume13`, `data-report13` to the
-      live handler (line 2062). Both handlers must keep working for the other features until they move.
+      `data-action` to the main click handler (line 138 since step 4, pull request 3), and `data-launch13`,
+      `data-resume13`, `data-report13` to the live handler (line 1993). Both handlers must keep working for the other
+      features until they move.
 - [ ] Uses `screens.show` for the Vue screens it already has. Opening a campaign writes to `localStorage` through the
       campaigns store (since step 4, pull request 3).
 
@@ -197,7 +198,7 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
 smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
 
 - [ ] `render` and `go` chains (above). Routing moves to Vue Router in step 5.
-- [ ] `data-action` is handled in shell code as well as at line 190.
+- [ ] `data-action` is handled in shell code as well as in the main click handler (line 138).
 - [ ] Help and tooltips: `data-suppress-help` and `data-vue-tooltip` from five Vue components.
 - [ ] Notifications already go through `recordNotification`.
 
