@@ -92,8 +92,6 @@ function submit() {
 .campaign-dialog {
   padding: 24px;
   border: 1px solid #77716b;
-  /* Vuetify's base styles (not loaded, step 2) define this; without it a hovered button's overlay turns opaque. */
-  --v-theme-overlay-multiplier: 1;
 }
 .campaign-dialog h2 {
   margin-bottom: 10px;
@@ -109,13 +107,6 @@ function submit() {
   .campaign-dialog-fields {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-/* Vuetify's base styles aren't loaded (step 2), so the browser's own input look would show through. */
-.campaign-dialog :deep(input),
-.campaign-dialog :deep(textarea) {
-  background: transparent;
-  border: 0;
-  color: inherit;
 }
 .campaign-dialog-optional {
   margin-left: 6px;

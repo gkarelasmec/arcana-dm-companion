@@ -57,8 +57,6 @@ function confirm() {
 .campaign-dialog {
   padding: 24px;
   border: 1px solid #77716b;
-  /* Vuetify's base styles (not loaded, step 2) define this; without it a hovered button's overlay turns opaque. */
-  --v-theme-overlay-multiplier: 1;
 }
 .campaign-dialog h2 {
   margin-bottom: 10px;

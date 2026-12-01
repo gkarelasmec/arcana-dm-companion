@@ -29,8 +29,14 @@ const vuetify = createVuetify({
       },
     },
   },
+  // Focused fields outline in the theme's gold, the app's focus color. The legacy focus ring is turned off inside
+  // Vuetify fields (src/styles/vuetify-base.css), so this is their one focus indicator.
   defaults: {
-    VCombobox: { variant: 'outlined', density: 'compact', hideDetails: true },
+    VAutocomplete: { color: 'primary' },
+    VCombobox: { variant: 'outlined', density: 'compact', hideDetails: true, color: 'primary' },
+    VFileInput: { color: 'primary' },
+    VTextField: { color: 'primary' },
+    VTextarea: { color: 'primary' },
   },
 })
 

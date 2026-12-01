@@ -115,8 +115,14 @@ engine route, which the owner must approve.
 - Use the `arcana` theme. Pass theme colors by name (`color="primary"`); in CSS, use
   `rgb(var(--v-theme-primary))` and the theme's custom variables such as `var(--v-arcana-menu-border)`. Put new global
   defaults or theme values in `designSystem.js`, not in single components.
-- Don't wrap anything in `v-app` and don't import `vuetify/styles`. Vuetify's base styles would change legacy screens;
-  step 2 decides this.
+- Don't wrap anything in `v-app` and don't import `vuetify/styles`: its reset would change legacy screens (step 2).
+  `src/styles/vuetify-base.css` loads the parts Vuetify's components need instead (the `:root` variables, pseudo-element
+  `box-sizing`, a reset for inputs inside `.v-field`), in a cascade layer below `legacy`. If a Vuetify component looks
+  wrong in a way its own docs don't explain, a missing base style is the first suspect: add what it needs there, limited
+  to Vuetify's classes, and check the screenshots.
+- Focused Vuetify fields outline in the theme's gold (`color: 'primary'` defaults in `designSystem.js`), and the
+  legacy focus ring is turned off inside them while Vuetify marks them focused, so a field shows one focus indicator.
+  A field with its own focus style must make it win over its other border rules.
 - Native elements only where Vuetify has no suitable component. Usual mapping:
 
 | Element | Vuetify |
@@ -147,8 +153,6 @@ layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dia
 - Return focus to the control that opened it (`useReturnFocus` in `src/features/library/returnFocus.js`). Vuetify
   does this only for dialogs opened through its activator slot.
 - `scrim="#08080c"` and `opacity="0.72"` match the legacy backdrop.
-- Vuetify's base styles aren't loaded (step 2), so in scoped CSS reset `input` and `textarea` (background, border)
-  and set `--v-theme-overlay-multiplier: 1`; without it a hovered `VBtn` turns into an opaque block.
 
 ### Styles
 

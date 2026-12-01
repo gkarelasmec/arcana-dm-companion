@@ -6,14 +6,15 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 4 (Store pattern), pull request 4 of 6; pull requests 1 (#24), 2 (#26) and 3 (#27) are merged. Steps 0 to 3 are complete: step
+- **Step:** 4 (Store pattern), between pull requests 4 and 5 of 6: the Vuetify base styles fix (#29) comes first;
+  pull requests 1 (#24), 2 (#26), 3 (#27) and 4 (#28) are merged. Steps 0 to 3 are complete: step
   3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
   owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `72a5cd5` (merge of pull request #27).
-- **Work branch:** `migration/step-4-library-screens`.
-- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 37 commits
+- **Integration branch:** `migration/vue-vuetify`, at `a15ff05` (merge of pull request #28).
+- **Work branch:** `migration/step-4-vuetify-base-styles`.
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 41 commits
   behind the integration branch and has none of its own; bringing it up to date is the owner's call.
 
 ## Approved step 0 plan
@@ -165,7 +166,7 @@ before the next starts. None changes stored names or formats.
 | 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
-| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Open, #28 |
+| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Merged, #28 |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
 | 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
 
@@ -341,7 +342,37 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 4 ([#28](https://github.com/gkarelasmec/arcana-dm-companion/pull/28), `migration/step-4-library-screens`, open):**
+- **Vuetify base styles ([#29](https://github.com/gkarelasmec/arcana-dm-companion/pull/29), `migration/step-4-vuetify-base-styles`, from `72a5cd5`, open; approved by the owner as the
+  next work after pull request 4 (#28), and its 6 changed screenshots approved, December 1, 2026):**
+  - `tests/visual/approved.json`: after pull request 4 was merged, the 6 approved screenshots are listed against the
+    new base `a15ff05` (the same changes), with `new-campaign-dialog`, which the owner also approved. Delete the file
+    once this is merged.
+  - `src/styles/vuetify-base.css` (new), imported in `src/main.js` before `arcana.css`: a cascade layer
+    `vuetify-base` below `legacy` with what Vuetify's components need from its base styles: `--v-theme-overlay-multiplier`
+    and `--v-scrollbar-offset` on `:root` (without the multiplier a hovered or focused `VBtn` turned into an opaque
+    block app-wide), `box-sizing: inherit` for the pseudo-elements of Vuetify's classes (the notch of outlined fields
+    drew its bottom edge 1px low), and the reset's form rules for inputs inside `.v-field` (the browser's grey input
+    box showed inside fields that no legacy rule styles, such as Location Connections' search and filters). Legacy rules
+    still win where they set the same property, so legacy screens are unchanged. The full `vuetify/styles` stays out:
+    its reset sets margins, paddings and form styles on every element.
+  - Focus: one indicator per field. `designSystem.js` defaults `color: 'primary'` for `VAutocomplete`, `VCombobox`,
+    `VFileInput`, `VTextField` and `VTextarea`, so a focused field outlines in gold, and `vuetify-base.css` turns the
+    legacy focus ring off inside a field while Vuetify marks it focused (an `!important` rule in the lower layer beats
+    the legacy `!important` ring). When Vuetify hasn't noticed the focus (a native autofocus), the legacy ring stays.
+  - `AdvancementField.vue`: its focused border never applied, because `.v-field.v-field` was more specific than
+    `.v-field--focused`; the legacy ring hid that. The focused rule now uses `.v-field.v-field--focused`. A bug fix,
+    reported here: with the ring off, the field would otherwise have shown no focus.
+  - Test: `tests/e2e/vuetify-base.spec.js` (hover tint, input reset, one focus indicator, a legacy button unchanged). It
+    fails without the stylesheet and with the layers in the wrong order.
+  - `FEATURE_GUIDE.md`: the Vuetify section explains the base layer and the focus rule.
+  - After pull request 4 was merged (`a15ff05`), the integration branch was merged in. Conflicts: this file (both
+    entries kept), the identifier inventory (regenerated) and `approved.json` (both added it; rewritten for the new
+    base). The New Campaign and Delete dialogs' local workarounds (input reset, overlay multiplier) and the feature
+    guide's note about them were removed: the base layer covers them.
+  - Not done: Vuetify's transitions (also in its base styles) aren't loaded, so dialogs and menus still appear without
+    animation, as today.
+- **Step 4, pull request 4 ([#28](https://github.com/gkarelasmec/arcana-dm-companion/pull/28), `migration/step-4-library-screens`, merged as
+  `a15ff05`; all seven CI jobs passed):**
   - Owner's decisions (December 1, 2026): the dialog screenshots are approved as they are, without the DM Guide "?"
     markers until the help moves in step 5. The visible Vuetify glitches (field outlines, the focus ring, the label)
     come from Vuetify's base styles not being loaded; they are fixed app-wide in a separate pull request right after
@@ -795,6 +826,25 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Vuetify base styles, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - `npm run test:visual -- --base 72a5cd5`: 6 screenshots in 3 scenes differ, all in Vuetify fields: the doubled
+    focus ring gone and a gold field outline instead (relationship dialog and menu, advancement menu), the 1px outline
+    edges fixed (Session Zero step 0, relationship dialog), and the browser's grey input box gone from Location
+    Connections (Session Zero step 8 and the connections graph, which moved 4px up). Every legacy-only screen matches:
+    main menu, library, sessions, the New Campaign dialog (still legacy on this base), every preparation step, all live
+    sections, the report and the Player Screen. With the approval recorded, the comparison passes 9 of 9.
+  - Checked in the browser: a hovered `VBtn` overlay is 0.04 (it was opaque); the built CSS declares
+    `@layer vuetify-base,legacy` before `@layer legacy`.
+  - Lint, format check, check and `map:check` passed; `npm test` 104 of 104, unit 139 of 139, build passed,
+    `npx playwright test` 43 of 43, `npm run test:electron` 3 of 3. Two earlier full browser runs had page-load
+    timeouts (7, then 2 tests) while my dev server and two preview servers were still running; the two failing specs
+    passed 36 of 36 alone, and with the servers stopped the full run passed.
+  - After merging in `a15ff05` and removing the dialogs' workarounds: lint, format check, check and `map:check`
+    passed (671 bindings); `npm test` 104 of 104, unit 147 of 147, build passed, `npx playwright test` 43 of 43,
+    `npm run test:electron` 3 of 3. `npm run test:visual -- --base a15ff05`: the same 6 screenshots differ, plus
+    `new-campaign-dialog` (one gold outline on the focused title instead of the legacy ring around it, and the
+    outline edges fixed), approved by the owner; the other scenes match. CI on `663d191`: the five other jobs passed;
+    both screenshot jobs failed on `new-campaign-dialog` alone, before the approval was recorded.
 - Step 4, pull request 4, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script ran the base engine's library paths (from `72a5cd5`: `setCampaign`, the
     library, main menu and welcome props, `newCampaign`, the delete dialog, the main click handler) with the base
@@ -1167,8 +1217,9 @@ By feature (pull request 2):
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
-- The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`. Should it be looked
-  into (possibly the missing Vuetify base styles), and when?
+- The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`, and it stays with the
+  Vuetify base styles loaded, so it isn't caused by them either: the compact fields sit with no space between them.
+  Should it be looked into, and when?
 - Deleting a campaign removes its metadata but leaves its attachments in `arcana.dm.assets.v002`. Step 4 keeps this.
   Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
@@ -1176,12 +1227,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 4 (#28, `migration/step-4-library-screens`): read CI; the owner merges it.
-2. Approved by the owner (December 1, 2026): the Vuetify base styles fix (`migration/step-4-vuetify-base-styles`).
-   Vuetify's base styles aren't loaded (step 2), so `--v-theme-overlay-multiplier` is unset (a hovered `VBtn` anywhere
-   turns into an opaque block, for example in the relationship dialog), outlined fields have gaps in their outline,
-   and the legacy focus outline doubles Vuetify's. Load what Vuetify's components need without changing legacy
-   screens, compare every scene, and remove the two dialogs' local workarounds and `approved.json` once pull request
-   4 is merged.
-3. Then step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the stores. Reviewed by a
+1. Vuetify base styles (#29, `migration/step-4-vuetify-base-styles`): the integration branch with pull request 4
+   is merged in and the dialogs' workarounds are removed; read CI, then the owner merges it.
+2. Then step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the stores. Reviewed by a
    fresh Opus 5.5 session before it is merged.
