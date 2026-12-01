@@ -4,12 +4,12 @@ import { createVuetify } from 'vuetify'
 import ScheduleField from '../../src/components/ScheduleField.vue'
 
 // A Vuetify-based component. The field only saves while it is attached to the page.
-function render(dispatch) {
+function render(dispatch, path = 'date') {
   return mount(ScheduleField, {
     attachTo: document.body,
     global: { plugins: [createVuetify()] },
     props: {
-      model: { id: 'x-date', kind: 'date', path: 'date', sessionId: 's1', label: 'Session Date', value: '2026-03-04' },
+      model: { id: 'x-date', kind: 'date', path, sessionId: 's1', label: 'Session Date', value: '2026-03-04' },
       dispatch,
     },
   })
@@ -26,6 +26,9 @@ describe('ScheduleField', () => {
     const dispatch = vi.fn(() => true)
     const field = render(dispatch)
     expect(field.find('input').element.value).toBe('3/4/2026')
+    const picker = field.get('button[aria-label="Open calendar for Session Date"]')
+    expect(picker.classes()).toContain('v-btn--variant-outlined')
+    expect(picker.attributes('aria-expanded')).toBe('false')
 
     await type(field, '12/31/2026')
 
@@ -35,6 +38,12 @@ describe('ScheduleField', () => {
       value: '2026-12-31',
     })
     expect(field.find('input').element.value).toBe('12/31/2026')
+    field.unmount()
+  })
+
+  it('uses the tonal trigger for the Session Zero date only', () => {
+    const field = render(vi.fn(), 'zeroDate')
+    expect(field.get('button[aria-label="Open calendar for Session Date"]').classes()).toContain('v-btn--variant-tonal')
     field.unmount()
   })
 

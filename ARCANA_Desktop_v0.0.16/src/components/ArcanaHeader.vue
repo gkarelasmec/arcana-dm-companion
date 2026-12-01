@@ -1,4 +1,7 @@
 <script setup>
+import { mdiMenu } from '@mdi/js'
+import ArcanaButton from './ArcanaButton.vue'
+import ArcanaTooltip from './ArcanaTooltip.vue'
 import ArcanaNotifications from './ArcanaNotifications.vue'
 </script>
 
@@ -13,7 +16,9 @@ import ArcanaNotifications from './ArcanaNotifications.vue'
     </div>
     <div class="topright">
       <span class="status" id="saveStatus"><span class="dot"></span>Local mode</span>
-      <button class="ghost" id="homeBtn">Campaigns</button>
+      <ArcanaTooltip v-slot="{ trigger }" tooltip-id="arcana-tip-main-menu" text="Return to the main menu. Pending edits must be saved before leaving.">
+        <ArcanaButton v-bind="trigger" kind="secondary" id="homeBtn" type="button" :prepend-icon="mdiMenu" data-suppress-help>Main Menu</ArcanaButton>
+      </ArcanaTooltip>
       <ArcanaNotifications />
     </div>
   </header>

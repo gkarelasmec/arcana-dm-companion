@@ -85,8 +85,6 @@ test('Review dashboard prioritizes required fields and routes missing references
   const review = api()
   assert.ok(review.checks.some(item => !item.ok && item.critical && item.step === 0))
   assert.deepEqual(Array.from((await review.inspectReferences()).issues, issue => issue.step), [0, 8, 7])
-  const wizard = readFileSync(require.resolve('../src/screens/WritingWizard.vue'), 'utf8')
-  assert.match(wizard, /:data-step="issue.step"/)
   assert.match(engine, /setStep\(Number\(d.step\)\)/)
   assert.deepEqual(target.data.sectionCompletion, before.sectionCompletion)
 })
@@ -99,11 +97,12 @@ test('mounted Review and Finalize sends issue shortcuts through the wizard navig
   const compiled = compileScript(descriptor, { id: 'review-fixture', inlineTemplate: true, genDefaultAs: 'Wizard' }).content
   const code = compiled.replace(/^import (.*?) from (['"])(.*?)\2;?$/gm, (_, binding, _quote, source) =>
     source === 'vue' ? 'const ' + binding.replace(/\bas\b/g, ':') + ' = Vue'
+      : source.endsWith('/ArcanaButton.vue') ? 'const ' + binding + ' = button'
       : binding.startsWith('{') ? 'const ' + binding + ' = components' : 'const ' + binding + ' = passthrough')
   const passthrough = (props, { slots }) => Vue.h('div', slots.default?.({ trigger: {} }))
   const button = (_, { slots, attrs }) => Vue.h('button', attrs, slots.default?.())
   const components = new Proxy({}, { get: (_, name) => name === 'VBtn' ? button : passthrough })
-  const Wizard = runInNewContext(code + '\nWizard', { Vue, components, passthrough })
+  const Wizard = runInNewContext(code + '\nWizard', { Vue, components, passthrough, button })
   const node = (type, text = '') => ({ type, text, children: [], props: {} })
   const root = node('root')
   let destination

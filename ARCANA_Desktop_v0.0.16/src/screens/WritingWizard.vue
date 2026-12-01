@@ -1,6 +1,9 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
+import { mdiArrowLeft, mdiCheckboxBlankOutline, mdiCheckboxMarked } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
+import ArcanaButton from '../components/ArcanaButton.vue'
+import RulesConfiguration from './RulesConfiguration.vue'
 import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
@@ -33,6 +36,7 @@ const props = defineProps({
   worldMaps: Array,
   mapLocations: Object,
   campaignFramework: Object,
+  rulesConfiguration: Object,
   startingLocation: Object,
   campaignLocations: Object,
   locationConnections: Object,
@@ -46,9 +50,12 @@ const props = defineProps({
   reviewDashboard: Object,
   exportBackup: Function,
   uploadWorldMap: Function,
+  readWorldMapImage: Function,
   assignMap: Function,
   editWorldMap: Function,
 })
+
+const wizardButton = computed(() => props.preparation ? 'button' : ArcanaButton)
 
 const navigationGroups = props.preparation
   ? { 0: 'Orientation', 3: 'Story & world', 6: 'Challenges & objectives', 9: 'Rewards & presentation' }
@@ -57,6 +64,14 @@ const sectionStates = ref({})
 const savingCompletion = ref(false)
 const relationshipView = ref(null)
 const reviewReferences = ref(null)
+const reviewGroups = computed(() => {
+  const checks = props.reviewDashboard?.checks.filter(item => !item.ok) || []
+  return [
+    { label: 'Required', items: checks.filter(item => item.critical) },
+    { label: 'Needs attention', items: [...checks.filter(item => !item.critical), ...(reviewReferences.value?.issues || [])] },
+  ].filter(group => group.items.length)
+})
+const reviewedSectionCount = computed(() => props.sections.filter(section => isDone(section) && !needsReview(section)).length)
 watch(() => props.reviewDashboard, async (dashboard, _, cleanup) => {
   reviewReferences.value = null
   if (!dashboard) return
@@ -70,6 +85,7 @@ const selectedBriefing = computed(() => briefingId.value && props.zeroWorkspace?
 const briefingPending = ref(false)
 const briefingApproval = ref(null)
 const briefingMessage = ref('')
+const isBriefingApproved = computed(() => Boolean(briefingApproval.value ?? selectedBriefing.value?.approved))
 function selectBriefing() {
   briefingApproval.value = null
   briefingMessage.value = ''
@@ -185,7 +201,7 @@ async function toggleFocus() {
   props.onFocusChange(focused.value)
   await nextTick()
   const target = focused.value ? workspaceDock.value : sidebarDock.value
-  target?.$el.focus({ preventScroll: true })
+  target?.querySelector('.zero-dock, .dock-button')?.focus({ preventScroll: true })
 }
 </script>
 
@@ -193,9 +209,18 @@ async function toggleFocus() {
   <div class="wizard">
     <aside class="sidebar" data-suppress-help>
       <div class="sidebar-head wizard-sidebar-head">
-        <div class="wizard-sidebar-controls">
-          <button class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
-          <FocusModeButton ref="sidebarDock" :active="focused" @toggle="toggleFocus" />
+        <div ref="sidebarDock" class="wizard-sidebar-controls">
+          <ArcanaTooltip v-if="!preparation" v-slot="{ trigger }" tooltip-id="arcana-tip-wizard-back" text="Return to this campaign's sessions after saving pending edits.">
+            <ArcanaButton v-bind="trigger" kind="secondary"
+              class="zero-back"
+              :prepend-icon="mdiArrowLeft"
+              data-action="exitWizard"
+            >
+              Back to Sessions
+            </ArcanaButton>
+          </ArcanaTooltip>
+          <button v-else class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
+          <FocusModeButton :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
         </div>
         <div class="eyebrow">{{ campaignName }}</div>
         <h2 class="wizard-session-title">{{ sessionLabel }}</h2>
@@ -208,7 +233,9 @@ async function toggleFocus() {
       <nav class="stepnav" data-vue-writing-nav>
         <template v-for="section in sections" :key="section.id">
           <div v-if="navigationGroups[section.id]" class="navgroup10">{{ navigationGroups[section.id] }}</div>
-          <button
+          <component
+            :is="wizardButton"
+            :kind="preparation ? undefined : 'navigation'"
             type="button"
             :data-step="section.id"
             :class="{ active: activeStep.id === section.id }"
@@ -218,51 +245,66 @@ async function toggleFocus() {
             <span>{{ section.title }}</span>
             <span v-if="updateCompletion" class="stepcheck" :aria-label="isDone(section) ? 'Completed' : undefined">{{ isDone(section) ? '\u2713' : '' }}</span>
             <span v-else class="stepcheck">{{ section.skipped ? '–' : section.visited ? '✓' : '' }}</span>
-          </button>
+          </component>
         </template>
       </nav>
       <div class="finalnav">
         <div class="eyebrow">{{ preparation ? 'Session Finalization' : 'Campaign Finalization' }}</div>
-        <button type="button" :data-step="finalStepId" :class="{ active: activeStep.id === finalStepId }">
+        <component :is="wizardButton" :kind="preparation ? undefined : 'navigation'" type="button" :data-step="finalStepId" :aria-current="activeStep.id === finalStepId ? 'step' : undefined" :class="{ active: activeStep.id === finalStepId }">
           <span>◇</span><span>Review &amp; Finalize</span>
-        </button>
+        </component>
       </div>
     </aside>
     <section class="workspace">
       <div class="workmain" :class="{ 'nexus-wide': wide }">
-        <div class="breadcrumb wizard-breadcrumb">
-          <FocusModeButton v-if="focused" ref="workspaceDock" :active="focused" @toggle="toggleFocus" />
+        <div ref="workspaceDock" class="breadcrumb wizard-breadcrumb">
+          <FocusModeButton v-if="focused" :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
           <span>Campaign / {{ campaignName }} / {{ sessionLabel }}</span>
         </div>
         <div class="workhead wizard-workhead">
           <div class="eyebrow">{{ activeStep.id === finalStepId ? (preparation ? 'SESSION FINALIZATION' : 'CAMPAIGN FINALIZATION') : `STEP ${activeStep.number} / ${sections.length}` }}</div>
-          <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
-            <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
-          </ArcanaTooltip>
-          <template v-if="updateCompletion && activeStep.id !== finalStepId">
-            <div v-for="section in sections.filter(section => section.id === activeStep.id)" :key="section.id" class="completion-actions">
-              <span v-if="isDone(section)">Completed</span>
-              <span v-if="needsReview(section)" class="small muted">Edited since confirmation</span>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" @click="updateSection(section, !isDone(section))">
-                {{ isDone(section) ? 'Reopen' : 'Mark as Done' }}
-              </VBtn>
-            </div>
-          </template>
+          <div class="wizard-title-row">
+            <ArcanaTooltip v-slot="{ trigger }" tooltip-id="arcana-tip-wizard-title" :text="activeStep.description">
+              <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
+            </ArcanaTooltip>
+            <template v-if="updateCompletion && activeStep.id !== finalStepId">
+              <div
+                v-for="section in sections.filter(section => section.id === activeStep.id)"
+                :key="section.id"
+                class="section-completion"
+                data-suppress-help
+              >
+                <ArcanaButton :kind="isDone(section) ? 'primary' : 'secondary'"
+                  class="section-completion-toggle"
+                  :prepend-icon="isDone(section) ? mdiCheckboxMarked : mdiCheckboxBlankOutline"
+                  :aria-pressed="isDone(section)"
+                  :disabled="savingCompletion"
+                  @click="updateSection(section, !isDone(section))"
+                >
+                  {{ isDone(section) ? 'Section Completed' : 'Complete Section' }}
+                </ArcanaButton>
+                <div v-if="needsReview(section)" class="completion-actions">
+                  <span class="small muted">Edited since confirmation</span>
+                  <ArcanaButton kind="neutral" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</ArcanaButton>
+                </div>
+              </div>
+            </template>
+          </div>
         </div>
         <section v-if="updateCompletion && activeStep.id === finalStepId" class="sectionpanel">
-          <h2>Section Completion</h2>
+          <h2>Review sections</h2>
+          <p role="status">{{ reviewedSectionCount }} of {{ sections.length }} sections reviewed</p>
           <div v-for="section in sections" :key="section.id" class="reviewitem">
             <div>
               <h3>{{ section.number }} {{ section.title }}</h3>
-              <p>{{ isDone(section) ? 'Completed' : 'Pending confirmation' }}<span v-if="needsReview(section)"> (edited since confirmation)</span></p>
+              <p>{{ needsReview(section) ? 'Needs re-review' : isDone(section) ? 'Reviewed' : 'Not reviewed' }}</p>
             </div>
             <div class="completion-actions">
-              <VBtn variant="text" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
+              <ArcanaButton kind="neutral" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</ArcanaButton>
+              <ArcanaButton kind="neutral" v-if="needsReview(section)" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</ArcanaButton>
+              <ArcanaButton :kind="isDone(section) ? 'neutral' : 'secondary'" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
                 {{ isDone(section) ? 'Reopen' : 'Confirm' }}
-              </VBtn>
+              </ArcanaButton>
             </div>
           </div>
         </section>
@@ -270,29 +312,28 @@ async function toggleFocus() {
         <section v-if="reviewDashboard" class="sectionpanel">
           <h2>Campaign Integrity</h2>
           <p class="small">Optional preparation and section confirmations do not block finalization.</p>
-          <div v-for="item in reviewDashboard.checks.filter(item => !item.ok)" :key="item.label" class="reviewitem">
-            <span>{{ item.critical ? 'Critical' : 'Attention' }} &middot; {{ item.label }}</span>
-            <VBtn variant="text" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
-          </div>
+          <section v-for="group in reviewGroups" :key="group.label">
+            <h3>{{ group.label }}</h3>
+            <div v-for="item in group.items" :key="item.label" class="reviewitem">
+              <span>{{ item.label }}</span>
+              <ArcanaButton kind="neutral" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</ArcanaButton>
+            </div>
+          </section>
           <div v-if="reviewReferences?.artwork.length" class="inline wrapline">
             <img v-for="image in reviewReferences.artwork" :key="image.label" :src="image.src" :alt="image.label"
               :width="image.portrait ? 72 : 160" style="max-width:100%;max-height:110px;object-fit:contain" />
           </div>
           <p v-if="!reviewReferences" role="status">Checking local references…</p>
-          <div v-for="issue in reviewReferences?.issues" :key="issue.label" class="reviewitem">
-            <span>Attention &middot; {{ issue.label }}</span>
-            <VBtn variant="text" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
-          </div>
           <p v-if="reviewReferences && !reviewReferences.issues.length && reviewDashboard.checks.every(item => item.ok)">
             All current integrity checks passed.
           </p>
-          <VExpansionPanels variant="accordion">
+          <VExpansionPanels variant="accordion" class="review-disclosure">
             <VExpansionPanel>
-              <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
+              <VExpansionPanelTitle :ripple="false">Optional narrative preparation</VExpansionPanelTitle>
               <VExpansionPanelText>
                 <div v-for="item in reviewDashboard.readiness" :key="item.label" class="reviewitem">
                   <span>{{ item.label }} &middot; {{ item.ready ? 'Available' : 'Not recorded' }}</span>
-                  <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
+                  <ArcanaButton kind="neutral" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</ArcanaButton>
                 </div>
               </VExpansionPanelText>
             </VExpansionPanel>
@@ -302,8 +343,8 @@ async function toggleFocus() {
           <h2>Optional campaign backup</h2>
           <p>This private backup includes campaign attachments and DM-only information.</p>
           <p v-if="lastBackup">Last confirmed backup: {{ lastBackup }}</p>
-          <VBtn variant="outlined" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</VBtn>
-          <VBtn v-if="backupReceipt" variant="text" @click="revealBackup">Open File Location</VBtn>
+          <ArcanaButton kind="secondary" :loading="exportingBackup" :disabled="exportingBackup" @click="saveBackup">Export campaign backup</ArcanaButton>
+          <ArcanaButton kind="neutral" v-if="backupReceipt" @click="revealBackup">Open File Location</ArcanaButton>
           <p v-if="backupReceipt || backupMessage" role="status">{{ backupMessage || ('Saved ' + backupReceipt.filename) }}</p>
         </section>
         <section v-if="campaignFramework" class="sectionpanel">
@@ -354,16 +395,18 @@ async function toggleFocus() {
         <SessionZeroWorkspace v-if="zeroWorkspace" :model="zeroWorkspace">
           <section class="sectionpanel" v-html="zeroWorkspace.notes"></section>
         </SessionZeroWorkspace>
-        <VExpansionPanels v-if="zeroWorkspace" variant="accordion">
+        <VExpansionPanels v-if="zeroWorkspace" variant="accordion" class="journal-disclosures">
           <VExpansionPanel>
-            <VExpansionPanelTitle>Character Briefings</VExpansionPanelTitle>
+            <VExpansionPanelTitle :ripple="false">Character Briefings</VExpansionPanelTitle>
             <VExpansionPanelText>
-              <VAutocomplete v-model="briefingId" :items="zeroWorkspace.roster" item-title="label"
+              <VAutocomplete id="journal-briefing-character" v-model="briefingId" :items="zeroWorkspace.roster" item-title="label"
                 item-value="id" label="Character" clearable :disabled="briefingPending" @update:model-value="selectBriefing" />
               <template v-if="selectedBriefing" :key="briefingId">
+                <p class="briefing-access-status" role="status">Individual report access: {{ isBriefingApproved ? 'Approved for this character' : 'Private' }}</p>
                 <div v-html="selectedBriefing.primary"></div>
                 <details>
                   <summary>Character knowledge</summary>
+                  <p>Only recorded knowledge states appear here. Missing entries are unassessed; they do not imply that the character knows or does not know the information.</p>
                   <ul v-if="selectedBriefing.knowledge.length">
                     <li v-for="item in selectedBriefing.knowledge" :key="item.id">
                       {{ item.title || 'Information entry' }} · {{ item.state }}
@@ -382,20 +425,20 @@ async function toggleFocus() {
                 </details>
                 <details>
                   <summary>Individual report access</summary>
-                  <p>Private instructions stay with the DM.</p>
-                  <p>{{ (briefingApproval ?? selectedBriefing.approved) ? 'Approved for this character' : 'Private' }}</p>
-                  <VBtn variant="text" :disabled="briefingPending" @click="publishBriefing(true)">Approve access</VBtn>
-                  <VBtn variant="text" :disabled="briefingPending" @click="publishBriefing(false)">Revoke access</VBtn>
+                  <p>Approval releases this character's authored briefing fields to their individual report, not to the public party report. Private instructions stay with the DM. Knowledge entry permissions remain separate.</p>
+                  <ArcanaButton kind="secondary" :disabled="briefingPending || isBriefingApproved" @click="publishBriefing(true)">Approve access</ArcanaButton>
+                  <ArcanaButton kind="destructive" :disabled="briefingPending || !isBriefingApproved" @click="publishBriefing(false)">Revoke access</ArcanaButton>
                   <p v-if="briefingMessage" role="status">{{ briefingMessage }}</p>
                 </details>
               </template>
             </VExpansionPanelText>
           </VExpansionPanel>
           <VExpansionPanel>
-            <VExpansionPanelTitle>Session details, knowledge, attachments and reports</VExpansionPanelTitle>
+            <VExpansionPanelTitle :ripple="false">Session details, knowledge, attachments and reports</VExpansionPanelTitle>
             <VExpansionPanelText eager><CharacterKnowledgeMatrix :model="zeroWorkspace.knowledge" /><div v-html="parts[0].html"></div></VExpansionPanelText>
           </VExpansionPanel>
         </VExpansionPanels>
+        <RulesConfiguration v-else-if="rulesConfiguration" :model="rulesConfiguration" />
         <template v-else-if="parts.length > 1">
           <section v-for="part in parts" :key="part.id" class="sectionpanel">
             <h2>{{ part.title }}</h2>
@@ -410,7 +453,7 @@ async function toggleFocus() {
               v-if="part.id === 1"
               :files="worldMaps"
               :locations="mapLocations"
-              :upload="uploadWorldMap"
+              :upload="uploadWorldMap" :read-image="readWorldMapImage"
               :edit="editWorldMap"
             />
           </section>
@@ -431,16 +474,17 @@ async function toggleFocus() {
       </div>
       <div class="workfoot">
         <div>
-          <button class="ghost" data-action="backStep" :disabled="activeStep.id === 0">← Back</button>
-          <button class="ghost" data-action="exitWizard">Save &amp; Exit</button>
+          <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-action="backStep" :disabled="activeStep.id === 0">← Back</component>
+          <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-action="exitWizard">Save &amp; Exit</component>
         </div>
         <div>
           <template v-if="activeStep.id === finalStepId">
-            <button class="primary" data-action="finalize">{{ preparation ? 'Finalize Session Plan' : 'Complete Session Zero' }}</button>
+            <button v-if="preparation" class="primary" data-action="finalize">Finalize Session Plan</button>
+            <ArcanaButton kind="primary" v-else data-action="finalize">Complete Session Zero</ArcanaButton>
           </template>
           <template v-else>
-            <button class="ghost" data-skip>Skip Step</button>
-            <button class="primary" data-action="nextStep">{{ activeStep.id === sections.at(-1).id ? 'Review & Finalize →' : 'Next →' }}</button>
+            <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-skip>Skip Step</component>
+            <component :is="wizardButton" :kind="preparation ? undefined : 'primary'" :class="preparation ? 'primary' : undefined" data-action="nextStep">{{ activeStep.id === sections.at(-1).id ? 'Review & Finalize →' : 'Next →' }}</component>
           </template>
         </div>
       </div>
@@ -449,6 +493,45 @@ async function toggleFocus() {
 </template>
 
 <style scoped>
+.briefing-access-status {
+  font-size: 0.875rem;
+  color: rgb(var(--v-theme-text-secondary, 184, 180, 177));
+  margin-block: 4px 12px;
+}
+
+:deep(.arcana-button--navigation) {
+  width: 100%; min-width: 0; height: auto; min-height: 36px;
+  padding: 6px 8px; justify-content: flex-start;
+  text-transform: none; letter-spacing: normal;
+}
+.stepnav :deep(.arcana-button--navigation) {
+  color: rgb(var(--v-theme-text-secondary));
+  font-weight: 400;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.stepnav :deep(.arcana-button--navigation[aria-current='step']) {
+  color: rgb(var(--v-theme-secondary));
+  background: rgb(var(--v-arcana-selected-gold, 48, 41, 31));
+  border-color: rgb(var(--v-arcana-accent-border, 128, 104, 68));
+  box-shadow: inset 3px 0 rgb(var(--v-theme-primary));
+}
+.workfoot :deep(.arcana-button) {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.workfoot :deep(.arcana-button--outlined) {
+  font-weight: 400;
+  color: rgb(var(--v-theme-on-surface));
+}
+:deep(.arcana-button--navigation .v-btn__content) {
+  display: flex; width: 100%; justify-content: flex-start;
+  text-align: left; gap: 7px; white-space: normal;
+}
+:deep(.arcana-button--navigation .v-btn__content > span:nth-child(2)) {
+  flex: 1; min-width: 0; overflow-wrap: anywhere;
+}
+
 :deep(.nexus-stage:fullscreen) { width: 100vw; height: 100vh; max-height: none; }
 .completion-actions {
   display: flex;
@@ -473,6 +556,19 @@ async function toggleFocus() {
 .wizard .wizard-sidebar-controls .ghost {
   min-height: 44px;
   height: 44px;
+}
+
+.wizard-sidebar-controls:has(.zero-dock) {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.wizard-sidebar-controls .zero-back.v-btn {
+  height: 36px;
+  padding-inline: 6px;
+  letter-spacing: normal;
+  text-transform: none;
+  --v-theme-overlay-multiplier: 1;
 }
 
 .wizard-sidebar-controls .wizard-back {
@@ -518,8 +614,53 @@ async function toggleFocus() {
   padding-bottom: 14px;
 }
 
+.wizard-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.section-completion {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.section-completion .section-completion-toggle {
+  width: 14rem;
+  max-width: 100%;
+  --v-theme-overlay-multiplier: 1;
+}
+
 .wizard-step-title {
   width: fit-content;
   max-width: 100%;
+}
+:deep(.v-expansion-panel-title) {
+  --v-theme-overlay-multiplier: 1;
+  color: rgb(var(--v-theme-on-surface, 239, 233, 223));
+  background: rgb(var(--v-theme-surface, 25, 27, 32));
+}
+:deep(.v-expansion-panel-title:hover:not(:disabled)) {
+  background: rgb(var(--v-arcana-tonal-gold, 51, 42, 31));
+}
+.review-disclosure :deep(.v-expansion-panel-title) {
+  background: rgb(var(--v-theme-surface));
+  color: var(--text);
+}
+
+.review-disclosure :deep(.v-expansion-panel-title:hover:not(:disabled)) {
+  background: rgb(var(--v-arcana-menu-active, 51, 42, 31));
+  color: var(--text);
+}
+
+.journal-disclosures :deep(.v-expansion-panel-title) {
+  color: var(--text);
+}
+
+.journal-disclosures :deep(.v-expansion-panel-title:hover .v-expansion-panel-title__overlay) {
+  background: rgb(var(--v-theme-primary));
+  opacity: 0.1;
 }
 </style>

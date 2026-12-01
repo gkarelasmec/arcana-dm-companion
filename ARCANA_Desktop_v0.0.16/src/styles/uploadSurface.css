@@ -1,0 +1,45 @@
+/* Shared upload surfaces; imported as scoped styles by the existing Vue owners. */
+.arcana-upload-surface,
+.arcana-upload-zone.v-btn {
+  box-sizing: border-box;
+  border: 1px dashed rgb(var(--v-theme-primary, 195, 165, 104));
+  border-radius: 0.5rem;
+  background-color: rgb(var(--v-theme-surface, 25, 27, 32));
+  --v-theme-overlay-multiplier: 1;
+}
+.arcana-upload-zone.v-btn {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  padding: 1rem;
+  white-space: normal;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.arcana-upload-zone :deep(.v-btn__underlay) {
+  opacity: 0;
+}
+.arcana-upload-zone :deep(.v-btn__content) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+.arcana-upload-copy {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.arcana-upload-copy > span,
+.arcana-upload-copy > small {
+  color: rgb(var(--v-theme-text-secondary, 184, 180, 177));
+}
+.arcana-upload-zone.arcana-upload-dragging,
+.arcana-upload-surface.arcana-upload-dragging {
+  background-color: rgb(var(--v-arcana-selected-gold, 48, 41, 31));
+}
+.arcana-upload-zone.v-btn:focus-visible {
+  outline: 2px solid rgb(var(--v-arcana-focus-ring, 242, 212, 154));
+  outline-offset: 2px;
+}

@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { mdiMenuDown } from '@mdi/js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VCheckbox } from 'vuetify/components/VCheckbox'
@@ -35,37 +36,40 @@ async function update(operation, value) {
 
 <template>
   <div class="actions">
-    <VBtn variant="text" :disabled="pending" @click="update(model.archived ? 'restore' : 'archive')">{{ model.archived ? 'Restore' : 'Archive' }}</VBtn>
+    <VBtn size="small" variant="tonal" color="grey-lighten-1" :disabled="pending" @click="update(model.archived ? 'restore' : 'archive')">{{ model.archived ? 'Restore' : 'Archive' }}</VBtn>
     <VBtn variant="text" :disabled="pending || model.first" @click="update('earlier')">Move earlier</VBtn>
     <VBtn variant="text" :disabled="pending || model.last" @click="update('later')">Move later</VBtn>
-    <VBtn v-if="model.archived && !confirming" variant="text" :disabled="pending" @click="confirming = true">Delete</VBtn>
+    <VBtn v-if="model.archived && !confirming" size="small" variant="tonal" color="#bd777b" :disabled="pending" @click="confirming = true">Delete</VBtn>
     <template v-if="confirming">
-      <VBtn variant="outlined" :disabled="pending" @click="update('delete')">Confirm permanent deletion</VBtn>
+      <VBtn size="small" variant="tonal" color="#bd777b" :disabled="pending" @click="update('delete')">Confirm permanent deletion</VBtn>
       <VBtn variant="text" @click="confirming = false">Cancel</VBtn>
     </template>
   </div>
-  <section v-if="model.kind === 'antagonists'">
-    <VBtn variant="text" :disabled="pending" @click="update('duplicate')">Duplicate dossier</VBtn>
-    <VAutocomplete v-model="npc" :items="model.npcChoices" item-title="label" item-value="id"
-      label="Existing campaign NPC (optional)" :disabled="pending" clearable />
-    <VBtn variant="outlined" :disabled="pending || npc === model.npcId"
-      @click="update('linkNpc', npc)">Save NPC link</VBtn>
-  </section>
-  <section v-if="model.kind === 'arcs'">
-    <VAutocomplete v-model="arcLinks" :items="model.arcResources" item-title="label" item-value="id"
-      label="Existing arc resources (optional)" multiple :disabled="pending" />
-    <VBtn variant="outlined" :disabled="pending" @click="update('linkArcResources', arcLinks)">Save arc links</VBtn>
-  </section>
-  <section v-if="model.kind === 'secretEntries'">
-    <VAutocomplete v-model="knowledge" :items="model.knowledgeChoices" item-title="label" item-value="id"
-      label="Existing Knowledge Matrix entry (optional)" :disabled="pending" clearable />
-    <VBtn variant="outlined" :disabled="pending || knowledge === model.knowledgeId"
-      @click="update('linkKnowledge', knowledge)">Save knowledge link</VBtn>
-  </section>
-  <section v-if="model.listLabel && !model.archived">
+  <details v-if="['antagonists', 'arcs', 'secretEntries'].includes(model.kind)" class="story-record-links">
+    <summary>Optional resource connections</summary>
+    <section v-if="model.kind === 'antagonists'">
+      <VBtn variant="text" :disabled="pending" @click="update('duplicate')">Duplicate dossier</VBtn>
+      <VAutocomplete v-model="npc" :items="model.npcChoices" item-title="label" item-value="id"
+        :menu-icon="mdiMenuDown" variant="outlined" density="compact" label="Existing campaign NPC (optional)" :disabled="pending" clearable />
+      <VBtn variant="tonal" color="primary" :disabled="pending || npc === model.npcId"
+        @click="update('linkNpc', npc)">Save NPC link</VBtn>
+    </section>
+    <section v-if="model.kind === 'arcs'">
+      <VAutocomplete v-model="arcLinks" :items="model.arcResources" item-title="label" item-value="id"
+        :menu-icon="mdiMenuDown" variant="outlined" density="compact" label="Existing arc resources (optional)" multiple :disabled="pending" />
+      <VBtn variant="tonal" color="primary" :disabled="pending" @click="update('linkArcResources', arcLinks)">Save arc links</VBtn>
+    </section>
+    <section v-if="model.kind === 'secretEntries'">
+      <VAutocomplete v-model="knowledge" :items="model.knowledgeChoices" item-title="label" item-value="id"
+        :menu-icon="mdiMenuDown" variant="outlined" density="compact" label="Existing Knowledge Matrix entry (optional)" :disabled="pending" clearable />
+      <VBtn variant="tonal" color="primary" :disabled="pending || knowledge === model.knowledgeId"
+        @click="update('linkKnowledge', knowledge)">Save knowledge link</VBtn>
+    </section>
+  </details>
+  <section v-if="model.listLabel && !model.archived" class="story-record-checklist">
     <h4>{{ model.listLabel }}</h4>
     <div v-for="item in model.items" :key="item.id">
-    <VCheckbox :model-value="item.done" :label="item.title" :disabled="pending"
+    <VCheckbox color="primary" :model-value="item.done" :label="item.title" :disabled="pending"
       hide-details @update:model-value="update('toggleItem', { id: item.id, done: $event })" />
       <form v-if="editingItem === item.id" @submit.prevent="update('renameItem', { id: item.id, title: itemTitle })">
         <VTextField v-model="itemTitle" label="Title" :disabled="pending" />
@@ -87,3 +91,23 @@ async function update(operation, value) {
   </section>
   <p v-if="error" role="alert">{{ error }}</p>
 </template>
+
+<style scoped>
+.story-record-links {
+  margin-block: 8px;
+}
+
+.story-record-links > summary {
+  cursor: pointer;
+  padding-block: 4px;
+}
+
+.story-record-links > section,
+.story-record-checklist {
+  margin-top: 8px;
+}
+
+.story-record-links :deep(.v-field) {
+  background: var(--input10);
+}
+</style>

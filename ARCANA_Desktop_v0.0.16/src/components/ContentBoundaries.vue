@@ -7,6 +7,7 @@ import { boundaryChoices, defaultBoundaryTopics } from '../composables/contentBo
 const props = defineProps({ model: Object, dispatch: Function })
 const records = ref(props.model.records)
 const newTopic = ref('')
+const newChoice = ref('Line')
 const pending = ref(false)
 const error = ref('')
 const rows = computed(() => {
@@ -34,13 +35,33 @@ async function save(change) {
 </script>
 
 <template>
-  <p class="small">Optional. A blank topic records no agreement. Use notes without naming anyone.</p>
+    <p class="small">Optional. Record only the boundaries your table needs. Use notes without naming anyone.</p>
+  <div class="boundary-overview">
+    <section v-for="group in [{ choice: 'Line', title: 'Lines: Excluded Content', help: 'Leave these topics out of the game.' }, { choice: 'Veil', title: 'Veils: Off-Screen Content', help: 'These topics can exist without being described or played out.' }]" :key="group.choice">
+      <h3>{{ group.title }}</h3>
+      <p class="small">{{ group.help }}</p>
+      <ul v-if="rows.some(row => row.choice === group.choice)">
+        <li v-for="row in rows.filter(row => row.choice === group.choice)" :key="row.id">{{ row.label }}</li>
+      </ul>
+    </section>
+  </div>
+  <form class="boundary-choices" @submit.prevent="save({ label: newTopic, choice: newChoice, notes: '' })">
+    <VTextField id="boundary-new-topic" v-model="newTopic" label="Custom topic" density="compact" variant="outlined" hide-details />
+    <div class="boundary-choices" role="group" aria-label="New boundary type">
+      <VBtn v-for="choice in ['Line', 'Veil']" :key="choice" type="button" density="compact" variant="tonal"
+        :color="newChoice === choice ? 'primary' : 'grey-lighten-1'" :aria-pressed="newChoice === choice"
+        @click="newChoice = choice">{{ choice }}</VBtn>
+    </div>
+    <VBtn type="submit" :disabled="pending || !newTopic.trim()" color="primary" variant="tonal">Add boundary</VBtn>
+  </form>
+  <details>
+    <summary>Review topics and notes</summary>
   <div v-for="row in rows" :key="row.id" class="boundary-row">
     <span>{{ row.label }}</span>
     <div class="boundary-choices" role="group" :aria-label="row.label">
       <VBtn v-for="choice in boundaryChoices" :key="choice" density="compact" :disabled="pending"
-        :aria-pressed="row.choice === choice" :variant="row.choice === choice ? 'tonal' : 'outlined'"
-        :color="row.choice === choice ? 'primary' : undefined"
+        :aria-pressed="row.choice === choice" variant="tonal"
+        :color="row.choice === choice ? 'primary' : 'grey-lighten-1'"
         @click="save({ ...row, choice: row.choice === choice ? '' : choice })">{{ choice }}</VBtn>
     </div>
     <details>
@@ -51,10 +72,7 @@ async function save(change) {
         variant="outlined" density="compact" @change="save({ ...row, notes: $event.target.value })" />
     </details>
   </div>
-  <form class="boundary-choices" @submit.prevent="save({ label: newTopic, choice: '', notes: '' })">
-    <VTextField v-model="newTopic" label="Custom topic" density="compact" variant="outlined" hide-details />
-    <VBtn type="submit" :disabled="pending || !newTopic.trim()" variant="tonal">Add topic</VBtn>
-  </form>
+  </details>
   <p v-if="error" role="alert">{{ error }}</p>
 </template>
 
@@ -62,4 +80,7 @@ async function save(change) {
 .boundary-row { padding-block: 8px; border-bottom: 1px solid var(--line); }
 .boundary-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block: 6px; }
 .boundary-choices .v-btn { text-transform: none; letter-spacing: normal; }
+.boundary-overview { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-block: 10px; }
+.boundary-overview section { flex: 1 1 14rem; }
+.boundary-overview ul { margin-block: 6px; padding-inline-start: 20px; }
 </style>

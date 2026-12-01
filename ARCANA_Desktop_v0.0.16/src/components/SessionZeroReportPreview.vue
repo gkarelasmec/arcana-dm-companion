@@ -4,16 +4,16 @@ import { numberReportSection, readReportExclusions, reportPreferenceKey, selecte
 import { VCheckbox } from 'vuetify/components/VCheckbox'
 import { VRadio } from 'vuetify/components/VRadio'
 import { VRadioGroup } from 'vuetify/components/VRadioGroup'
-import { docxWritingDocument, docxEmbeddedImage, privateWritingDocxEntries } from '../composables/writingExport.js'
+import { docxWritingDocument, docxEmbeddedImage, docxReportTable, docxReportList, docxReportInline, privateWritingDocxEntries } from '../composables/writingExport.js'
 import { VBtn } from 'vuetify/components/VBtn'
 import { mdiFilePdfBox, mdiFolderOpenOutline, mdiOpenInNew, mdiPrinterOutline } from '@mdi/js'
 import { desktop } from '../services/desktop.js'
 
-const props = defineProps({ model: Object, dispatch: Function })
+const props = defineProps({ model: Object, dispatch: Function, back: Function })
 const parsed = new DOMParser().parseFromString(props.model.html, 'text/html')
 function reportSections(document) {
   return [...document.body.children]
-    .filter(node => node.tagName === 'SECTION' && (node.querySelector('img') || [...node.querySelectorAll('p')].some(p => p.textContent.trim())))
+    .filter(node => node.tagName === 'SECTION' && (node.querySelector('img, table, li') || [...node.querySelectorAll('p')].some(p => p.textContent.trim())))
     .map(node => ({ node, key: node.dataset.reportKey }))
 }
 const sections = reportSections(parsed)
@@ -27,6 +27,20 @@ watch(chosen, value => {
 })
 const headings = sections.map(section => section.node.querySelector('h3')?.textContent || 'Section')
 const options = ref(false)
+const previewScale = ref(null)
+const previewScales = [75, 100, 125, 150]
+const paperStyle = computed(() => previewScale.value === null
+  ? { width: 'min(100%, 210mm)' }
+  : { width: '210mm', zoom: previewScale.value / 100 })
+
+function followContents(event) {
+  const target = event.target.closest('nav a[href^="#report-section-"]')
+  if (!target) return
+  const destination = event.currentTarget.querySelector(target.hash)
+  if (!destination) return
+  event.preventDefault()
+  destination.scrollIntoView({ block: 'start', inline: 'nearest' })
+}
 const theme = ref('classic')
 const themeKey = 'arcana.reportStudio.theme'
 try { theme.value = localStorage.getItem(themeKey) || theme.value } catch {}
@@ -45,6 +59,7 @@ function compose(parsed, selection, artwork) {
   for (const node of parsed.body.children) {
     if (node.tagName !== 'SECTION') cover.append(node.cloneNode(true))
   }
+  for (const paragraph of cover.querySelectorAll('p')) paragraph.style.color = 'inherit'
   for (const asset of artwork || []) {
     const img = parsed.createElement('img')
     img.src = asset.src
@@ -95,7 +110,8 @@ async function docxEntries(snapshot, documents = {}, images = {}) {
   const current = new DOMParser().parseFromString(snapshot, 'text/html')
   const content = []
   let wasCover = false
-  for (const node of current.querySelectorAll('h1,h2,h3,h4,p,nav ol,header img')) {
+  for (const node of current.querySelectorAll('h1,h2,h3,h4,p,nav ol,header img,main table,main ol,main ul')) {
+    if (node.parentElement?.closest('table, ol, ul')) continue
     const inCover = Boolean(node.closest('header'))
     if (wasCover && !inCover) content.push({ type: 'pageBreak' })
     wasCover = inCover
@@ -103,26 +119,22 @@ async function docxEntries(snapshot, documents = {}, images = {}) {
       content.push(await docxEmbeddedImage(node.src, node.alt, node.alt === 'Campaign artwork' ? 500 : 135))
       continue
     }
-    if (node.tagName === 'OL') {
-      content.push({ type: 'orderedList', content: [...node.children].map(item => ({
-        type: 'listItem',
-        content: [{ type: 'paragraph', content: [{
-          type: 'text', text: item.textContent,
-          marks: [{ type: 'link', attrs: { href: item.querySelector('a')?.getAttribute('href') } }],
-        }] }],
-      })) })
-      continue
-    }
     const rich = node.closest('[data-report-rich]')
     if (rich && node !== rich.querySelector(':scope > h3')) continue
+    if (node.tagName === 'OL' || node.tagName === 'UL') {
+      content.push(docxReportList(node))
+      continue
+    }
+    if (node.tagName === 'TABLE') {
+      content.push(docxReportTable(node))
+      continue
+    }
     const heading = /^H[1-4]$/.test(node.tagName)
     const [coverFill, coverText] = wordColors[theme.value]
     content.push({
       type: heading ? 'heading' : 'paragraph',
       attrs: { ...(heading ? { level: Number(node.tagName[1]), bookmark: node.tagName === 'H3' && node.parentElement.id?.startsWith('report-section-') ? node.parentElement.id : undefined } : {}), ...(inCover ? { coverFill } : {}) },
-      content: [...node.childNodes].flatMap(child => child.nodeName === 'BR'
-        ? [{ type: 'hardBreak' }]
-        : [{ type: 'text', text: child.textContent, ...(inCover ? { marks: [{ type: 'textStyle', attrs: { color: '#' + coverText } }] } : {}) }]),
+      content: docxReportInline(node, inCover ? [{ type: 'textStyle', attrs: { color: '#' + coverText } }] : []),
     })
     const richDoc = rich && documents[rich.dataset.reportRich]
     if (richDoc) {
@@ -192,34 +204,64 @@ async function reveal(action) {
 </script>
 
 <template>
+  <section class="sz-report-shell" aria-label="Session Zero report preview" data-suppress-help>
   <h2>Report Preview</h2>
   <p>Verify the audience and content before export. Approved titles and text will be visible. Keep secrets out of released titles.</p>
-  <VBtn variant="text" @click="options = !options">{{ options ? 'Hide report options' : 'Customize report' }}</VBtn>
+  <VBtn color="primary" variant="tonal" @click="options = !options">{{ options ? 'Hide report options' : 'Customize report' }}</VBtn>
   <div v-if="options">
-    <VRadioGroup v-model="theme" label="Report theme" inline>
-      <VRadio label="ARCANA Classic" value="classic" />
-      <VRadio label="Adventurer's Journal" value="journal" />
-      <VRadio label="Print Friendly" value="print" />
+    <VRadioGroup color="primary" v-model="theme" label="Report theme" inline>
+      <VRadio color="primary" label="ARCANA Classic" value="classic" />
+      <VRadio color="primary" label="Adventurer's Journal" value="journal" />
+      <VRadio color="primary" label="Print Friendly" value="print" />
     </VRadioGroup>
-    <VCheckbox v-for="(label, index) in headings" :key="index" v-model="chosen" :value="index" :label="label" hide-details />
+    <VCheckbox color="primary" v-for="(label, index) in headings" :key="index" v-model="chosen" :value="index" :label="label" hide-details />
   </div>
-  <div class="reportpreview" v-html="html"></div>
+    <div class="report-preview-controls" role="group" aria-label="Report preview scale">
+    <VBtn size="small" variant="tonal" :color="previewScale === null ? 'primary' : undefined"
+      :aria-pressed="previewScale === null" @click="previewScale = null">Fit width</VBtn>
+    <VBtn v-for="scale in previewScales" :key="scale" size="small" variant="tonal"
+      :color="previewScale === scale ? 'primary' : undefined" :aria-pressed="previewScale === scale"
+      @click="previewScale = scale">{{ scale }}%</VBtn>
+  </div>
+  <div class="reportpreview" tabindex="0" role="region" aria-label="Report document" @click="followContents">
+    <div class="report-paper" :style="paperStyle" v-html="html"></div>
+  </div>
+  <p v-if="model.audience !== 'dm' && !sections.length" role="status">No content has been released for this audience. Private material is excluded.</p>
   <p v-if="message" role="status">{{ message }}</p>
   <div class="actions">
     <VBtn v-if="receipt" :prepend-icon="mdiOpenInNew" variant="text" @click="reveal('open')">Open File</VBtn>
     <VBtn v-if="receipt" :prepend-icon="mdiFolderOpenOutline" variant="text" @click="reveal('folder')">Open File Location</VBtn>
-    <VBtn data-action="closeModal" :disabled="busy" variant="text">Close</VBtn>
-    <VBtn :disabled="busy" variant="outlined" @click="exportDocx">Export DOCX</VBtn>
-    <VBtn v-if="desktop.has('exportIndividualReports') && model.individualCount" :disabled="busy" variant="outlined"
+    <VBtn :data-action="back ? undefined : 'closeModal'" @click="back?.()" :disabled="busy" color="#b8b5bf" variant="tonal">{{ back ? 'Back to Review & Finalize' : 'Close' }}</VBtn>
+    <VBtn :disabled="busy" color="primary" variant="tonal" @click="exportDocx">Export DOCX</VBtn>
+    <VBtn v-if="desktop.has('exportIndividualReports') && model.individualCount" :disabled="busy" color="primary" variant="tonal"
       title="Exports each character's authorized information using each audience's saved section selection"
       @click="exportIndividualReports">Export All Individual Reports (ZIP)</VBtn>
-    <VBtn data-printreport @click="updateSnapshot" :disabled="busy" :prepend-icon="mdiPrinterOutline" variant="outlined">Print</VBtn>
+    <VBtn data-printreport @click="updateSnapshot" :disabled="busy" :prepend-icon="mdiPrinterOutline" color="primary" variant="tonal">Print</VBtn>
     <VBtn v-if="desktop.has('exportReportPdf')" :loading="busy" :disabled="busy" :prepend-icon="mdiFilePdfBox"
       color="primary" variant="tonal" @click="exportPdf">Export PDF</VBtn>
   </div>
+  </section>
 </template>
 
 <style scoped>
+:global(#modal:has(.sz-report-shell)) {
+  width: min(940px, calc(100vw - 32px));
+}
+.sz-report-shell .reportpreview {
+  max-height: min(55vh, 620px);
+  overflow: auto;
+  color: #24211d;
+  background: #f8f3eb;
+}
+.sz-report-shell .reportpreview :deep(h1),
+.sz-report-shell .reportpreview :deep(h2),
+.sz-report-shell .reportpreview :deep(h3),
+.sz-report-shell .reportpreview :deep(a) { color: #594325; }
+.sz-report-shell .reportpreview :deep(header h1) { color: inherit; }
+.report-preview-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px; }
+.report-paper { margin-inline: auto; }
+.sz-report-shell .actions { row-gap: 8px; }
+.sz-report-shell .v-btn { background-color: transparent; --v-theme-overlay-multiplier: 1; }
 .reportpreview :deep(main table) { width: 100%; border-collapse: collapse; }
 .reportpreview :deep(main td), .reportpreview :deep(main th) { border: 1px solid #9d8b77; padding: 4px 8px; }
 .reportpreview :deep(main th) { font-weight: bold; }

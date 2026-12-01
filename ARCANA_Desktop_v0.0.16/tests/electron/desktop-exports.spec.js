@@ -32,6 +32,9 @@ test('saves the report PDF and a backup through the desktop dialogs and shows ea
     await window.getByText('Report Center', { exact: true }).click()
     await window.locator('[data-report="dm"]').click()
 
+    await expect(window.getByRole('heading', { name: 'Report Studio', level: 1 })).toBeFocused()
+    await expect(window.locator('dialog#modal')).toBeHidden()
+
     // Shown only when the desktop app offers them.
     await expect(window.getByRole('button', { name: 'Export All Individual Reports (ZIP)' })).toBeVisible()
     await window.getByRole('button', { name: 'Export PDF' }).click()
@@ -39,7 +42,8 @@ test('saves the report PDF and a backup through the desktop dialogs and shows ea
     expect(readFileSync(pdf).subarray(0, 5).toString()).toBe('%PDF-')
     await window.getByRole('button', { name: 'Open File Location' }).click()
     await expect.poll(shownInFolder).toEqual([pdf])
-    await window.getByRole('button', { name: 'Close', exact: true }).click()
+    await window.getByRole('button', { name: 'Back to Review & Finalize' }).click()
+    await expect(window.locator('[data-report="dm"]')).toBeFocused()
 
     await window.getByRole('button', { name: 'Export campaign backup' }).click()
     await expect(window.locator('#toast')).toHaveText('Saved private backup: made-up-backup.arcana')

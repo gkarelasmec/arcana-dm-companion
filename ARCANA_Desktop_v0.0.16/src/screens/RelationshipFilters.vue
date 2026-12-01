@@ -20,20 +20,20 @@ function reset() {
 <template>
   <details class="sectionpanel">
     <summary>Network filters</summary>
-    <VCheckbox v-model="filters.autoLayout" label="Preview automatic layout" hide-details />
+    <VCheckbox color="primary" v-model="filters.autoLayout" label="Preview automatic layout" hide-details />
     <VAutocomplete v-for="[field, label] in [['type', 'Relationship type'], ['status', 'Relationship status'], ['visibility', 'Character visibility']]"
       :key="field" v-model="filters[field]" :items="model.edgeOptions[field]" :label="label" clearable />
     <VBtn variant="text" @click="reset">Clear filters</VBtn>
     <VTextField v-model="filters.query" label="Search name or entity type" />
     <VAutocomplete v-model="filters.location" :items="model.locations" item-title="label" item-value="id"
       label="Location" clearable />
-    <VCheckbox v-if="filters.location" v-model="filters.includeChildren" label="Include sublocations" />
+    <VCheckbox color="primary" v-if="filters.location" v-model="filters.includeChildren" label="Include sublocations" />
     <VAutocomplete v-if="filters.location" v-model="filters.locationRole"
       :items="['Current Location', 'Residence', 'Origin', 'Affiliation']" label="Location relationship role" clearable />
     <VAutocomplete v-model="filters.arc" :items="model.arcs" item-title="label" item-value="id" label="Story arc" clearable />
     <VAutocomplete v-model="filters.entityType" :items="model.entityTypes" label="Entity type" clearable />
     <VAutocomplete v-model="filters.entity" :items="model.entities" item-title="name" item-value="id"
       label="Focus on an entity" clearable />
-    <VCheckbox v-if="filters.entity" v-model="filters.secondDegree" label="Include second-degree connections" />
+    <VCheckbox color="primary" v-if="filters.entity" v-model="filters.secondDegree" label="Include second-degree connections" />
   </details>
 </template>

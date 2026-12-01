@@ -1,5 +1,7 @@
 import { mount } from '@vue/test-utils'
+import { createVuetify } from 'vuetify'
 import { describe, expect, it } from 'vitest'
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 import CampaignSessions from '../../src/screens/CampaignSessions.vue'
 
 const session = (number, title, status, data = {}) => ({ id: `s${number}`, number, title, status, data })
@@ -15,6 +17,7 @@ const campaign = {
 const render = (props = {}) =>
   mount(CampaignSessions, {
     props: { campaign, ready: true, normalize: value => value.toLowerCase(), ...props },
+    global: { plugins: [createVuetify({ icons: { defaultSet: 'mdi', aliases, sets: { mdi } } })] },
   })
 const titles = screen => screen.findAll('.sessionrow h3').map(heading => heading.text())
 

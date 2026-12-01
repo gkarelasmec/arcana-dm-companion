@@ -1,11 +1,22 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { mdiArrowLeft, mdiPlus, mdiExportVariant, mdiImport } from '@mdi/js'
+import ArcanaButton from '../components/ArcanaButton.vue'
+import ArcanaTooltip from '../components/ArcanaTooltip.vue'
 import SessionLifecycleActions from './SessionLifecycleActions.vue'
 
 const props = defineProps({
   campaign: { type: Object, required: true },
   ready: Boolean,
   normalize: { type: Function, required: true },
+})
+
+const unreadableCover = ref('')
+const savedCover = computed(() => {
+  const cover = props.campaign.cover
+  return typeof cover === 'string' && /^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(cover)
+    ? cover
+    : ''
 })
 
 const query = ref('')
@@ -34,7 +45,9 @@ function openLabel(session) {
 <template>
   <div class="wrap">
     <div class="breadcrumb">
-      <button class="ghost" data-action="home">← Campaigns</button>
+      <ArcanaTooltip v-slot="{ trigger }" tooltip-id="arcana-tip-hub-back" text="Return to the campaign library.">
+        <ArcanaButton v-bind="trigger" kind="secondary" size="small" :prepend-icon="mdiArrowLeft" data-action="home">Back to Campaigns</ArcanaButton>
+      </ArcanaTooltip>
       <span>/</span>
       <span>{{ campaign.name }}</span>
     </div>
@@ -44,16 +57,24 @@ function openLabel(session) {
         <h1>{{ campaign.name }}</h1>
         <p>{{ campaign.description }}</p>
       </div>
-      <span class="sigil" aria-hidden="true"></span>
+      <img
+        v-if="savedCover && savedCover !== unreadableCover"
+        :key="savedCover"
+        :src="savedCover"
+        class="campaign-cover"
+        alt="Campaign cover"
+        @error="unreadableCover = savedCover"
+      >
+      <span v-else class="sigil" aria-hidden="true"></span>
     </div>
-    <div class="headingrow">
+    <div class="headingrow campaign-session-actions">
       <div>
         <h2>Select your session</h2>
         <p>Continue your story, revisit a chapter, or prepare the next one.</p>
       </div>
-      <button class="primary" data-action="newSession" :disabled="!ready">＋ New Session</button>
-      <button class="ghost" data-export>Export .arcana</button>
-      <button class="ghost" data-reporttool18="import">Import Previous Session</button>
+      <ArcanaButton kind="primary" :prepend-icon="mdiPlus" data-action="newSession" :disabled="!ready">New Session</ArcanaButton>
+      <ArcanaButton kind="secondary" :prepend-icon="mdiExportVariant" data-export>Export .arcana</ArcanaButton>
+      <ArcanaButton kind="neutral" :prepend-icon="mdiImport" data-reporttool18="import">Import Previous Session</ArcanaButton>
     </div>
     <div v-if="!ready" class="notice">Complete Session Zero before creating Session 1.</div>
     <section v-if="latestDraft" class="dash10">
@@ -82,8 +103,11 @@ function openLabel(session) {
           <span class="pill" :class="{ done: session.status === 'Completed' }">{{ session.status }}</span>
         </div>
         <div class="actions">
-          <button
-            :class="{ ghost: session.number === 0, primary: session.number !== 0 && !(session.status === 'Completed' && session.data.report13) }"
+          <ArcanaTooltip v-if="session.number === 0" v-slot="{ trigger }" tooltip-id="arcana-tip-hub-foundation" :text="session.status === 'Completed' ? 'Reopen the completed Session Zero foundation for review or edits.' : 'Continue preparing the Session Zero foundation.'">
+            <ArcanaButton v-bind="trigger" kind="secondary" size="small" :data-open-s="session.id">{{ openLabel(session) }}</ArcanaButton>
+          </ArcanaTooltip>
+          <button v-else
+            :class="{ primary: !(session.status === 'Completed' && session.data.report13) }"
             :data-open-s="session.id"
             :hidden="session.number !== 0 && inProgress(session)"
           >{{ openLabel(session) }}</button>
@@ -102,3 +126,14 @@ function openLabel(session) {
     <p v-if="!matches.length" class="empty10">No sessions match. Clear the search or change the status filter.</p>
   </div>
 </template>
+
+<style scoped>
+.campaign-cover {
+  flex: 0 0 auto;
+  width: 5rem;
+  max-width: 24%;
+  height: 6rem;
+  object-fit: contain;
+}
+.campaign-session-actions { flex-wrap: wrap; }
+</style>
