@@ -345,8 +345,8 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
 - **Vuetify base styles ([#29](https://github.com/gkarelasmec/arcana-dm-companion/pull/29), `migration/step-4-vuetify-base-styles`, from `72a5cd5`, open; approved by the owner as the
   next work after pull request 4 (#28), and its 6 changed screenshots approved, December 1, 2026):**
   - `tests/visual/approved.json`: after pull request 4 was merged, the 6 approved screenshots are listed against the
-    new base `a15ff05` (the same changes); `new-campaign-dialog` waits for the owner's approval. Delete the file once
-    this is merged.
+    new base `a15ff05` (the same changes), with `new-campaign-dialog`, which the owner also approved. Delete the file
+    once this is merged.
   - `src/styles/vuetify-base.css` (new), imported in `src/main.js` before `arcana.css`: a cascade layer
     `vuetify-base` below `legacy` with what Vuetify's components need from its base styles: `--v-theme-overlay-multiplier`
     and `--v-scrollbar-offset` on `:root` (without the multiplier a hovered or focused `VBtn` turned into an opaque
@@ -843,7 +843,8 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     passed (671 bindings); `npm test` 104 of 104, unit 147 of 147, build passed, `npx playwright test` 43 of 43,
     `npm run test:electron` 3 of 3. `npm run test:visual -- --base a15ff05`: the same 6 screenshots differ, plus
     `new-campaign-dialog` (one gold outline on the focused title instead of the legacy ring around it, and the
-    outline edges fixed), which waits for the owner's approval; the other scenes match.
+    outline edges fixed), approved by the owner; the other scenes match. CI on `663d191`: the five other jobs passed;
+    both screenshot jobs failed on `new-campaign-dialog` alone, before the approval was recorded.
 - Step 4, pull request 4, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script ran the base engine's library paths (from `72a5cd5`: `setCampaign`, the
     library, main menu and welcome props, `newCampaign`, the delete dialog, the main click handler) with the base
