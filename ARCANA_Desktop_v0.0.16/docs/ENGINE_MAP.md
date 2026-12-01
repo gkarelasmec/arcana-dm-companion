@@ -85,12 +85,19 @@ The full list is in `engine-map/FEATURES.md`.
 34 data attributes are written by Vue files and handled by engine code. Those files aren't migrated yet. The main
 ones:
 
-- [ ] `data-action`: `CampaignHome`, `CampaignLibrary`, `CampaignSessions`, `SessionZeroWelcome`, `WritingWizard`,
-      `RelationshipEditor`, `SessionZeroReportPreview`, `Spellbook`.
+- [ ] `data-action`: `CampaignHome`, `CampaignSessions`, `SessionZeroWelcome`, `WritingWizard`, `RelationshipEditor`,
+      `SessionZeroReportPreview`, `Spellbook`. `CampaignLibrary` no longer sends one (step 4, pull request 4); the
+      library's other screens keep it only for navigation ("Open Campaign", "Campaigns"), "Import Campaign" and
+      "Begin Session Zero" (see step 4 below).
 - [ ] `data-tool18`, `data-ref18`: `TurnTracker`, `TurnResources`, `SpellResources`, `Spellbook`, `MapToolButtons`
       (through `action18`). `data-value18` and `data-combat18` in the three resource components.
-- [ ] `data-open-c`, `data-open-s`, `data-launch13`, `data-resume13`, `data-report13`, `data-reporttool18`:
-      `CampaignHome`, `CampaignLibrary`, `CampaignSessions`, `SessionReport`.
+- [x] `data-open-c`, `data-open-s`, `data-launch13`, `data-resume13`, `data-report13` from `CampaignHome`,
+      `CampaignLibrary` and `CampaignSessions` (step 4, pull requests 4 and 5): these buttons call store actions, and no
+      engine click handler reads the attributes from them any more. `data-launch13`, `data-resume13` and
+      `data-report13` left the screens; `data-open-c` and `data-open-s` stay for the DM Guide's help text and the focus
+      move after opening (shell, step 5).
+- [ ] `data-reporttool18`: `CampaignSessions` ("Import Previous Session") and `SessionReport`. It moves with the
+      report (step 7).
 - [ ] `data-l13`, `data-profile13`, `data-section13`: `SessionChronometer`, `GameLaunch`, `SessionReport`,
       `LiveNavigation`.
 - [ ] `data-attach`, `data-p`: `MemberCharacterSheet`.
@@ -173,7 +180,8 @@ ones:
 
 15 own bindings at `1a49ce3`; 14 after `ready` moved to `src/domain/campaign.js` (`isCampaignReady`, step 4, pull
 request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns store (step 4, pull request 3); 10 after
-`setCampaign` and `newCampaign` left the engine (step 4, pull request 4).
+`setCampaign` and `newCampaign` left the engine (step 4, pull request 4); still 10 after pull request 5, which removed
+handler branches, not bindings.
 
 - [x] Campaign state and actions (step 4, pull request 3): the campaigns store (`src/stores/campaigns.js`) owns the open
       campaign (`currentId`, the engine's `cid`) and the last opened one (`recentId`, `ui10.recent`, key
@@ -203,7 +211,9 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
       branch of the preparation handler, and the `resume13` branch of the live handler. `SessionLifecycleActions` gets a
       fresh object each time (the summary's `lifecycle`), not the stored record.
 - [ ] `newSession` has 3 versions; versions 0 and 1 are replaced and unreachable. `openSession` has 4; version 0 is
-      unreachable.
+      unreachable. Kept in step 4, as approved: the session-creation dialog and `openSession`'s preparation and live
+      layers stay in the engine, and the sessions store calls them through the entry points `newSession` and
+      `openSession`. Confirm the dead versions and remove them when preparation moves (step 6).
 - [ ] `data-open-c` stays on the open buttons although no click handler reads it any more: the DM Guide's help text
       (`help6Actions.openC`, line 1208) and the focus move after opening (line 1495) still key on it. The same holds
       for `data-open-s` (`help6Actions.openS`, line 1209, and line 1495) and `data-draft5` (`help6Actions.draft5`,
@@ -214,8 +224,25 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
       "Import Previous Session" (`data-reporttool18`, the report).
 - [ ] The live handler (line 1981) keeps `launch13` and `report13`: the engine's own workspace screen still has those
       buttons. They go when that screen moves (step 6 or 8).
-- [ ] Uses `screens.show` for its Vue screens; the library's three take no props since step 4, pull request 4.
-      Opening a campaign writes to `localStorage` through the campaigns store (since step 4, pull request 3).
+- [x] Uses `screens.show` for its Vue screens. The library's four screens take no props: Home, Library and the welcome
+      since step 4, pull request 4, the sessions screen since pull request 5. The engine's routes still call
+      `screens.show` until Vue Router replaces them (step 5). Opening a campaign writes to `localStorage` through the
+      campaigns store (since step 4, pull request 3).
+- [x] Step 4 closed (pull request 6): the screenshot scenes cover the New Campaign dialog with its blank-title message
+      and the Delete Campaign dialog; the feature guide's "Stores and the adapter" explains the pattern for later
+      slices. Map regenerated, no change.
+
+What is left of the library in the engine after step 4 (10 bindings):
+
+- `campaigns`: the engine's name for the campaigns store (`campaignsForEngine()`), not campaign data.
+- `sid`: the current session. Like `step` and `route`, it stays in the engine: most of its writers are in preparation
+  and live play, and routes move in step 5.
+- `mainScreen`, `campaignScreen`, `sessionScreen`, `welcomeScreen`: one-line route functions that call `screens.show`
+  (`sessionScreen` also resets preparation's `returnPrep4`). They go with routing (step 5).
+- `newSession`, `openSession` and its layers `openSession7` (a completed session's read-only dialog) and
+  `previousOpenSession13` (resuming live play): preparation and live behavior, reached through entry points (above).
+- The entry points themselves (`connectEngine`, line 119) and the open hook (`campaigns.setOpenHook`, line 777) stay
+  until the features they call into move.
 
 ## Step 5: shell
 

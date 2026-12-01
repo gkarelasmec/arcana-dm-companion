@@ -6,17 +6,18 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 4 (Store pattern), pull request 5 of 6; pull requests 1 (#24), 2 (#26), 3 (#27) and 4 (#28) and the
-  Vuetify base styles fix (#29) are merged. Steps 0 to 3 are complete: step
+- **Step:** 4 (Store pattern), pull request 6 of 6, the last; pull requests 1 (#24), 2 (#26), 3 (#27), 4 (#28) and
+  5 (#30) and the Vuetify base styles fix (#29) are merged. Steps 0 to 3 are complete: step
   3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
   owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `c5684c6` (merge of pull request #29).
-- **Work branch:** `migration/step-4-sessions-screen`, in the worktree `arcana-dm-companion-claude` (recreated
-  December 1, 2026; the owner works in `arcana-dm-companion`).
-- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 47 commits
-  behind the integration branch and has none of its own; bringing it up to date is the owner's call.
+- **Integration branch:** `migration/vue-vuetify`, at `8e75d38` (merge of pull request #30).
+- **Work branch:** `migration/step-4-close`, from `8e75d38`, in the worktree `arcana-dm-companion-claude` (the owner
+  works in `arcana-dm-companion`).
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026; checked again
+  December 1). It has none of the integration branch's later commits and none of its own; bringing it up to date is
+  the owner's call.
 
 ## Approved step 0 plan
 
@@ -168,8 +169,8 @@ before the next starts. None changes stored names or formats.
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Merged, #28 |
-| 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Open, #30 |
-| 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
+| 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Merged, #30 |
+| 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | In progress |
 
 Each pull request that moves code (2 to 5) is checked before commit with a one-time script outside the repository that
 runs the base commit's engine lines and the new code side by side on the same stand-ins, plus planted mistakes, as in
@@ -343,7 +344,26 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 5 ([#30](https://github.com/gkarelasmec/arcana-dm-companion/pull/30), `migration/step-4-sessions-screen`, open):**
+- **Step 4, pull request 6 (`migration/step-4-close`, not pushed yet):** documentation and screenshot scenes; no app
+  code changed.
+  - `tests/visual/scenes.js`: a new scene, "delete campaign dialog" (the example campaign's Delete dialog, captured
+    once focus is inside it), and a second screenshot in "new campaign dialog": the "Enter a campaign title." message
+    for a blank title (`new-campaign-dialog-blank-title`). The existing `new-campaign-dialog` screenshot is taken
+    first, as before. 10 scenes, 52 screenshots. An empty title gets the browser's own check, which a screenshot
+    doesn't show, so it has no scene. The CSS audit (`npm run audit:css`) walks the same scenes; it wasn't rerun, and
+    `docs/css-audit/legacy-css-report.md` still describes 9 scenes.
+  - `FEATURE_GUIDE.md`: a new section, "Stores and the adapter": what each store owns, reading (summaries from
+    `src/domain/`, the raw database and `revision`), changing (actions only, finishing through an engine entry point),
+    the adapter (`…ForEngine()`, `connectEngine` and `engineEntry`, the open hook), the steps the library followed to
+    move a screen onto stores, and how its tests are set up. The "Where code goes" table points to it instead of
+    repeating the details.
+  - `ENGINE_MAP.md`: ticked the `data-open-c`/`data-open-s`/`data-launch13`/`data-resume13`/`data-report13` item
+    (split off `data-reporttool18`, which stays for the report, step 7) and the `screens.show` item (four screens take
+    no props); `CampaignLibrary` taken off the `data-action` list; the `newSession` and `openSession` dead versions
+    noted as kept, as approved, until preparation moves (step 6); a closing item for step 4 and a list of what is left
+    of the library in the engine (10 bindings) and why.
+  - Map regenerated: no change (671 bindings, 181 data attributes).
+- **Step 4, pull request 5 ([#30](https://github.com/gkarelasmec/arcana-dm-companion/pull/30), `migration/step-4-sessions-screen`, merged as `8e75d38`):**
   - `CampaignSessions.vue` moved from `src/screens/` to `src/features/library/` and reads the campaigns and sessions
     stores instead of props: the open campaign (`current`), `isReady` and the new `listSummaries`, built by
     `summarizeForSessionList` in `src/domain/campaign.js` (id, number, title, status, `live`, `hasReport`, and
@@ -855,6 +875,14 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Step 4, pull request 6, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Lint, format check, check and `map:check` passed (671 bindings, no change); `npm test` 104 of 104, unit 153 of 153,
+    build passed, `npx playwright test` 43 of 43.
+  - `npm run test:visual` (base `8e75d38`), run twice: 10 of 10 scenes matched both times, the two new screenshots
+    included (both are captured from the base build too, which already has the dialogs). The new screenshots were
+    looked at: the Delete dialog with the example campaign's name and focus on Cancel, and the New Campaign dialog with
+    the red "Enter a campaign title." message.
+  - Not run: `npm run test:electron` (no desktop or storage code changed) and `npm run audit:css`.
 - Step 4, pull request 5, local, December 1, 2026, on Windows 11 with Node 24.14.0, in the recreated worktree:
   - Before committing, a one-time script ran the base engine's sessions paths (from `c5684c6`: `sessionScreen`'s
     props, and the main, preparation and live click handlers) with the base sessions store, against the new engine
@@ -1301,7 +1329,8 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 5 (#30, `migration/step-4-sessions-screen`): reviewed, review findings fixed; read CI on the
-   fix commit, then the owner merges it.
-2. After the owner's approval: step 4, pull request 6 (`migration/step-4-close`): checklist ticks, a "Stores and the
-   adapter" section in the feature guide, screenshot scenes for the new dialogs.
+1. Step 4, pull request 6 (`migration/step-4-close`): committed locally, not pushed. After the owner approves the
+   first push of the session: push, open the pull request into `migration/vue-vuetify`, read CI, then the owner merges
+   it. It is documentation and scenes, so no review session is planned (approved step 4 plan).
+2. Step 4 is then complete. Before step 5 (shell and existing Vue), the owner decides whether to bring `main` up to
+   date, and approves a step 5 plan.
