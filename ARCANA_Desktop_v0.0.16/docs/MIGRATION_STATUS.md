@@ -341,6 +341,29 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
+- **Vuetify base styles (`migration/step-4-vuetify-base-styles`, from `72a5cd5`, not yet pushed; the owner approves
+  the screenshots first; approved by the owner as the next work after pull request 4 (#28), December 1, 2026):**
+  - `src/styles/vuetify-base.css` (new), imported in `src/main.js` before `arcana.css`: a cascade layer
+    `vuetify-base` below `legacy` with what Vuetify's components need from its base styles: `--v-theme-overlay-multiplier`
+    and `--v-scrollbar-offset` on `:root` (without the multiplier a hovered or focused `VBtn` turned into an opaque
+    block app-wide), `box-sizing: inherit` for the pseudo-elements of Vuetify's classes (the notch of outlined fields
+    drew its bottom edge 1px low), and the reset's form rules for inputs inside `.v-field` (the browser's grey input
+    box showed inside fields that no legacy rule styles, such as Location Connections' search and filters). Legacy rules
+    still win where they set the same property, so legacy screens are unchanged. The full `vuetify/styles` stays out:
+    its reset sets margins, paddings and form styles on every element.
+  - Focus: one indicator per field. `designSystem.js` defaults `color: 'primary'` for `VAutocomplete`, `VCombobox`,
+    `VFileInput`, `VTextField` and `VTextarea`, so a focused field outlines in gold, and `vuetify-base.css` turns the
+    legacy focus ring off inside a field while Vuetify marks it focused (an `!important` rule in the lower layer beats
+    the legacy `!important` ring). When Vuetify hasn't noticed the focus (a native autofocus), the legacy ring stays.
+  - `AdvancementField.vue`: its focused border never applied, because `.v-field.v-field` was more specific than
+    `.v-field--focused`; the legacy ring hid that. The focused rule now uses `.v-field.v-field--focused`. A bug fix,
+    reported here: with the ring off, the field would otherwise have shown no focus.
+  - Test: `tests/e2e/vuetify-base.spec.js` (hover tint, input reset, one focus indicator, a legacy button unchanged). It
+    fails without the stylesheet and with the layers in the wrong order.
+  - `FEATURE_GUIDE.md`: the Vuetify section explains the base layer and the focus rule.
+  - Not done: Vuetify's transitions (also in its base styles) aren't loaded, so dialogs and menus still appear without
+    animation, as today. After pull request 4 is merged: remove the two dialogs' local workarounds (input reset,
+    overlay multiplier), the feature guide's note about them, and `tests/visual/approved.json`.
 - **Step 4, pull request 3 ([#27](https://github.com/gkarelasmec/arcana-dm-companion/pull/27), `migration/step-4-campaigns-store`, open):**
   - `src/stores/campaigns.js`: `useCampaignsStore`. State `currentId` (the engine's `cid`) and `recentId`
     (`ui10.recent`); getters `list`, `current`, `recent`; actions `loadRecent` (at the old boot line), `open`
@@ -759,6 +782,19 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Vuetify base styles, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - `npm run test:visual -- --base 72a5cd5`: 6 screenshots in 3 scenes differ, all in Vuetify fields: the doubled
+    focus ring gone and a gold field outline instead (relationship dialog and menu, advancement menu), the 1px outline
+    edges fixed (Session Zero step 0, relationship dialog), and the browser's grey input box gone from Location
+    Connections (Session Zero step 8 and the connections graph, which moved 4px up). Every legacy-only screen matches:
+    main menu, library, sessions, the New Campaign dialog (still legacy on this base), every preparation step, all live
+    sections, the report and the Player Screen.
+  - Checked in the browser: a hovered `VBtn` overlay is 0.04 (it was opaque); the built CSS declares
+    `@layer vuetify-base,legacy` before `@layer legacy`.
+  - Lint, format check, check and `map:check` passed; `npm test` 104 of 104, unit 139 of 139, build passed,
+    `npx playwright test` 43 of 43, `npm run test:electron` 3 of 3. Two earlier full browser runs had page-load
+    timeouts (7, then 2 tests) while my dev server and two preview servers were still running; the two failing specs
+    passed 36 of 36 alone, and with the servers stopped the full run passed.
 - Step 4, pull request 3, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script ran the engine's library lines from `68b6d66` (`cid` and `campaign()`,
     `setCampaign` with its three layers, `newCampaign`, `newSession`, `openSession`, the main click handler,
@@ -1106,8 +1142,9 @@ By feature (pull request 2):
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
-- The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`. Should it be looked
-  into (possibly the missing Vuetify base styles), and when?
+- The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`, and it stays with the
+  Vuetify base styles loaded, so it isn't caused by them either: the compact fields sit with no space between them.
+  Should it be looked into, and when?
 - Deleting a campaign removes its metadata but leaves its attachments in `arcana.dm.assets.v002`. Step 4 keeps this.
   Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
@@ -1118,7 +1155,10 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 3 (#27, `migration/step-4-campaigns-store`): reviewed, review findings fixed; read CI on the
-   fix commit, then the owner merges it.
-2. After the owner's approval: step 4, pull request 4 (`migration/step-4-library-screens`): Home, Library and the
-   Session Zero welcome on the stores, the New Campaign and Delete dialogs in Vuetify (owner approves the screenshots).
+1. Step 4, pull request 4 (#28, `migration/step-4-library-screens`): read CI; the owner merges it.
+2. The Vuetify base styles fix (`migration/step-4-vuetify-base-styles`, done locally): the owner approves its 6
+   changed screenshots; then push and open the pull request. Once pull request 4 is merged, bring the integration
+   branch in (this file then needs pull request 4's entries too) and remove the dialogs' workarounds, their guide note
+   and `approved.json`.
+3. Then step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the stores. Reviewed by a
+   fresh Opus 5.5 session before it is merged.

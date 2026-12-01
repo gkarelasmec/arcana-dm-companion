@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 44,
   "sourceFiles": 103,
-  "testFiles": 66,
+  "testFiles": 67,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -3172,6 +3172,7 @@
     "src/composables/knowledgeMatrix.js",
     "src/composables/relationshipHistory.js",
     "src/composables/reportWriting.js",
+    "src/designSystem.js",
     "src/domain/campaign.js",
     "src/screens/GameLaunch.vue"
    ]

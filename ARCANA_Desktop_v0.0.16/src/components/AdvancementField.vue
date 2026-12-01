@@ -137,7 +137,7 @@ async function navigateOptions(event) {
 }
 
 .arcana-advancement :deep(.v-field__outline) { display: none; }
-.arcana-advancement :deep(.v-field--focused) {
+.arcana-advancement :deep(.v-field.v-field--focused) {
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(195, 165, 104, .18);
 }
