@@ -3,6 +3,7 @@ import { regionalLocale } from '../composables/regionalLocale.js'
 import { ref } from 'vue'
 import { mdiRefresh } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
+import AttachmentPicker from './AttachmentPicker.vue'
 
 const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
 const pendingToken = ref(null)
@@ -39,16 +40,17 @@ const fields = {
 
 <template>
   <div class="attach">
-    <label :for="'character-sheet-' + model.index">Character Sheet — PDF</label>
-    <label class="drop">
-      <span>＋ Select or drop PDF</span>
-      <small>Official D&amp;D 2024 character sheet</small>
-      <input :id="'character-sheet-' + model.index" type="file" :data-attach="`members.${model.index}.sheet`" accept=".pdf,application/pdf">
-    </label>
+    <AttachmentPicker
+      :input-id="'character-sheet-' + model.index"
+      :attachment-path="`members.${model.index}.sheet`"
+      accept=".pdf,application/pdf"
+      :label="model.files.length ? 'Replace Character Sheet PDF' : 'Add Character Sheet PDF'"
+      formats="Official D&amp;D 2024 character sheet"
+    />
     <div v-for="(file, index) in model.files" :key="file.id" class="fileline">
       <span>{{ file.name }} <small>· Stored locally<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small></span>
-      <button type="button" :data-viewasset="file.id" :data-filename="file.name">Open</button>
-      <button type="button" class="ghost" :data-delrow="`members.${model.index}.sheet`" :data-index="index" aria-label="Remove character sheet">×</button>
+      <VBtn type="button" size="small" variant="tonal" color="primary" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
+      <VBtn type="button" size="small" variant="tonal" color="#bd777b" :data-delrow="`members.${model.index}.sheet`" :data-index="index" aria-label="Remove character sheet">Remove</VBtn>
     </div>
   </div>
   <details v-if="model.tokenArtwork?.length">
@@ -69,7 +71,7 @@ const fields = {
       <svg class="ico10" viewBox="0 0 24 24" aria-hidden="true"><path :d="mdiRefresh" fill="currentColor" /></svg>
       Read PDF again
     </button>
-    <button type="button" :data-paste-sheet="model.index">Paste sheet text</button>
+    <VBtn type="button" variant="tonal" color="grey-lighten-1" :data-paste-sheet="model.index">Paste sheet text</VBtn>
   </div>
   <details v-if="Object.keys(model.conflicts).length" class="sheet-suggestion">
     <summary>Review PDF differences</summary>

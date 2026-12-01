@@ -5,6 +5,8 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { markRaw } from 'vue'
+import { createVuetify } from 'vuetify'
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg'
 import CampaignSessions from '../../src/features/library/CampaignSessions.vue'
 import { connectEngine } from '../../src/legacy/engineEntries.js'
 import { useCampaignsStore } from '../../src/stores/campaigns.js'
@@ -56,7 +58,10 @@ afterEach(() => {
   connectEngine(Object.fromEntries(entries.map(name => [name, undefined])))
 })
 
-const render = () => (wrapper = mount(CampaignSessions))
+const render = () =>
+  (wrapper = mount(CampaignSessions, {
+    global: { plugins: [createVuetify({ icons: { defaultSet: 'mdi', aliases, sets: { mdi } } })] },
+  }))
 const titles = screen => screen.findAll('.sessionrow h3').map(heading => heading.text())
 const row = (screen, title) => screen.findAll('.sessionrow').find(item => item.find('h3').text() === title)
 const button = (scope, name) => scope.findAll('button').find(item => item.text().includes(name))
@@ -110,13 +115,13 @@ describe('CampaignSessions', () => {
     expect(tide.find('[data-open-s="s2"]').attributes('hidden')).toBeDefined()
     expect([button(lamp, 'Start Session'), button(lamp, 'Resume Session')]).toEqual([undefined, undefined])
     expect(button(ebb, 'Session Report')).toBeTruthy()
-    expect(button(ebb, 'Recorded recap').classes()).not.toContain('primary')
+    expect(button(ebb, 'Recorded recap').classes()).toContain('arcana-button--neutral')
     // Paused without live play: nothing to resume, and the session opens as usual.
     const slack = row(screen, 'Slack Water')
     expect(button(slack, 'Resume Session')).toBeUndefined()
     expect(slack.find('[data-open-s="s5"]').attributes('hidden')).toBeUndefined()
     // A report on a session that isn't completed: its preparation opens as the main action.
-    expect(button(row(screen, 'Neap'), 'View preparation').classes()).toContain('primary')
+    expect(button(row(screen, 'Neap'), 'View preparation').classes()).toContain('arcana-button--primary')
   })
 
   it('opens, returns to Draft, starts, resumes and shows the report through the sessions store', async () => {

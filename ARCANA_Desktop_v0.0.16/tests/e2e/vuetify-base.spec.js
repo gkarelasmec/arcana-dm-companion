@@ -9,14 +9,14 @@ test('Vuetify buttons and fields get the base styles they need, below the legacy
   await page.locator('[data-step="8"]').click()
 
   // A hovered button is tinted, not covered by an opaque overlay (--v-theme-overlay-multiplier).
-  const done = page.locator('.v-btn').filter({ hasText: 'Mark as Done' })
+  const done = page.getByRole('button', { name: 'Complete Section' })
   await done.hover()
   await expect
     .poll(() => done.locator('.v-btn__overlay').evaluate(overlay => Number(getComputedStyle(overlay).opacity)))
     .toBeCloseTo(0.04)
 
   // The browser's own input background and border don't show inside a Vuetify field.
-  const search = page.getByRole('textbox', { name: 'Search location, resource or type' })
+  const search = page.getByRole('textbox', { name: 'Search location, resource, type or role' })
   expect(
     await search.evaluate(input => [getComputedStyle(input).backgroundColor, getComputedStyle(input).borderTopStyle]),
   ).toEqual(['rgba(0, 0, 0, 0)', 'none'])
@@ -29,6 +29,6 @@ test('Vuetify buttons and fields get the base styles they need, below the legacy
     .toBe(true)
   expect(await search.evaluate(input => getComputedStyle(input).outlineStyle)).toBe('none')
 
-  // Legacy rules still win over the base layer: a legacy button keeps its own border.
+  // Legacy rules still win over the base layer: the engine-owned header button keeps its own border.
   expect(await page.locator('#homeBtn').evaluate(button => getComputedStyle(button).borderTopStyle)).toBe('solid')
 })

@@ -4,8 +4,9 @@ import { ref } from 'vue'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VFileInput } from 'vuetify/components/VFileInput'
+import AttachmentPicker from '../components/AttachmentPicker.vue'
 import { VTextField } from 'vuetify/components/VTextField'
-import { mdiMapOutline } from '@mdi/js'
+import { mdiCloudUploadOutline } from '@mdi/js'
 import { isWorldMap, mapKey, worldMapAccept } from '../composables/worldMaps.js'
 
 const props = defineProps({
@@ -21,7 +22,8 @@ const uploadRows = ref([])
 const stored = ref(props.files)
 const error = ref('')
 const message = ref('')
-const selection = ref([])
+const picker = ref(null)
+const dragOver = ref(false)
 const active = ref(null)
 const name = ref('')
 const category = ref('')
@@ -103,8 +105,23 @@ function replaceMap(key, selection) {
   return editMap(key, { type: 'replace', file }, 'Replacement saved.')
 }
 
+function chooseMaps() {
+  picker.value?.querySelector('input[type="file"]')?.click()
+}
+
+function filesSelected(files) {
+  const input = picker.value?.querySelector('input[type="file"]')
+  if (input) input.value = ''
+  return selectMaps(files)
+}
+
+function dropMaps(event) {
+  dragOver.value = false
+  return selectMaps(Array.from(event.dataTransfer?.files || []))
+}
+
 async function selectMaps(files) {
-  selection.value = []
+
   if (!files?.length || pending.value) return
   const supported = files.filter(isWorldMap)
   uploadRows.value = supported.map(file => ({ name: file.name, stage: 'Queued' }))
@@ -136,22 +153,51 @@ async function selectMaps(files) {
     <ul v-if="uploadRows.length" class="small" aria-live="polite">
       <li v-for="(row, index) in uploadRows" :key="index">{{ row.name }} &middot; {{ row.stage }}</li>
     </ul>
-    <VFileInput v-if="!readonly"
-      id="world-map-file" label="Add world maps" hint="PNG, JPEG, WebP, PDF"
-      persistent-hint multiple :accept="worldMapAccept" :disabled="pending"
-      :model-value="selection" :prepend-icon="mdiMapOutline" variant="outlined"
-      @update:model-value="selectMaps"
-    />
+    <div v-if="!readonly" data-suppress-help>
+      <div ref="picker" hidden>
+        <VFileInput
+          id="world-map-file"
+          aria-label="World map files"
+          multiple
+          :accept="worldMapAccept"
+          :disabled="pending"
+          :model-value="[]"
+          @update:model-value="filesSelected"
+        />
+      </div>
+      <VBtn
+        class="world-map-upload arcana-upload-zone"
+        :class="{ 'world-map-upload-dragging': dragOver && !pending, 'arcana-upload-dragging': dragOver && !pending }"
+        color="primary"
+        variant="tonal"
+        aria-describedby="world-map-formats"
+        :disabled="pending"
+        @click="chooseMaps"
+        @dragover.prevent="dragOver = true"
+        @dragleave="dragOver = false"
+        @drop.prevent="dropMaps"
+      >
+        <span class="world-map-upload-content arcana-upload-copy">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path :d="mdiCloudUploadOutline" fill="currentColor" />
+          </svg>
+          <strong>Add World Maps</strong>
+          <span>Drag and drop files or browse</span>
+          <span>Multiple files supported</span>
+        </span>
+      </VBtn>
+      <p id="world-map-formats" class="small">PNG, JPEG, WebP, or PDF.</p>
+    </div>
     <p v-if="pending || message" role="status">{{ pending ? 'Saving maps locally…' : message }}</p>
     <p v-if="error" role="alert">{{ error }}</p>
     <div v-for="file in stored" :key="mapKey(file)">
       <div class="fileline">
         <span>{{ file.mapName || file.name }} <small v-if="file.category">· {{ file.category }}</small></span>
-        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
-        <VBtn type="button" variant="text" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
+
+        <VBtn type="button" size="small" variant="tonal" color="primary" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
         <VBtn v-if="assign && !/\.pdf$/i.test(file.name)" type="button" variant="text" :disabled="pending" @click="assignMap(file)">Use in This Session</VBtn>
-        <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
-        <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="active = null; removing = mapKey(file)">Remove</VBtn>
+        <VBtn v-if="!readonly" type="button" size="small" variant="tonal" color="grey-lighten-1" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
+        <VBtn v-if="!readonly" type="button" size="small" variant="tonal" color="#bd777b" :disabled="pending" @click="active = null; removing = mapKey(file)">Remove</VBtn>
       </div>
       <p v-if="linked(mapKey(file)).length" class="small">Locations: {{ linked(mapKey(file)).map(row => row.label).join(', ') }}</p>
       <VBtn v-if="locations" variant="text" :disabled="pending" @click="editLocations(mapKey(file))">Edit linked locations</VBtn>
@@ -162,18 +208,18 @@ async function selectMaps(files) {
         <VBtn variant="text" :disabled="pending" @click="editingLocations = null">Cancel</VBtn>
       </form>
       <div v-if="active === mapKey(file)" class="map-details">
+        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
         <VTextField v-model="name" label="Map name" density="compact" variant="outlined" :disabled="pending" />
         <VTextField v-model="category" label="Category (optional)" density="compact" variant="outlined" :disabled="pending" />
         <VBtn :disabled="pending || !name.trim()" @click="editMap(mapKey(file), { type: 'details', name, category }, 'Map details saved.')">Save details</VBtn>
         <VBtn variant="text" :disabled="pending" @click="active = null">Cancel</VBtn>
-        <VFileInput label="Replace this map" hint="PNG, JPEG, WebP, PDF" persistent-hint
-          :accept="worldMapAccept" :model-value="null" :disabled="pending"
-          variant="outlined" density="compact" @update:model-value="replaceMap(mapKey(file), $event)" />
+        <AttachmentPicker label="Replace this map" formats="PNG, JPEG, WebP, or PDF."
+          :accept="worldMapAccept" :disabled="pending" @select="replaceMap(mapKey(file), $event)" />
       </div>
       <div v-if="removing === mapKey(file)">
         <p>Remove {{ file.mapName || file.name }} from the map library?</p>
         <VBtn variant="text" :disabled="pending" @click="removing = null">Cancel</VBtn>
-        <VBtn variant="tonal" :disabled="pending" @click="editMap(mapKey(file), { type: 'remove' }, 'Map removed.')">Remove map</VBtn>
+        <VBtn variant="tonal" color="#bd777b" :disabled="pending" @click="editMap(mapKey(file), { type: 'remove' }, 'Map removed.')">Remove map</VBtn>
       </div>
     </div>
   </div>
@@ -182,3 +228,5 @@ async function selectMaps(files) {
 <style scoped>
 .map-details { padding: 8px 0; }
 </style>
+
+<style scoped src="../styles/uploadSurface.css"></style>

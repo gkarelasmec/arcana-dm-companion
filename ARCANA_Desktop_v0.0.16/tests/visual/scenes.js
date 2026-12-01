@@ -41,6 +41,12 @@ export const scenes = [
         .first()
         .click()
       await expect(page.locator('#newName')).toBeVisible()
+      await expect(page.locator('#newName')).toBeFocused()
+      const title = page.locator('#newName')
+      await title.hover()
+      const guide = page.locator('#arcanaHelp6')
+      await expect(guide).toContainText('Choose a memorable name')
+      await expect(guide).toBeVisible()
       await capture(page, 'new-campaign-dialog', { fullPage: false })
       // A title that is blank after trimming: the dialog's own message (an empty one gets the browser's check, which
       // a screenshot doesn't show).
@@ -48,6 +54,9 @@ export const scenes = [
       await page.locator('#newName').fill('   ')
       await page.getByRole('button', { name: /Create & Begin Session 0/ }).click()
       await expect(dialog).toContainText('Enter a campaign title.')
+      // Move to the same neutral position on each build and wait for the guide to dismiss naturally.
+      await page.mouse.move(2, 2)
+      await expect(guide).toBeHidden()
       await capture(page, 'new-campaign-dialog-blank-title', { fullPage: false })
     },
   },
@@ -110,10 +119,30 @@ export const scenes = [
       for (const name of ['Baron Vale', 'Sister Mara'])
         await nodes.filter({ hasText: name }).locator('.node-main').click()
       await expect(dialog).toContainText('Create Relationship')
+      await expect(dialog.getByRole('button', { name: 'Save Relationship' })).toBeDisabled()
       await capture(page, 'relationship-dialog', { fullPage: false })
-      await dialog.getByRole('combobox', { name: 'Relationship name' }).click()
-      await expect(page.locator('.v-overlay--active')).toBeVisible()
+      await dialog.getByRole('combobox', { name: 'Relationship name' }).press('ArrowDown')
+      const options = page.getByRole('listbox')
+      await expect(options.getByRole('option').first()).toBeInViewport()
+      await expect(options).toBeVisible()
       await capture(page, 'relationship-menu', { fullPage: false })
+    },
+  },
+  {
+    title: 'Session Zero writing toolbar and public report preview',
+    async run({ page }, capture) {
+      await openApp(page)
+      await createCampaign(page, 'Ink and Lantern')
+      await page.locator('[data-action="beginZero"]').click()
+      const editor = page.getByRole('textbox', { name: 'World manuscript' })
+      await editor.fill('A lantern stands over the harbor.')
+      await expectSaved(page)
+      await capture(page, 'zero-writing-toolbar')
+      await page.locator('[data-step="10"]').click()
+      await page.locator('summary').filter({ hasText: 'Report Center' }).click()
+      await page.locator('[data-report="public"]').click()
+      await expect(page.getByRole('heading', { name: 'Report Preview' })).toBeVisible()
+      await capture(page, 'zero-public-report-preview', { fullPage: false })
     },
   },
   {

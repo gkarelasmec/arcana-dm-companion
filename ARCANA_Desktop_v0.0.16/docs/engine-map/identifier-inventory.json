@@ -10,13 +10,13 @@
  ],
  "readme": "docs/engine-map/README.md",
  "summary": {
-  "vueFiles": 46,
-  "sourceFiles": 106,
-  "testFiles": 67,
+  "vueFiles": 48,
+  "sourceFiles": 108,
+  "testFiles": 98,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
-  "dataAttributes": 181,
+  "dataAttributes": 182,
   "dataAttributesHandledByEngineInVue": 29,
   "islandKindsRegistered": 21,
   "islandKindsUsedByEngine": 21,
@@ -687,7 +687,7 @@
    "src/components/MemberCharacterSheet.vue"
   ],
   "data-attach": [
-   "src/components/MemberCharacterSheet.vue"
+   "src/components/AttachmentPicker.vue"
   ],
   "data-combat18": [
    "src/components/SpellResources.vue",
@@ -756,8 +756,17 @@
   ],
   "data-suppress-help": [
    "src/components/AdvancementField.vue",
+   "src/components/ArcanaHeader.vue",
+   "src/components/ArcanaNotifications.vue",
+   "src/components/AttachmentPicker.vue",
+   "src/components/CampaignCoverField.vue",
+   "src/components/FocusModeButton.vue",
    "src/components/ScheduleField.vue",
+   "src/components/SessionZeroReportPreview.vue",
    "src/components/WeekdayField.vue",
+   "src/components/WritingStudio.vue",
+   "src/features/library/CampaignSessions.vue",
+   "src/screens/WorldMapAttachment.vue",
    "src/screens/WritingWizard.vue"
   ],
   "data-template11": [
@@ -911,7 +920,7 @@
     "wizardScreen"
    ],
    "files": [
-    "src/components/MemberCharacterSheet.vue"
+    "src/components/AttachmentPicker.vue"
    ]
   },
   "data-attend4": {
@@ -2270,6 +2279,11 @@
     "src/components/WritingStudio.vue"
    ]
   },
+  "data-studio-fullscreen": {
+   "files": [
+    "src/components/WritingStudio.vue"
+   ]
+  },
   "data-studio11": {
    "engine": [
     "(boot)",
@@ -2296,8 +2310,17 @@
    ],
    "files": [
     "src/components/AdvancementField.vue",
+    "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaNotifications.vue",
+    "src/components/AttachmentPicker.vue",
+    "src/components/CampaignCoverField.vue",
+    "src/components/FocusModeButton.vue",
     "src/components/ScheduleField.vue",
+    "src/components/SessionZeroReportPreview.vue",
     "src/components/WeekdayField.vue",
+    "src/components/WritingStudio.vue",
+    "src/features/library/CampaignSessions.vue",
+    "src/screens/WorldMapAttachment.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -2635,6 +2658,7 @@
    "engineMentions": 12,
    "files": [
     "src/components/MemberCharacterSheet.vue",
+    "src/components/RelationshipEditor.vue",
     "src/components/ScheduleField.vue",
     "src/screens/WorldMapAttachment.vue"
    ]
@@ -2853,6 +2877,7 @@
     "src/domain/backupValidation.js",
     "src/domain/campaign.js",
     "src/features/library/CampaignLibrary.vue",
+    "src/features/library/CampaignSessions.vue",
     "src/screens/sectionCompletion.js",
     "src/stores/storage.js"
    ]
@@ -2892,6 +2917,7 @@
     "src/App.vue",
     "src/components/ArcanaNotifications.vue",
     "src/components/ArcanaTooltip.vue",
+    "src/components/RelationshipEditor.vue",
     "src/components/ScheduleField.vue",
     "src/domain/campaign.js",
     "src/features/library/CampaignHome.vue",
@@ -2931,7 +2957,9 @@
    ],
    "engineMentions": 16,
    "files": [
-    "src/components/MemberCharacterSheet.vue"
+    "src/components/AttachmentPicker.vue",
+    "src/components/CampaignCoverField.vue",
+    "src/screens/WorldMapAttachment.vue"
    ]
   },
   "economy23": {
@@ -3011,6 +3039,7 @@
     "src/components/StoryRecordActions.vue",
     "src/composables/uiBridge.js",
     "src/composables/writingExport.js",
+    "src/features/library/CampaignSessions.vue",
     "src/features/library/DeleteCampaignDialog.vue",
     "src/features/library/NewCampaignDialog.vue",
     "src/screens/CampaignLocations.vue",
@@ -3121,6 +3150,7 @@
     "src/designSystem.js",
     "src/domain/campaign.js",
     "src/screens/GameLaunch.vue",
+    "src/screens/WritingWizard.vue",
     "src/stores/campaigns.js"
    ]
   },
@@ -3253,11 +3283,8 @@
    ],
    "engineMentions": 63,
    "files": [
-    "src/components/ArcanaHeader.vue",
-    "src/components/ArcanaNotifications.vue",
     "src/components/AudioMiniPlayer.vue",
     "src/components/MapToolButtons.vue",
-    "src/components/MemberCharacterSheet.vue",
     "src/components/SessionChronometer.vue",
     "src/components/SpellResources.vue",
     "src/components/Spellbook.vue",
@@ -3300,8 +3327,13 @@
    "selectors": 2,
    "engineMentions": 44,
    "files": [
+    "src/components/CampaignCoverField.vue",
+    "src/components/RelationshipEditor.vue",
+    "src/components/WritingStudio.vue",
     "src/features/library/CampaignLibrary.vue",
     "src/features/library/NewCampaignDialog.vue",
+    "src/screens/LocationConnections.vue",
+    "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -3379,6 +3411,7 @@
    ],
    "engineMentions": 8,
    "files": [
+    "src/components/ContentBoundaries.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
     "src/features/library/CampaignSessions.vue"
@@ -3430,10 +3463,13 @@
    "files": [
     "src/App.vue",
     "src/components/ArcanaTooltip.vue",
+    "src/components/AttachmentPicker.vue",
     "src/components/AudioMiniPlayer.vue",
+    "src/components/CampaignCoverField.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/composables/reportPreferences.js",
-    "src/features/library/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue",
+    "src/screens/WorldMapAttachment.vue"
    ]
   },
   "hint": {
@@ -3441,11 +3477,7 @@
    "engine": [
     "fieldHTML"
    ],
-   "engineMentions": 10,
-   "files": [
-    "src/components/CampaignCoverField.vue",
-    "src/screens/WorldMapAttachment.vue"
-   ]
+   "engineMentions": 10
   },
   "home10": {
    "selectors": 2,
@@ -4241,10 +4273,7 @@
    "engine": [
     "fieldHTML"
    ],
-   "engineMentions": 1,
-   "files": [
-    "src/components/CampaignCoverField.vue"
-   ]
+   "engineMentions": 1
   },
   "primary": {
    "selectors": 3,
@@ -4277,20 +4306,32 @@
    ],
    "engineMentions": 41,
    "files": [
+    "src/components/ArcanaButton.vue",
+    "src/components/AttachmentPicker.vue",
+    "src/components/CampaignCoverField.vue",
     "src/components/ContentBoundaries.vue",
+    "src/components/MemberCharacterSheet.vue",
+    "src/components/RelationshipEditor.vue",
     "src/components/ScheduleField.vue",
     "src/components/SessionChronometer.vue",
     "src/components/SessionZeroReportPreview.vue",
+    "src/components/StoryRecordActions.vue",
     "src/components/WeekdayField.vue",
+    "src/components/WritingStudio.vue",
     "src/designSystem.js",
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
     "src/features/library/CampaignSessions.vue",
     "src/features/library/NewCampaignDialog.vue",
     "src/features/library/SessionZeroWelcome.vue",
+    "src/screens/CampaignLocations.vue",
     "src/screens/GameLaunch.vue",
+    "src/screens/LocationConnections.vue",
+    "src/screens/RelationshipFilters.vue",
     "src/screens/SessionLifecycleActions.vue",
     "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWorkspace.vue",
+    "src/screens/WorldMapAttachment.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -4311,6 +4352,7 @@
     "src/components/AttachmentProgress.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/SessionZeroWelcome.vue",
+    "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WritingWizard.vue",
     "src/stores/sessions.js"
    ]
@@ -4402,7 +4444,8 @@
    "engineMentions": 21,
    "files": [
     "src/components/PlayerPreparationKit.vue",
-    "src/components/WritingStudio.vue"
+    "src/components/WritingStudio.vue",
+    "src/screens/SessionZeroWorkspace.vue"
    ]
   },
   "review11": {
@@ -4681,6 +4724,7 @@
    ],
    "engineMentions": 3,
    "files": [
+    "src/components/FocusModeButton.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
@@ -4791,14 +4835,18 @@
    ],
    "engineMentions": 167,
    "files": [
+    "src/components/AttachmentPicker.vue",
     "src/components/AttachmentProgress.vue",
     "src/components/ContentBoundaries.vue",
+    "src/components/FocusModeButton.vue",
     "src/components/MemberCharacterSheet.vue",
     "src/components/PlayerPreparationKit.vue",
     "src/components/RelationshipEditor.vue",
     "src/components/SessionChronometer.vue",
+    "src/components/SessionZeroReportPreview.vue",
     "src/components/SpellResources.vue",
     "src/components/Spellbook.vue",
+    "src/components/StoryRecordActions.vue",
     "src/components/TurnResources.vue",
     "src/components/TurnTracker.vue",
     "src/components/WeekdayField.vue",
@@ -4808,6 +4856,7 @@
     "src/features/library/SessionZeroWelcome.vue",
     "src/screens/CampaignLocations.vue",
     "src/screens/GameLaunch.vue",
+    "src/screens/LocationConnections.vue",
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
@@ -4934,6 +4983,7 @@
     "desktop/report-pdf.cjs",
     "src/App.vue",
     "src/components/ArcanaHeader.vue",
+    "src/components/AttachmentPicker.vue",
     "src/components/AudioMiniPlayer.vue",
     "src/components/CampaignCoverField.vue",
     "src/components/MemberCharacterSheet.vue",
@@ -5063,6 +5113,7 @@
    "files": [
     "src/components/ArcanaHeader.vue",
     "src/components/ArcanaTooltip.vue",
+    "src/components/RelationshipEditor.vue",
     "src/stores/campaigns.js",
     "src/stores/sessions.js"
    ]
@@ -5217,6 +5268,7 @@
    ],
    "engineMentions": 12,
    "files": [
+    "src/components/WritingStudio.vue",
     "src/features/library/CampaignHome.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/WritingWizard.vue"
@@ -5240,7 +5292,9 @@
    ],
    "engineMentions": 18,
    "files": [
+    "src/components/CampaignCoverField.vue",
     "src/components/ContentBoundaries.vue",
+    "src/components/SessionZeroReportPreview.vue",
     "src/components/WeekdayField.vue",
     "src/components/WritingStudio.vue",
     "src/domain/combat.js",
@@ -5251,6 +5305,7 @@
     "src/features/library/SessionZeroWelcome.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
+    "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WritingWizard.vue",
     "src/stores/storage.js"
    ]

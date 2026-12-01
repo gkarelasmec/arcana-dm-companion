@@ -30,7 +30,7 @@ Delegated handlers registered at boot whose code reaches more than one feature. 
 | 130 | listener | preparation, shell, storage | document:click | data-action, data-clear-image, data-step | data-action: RelationshipEditor.vue, SessionZeroReportPreview.vue, Spellbook.vue, CampaignHome.vue, CampaignSessions.vue, SessionZeroWelcome.vue, WritingWizard.vue; data-step: WritingWizard.vue |
 | 131 | listener | preparation, shell | document:change, reader:load | data-image |  |
 | 622 | assignment | shell, storage | $('#homeBtn'):click |  |  |
-| 653 | listener | preparation, resources, shell, storage | document:change | data-attach, data-check, data-p, data-refresh | data-attach: MemberCharacterSheet.vue; data-p: MemberCharacterSheet.vue |
+| 653 | listener | preparation, resources, shell, storage | document:change | data-attach, data-check, data-p, data-refresh | data-attach: AttachmentPicker.vue; data-p: MemberCharacterSheet.vue |
 | 654 | listener | preparation, resources, shell, storage | document:click, i:change | data-action, data-addmulti, data-addrow, data-bookgroup, data-clear, data-delrow, data-dir, data-filename, data-graphview, data-index, data-inputid, data-member, data-move, data-remove, data-report, data-viewasset, data-zoom | data-action: RelationshipEditor.vue, SessionZeroReportPreview.vue, Spellbook.vue, CampaignHome.vue, CampaignSessions.vue, SessionZeroWelcome.vue, WritingWizard.vue; data-delrow: MemberCharacterSheet.vue; data-filename: MemberCharacterSheet.vue, WorldMapAttachment.vue; data-index: MemberCharacterSheet.vue; data-viewasset: MemberCharacterSheet.vue, WorldMapAttachment.vue |
 | 777 | call | library, preparation |  |  |  |
 | 778 | listener | preparation, shell, storage | $('#pasteApply'):click, document:click | data-apply-field, data-apply-key, data-nxadd, data-nxtool, data-nxview, data-nxzoom, data-paste-sheet, data-reparse, data-use-suggestion | data-apply-field: MemberCharacterSheet.vue; data-apply-key: MemberCharacterSheet.vue; data-paste-sheet: MemberCharacterSheet.vue; data-reparse: MemberCharacterSheet.vue; data-use-suggestion: MemberCharacterSheet.vue |
@@ -222,7 +222,7 @@ Shell: navigation, rendering, dialogs, help, search, notifications.
 - `data-open-c`: `src/features/library/CampaignHome.vue`, `src/features/library/CampaignLibrary.vue`
 - `data-open-s`: `src/features/library/CampaignSessions.vue`
 - `data-step`: `src/screens/WritingWizard.vue`
-- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/ScheduleField.vue`, `src/components/WeekdayField.vue`, `src/screens/WritingWizard.vue`
+- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/ArcanaHeader.vue`, `src/components/ArcanaNotifications.vue`, `src/components/AttachmentPicker.vue`, `src/components/CampaignCoverField.vue`, `src/components/FocusModeButton.vue`, `src/components/ScheduleField.vue`, `src/components/SessionZeroReportPreview.vue`, `src/components/WeekdayField.vue`, `src/components/WritingStudio.vue`, `src/features/library/CampaignSessions.vue`, `src/screens/WorldMapAttachment.vue`, `src/screens/WritingWizard.vue`
 - `data-vue-tooltip`: `src/components/ArcanaTooltip.vue`
 
 **Tests that read its engine code:**
@@ -290,7 +290,7 @@ Session Zero and preparation: wizard, workspace, party, relationships, locations
 
 **Vue files that depend on its engine handlers:**
 
-- `data-attach`: `src/components/MemberCharacterSheet.vue`
+- `data-attach`: `src/components/AttachmentPicker.vue`
 - `data-p`: `src/components/MemberCharacterSheet.vue`
 
 **Tests that read its engine code:**
@@ -347,7 +347,7 @@ Resources, writing and reports: import, templates, Writing Studio, attachments, 
 
 **Vue files that depend on its engine handlers:**
 
-- `data-attach`: `src/components/MemberCharacterSheet.vue`
+- `data-attach`: `src/components/AttachmentPicker.vue`
 - `data-reporttool18`: `src/features/library/CampaignSessions.vue`, `src/screens/SessionReport.vue`
 
 **Tests that read its engine code:**

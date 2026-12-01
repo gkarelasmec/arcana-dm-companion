@@ -1502,8 +1502,17 @@
     ],
     "data-suppress-help": [
      "src/components/AdvancementField.vue",
+     "src/components/ArcanaHeader.vue",
+     "src/components/ArcanaNotifications.vue",
+     "src/components/AttachmentPicker.vue",
+     "src/components/CampaignCoverField.vue",
+     "src/components/FocusModeButton.vue",
      "src/components/ScheduleField.vue",
+     "src/components/SessionZeroReportPreview.vue",
      "src/components/WeekdayField.vue",
+     "src/components/WritingStudio.vue",
+     "src/features/library/CampaignSessions.vue",
+     "src/screens/WorldMapAttachment.vue",
      "src/screens/WritingWizard.vue"
     ],
     "data-vue-tooltip": [
@@ -4279,7 +4288,7 @@
    ],
    "vueDependents": {
     "data-attach": [
-     "src/components/MemberCharacterSheet.vue"
+     "src/components/AttachmentPicker.vue"
     ],
     "data-p": [
      "src/components/MemberCharacterSheet.vue"
@@ -5673,7 +5682,7 @@
    ],
    "vueDependents": {
     "data-attach": [
-     "src/components/MemberCharacterSheet.vue"
+     "src/components/AttachmentPicker.vue"
     ],
     "data-reporttool18": [
      "src/features/library/CampaignSessions.vue",
@@ -8939,7 +8948,7 @@
    ],
    "vueDependents": {
     "data-attach": [
-     "src/components/MemberCharacterSheet.vue"
+     "src/components/AttachmentPicker.vue"
     ],
     "data-p": [
      "src/components/MemberCharacterSheet.vue"

@@ -1,12 +1,15 @@
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { VSelect } from 'vuetify/components/VSelect'
+import { computed, nextTick, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { measurePersistence } from '../composables/persistenceDiagnostics.js'
 import { desktop } from '../services/desktop.js'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
-import { VFileInput } from 'vuetify/components/VFileInput'
+import AttachmentPicker from './AttachmentPicker.vue'
 import { docxWritingDocument, privateWritingDocxEntries, privateWritingHtml } from '../composables/writingExport.js'
 import { writingImageAccept } from '../composables/writingImages.js'
 import { VBtn } from 'vuetify/components/VBtn'
+import { VColorPicker } from 'vuetify/components/VColorPicker'
+import { VBtnGroup } from 'vuetify/components/VBtnGroup'
 import { VTextField } from 'vuetify/components/VTextField'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelTitle, VExpansionPanelText } from 'vuetify/components/VExpansionPanel'
 import { VIcon } from 'vuetify/components/VIcon'
@@ -17,11 +20,20 @@ import {
   mdiFormatBold, mdiFormatItalic, mdiFormatUnderline, mdiFormatStrikethrough, mdiUndo, mdiRedo,
   mdiFormatAlignLeft, mdiFormatAlignCenter, mdiFormatAlignRight, mdiFormatAlignJustify,
   mdiFormatListBulleted, mdiFormatListNumbered, mdiFormatListChecks, mdiFormatQuoteClose, mdiMinus,
-  mdiChevronDown, mdiLinkVariant, mdiImageOutline, mdiTable, mdiMagnify, mdiTune, mdiLinkPlus,
+  mdiChevronDown, mdiMenuDown, mdiBookOpenOutline, mdiFullscreen, mdiFullscreenExit, mdiExportVariant, mdiLinkVariant, mdiImageOutline, mdiTable, mdiMagnify, mdiTune, mdiLinkPlus,
 } from '@mdi/js'
 import { openWritingDocument, validateDocumentAttributes, writingExtensions } from '../composables/writingDocument.js'
 
 const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
+const sessionZeroToolbar = computed(() => !['session', 'openingReference'].includes(props.model.kind))
+const zeroTooltip = {
+  style: {
+    background: '#25221e',
+    color: 'var(--text, #e8dfcf)',
+    border: '1px solid rgb(var(--v-arcana-menu-border, 143, 119, 80))',
+    borderRadius: '0.5rem',
+  },
+}
 const narrativeContext = ref([])
 function refreshNarrativeContext(panel) {
   if (panel === 'framework') {
@@ -35,6 +47,38 @@ const locked = ref(false)
 const conflict = ref(false)
 const resolving = ref(false)
 const imagePending = ref(false)
+const paint = shallowRef(null)
+const paintValue = ref('')
+let paintSelection
+const paintTools = [
+  { label: 'Text color', mark: 'textStyle', apply: 'setColor', clear: 'unsetColor', initial: '#EFE9DF' },
+  { label: 'Highlight', mark: 'highlight', apply: 'setHighlight', clear: 'unsetHighlight', initial: '#C3A568' },
+]
+
+function openPaint(tool, open) {
+  if (!open) {
+    if (paint.value === tool) paint.value = null
+    return
+  }
+  const { from, to } = editor.value.state.selection
+  paintSelection = { from, to, doc: editor.value.state.doc }
+  const value = editor.value.getAttributes(tool.mark).color
+  paintValue.value = /^#[\da-f]{6}$/i.test(value || '') ? value : tool.initial
+  paint.value = tool
+}
+
+async function applyPaint(tool, clear = false) {
+  const value = paintValue.value
+  if (!clear && !/^#[\da-f]{6}$/i.test(value)) return
+  paint.value = null
+  const selection = paintSelection
+  await nextTick()
+  const instance = editor.value
+  if (!instance || instance.isDestroyed || !instance.isEditable || !instance.state.doc.eq(selection.doc)) return
+  const chain = instance.chain().focus().setTextSelection({ from: selection.from, to: selection.to })
+  if (clear) chain[tool.clear]().run()
+  else chain[tool.apply](tool.mark === 'highlight' ? { color: value } : value).run()
+}
 const recovery = ref(props.model.record?.recovery)
 const expanded = ref(false)
 const panel = ref(null)
@@ -81,9 +125,9 @@ const editor = useEditor({
     }
     updateCount(editor)
   },
-  onSelectionUpdate() { editorRevision.value++ },
+  // Stored marks can change with a collapsed cursor without a selection or text update.
+  onTransaction() { editorRevision.value++ },
   onUpdate({ editor }) {
-    editorRevision.value++
     updateCount(editor)
     if (!props.model.readOnly) saveDocument(editor)
   },
@@ -124,12 +168,19 @@ function imageDispatch(action, contents) {
 async function addImage(selection) {
   const file = Array.isArray(selection) ? selection[0] : selection
   if (!file || imagePending.value) return
+  const instance = editor.value
+  if (!instance || instance.isDestroyed || !instance.isEditable) return
+  const { from, to } = instance.state.selection
+  const document = instance.state.doc
   imagePending.value = true
   status.value = 'Storing image locally...'
   try {
     const asset = await imageDispatch('storeWritingImage', { file })
     if (!asset) throw Error('Unsupported image')
-    const inserted = editor.value?.chain().focus().insertContent({ type: 'localImage', attrs: { asset } }).run()
+    if (instance.isDestroyed || !instance.isEditable) return
+    const insertion = instance.chain().focus()
+    if (instance.state.doc.eq(document)) insertion.setTextSelection({ from, to })
+    const inserted = insertion.insertContent({ type: 'localImage', attrs: { asset } }).run()
     if (!inserted) throw Error('Could not insert image')
   } catch {
     status.value = 'Image could not be added. Choose a readable PNG, JPEG, or WebP up to 12 MB.'
@@ -278,6 +329,14 @@ function applyLink() {
   }
 }
 
+function syncFullscreen() {
+  const wasExpanded = expanded.value
+  expanded.value = document.fullscreenElement === panel.value
+  if (wasExpanded && !expanded.value) {
+    nextTick(() => panel.value?.querySelector('[data-studio-fullscreen]')?.focus())
+  }
+}
+
 async function toggleFullscreen() {
   try {
     if (document.fullscreenElement === panel.value) await document.exitFullscreen()
@@ -329,7 +388,11 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
 </script>
 
 <template>
-  <div ref="panel" class="writing-editor" @fullscreenchange="expanded = Boolean(document.fullscreenElement)" @keydown.ctrl.f.prevent="openFind">
+  <div ref="panel" class="writing-editor" @fullscreenchange="syncFullscreen" @keydown.ctrl.f.prevent="openFind">
+    <div v-if="sessionZeroToolbar" class="studio-document-heading" data-suppress-help>
+      <h3>{{ model.title }}</h3>
+      <span class="studio-document-scope">DM workspace · Private editing</span>
+    </div>
     <section v-if="model.readOnly">
       <h3>Session Zero Opening Plan</h3>
       <p>Private reference from Session Zero. Adapt the plan in your Session Manuscript.</p>
@@ -367,12 +430,12 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
         </VExpansionPanelText>
       </VExpansionPanel>
     </VExpansionPanels>
-    <div class="writing-toolbar document-actions" role="group" aria-label="Document actions">
-      <VBtn v-if="!locked && !model.readOnly" size="small" variant="text" @click="toggleRead">{{ reading ? 'Edit' : 'Read mode' }}</VBtn>
-      <VBtn size="small" variant="text" @click="toggleFullscreen">{{ expanded ? 'Exit fullscreen' : 'Fullscreen' }}</VBtn>
+    <div class="writing-toolbar document-actions" :class="{ 'zero-writing-toolbar': sessionZeroToolbar }" :data-suppress-help="sessionZeroToolbar ? '' : undefined" role="group" aria-label="Document actions">
+      <VBtn v-if="!locked && !model.readOnly" size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" :prepend-icon="sessionZeroToolbar ? mdiBookOpenOutline : undefined" :aria-pressed="reading" @click="toggleRead">{{ reading ? 'Edit' : 'Read mode' }}</VBtn>
+      <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" :prepend-icon="sessionZeroToolbar ? (expanded ? mdiFullscreenExit : mdiFullscreen) : undefined" :aria-pressed="expanded" data-studio-fullscreen @click="toggleFullscreen">{{ expanded ? 'Exit fullscreen' : 'Fullscreen' }}</VBtn>
       <VMenu>
         <template #activator="{ props: menuProps }">
-          <VBtn v-bind="menuProps" size="small" variant="tonal">Export <VIcon :icon="mdiChevronDown" size="small" /></VBtn>
+          <VBtn v-bind="menuProps" size="small" variant="tonal" :color="sessionZeroToolbar ? 'primary' : undefined" :prepend-icon="sessionZeroToolbar ? mdiExportVariant : undefined">Export <VIcon :icon="sessionZeroToolbar ? mdiMenuDown : mdiChevronDown" size="small" /></VBtn>
         </template>
         <VList density="compact">
           <VListItem title="Markdown" @click="download(locked ? model.text : editor?.getMarkdown() ?? model.text, '.md', 'text/markdown;charset=utf-8')" />
@@ -384,11 +447,12 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
         </VList>
       </VMenu>
     </div>
-    <div v-if="editor && !locked && !reading" class="writing-toolbar formatting-bar" role="group" aria-label="Text formatting">
+    <div v-if="editor && !locked && !reading" class="writing-toolbar formatting-bar" :class="{ 'zero-writing-toolbar': sessionZeroToolbar }" :data-suppress-help="sessionZeroToolbar ? '' : undefined" role="group" aria-label="Text formatting">
+      <div :class="{ 'zero-format-cluster': sessionZeroToolbar }">
       <VMenu>
         <template #activator="{ props: menuProps }">
           <VBtn v-bind="menuProps" size="small" variant="text" aria-label="Paragraph and heading style">
-            {{ blockLabel }} <VIcon :icon="mdiChevronDown" size="small" />
+            {{ blockLabel }} <VIcon :icon="sessionZeroToolbar ? mdiMenuDown : mdiChevronDown" size="small" />
           </VBtn>
         </template>
         <VList density="compact">
@@ -396,9 +460,10 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
           <VListItem v-for="level in 6" :key="level" :title="'Heading ' + level" @click="run('setHeading', { level })" />
         </VList>
       </VMenu>
-      <div v-for="(group, index) in formatGroups" :key="index" class="format-group">
+      </div>
+      <component :is="sessionZeroToolbar ? VBtnGroup : 'div'" v-for="(group, index) in formatGroups" :key="index" class="format-group">
         <VTooltip v-for="[label, command, icon, mark, shortcut, value] in group" :key="label"
-          :text="shortcut ? label + ' (' + shortcut.replace('Control', 'Ctrl') + ')' : label" location="bottom">
+          :text="shortcut ? label + ' (' + shortcut.replace('Control', 'Ctrl') + ')' : label" location="bottom" :open-delay="sessionZeroToolbar ? 400 : undefined" :offset="sessionZeroToolbar ? 8 : undefined" :content-props="sessionZeroToolbar ? zeroTooltip : undefined">
           <template #activator="{ props: tip }">
             <VBtn v-bind="tip" :aria-label="label" :aria-keyshortcuts="shortcut" :aria-pressed="activeFormat(mark)"
               :disabled="unavailable(command)" icon variant="text" size="small" @mousedown.prevent @click="run(command, value)">
@@ -406,9 +471,9 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
             </VBtn>
           </template>
         </VTooltip>
-      </div>
-      <div class="format-group">
-        <VTooltip v-for="[label, icon, tool] in insertTools" :key="tool" :text="label" location="bottom">
+      </component>
+      <div v-for="(tools, group) in sessionZeroToolbar ? [insertTools.slice(0, 4), insertTools.slice(4)] : [insertTools]" :key="group" class="format-group">
+        <VTooltip v-for="[label, icon, tool] in tools" :key="tool" :text="label" location="bottom" :open-delay="sessionZeroToolbar ? 400 : undefined" :offset="sessionZeroToolbar ? 8 : undefined" :content-props="sessionZeroToolbar ? zeroTooltip : undefined">
           <template #activator="{ props: tip }">
             <VBtn v-if="tool !== 'resource' || !model.skipResourcePicker" v-bind="tip" :aria-label="label"
               :aria-expanded="tool === 'resource' ? undefined : advanced === tool"
@@ -423,49 +488,83 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
       <VBtn :disabled="resolving" variant="outlined" @click="reconcile(false)">Use updated Markdown</VBtn>
       <VBtn :disabled="resolving" variant="outlined" @click="reconcile(true)">Restore saved rich version</VBtn>
     </div>
-    <div v-if="advanced && editor && !locked && !reading" class="writing-toolbar tool-panel">
+    <div v-if="advanced && editor && !locked && !reading" class="writing-toolbar tool-panel" :class="{ 'zero-writing-toolbar': sessionZeroToolbar }" :data-suppress-help="sessionZeroToolbar ? '' : undefined">
       <template v-if="advanced === 'table'">
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('insertTable', { rows: 3, cols: 3, withHeaderRow: true })">Insert table</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('addRowAfter')">Add table row</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('addColumnAfter')">Add table column</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('deleteTable')">Remove table</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="run('insertTable', { rows: 3, cols: 3, withHeaderRow: true })">Insert table</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="run('addRowAfter')">Add table row</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="run('addColumnAfter')">Add table column</VBtn>
+      <VBtn size="small" variant="tonal" color="#bd777b" @mousedown.prevent @click="run('deleteTable')">Remove table</VBtn>
       </template>
       <template v-if="advanced === 'style'">
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('unsetAllMarks')">Clear inline formatting</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="indentBy(1)">Increase indent</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="indentBy(-1)">Decrease indent</VBtn>
-      <label>Font
-        <select @change="run('setFontFamily', $event.target.value)">
-          <option value="serif">Serif</option>
-          <option value="sans-serif">Sans serif</option>
-          <option value="monospace">Monospace</option>
-        </select>
-      </label>
-      <label>Font size
-        <select @change="run('setFontSize', $event.target.value)">
-          <option v-for="size in [12, 14, 16, 20, 24, 32]" :key="size" :value="size + 'px'">{{ size }} px</option>
-        </select>
-      </label>
-      <label>Line height
-        <select @change="run('setLineHeight', $event.target.value)">
-          <option v-for="spacing in ['1', '1.25', '1.5', '2']" :key="spacing">{{ spacing }}</option>
-        </select>
-      </label>
-      <label>Text color <input type="color" @change="run('setColor', $event.target.value)"></label>
-      <label>Highlight <input type="color" @change="run('setHighlight', { color: $event.target.value })"></label>
+      <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" @mousedown.prevent @click="run('unsetAllMarks')">Clear inline formatting</VBtn>
+      <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" @mousedown.prevent @click="indentBy(1)">Increase indent</VBtn>
+      <VBtn size="small" :variant="sessionZeroToolbar ? 'tonal' : 'text'" :color="sessionZeroToolbar ? 'primary' : undefined" @mousedown.prevent @click="indentBy(-1)">Decrease indent</VBtn>
+      <div class="studio-format-field studio-typography">
+        <VSelect
+          aria-label="Font family"
+          placeholder="Font family"
+          :items="[{ title: 'Serif', value: 'serif' }, { title: 'Sans serif', value: 'sans-serif' }, { title: 'Monospace', value: 'monospace' }]"
+          :model-value="editor.getAttributes('textStyle').fontFamily || null"
+          :menu-icon="mdiMenuDown"
+          density="compact"
+          variant="outlined"
+          hide-details
+          @update:model-value="run('setFontFamily', $event)"
+        />
+        <VSelect
+          aria-label="Font size"
+          placeholder="Font size"
+          :items="[12, 14, 16, 20, 24, 32].map(size => ({ title: size + ' px', value: size + 'px' }))"
+          :model-value="editor.getAttributes('textStyle').fontSize || null"
+          :menu-icon="mdiMenuDown"
+          density="compact"
+          variant="outlined"
+          hide-details
+          @update:model-value="run('setFontSize', $event)"
+        />
+        <VSelect
+          aria-label="Line height"
+          placeholder="Line height"
+          :items="['1', '1.25', '1.5', '2']"
+          :model-value="editor.getAttributes('textStyle').lineHeight || null"
+          :menu-icon="mdiMenuDown"
+          density="compact"
+          variant="outlined"
+          hide-details
+          @update:model-value="run('setLineHeight', $event)"
+        />
+      </div>
+      <VMenu v-for="tool in paintTools" :key="tool.mark" :model-value="paint === tool"
+        :close-on-content-click="false" @update:model-value="openPaint(tool, $event)">
+        <template #activator="{ props: activator }">
+          <VBtn v-bind="activator" size="small" variant="tonal" color="primary" @mousedown.prevent>{{ tool.label }}</VBtn>
+        </template>
+        <div class="studio-paint" data-suppress-help>
+          <VColorPicker :model-value="/^#[\da-f]{6}$/i.test(paintValue) ? paintValue : tool.initial" mode="hex" :modes="['hex']" hide-inputs hide-sliders
+            @update:model-value="paintValue = $event" />
+          <VTextField v-model="paintValue" :aria-label="tool.label + ' hex value'" density="compact"
+            placeholder="#RRGGBB" variant="outlined" hide-details />
+          <div class="studio-paint-actions">
+            <VBtn size="small" variant="tonal" color="grey-lighten-1" @click="paint = null">Cancel</VBtn>
+            <VBtn size="small" variant="tonal" color="grey-lighten-1" @click="applyPaint(tool, true)">Clear</VBtn>
+            <VBtn size="small" variant="flat" color="primary" :disabled="!/^#[\da-f]{6}$/i.test(paintValue)"
+              @click="applyPaint(tool)">Apply</VBtn>
+          </div>
+        </div>
+      </VMenu>
       </template>
-      <VFileInput v-if="advanced === 'image'" label="Insert local image" :accept="writingImageAccept" :model-value="null"
-        :disabled="imagePending" density="compact" hide-details @update:model-value="addImage" />
+      <AttachmentPicker v-if="advanced === 'image'" label="Insert local image" :accept="writingImageAccept"
+        formats="PNG, JPEG, or WebP up to 12 MB" :disabled="imagePending" @select="addImage" />
       <template v-if="advanced === 'link'">
       <VTextField v-model="link" label="Link URL" density="compact" hide-details />
-      <VBtn size="small" variant="text" @mousedown.prevent @click="applyLink">Apply link</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="run('unsetLink')">Remove link</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="applyLink">Apply link</VBtn>
+      <VBtn size="small" variant="tonal" color="#bd777b" @mousedown.prevent @click="run('unsetLink')">Remove link</VBtn>
       </template>
       <template v-if="advanced === 'search'">
       <VTextField v-model="query" label="Find text" data-studio-find density="compact" hide-details />
       <VTextField v-model="replacement" label="Replacement" density="compact" hide-details />
-      <VBtn size="small" variant="text" @mousedown.prevent @click="find()">Find next</VBtn>
-      <VBtn size="small" variant="text" @mousedown.prevent @click="find(true)">Replace match</VBtn>
+      <VBtn size="small" variant="tonal" color="grey-lighten-1" @mousedown.prevent @click="find()">Find next</VBtn>
+      <VBtn size="small" variant="tonal" color="primary" @mousedown.prevent @click="find(true)">Replace match</VBtn>
       </template>
     </div>
     <EditorContent :editor="editor" />
@@ -489,6 +588,58 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
 
 <style scoped>
 .writing-editor { background: var(--panel, rgb(var(--v-theme-surface))); padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.zero-writing-toolbar .studio-format-field {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 7rem;
+  font-size: 0.8rem;
+}
+.studio-paint {
+  padding: 8px;
+  max-width: min(320px, 85vw);
+  background: rgb(var(--v-theme-surface));
+}
+.studio-paint-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.zero-writing-toolbar.formatting-bar { gap: 8px; }
+.zero-writing-toolbar .format-group,
+.zero-writing-toolbar .zero-format-cluster {
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgb(var(--v-theme-surface));
+}
+.zero-writing-toolbar .format-group :deep(.v-btn) { width: 32px; height: 32px; border-radius: 4px; }
+.zero-writing-toolbar .format-group :deep(.v-icon) { font-size: 17px; }
+.zero-writing-toolbar .format-group :deep(.v-btn--disabled) { opacity: 0.48; }
+.zero-writing-toolbar .format-group :deep(.v-btn[aria-pressed='true']),
+.zero-writing-toolbar .format-group :deep(.v-btn[aria-expanded='true']) {
+  color: rgb(var(--v-theme-primary));
+  background-color: rgba(var(--v-theme-primary), 0.18);
+}
+.zero-writing-toolbar :deep(.v-btn) {
+  --v-theme-overlay-multiplier: 1;
+}
+.zero-writing-toolbar.formatting-bar :deep(.v-btn:not([aria-pressed='true']):not([aria-expanded='true'])) {
+  background-color: transparent;
+}
+.zero-writing-toolbar :deep(.v-btn-group) {
+  height: auto;
+  overflow: visible;
+}
+/* Shared Session Zero editor identity and action hierarchy. */
+.studio-document-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.studio-document-heading h3 { margin: 0; color: rgb(var(--v-theme-secondary)); font-size: 1rem; }
+.studio-document-scope { color: rgb(var(--v-theme-text-secondary)); font-size: 0.75rem; }
+.zero-writing-toolbar.document-actions :deep(.v-btn) {
+  background-color: rgb(var(--v-arcana-tonal-gold, 51, 42, 31));
+  color: rgb(var(--v-theme-secondary));
+}
+.zero-writing-toolbar.document-actions :deep(.v-btn__underlay) { opacity: 0; }
+.zero-writing-toolbar.document-actions :deep(.v-btn[aria-pressed='true']),
+.zero-writing-toolbar.document-actions :deep(.v-btn[aria-expanded='true']) {
+  background-color: rgb(var(--v-arcana-selected-gold, 48, 41, 31));
+  color: rgb(var(--v-theme-primary));
+}
 .document-actions { justify-content: flex-end; }
 .formatting-bar, .tool-panel { padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: rgb(var(--v-theme-background)); }
 .format-group { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding-inline: 4px; border-inline-start: 1px solid var(--line); }
@@ -506,4 +657,22 @@ const wordCount = computed(() => count.value + (count.value === 1 ? ' word' : ' 
 .writing-editor :deep(.tiptap img) { max-width: 100%; height: auto; }
 .writing-editor :deep(.tiptap table) { border-collapse: collapse; width: 100%; }
 .writing-editor :deep(.tiptap td), .writing-editor :deep(.tiptap th) { border: 1px solid currentColor; padding: 4px 8px; }
+.studio-typography {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio-typography > :deep(.v-input) {
+  flex: 1 1 8rem;
+  min-width: 8rem;
+}
+
+.studio-typography :deep(.v-field) {
+  background: var(--input10);
+}
+
+.studio-typography :deep(.v-field__append-inner) {
+  color: rgb(var(--v-theme-primary));
+}
 </style>

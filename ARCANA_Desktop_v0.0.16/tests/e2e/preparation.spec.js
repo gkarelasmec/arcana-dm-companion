@@ -22,6 +22,31 @@ test('walks through every Session Zero step', async ({ page }) => {
   }
 })
 
+test('Review & Finalize keeps optional actions separate from campaign completion', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Review Coast')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="10"]').click()
+  const foundation = 'Campaign, World & Tone'
+  const review = page.getByRole('status').filter({ hasText: 'sections reviewed' })
+  await expect(review).toHaveText('0 of 7 sections reviewed')
+  await page.getByRole('button', { name: 'Confirm ' + foundation, exact: true }).click()
+  await expect(review).toHaveText('1 of 7 sections reviewed')
+  await page.getByRole('button', { name: 'Reopen ' + foundation, exact: true }).click()
+  await expect(review).toHaveText('0 of 7 sections reviewed')
+  const complete = page.getByRole('button', { name: 'Complete Session Zero', exact: true })
+  await expect(complete).toHaveClass(/v-btn--variant-flat/)
+  await expect(complete).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Export campaign backup' })).toHaveClass(/v-btn--variant-tonal/)
+  const narrative = page.getByRole('button', { name: 'Optional narrative preparation' })
+  await narrative.hover()
+  await expect(narrative).toHaveCSS('color', 'rgb(239, 233, 223)')
+  await expect(narrative).not.toHaveCSS('background-color', 'rgb(239, 233, 223)')
+  await narrative.press('Enter')
+  await expect(narrative).toHaveAttribute('aria-expanded', 'true')
+  await expect(complete).toBeEnabled()
+})
+
 test('keeps Session Zero fields and Writing Studio text after a reload', async ({ page }) => {
   const premise = 'A made-up premise: Ο φάρος σβήνει 🕯'
   const manuscript = 'The lantern city sleeps.'

@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { mdiMenuDown } from '@mdi/js'
 import { VCombobox } from 'vuetify/components/VCombobox'
 import { VListItem } from 'vuetify/components/VList'
 import { norm8 } from '../composables/optionSearch.js'
@@ -12,9 +13,12 @@ const props = defineProps({
 const menu = ref(false)
 const search = ref('')
 const value = ref(props.model.value)
+const selected = option => norm8(value.value) === norm8(option)
 const guide = ref('minimal')
 const activeIndex = ref(-1)
-const optionId = index => `x-progression-option-${index}`
+const fieldId = 'x-progression'
+watch(() => props.model.value, next => { value.value = next })
+const optionId = index => `${fieldId}-option-${index}`
 const items = computed(() => {
   const custom = search.value.trim()
   const options = props.model.options
@@ -31,7 +35,7 @@ function setValue(next) {
 
 function description(option) {
   if (guide.value === 'minimal') return ''
-  const text = option.description
+  const text = option.description || ''
   return guide.value === 'focused' && text.length > 95 ? text.split(/[.;·]/)[0] : text
 }
 
@@ -62,7 +66,7 @@ function updateSearch(next) {
 }
 
 async function navigateOptions(event) {
-  if (event.isComposing || event.keyCode === 229 || event.target.id !== 'x-progression') return
+  if (event.isComposing || event.keyCode === 229 || event.target.id !== fieldId) return
   const { key } = event
   if (key === 'Enter' && menu.value && activeIndex.value >= 0) {
     const option = document.getElementById(optionId(activeIndex.value))
@@ -78,7 +82,7 @@ async function navigateOptions(event) {
   event.stopPropagation()
   menu.value = true
   await nextTick()
-  const options = document.querySelectorAll('.arcana-dropdown-menu [role="option"]')
+  const options = Array.from(document.querySelectorAll('.arcana-dropdown-menu [role="option"]')).filter(option => option.id.startsWith(fieldId + '-option-'))
   if (!menu.value || !options.length) return
   const direction = key === 'ArrowDown' ? 1 : -1
   activeIndex.value = activeIndex.value < 0
@@ -91,17 +95,21 @@ async function navigateOptions(event) {
 <template>
   <div class="arcana-advancement" data-suppress-help @arcana-open-options="openOptions" @keydown.capture="navigateOptions">
     <VCombobox
-      id="x-progression"
+      :id="fieldId"
       v-model:menu="menu"
-      :model-value="value"
+      :model-value="value || null"
+      :menu-icon="mdiMenuDown"
       :items="items"
       :return-object="false"
       :custom-filter="(title, query) => norm8(title).includes(norm8(query))"
       :menu-props="{ contentClass: 'arcana-dropdown-menu', maxHeight: 300, minWidth: guide === 'full' ? 310 : 190 }"
       aria-label="Advancement"
+      :disabled="model.disabled === true"
+      hide-details
       :aria-activedescendant="menu && activeIndex >= 0 ? optionId(activeIndex) : undefined"
       :list-props="{ 'aria-labelledby': undefined, 'aria-label': 'Advancement options' }"
       autocomplete="off"
+      persistent-placeholder
       placeholder="Select or type your own…"
       @update:model-value="setValue"
       @update:search="updateSearch"
@@ -111,13 +119,13 @@ async function navigateOptions(event) {
           v-bind="itemProps"
           :id="optionId(index)"
           :title="undefined"
-          :aria-selected="norm8(value) === norm8(item.value)"
+          :aria-selected="selected(item.value)"
           role="option"
           class="arcana-dropdown-option"
           :class="{ 'arcana-dropdown-option-active': activeIndex === index }"
         >
           <template #prepend>
-            <span class="arcana-dropdown-check" aria-hidden="true">{{ norm8(value) === norm8(item.value) ? '✓' : '' }}</span>
+            <span class="arcana-dropdown-check" aria-hidden="true">{{ selected(item.value) ? '✓' : '' }}</span>
           </template>
           <strong>{{ item.raw.custom ? 'Use custom: ' + item.title : item.title }}</strong>
           <div v-if="description(item.raw)" class="arcana-dropdown-description">{{ description(item.raw) }}</div>
@@ -128,6 +136,11 @@ async function navigateOptions(event) {
 </template>
 
 <style scoped>
+.arcana-advancement :deep(input::placeholder) {
+  color: rgb(var(--v-theme-text-placeholder, 166, 163, 162));
+  opacity: 1;
+}
+
 .arcana-advancement :deep(.v-field.v-field) {
   background: var(--input10);
   border: 1px solid var(--input-border10);
@@ -137,9 +150,9 @@ async function navigateOptions(event) {
 }
 
 .arcana-advancement :deep(.v-field__outline) { display: none; }
-.arcana-advancement :deep(.v-field.v-field--focused) {
+.arcana-advancement :deep(.v-field--focused) {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(195, 165, 104, .18);
+  box-shadow: none;
 }
 .arcana-advancement :deep(input.v-field__input) {
   min-height: 40px;
@@ -152,10 +165,13 @@ async function navigateOptions(event) {
 .arcana-advancement :deep(.v-field__append-inner) {
   width: 42px;
   justify-content: center;
-  color: var(--gold2);
-  border-left: 1px solid var(--input-border10);
+  color: rgb(var(--v-theme-primary));
+  border-left: 0;
 }
 
+:global(.arcana-dropdown-menu) {
+  max-width: calc(100vw - 24px);
+}
 :global(.arcana-dropdown-menu .v-list) {
   background: rgb(var(--v-theme-surface));
   color: var(--text);
@@ -166,6 +182,7 @@ async function navigateOptions(event) {
   font-family: 'Segoe UI', Arial, sans-serif;
 }
 :global(.arcana-dropdown-option.v-list-item) {
+  --v-theme-overlay-multiplier: 1;
   min-height: 42px;
   padding: 10px 12px;
   border-radius: 5px;
@@ -174,12 +191,12 @@ async function navigateOptions(event) {
   overflow-wrap: anywhere;
 }
 :global(.arcana-dropdown-option.v-list-item[aria-selected='true']) {
-  background: var(--v-arcana-menu-selected);
+  background: var(--v-arcana-selected-gold, #30291f);
 }
 :global(.arcana-dropdown-option.v-list-item:hover),
 :global(.arcana-dropdown-option-active.v-list-item),
 :global(.arcana-dropdown-option.v-list-item:focus-visible) {
-  background: var(--v-arcana-menu-active);
+  background: var(--v-arcana-tonal-gold, #332a1f);
   outline: 1px solid var(--v-arcana-menu-active-border);
   outline-offset: -1px;
 }
@@ -196,8 +213,9 @@ async function navigateOptions(event) {
   font-size: 12px;
 }
 :global(.arcana-dropdown-check:not(:empty)) {
-  border-color: rgba(142, 175, 153, .55);
-  background: rgba(142, 175, 153, .15);
+  border-color: #806844;
+  background: #332a1f;
+  color: #e1cda8;
 }
 :global(.arcana-dropdown-description) {
   color: var(--muted);
