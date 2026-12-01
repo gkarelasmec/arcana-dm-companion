@@ -1,6 +1,6 @@
 {
-  "base": "72a5cd573e9b69a64b951524a16407b8a548646d",
-  "reason": "Vuetify base styles: field focus, outline and input fixes in Vuetify fields; approved by the owner on December 1, 2026",
+  "base": "a15ff056ebdf66104818d8aad1060c9dfae570aa",
+  "reason": "Vuetify base styles: field focus, outline and input fixes in Vuetify fields; approved by the owner on December 1, 2026 against 72a5cd5, the same changes against a15ff05",
   "screenshots": [
     "relationship-dialog",
     "relationship-menu",

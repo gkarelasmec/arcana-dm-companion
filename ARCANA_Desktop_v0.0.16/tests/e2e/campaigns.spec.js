@@ -15,13 +15,19 @@ const name = 'Lantern Coast'
 
 test('requires a title for a new campaign', async ({ page }) => {
   await openApp(page)
-  await page.locator('[data-action="newCampaign"]').click()
+  await page.getByRole('button', { name: /New Campaign/ }).click()
+  const dialog = page.getByRole('dialog', { name: 'New Campaign' })
+  const create = page.getByRole('button', { name: /Create & Begin Session 0/ })
 
-  await page.getByRole('button', { name: /Create & Begin Session 0/ }).click()
-
-  // Current behavior: the dialog stays open and nothing is created.
-  await expect(page.locator('#modal')).toBeVisible()
-  await page.locator('#modal [data-action="closeModal"]').click()
+  // Current behavior: the dialog stays open and nothing is created, both for an empty title (the browser's own check)
+  // and for one that is blank after trimming (the dialog's message).
+  await create.click()
+  await expect(dialog).toBeVisible()
+  await page.locator('#newName').fill('   ')
+  await create.click()
+  await expect(dialog).toContainText('Enter a campaign title.')
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await expect(dialog).toHaveCount(0)
   await openLibrary(page)
   await expect(page.getByRole('article')).toHaveCount(1)
 })
@@ -49,11 +55,23 @@ test('deletes a campaign only after confirmation', async ({ page }) => {
   await openLibrary(page)
   const card = campaignCard(page, name)
 
-  await card.locator('[data-delete-c]').click()
-  await page.locator('#modal [data-action="closeModal"]').click()
+  const deleteButton = card.getByRole('button', { name: 'Delete campaign' })
+  const dialog = page.getByRole('dialog', { name: 'Delete campaign?' })
+
+  await deleteButton.click()
+  await expect(dialog).toContainText(`This removes ${name} and all of its sessions`)
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await expect(dialog).toHaveCount(0)
   await expect(card).toBeVisible()
 
-  await card.locator('[data-delete-c]').click()
+  // Escape closes it too, and focus returns to the button, as with the native dialog before.
+  await deleteButton.click()
+  await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')))).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(deleteButton).toBeFocused()
+
+  await deleteButton.click()
   await page.locator('#confirmDelete').click()
   await expect(card).toHaveCount(0)
   await expect.poll(() => storedMetadata(page)).not.toContain(name)

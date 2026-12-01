@@ -23,7 +23,7 @@ export const features = [
     step: 4,
     title: 'Library, home and sessions',
     names: words(`
-      campaigns sid mainScreen campaignScreen newCampaign setCampaign sessionScreen welcomeScreen newSession openSession
+      campaigns sid mainScreen campaignScreen sessionScreen welcomeScreen newSession openSession
     `),
   },
   {
