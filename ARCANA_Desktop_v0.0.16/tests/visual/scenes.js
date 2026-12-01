@@ -36,9 +36,32 @@ export const scenes = [
     title: 'new campaign dialog',
     async run({ page }, capture) {
       await openApp(page)
-      await page.locator('[data-action="newCampaign"]').first().click()
+      await page
+        .getByRole('button', { name: /New Campaign/ })
+        .first()
+        .click()
       await expect(page.locator('#newName')).toBeVisible()
       await capture(page, 'new-campaign-dialog', { fullPage: false })
+      // A title that is blank after trimming: the dialog's own message (an empty one gets the browser's check, which
+      // a screenshot doesn't show).
+      const dialog = page.getByRole('dialog', { name: 'New Campaign' })
+      await page.locator('#newName').fill('   ')
+      await page.getByRole('button', { name: /Create & Begin Session 0/ }).click()
+      await expect(dialog).toContainText('Enter a campaign title.')
+      await capture(page, 'new-campaign-dialog-blank-title', { fullPage: false })
+    },
+  },
+  {
+    title: 'delete campaign dialog',
+    async run({ page }, capture) {
+      await openApp(page)
+      await openLibrary(page)
+      await campaignCard(page, 'Crimson House').getByRole('button', { name: 'Delete campaign' }).click()
+      const dialog = page.getByRole('dialog', { name: 'Delete campaign?' })
+      await expect(dialog).toContainText('This removes Crimson House and all of its sessions')
+      // Focus moves into the dialog after it opens; wait for it, so the screenshot doesn't depend on timing.
+      await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')))).toBe(true)
+      await capture(page, 'delete-campaign-dialog', { fullPage: false })
     },
   },
   {
@@ -98,7 +121,7 @@ export const scenes = [
     async run({ page }, capture) {
       await openApp(page)
       await openCampaign(page, 'Crimson House')
-      await page.locator('[data-action="newSession"]').click()
+      await page.getByRole('button', { name: /New Session/ }).click()
       await capture(page, 'prep-create', { fullPage: false })
       await page.locator('[data-create4="Create from Scratch"]').click()
       const steps = page.locator('[data-step]')
@@ -115,7 +138,7 @@ export const scenes = [
     async run({ page }, capture) {
       await openApp(page)
       await openCampaign(page, 'Crimson House')
-      await sessionRow(page, 'Shadows of the Past').locator('[data-launch13]').click()
+      await sessionRow(page, 'Shadows of the Past').getByRole('button', { name: 'Start Session' }).click()
       await expect(page.locator('[data-profile13="Traditional"]')).toBeVisible()
       await capture(page, 'launch')
       // openPopulatedSession navigates to the app again. Navigating while a save is still pending makes the app ask

@@ -6,15 +6,18 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 3 (Rules and storage), pull request 4 of 4; pull requests 1 (#18), 2 (#19) and 3 (#21) are merged.
-  Pull request 4 is #22: open, reviewed, review findings fixed, waiting for the owner to merge it.
-  Steps 0, 1 and 2 are complete. The owner's Windows check after step 3 was done on pull request 3 and went smoothly.
+- **Step:** 4 (Store pattern), pull request 6 of 6, the last; pull requests 1 (#24), 2 (#26), 3 (#27), 4 (#28) and
+  5 (#30) and the Vuetify base styles fix (#29) are merged. Steps 0 to 3 are complete: step
+  3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
+  owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `03ce194` (merge of pull request #21).
-- **Work branch:** `migration/step-3-assets-backup`.
-- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It doesn't include
-  #13 or later; bringing it up to date is the owner's call. It has no commits of its own to bring in.
+- **Integration branch:** `migration/vue-vuetify`, at `8e75d38` (merge of pull request #30).
+- **Work branch:** `migration/step-4-close`, from `8e75d38`, in the worktree `arcana-dm-companion-claude` (the owner
+  works in `arcana-dm-companion`).
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026; checked again
+  December 1). It has none of the integration branch's later commits and none of its own; bringing it up to date is
+  the owner's call.
 
 ## Approved step 0 plan
 
@@ -75,7 +78,7 @@ Approved on November 30, 2026. Done when all Vue parts share plugins and old scr
 | PR | Branch                       | Work                                                                                    | State       |
 |----|------------------------------|-----------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-2-visual`    | Screenshot comparison of a branch with its base, locally and in CI                      | Merged, #10 |
-| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Open, #13   |
+| 2  | `migration/step-2-app-root`  | One root app with Vuetify and Pinia; screens, islands and the clock mount in its context | Merged, #13 |
 | 3  | `migration/step-2-css`       | Measure legacy rules that reach Vue elements; confine `arcana.css` to legacy areas       | Merged, #14 |
 
 Decisions:
@@ -125,7 +128,7 @@ next starts; none changes behavior, storage names or formats.
 | 1  | `migration/step-3-domain`         | Tested pure rules (combat, character sheet merge, session clock) into `src/domain/`  | Merged, #18 |
 | 2  | `migration/step-3-validation`     | Backup validators and package rules into `src/domain/` and `src/services/`            | Merged, #19 |
 | 3  | `migration/step-3-repository`     | IndexedDB repository: open, read, write; conflict and recovery state deferred to step 4 | Merged, #21 |
-| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Open, #22   |
+| 4  | `migration/step-3-assets-backup`  | Attachment storage, export and import; one wrapper for every desktop call            | Merged, #22 |
 
 Decisions:
 
@@ -153,6 +156,59 @@ Decisions:
 - "How to move engine code" in `docs/FEATURE_GUIDE.md` (owner's request, November 30, 2026; deferred during pull
   request 3): the method step 3 used, written down for later steps. It's a docs-only pull request from
   `migration/step-3-move-guide`, independent of pull request 4; checked with Prettier and `map:check` only.
+
+## Approved step 4 plan
+
+Approved on November 30, 2026, with the recommended answers below. Done when library, home and sessions run on stores
+and serve as the template for later features. Each pull request starts from the integration branch and is merged
+before the next starts. None changes stored names or formats.
+
+| PR | Branch                              | Work                                                                                                                         | State    |
+|----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
+| 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
+| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
+| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
+| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Merged, #28 |
+| 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Merged, #30 |
+| 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | In progress |
+
+Each pull request that moves code (2 to 5) is checked before commit with a one-time script outside the repository that
+runs the base commit's engine lines and the new code side by side on the same stand-ins, plus planted mistakes, as in
+step 3. Pull requests 4 and 5 compare each old `data-*` click with the new store action.
+
+Decisions:
+
+- **Storage owner:** the storage state gets its own `storage` store. The plan starts with `campaigns`, `sessions` and
+  `ui`; storage is kept apart from the library.
+- **`db` (temporary):** the storage store holds the single saved database object, marked raw (no deep reactivity, no
+  copy), and a revision counter tells Vue when to read it again. The engine keeps a second name for the same object,
+  assigned once at boot. Features still in the engine change it in place and save through the store's `save()`. The
+  owner wants this recorded as temporary, with the long-term target now in the plan's "Target architecture"
+  (November 30, 2026, from a side session).
+- **Engine reads of the moved state:** imported names are read-only, so step 3's "import under the old name" can't
+  carry state that changes. About 20 engine lines change to reads from the store under its clear names. No copy of the
+  state stays in the engine.
+- **`sid`, `step`, `route`** stay in the engine during step 4: most of their writers are in preparation and live code,
+  and routes move in step 5. The `sessions` store holds no current session yet.
+- **No `ui` store** in step 4. The last opened campaign goes to the `campaigns` store (storage key
+  `arcana.ui10.recent` unchanged); focus mode and routes are shell work (step 5).
+- **Dialogs:** the New Campaign and Delete Campaign dialogs leave the engine's HTML and become Vuetify, with the same
+  text; the owner approves the changed screenshots. The screens' native search field, filter and buttons stay until
+  step 5 converts controls.
+- **Other features' buttons on the sessions screen** (start, resume, report, return to draft) go through named engine
+  entry points on the adapter, and their engine branches that no other Vue file uses are removed.
+  `SessionLifecycleActions` (live) and the `data-reporttool18` handler (still used by `SessionReport`) stay with their
+  features. The session-creation dialog and the `openSession` layers of preparation and live stay in the engine,
+  called through the adapter.
+- **`setCampaign`'s two preparation layers** (resetting the relationship graph and member views) become one engine hook
+  that the `campaigns` store calls, in the same order.
+- **`// @ts-check`:** not added in step 4. TypeScript isn't installed and nothing runs a type check, so the comment
+  would only help editors. This departs from the plan's tooling table ("from step 3, new modules"); revisit with a
+  type-check step, or in step 14.
+- **Deleting a campaign** removes its metadata but leaves its attachments in `arcana.dm.assets.v002`. Kept unchanged in
+  step 4; whether it is a bug is an open question.
+- **Reviews:** a fresh Opus 5.5 session reviews pull requests 2, 3 and 5 before they are merged. Pull request 4 is
+  optional, pull request 1 is mechanical and pull request 6 is documentation.
 
 ## Review of the `big-bang` engine scripts
 
@@ -288,8 +344,198 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 3, pull request 4 ([#22](https://github.com/gkarelasmec/arcana-dm-companion/pull/22), `migration/step-3-assets-backup`, open, reviewed, all seven CI
-  jobs passed at `4eb1807`):**
+- **Step 4, pull request 6 (`migration/step-4-close`, not pushed yet):** documentation and screenshot scenes; no app
+  code changed.
+  - `tests/visual/scenes.js`: a new scene, "delete campaign dialog" (the example campaign's Delete dialog, captured
+    once focus is inside it), and a second screenshot in "new campaign dialog": the "Enter a campaign title." message
+    for a blank title (`new-campaign-dialog-blank-title`). The existing `new-campaign-dialog` screenshot is taken
+    first, as before. 10 scenes, 52 screenshots. An empty title gets the browser's own check, which a screenshot
+    doesn't show, so it has no scene. The CSS audit (`npm run audit:css`) walks the same scenes; it wasn't rerun, and
+    `docs/css-audit/legacy-css-report.md` still describes 9 scenes.
+  - `FEATURE_GUIDE.md`: a new section, "Stores and the adapter": what each store owns, reading (summaries from
+    `src/domain/`, the raw database and `revision`), changing (actions only, finishing through an engine entry point),
+    the adapter (`…ForEngine()`, `connectEngine` and `engineEntry`, the open hook), the steps the library followed to
+    move a screen onto stores, and how its tests are set up. The "Where code goes" table points to it instead of
+    repeating the details.
+  - `ENGINE_MAP.md`: ticked the `data-open-c`/`data-open-s`/`data-launch13`/`data-resume13`/`data-report13` item
+    (split off `data-reporttool18`, which stays for the report, step 7) and the `screens.show` item (four screens take
+    no props); `CampaignLibrary` taken off the `data-action` list; the `newSession` and `openSession` dead versions
+    noted as kept, as approved, until preparation moves (step 6); a closing item for step 4 and a list of what is left
+    of the library in the engine (10 bindings) and why.
+  - Map regenerated: no change (671 bindings, 181 data attributes).
+- **Step 4, pull request 5 ([#30](https://github.com/gkarelasmec/arcana-dm-companion/pull/30), `migration/step-4-sessions-screen`, merged as `8e75d38`):**
+  - `CampaignSessions.vue` moved from `src/screens/` to `src/features/library/` and reads the campaigns and sessions
+    stores instead of props: the open campaign (`current`), `isReady` and the new `listSummaries`, built by
+    `summarizeForSessionList` in `src/domain/campaign.js` (id, number, title, status, `live`, `hasReport`, and
+    `lifecycle`: what `SessionLifecycleActions` reads, in the record's shape, as a new object each time, so the
+    component updates after a change in place). `norm8` is imported, not passed as a prop.
+  - Buttons call sessions store actions: `open` and `create` (as before), `returnToDraft` (moved from the
+    preparation handler: a planned session goes back to Draft, then `saveAndRender`), `start`, `resume` and
+    `showReport`, which reach live play and the report through three new engine entry points: `startSession`
+    (`beginLaunch13`), `resumeSession` (`resume13`) and `showReport` (sets the session, shows the report).
+  - Engine: `sessionScreen` calls `screens.show('sessions')` without props (it still resets `returnPrep4`). Removed:
+    the `openS` branch and the `newSession` case of the main click handler, the `draft5` branch of the preparation
+    handler, the `resume13` branch of the live handler. Kept, because the engine's own workspace screen still has
+    those buttons: the live handler's `launch13` and `report13` branches. 6 lines out, 5 in.
+  - Still on the engine's attributes: "Campaigns" (`data-action="home"`, navigation), "Export .arcana"
+    (`data-export`, also on the preparation screens), "Import Previous Session" (`data-reporttool18`, the report).
+    `data-open-s` and `data-draft5` stay on their buttons for the DM Guide's help text (and `data-open-s` for the
+    focus move after opening); no click handler reads them now.
+  - Tests: `campaign-sessions.spec.js` rewritten for the stores (it mounted the screen with props), now also covering
+    every button's action, a change in place reaching the lifecycle buttons, a paused session without live play, and a
+    report on a session that isn't completed. `campaigns-store.spec.js`: the session summary, the new actions and
+    `listSummaries`. Browser tests: the selectors for New Session, Start Session, Resume Session and Session Report
+    changed to the buttons' names, because their `data-action`, `data-launch13`, `data-resume13` and
+    `data-report13` attributes are gone (`arcana.js`, `populated.js`, `campaigns`, `live-session`,
+    `preparation` and `session-package` specs, `visual/scenes.js`). What they check is unchanged.
+  - `tests/visual/approved.json` from #29 deleted. `.prettierignore`: the moved screen left the list and was formatted.
+  - `ENGINE_MAP.md` (step 4 items, handler lines), `FEATURE_GUIDE.md` (the library's screens, the stores and entry
+    points). Map regenerated: 671 bindings (unchanged), 181 data attributes (1 fewer: `data-resume13`).
+- **Vuetify base styles ([#29](https://github.com/gkarelasmec/arcana-dm-companion/pull/29), `migration/step-4-vuetify-base-styles`, merged as `c5684c6`, from `72a5cd5`; approved by the owner as the
+  next work after pull request 4 (#28), and its 6 changed screenshots approved, December 1, 2026):**
+  - `tests/visual/approved.json`: after pull request 4 was merged, the 6 approved screenshots are listed against the
+    new base `a15ff05` (the same changes), with `new-campaign-dialog`, which the owner also approved. Delete the file
+    once this is merged.
+  - `src/styles/vuetify-base.css` (new), imported in `src/main.js` before `arcana.css`: a cascade layer
+    `vuetify-base` below `legacy` with what Vuetify's components need from its base styles: `--v-theme-overlay-multiplier`
+    and `--v-scrollbar-offset` on `:root` (without the multiplier a hovered or focused `VBtn` turned into an opaque
+    block app-wide), `box-sizing: inherit` for the pseudo-elements of Vuetify's classes (the notch of outlined fields
+    drew its bottom edge 1px low), and the reset's form rules for inputs inside `.v-field` (the browser's grey input
+    box showed inside fields that no legacy rule styles, such as Location Connections' search and filters). Legacy rules
+    still win where they set the same property, so legacy screens are unchanged. The full `vuetify/styles` stays out:
+    its reset sets margins, paddings and form styles on every element.
+  - Focus: one indicator per field. `designSystem.js` defaults `color: 'primary'` for `VAutocomplete`, `VCombobox`,
+    `VFileInput`, `VTextField` and `VTextarea`, so a focused field outlines in gold, and `vuetify-base.css` turns the
+    legacy focus ring off inside a field while Vuetify marks it focused (an `!important` rule in the lower layer beats
+    the legacy `!important` ring). When Vuetify hasn't noticed the focus (a native autofocus), the legacy ring stays.
+  - `AdvancementField.vue`: its focused border never applied, because `.v-field.v-field` was more specific than
+    `.v-field--focused`; the legacy ring hid that. The focused rule now uses `.v-field.v-field--focused`. A bug fix,
+    reported here: with the ring off, the field would otherwise have shown no focus.
+  - Test: `tests/e2e/vuetify-base.spec.js` (hover tint, input reset, one focus indicator, a legacy button unchanged). It
+    fails without the stylesheet and with the layers in the wrong order.
+  - `FEATURE_GUIDE.md`: the Vuetify section explains the base layer and the focus rule.
+  - After pull request 4 was merged (`a15ff05`), the integration branch was merged in. Conflicts: this file (both
+    entries kept), the identifier inventory (regenerated) and `approved.json` (both added it; rewritten for the new
+    base). The New Campaign and Delete dialogs' local workarounds (input reset, overlay multiplier) and the feature
+    guide's note about them were removed: the base layer covers them.
+  - Not done: Vuetify's transitions (also in its base styles) aren't loaded, so dialogs and menus still appear without
+    animation, as today.
+- **Step 4, pull request 4 ([#28](https://github.com/gkarelasmec/arcana-dm-companion/pull/28), `migration/step-4-library-screens`, merged as
+  `a15ff05`; all seven CI jobs passed):**
+  - Owner's decisions (December 1, 2026): the dialog screenshots are approved as they are, without the DM Guide "?"
+    markers until the help moves in step 5. The visible Vuetify glitches (field outlines, the focus ring, the label)
+    come from Vuetify's base styles not being loaded; they are fixed app-wide in a separate pull request right after
+    this one, which also removes the dialogs' local workarounds. `tests/visual/approved.json` approves
+    `new-campaign-dialog` against base `72a5cd5`; delete it once this pull request is merged.
+  - Screens: `CampaignHome.vue`, `CampaignLibrary.vue` and `SessionZeroWelcome.vue` moved from `src/screens/` to
+    `src/features/library/` and read the campaigns store instead of props: the library's `libraryList`, the main
+    menu's `homeRecent` and `list`, and the welcome's `current`. The summaries are `summarizeForLibrary` and
+    `summarizeForHome` in `src/domain/campaign.js`, with the fields and key order of the engine's old props. They
+    answer last time's open question as the plan does ("screens never depend on the nested shape of the saved data").
+  - Actions: the open buttons call `campaigns.open`; the dialogs call `campaigns.create` and `campaigns.remove`. Each
+    action finishes through an engine entry point, registered with `connectEngine`: `showCampaign` (the rest of
+    `setCampaign`: pick the session and the screen), `showNewCampaign` (set the session, save, show the welcome) and
+    `saveAndRender` (after deleting). Navigation ("Open Campaign", the welcome's "Campaigns"), "Import Campaign"
+    (backups) and "Begin Session Zero" (preparation) still go through `data-action`. `data-open-c` stays on the open
+    buttons because the DM Guide's help text and the focus move after opening (shell code) key on it.
+  - Dialogs: `NewCampaignDialog.vue` and `DeleteCampaignDialog.vue` (Vuetify `VDialog`, `VCard`, `VTextField`,
+    `VTextarea`, `VBtn`), with the same text, the browser's own check for an empty title, `maxlength` 120, the
+    "Enter a campaign title." message for a blank one, Escape to close, no closing on a click outside, and focus back
+    on the opening button (`returnFocus.js`). The ids the tests use stay (`newName`, `newDescription`,
+    `createForm`, `confirmDelete`).
+  - Engine: `setCampaign`, `newCampaign` and the delete dialog removed, with the `data-open-c`, `data-delete-c` and
+    `newCampaign` branches of the main click handler; the three screen functions call `screens.show` without props.
+    16 lines out, 5 in. Map: 671 bindings (2 fewer); one more cross-feature effect (the `connectEngine` call, whose
+    entry points reach `go`, `render` and `save`).
+  - Tests: `campaign-home.spec.js` and `campaign-library.spec.js` rewritten for the store (they mounted the screens
+    with props); `campaigns-store.spec.js` registers stand-ins for the new entry points and checks each action calls
+    its entry point with the state at that moment (its open, create and remove tests failed without them), plus the
+    summaries. Browser tests: the selectors for the New Campaign button, the Delete button, the dialogs and their
+    Cancel buttons changed, because the `data-action="newCampaign"`, `data-delete-c` and `#modal` hooks are gone
+    (`arcana.js`, `campaigns.spec.js`, `startup.spec.js`, `electron/launch.spec.js`, `visual/scenes.js`). What they
+    check is unchanged; "requires a title" now also checks a blank title, and the delete test checks Escape and focus.
+  - `.prettierignore`: the three moved screens left the list and were formatted.
+  - `FEATURE_GUIDE.md` (the library as the template, the screens channel, Vuetify dialog notes) and `ENGINE_MAP.md`
+    (step 4 items, handler lines) updated.
+- **Step 4, pull request 3 ([#27](https://github.com/gkarelasmec/arcana-dm-companion/pull/27), `migration/step-4-campaigns-store`, merged as `72a5cd5`):**
+  - `src/stores/campaigns.js`: `useCampaignsStore`. State `currentId` (the engine's `cid`) and `recentId`
+    (`ui10.recent`); getters `list`, `current`, `recent`; actions `loadRecent` (at the old boot line), `open`
+    (the campaign part of `setCampaign`: remember it if it exists, run the engine hook, make it current), `create`
+    (adds the record and makes it current, not remembered, as before) and `remove` (the delete dialog's filter; the
+    current and last opened IDs and the attachments stay, as before). Actions change the database in place and don't
+    save; the engine saves right after, as before. Getters return fresh copies (a new array, a new top-level object)
+    after each save request or when the current or last opened campaign changes, because the database object is
+    marked raw: a getter returning the same object would not tell dependent screens that it changed in place.
+  - `src/stores/sessions.js`: `useSessionsStore`, getters `list`, `sessionZero` and `isReady` for the open
+    campaign, and actions `create` and `open` that call the engine's `newSession` and `openSession` through the
+    adapter. No current session (`sid` stays in the engine).
+  - `src/legacy/engineEntries.js` (new): the engine's named entry points for stores (`connectEngine`, `engineEntry`).
+    The adapter re-exports `connectEngine` for the engine, and stores import the registry directly, so no import cycle
+    forms. Each entry looks up the engine's current function when called, so later engine layers still apply.
+  - `src/legacy/adapter.js`: `campaignsForEngine()` added.
+  - `src/services/recentCampaign.js` (new): `arcana.ui10.recent` read and written as before (a blocked
+    `localStorage` reads as nothing and skips the write). `src/domain/campaign.js`: `createCampaignRecord`, the
+    record `newCampaign` built, with the same keys in the same order.
+  - `src/legacy/arcana-engine.js`: `cid` removed (`campaign()` reads `campaigns.currentId`); `setCampaign` calls
+    `campaigns.open`; its three layers removed: the recent-campaign layer moved into `open`, and the preparation and
+    story graph resets became one hook (`campaigns.setOpenHook`, story graph first, as the layers ran); `newCampaign`
+    calls `campaigns.create`; the delete dialog calls `campaigns.remove`; the main menu reads `campaigns.recentId`;
+    `ui10` keeps only `focus`; `connectEngine` registers `newSession` and `openSession`. Screens are unchanged.
+  - Tests: `tests/unit/campaigns-store.spec.js` (13) and two more in `legacy-adapter.spec.js`. No older test changed.
+  - Feature rules: `cid` replaced by `campaigns`. Map regenerated: 673 bindings (3 fewer), 110 overrides (3 fewer).
+    `ENGINE_MAP.md` (step 4 library items) and `FEATURE_GUIDE.md` (the stores and the entry points) updated.
+  - Review fixes: the store comments and the `FEATURE_GUIDE.md` stores row now say that getters copy only the top
+    level, so a child component must get values or an object built from them, not a nested stored record; the sessions
+    store's comment notes that Pinia delays a promise the engine returns. Four unit tests and two browser tests added
+    (below). `ENGINE_MAP.md`: the main click handler is at line 138 and the live handler at 1993 (they said 190 and
+    2062).
+- **Step 4, pull request 2 ([#26](https://github.com/gkarelasmec/arcana-dm-companion/pull/26), `migration/step-4-storage-store`, merged as `68b6d66`):**
+  - `src/services/campaignRepository.js`: `createCampaignRepository`, the minimal repository interface (`load`,
+    `loadLegacy`, `save`, `subscribe`, `connected`) over the step 3 `metadataRepository.js`. It holds the connection
+    (the engine's `metaDB13`) and replaces `metaRead13` and `metaWrite13`. Database, store, key and the read-only
+    `localStorage` fallback are unchanged.
+  - `src/stores/storage.js`: `useStorageStore`, the one owner of the saved database (`database`, marked raw: the same
+    object, never a reactive copy) and of `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage` (the
+    engine's `storageOK`, `conflict9`, `recovery8`, `savedRaw9`, `storageError13`), plus `revision`, which counts save
+    requests for later getters. `persistence.load()` holds the boot lines (open, version change, read, the old
+    `localStorage` fallback, recovery mode, the example campaign); `persistence.save()`, `isDirty()` and
+    `hasUnsavedChanges()` hold the save queue; `leaveRecovery()` and `restoreRecovery()` replace the recovery reset's
+    assignments. `persistence` isn't a set of Pinia actions: Pinia wraps an action's promise in two more promise
+    steps, which would delay `await save()` in the engine.
+  - `src/legacy/adapter.js` (new): `storageForEngine()`, the shared Pinia's storage store, for the engine.
+  - `src/legacy/arcana-engine.js`: the state, the wrappers, the boot lines and the queue removed; the engine gets the
+    store from the adapter, loads it where the boot lines were (passing the `#saveStatus` writers), and keeps `db` as
+    a second name for the store's object, assigned once. `save()` stays a wrapper that bumps `completionRevision`
+    (preparation code bumps it too, so it stays). 33 reads of `storageOK` and `conflict9` in other features' code now
+    read `storage.available` and `storage.conflict`. The imports of `createSaveQueue`, `isValidDatabase` and the
+    metadata functions are removed.
+  - Tests: `tests/unit/storage-store.spec.js` (15) and `legacy-adapter.spec.js` (1). After the review, one test was
+    added (data that parses but fails `isValidDatabase` opens recovery mode and stays untouched) and two were extended
+    (saving stays refused after a conflict even when the other window puts back this window's last text; a save after
+    the database closed leaves the data untouched and reports "Error: Storage unavailable or conflict"). Older tests,
+    setup only:
+    `persistence-queue.test.cjs` (the IndexedDB write test runs the repository's `save` with the callbacks the
+    engine's wrapper passed, its assertions on `savedRaw9` unchanged; the close-handler sandbox gets
+    `storage.persistence.isDirty`), `campaign-backup.test.cjs` and `game-revelation-integration.test.cjs` (their
+    sandboxes get `storage: { available: true, conflict: false }`). `import-order.test.cjs` and
+    `world-map-import.test.cjs` still pass an unused `storageOK`; left unchanged.
+  - Feature rules: the moved names removed, `storage` added. `ENGINE_MAP.md` (storage writers and protections) and
+    `FEATURE_GUIDE.md` (the store and the adapter exist) updated.
+- **Step 4, pull request 1 ([#24](https://github.com/gkarelasmec/arcana-dm-companion/pull/24), `migration/step-4-shared-helpers`, merged as `d76c62f`):**
+  - `src/services/ids.js`: `createId` (the engine's `uid`; Web Crypto's `randomUUID` when the page has it, looked up
+    on each call, otherwise a time-and-random ID). `src/domain/campaign.js`: `sessionZeroOf` and `isCampaignReady`
+    (the engine's `zero` and `ready`). Generated from the engine's exact lines with only identifiers renamed, then
+    formatted.
+  - `src/legacy/arcana-engine.js`: the `uid` line and the `zero` and `ready` declarations removed; 2 import lines bring
+    them back under their old names. No other engine change. No engine code assigns to or shadows these names
+    (checked by parsing the engine).
+  - `tests/unit/shared-helpers.spec.js`: 6 tests. No older test changed: none loads these lines, and the older tests
+    that need `uid` pass their own stand-ins, so `moved-engine-code.mjs` doesn't get them.
+  - `docs/VUE_MIGRATION_PLAN.md`: the owner's long-term target for stores and storage, under "Target architecture".
+  - `ENGINE_MAP.md`: the shared helpers item and the library count. Engine map regenerated (687 bindings, 17 shared).
+  - This file: the step 4 plan and decisions, and the stale step 2 and step 3 states.
+- **Step 3, pull request 4 ([#22](https://github.com/gkarelasmec/arcana-dm-companion/pull/22), `migration/step-3-assets-backup`, merged as `03362f8`,
+  reviewed, all seven CI jobs passed at `4eb1807`):**
   - `src/services/attachmentRepository.js`: `openAttachmentDatabase` (the engine's `assetDB` and `openAssets`, with the
     cached connection that is dropped after a failed open or another window's upgrade), `attachmentOperation` (the
     transaction in `assetOp`) and `storeAttachments` (the batch write in `importCampaign`). Database
@@ -614,6 +860,208 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     elements). The report now says what it doesn't count, and marks itself incomplete if a scene fails.
   - Nits not changed: the `relationship-menu` scene shows no open menu (on the old build too); Vuetify's own CSS
     layers, if ever enabled, would rank below `legacy`.
+- Step 4, pull request 1, local, November 30, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the engine's `uid`, `zero` and `ready` from `03362f8` and the new modules
+    (under the engine's import names) in separate `node:vm` sandboxes with the same stand-ins: 320 cases. `uid`: Web
+    Crypto present, absent, without `randomUUID`, returning `null` or an empty string, or throwing; four clock values,
+    five random sequences, one and three calls. `zero` and `ready`: 20 campaigns (no sessions, no Session Zero, several
+    sessions numbered 0 in either order, `'0'`, `-0` and `null` numbers, status case and spacing, missing or broken
+    session lists, `null` and `undefined`), comparing results, which session was found, and error messages. No
+    difference. 12 planted mistakes (optional chaining dropped, `||` to `??`, another radix or slice, swapped parts,
+    `==`, `findLast`, another status test, extra optional chaining) were all reported. The script lives outside the
+    repository.
+  - Lint, format check, check and `map:check` passed (687 engine bindings, 3 fewer). `npm test` 104 of 104, unit 105
+    of 105 (6 new), build passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `03362f8`,
+    `npm run test:electron` 3 of 3.
+  - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
+    jobs passed. Merged by the owner as `d76c62f`.
+- Step 4, pull request 6, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Lint, format check, check and `map:check` passed (671 bindings, no change); `npm test` 104 of 104, unit 153 of 153,
+    build passed, `npx playwright test` 43 of 43.
+  - `npm run test:visual` (base `8e75d38`), run twice: 10 of 10 scenes matched both times, the two new screenshots
+    included (both are captured from the base build too, which already has the dialogs). The new screenshots were
+    looked at: the Delete dialog with the example campaign's name and focus on Cancel, and the New Campaign dialog with
+    the red "Enter a campaign title." message.
+  - Not run: `npm run test:electron` (no desktop or storage code changed) and `npm run audit:css`.
+- Step 4, pull request 5, local, December 1, 2026, on Windows 11 with Node 24.14.0, in the recreated worktree:
+  - Before committing, a one-time script ran the base engine's sessions paths (from `c5684c6`: `sessionScreen`'s
+    props, and the main, preparation and live click handlers) with the base sessions store, against the new engine
+    lines, the new store and what each Vue button now does, in the browser's order: the document's capture-phase
+    listeners (the preparation and live handlers are among them), then the button's own handler (the store action),
+    then the bubble-phase listeners (the main click handler), with the attributes the button still carries. (The first
+    version ran the store action first; the review of #30 pointed out the capture phase, and the results below are
+    from the corrected script.) 225 cases: three databases (one whose Session
+    Zero isn't completed) times 75 sequences: every session (Session Zero, planned, paused with and without live play,
+    in progress, completed with a report, a draft, a planned one with a report, another campaign's, a missing one)
+    opened, returned to Draft twice, started, resumed and its report shown; New Session; switching campaigns; no
+    campaign open; and 40 random sequences. It compared, in order, every engine call (`openSession`, `newSession`,
+    `beginLaunch13`, `resume13` and what its promise settles to), navigation, saves with the database, renders,
+    errors, and after every step the state (`sid`, `step`, the route, `returnPrep4`), the database and what the
+    screen shows (title, readiness, and per session the buttons, labels, classes and lifecycle buttons). No
+    difference. Not compared: the live handler's `preventDefault` and `stopImmediatePropagation` for the buttons
+    that no longer reach it (the bubble-phase listeners those buttons now reach, lines 130, 1495 and 1793, ignore
+    them, and none is in a form), and the screen with no campaign open (the base threw, the new one shows an empty
+    list; the engine never routes there). Every other engine line is unchanged: 2,376 of the base's 2,382 lines
+    (6 removed or changed); the script compared 2,373, leaving out the 9 base lines it runs.
+  - 22 planted mistakes (10 in the store, 5 in the summary, 7 in the engine lines), with the corrected script: 20
+    of 22 reported as differences; the other two (the removed `openS` and `draft5` branches left in) stopped
+    at the script's guard. With the guard off, the `openS` one shows 156 differences; the `draft5` one shows none,
+    because the old branch, in a capture-phase listener, runs first and sets the session to Draft itself, and the
+    store action then finds nothing to do.
+  - 11 planted mistakes in `CampaignSessions.vue` against its unit tests: 9 caught at first; the "in progress"
+    check ignoring live play and the report button's class got through, so two sessions were added to the test, and
+    both are caught now. One mistake changed nothing on purpose (copying the lifecycle object).
+  - Lint, format check, check and `map:check` passed (671 bindings); `npm test` 104 of 104, unit 153 of 153, build
+    passed, `npx playwright test` 43 of 43, `npm run test:visual -- --base c5684c6` 9 of 9 (the sessions screen
+    unchanged), `npm run test:electron` 3 of 3.
+  - Pushed as `aa47922` and opened as #30; CI on `aaebaf8`: all seven jobs passed.
+  - Review by a fresh Opus 5.5 session, read-only at `aaebaf8`: nothing blocking. Its own script mounted the base
+    screen (with props) and the new one (with the real stores) side by side in jsdom, ran both engines' lines
+    unchanged with 14 click listeners and their capture flags, and dispatched real clicks (capture, the button,
+    bubble): 718 cases, 0 differences, 14 of its 16 planted mistakes caught (the `draft5` branch left in changes
+    nothing; making "live" depend on the play snapshot went unseen because its data never has a snapshot without live
+    play). It reran every local check with the same results, and found nothing else that depends on the removed
+    branches. Findings: (1) the docs and the pull request described the click order the wrong way round (the
+    preparation and live handlers listen in the capture phase); corrected, and this script rerun in the real order;
+    (2) for information: errors from these buttons now go through Vue's error handling (a built app logs them with
+    `console.error`, the dev server rethrows them) instead of surfacing as uncaught errors; nothing listens for window
+    errors, and the browser and desktop tests fail on either; (3) `FEATURE_GUIDE.md` gave `data-launch13` as a Vue
+    screen's attribute, now `data-profile13` (`GameLaunch`); (4) "2,373 identical engine lines" was ambiguous;
+    reworded.
+- Vuetify base styles, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - `npm run test:visual -- --base 72a5cd5`: 6 screenshots in 3 scenes differ, all in Vuetify fields: the doubled
+    focus ring gone and a gold field outline instead (relationship dialog and menu, advancement menu), the 1px outline
+    edges fixed (Session Zero step 0, relationship dialog), and the browser's grey input box gone from Location
+    Connections (Session Zero step 8 and the connections graph, which moved 4px up). Every legacy-only screen matches:
+    main menu, library, sessions, the New Campaign dialog (still legacy on this base), every preparation step, all live
+    sections, the report and the Player Screen. With the approval recorded, the comparison passes 9 of 9.
+  - Checked in the browser: a hovered `VBtn` overlay is 0.04 (it was opaque); the built CSS declares
+    `@layer vuetify-base,legacy` before `@layer legacy`.
+  - Lint, format check, check and `map:check` passed; `npm test` 104 of 104, unit 139 of 139, build passed,
+    `npx playwright test` 43 of 43, `npm run test:electron` 3 of 3. Two earlier full browser runs had page-load
+    timeouts (7, then 2 tests) while my dev server and two preview servers were still running; the two failing specs
+    passed 36 of 36 alone, and with the servers stopped the full run passed.
+  - After merging in `a15ff05` and removing the dialogs' workarounds: lint, format check, check and `map:check`
+    passed (671 bindings); `npm test` 104 of 104, unit 147 of 147, build passed, `npx playwright test` 43 of 43,
+    `npm run test:electron` 3 of 3. `npm run test:visual -- --base a15ff05`: the same 6 screenshots differ, plus
+    `new-campaign-dialog` (one gold outline on the focused title instead of the legacy ring around it, and the
+    outline edges fixed), approved by the owner; the other scenes match. CI on `663d191`: the five other jobs passed;
+    both screenshot jobs failed on `new-campaign-dialog` alone, before the approval was recorded.
+- Step 4, pull request 4, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the base engine's library paths (from `72a5cd5`: `setCampaign`, the
+    library, main menu and welcome props, `newCampaign`, the delete dialog, the main click handler) with the base
+    campaigns store, against the new engine lines, the new store and what each Vue control now does: the store action,
+    then the same click reaching the engine's handlers, and the dialogs' submit and confirm logic. 1,088 cases: 64
+    starts (four databases, one with duplicate IDs and one with a name containing HTML; no remembered campaign, an
+    existing one, another, a deleted one; `localStorage` working or blocked for reads, writes or both) times 17
+    sequences (opening, the main menu, the library and the welcome, New Campaign with empty, blank, Unicode and
+    HTML-like titles and descriptions, cancelling, deleting the open or another campaign or the duplicate, adding and
+    opening sessions). It compared, in order, every `localStorage` read and write, navigation, saves with the database,
+    toasts, screen props, errors thrown, and after every step the state, the database, the open dialog and its error,
+    and what all three screens would show. No difference. One case was left out: the welcome screen for a campaign
+    that no longer exists, where the base threw and the new screen shows no name; the engine never routes there. The
+    other 2,374 engine lines are identical to the base. 29 planted mistakes (12 in the store, 4 in the summaries, 8 in
+    the new engine lines, 5 in the dialogs' logic) were all reported as differences, none as a crash.
+  - Planted mistakes in the Vue components, against the unit and browser tests: the dialogs not trimming the title or
+    description, not starting empty, not removing, no Escape, the open and New Campaign buttons doing nothing, and focus
+    not returned. The unit tests caught all but the last; the browser test caught that one after it was changed to wait
+    for focus to enter the dialog (before, it pressed Escape too early to tell).
+  - Lint, format check, check and `map:check` passed (671 bindings). `npm test` 104 of 104, unit 147 of 147, build
+    passed, `npx playwright test` 42 of 42, `npm run test:electron` 3 of 3. `npm run test:visual -- --base 72a5cd5`: 8
+    of 9 scenes match; "new campaign dialog" differs, as planned, and the owner approved it. Main menu, library and
+    welcome match the base. With the approval recorded, the comparison passes 9 of 9.
+  - One full browser run had two tests time out loading the page while three extra local servers were running; with
+    them stopped, all 42 passed.
+- Step 4, pull request 3, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the engine's library lines from `68b6d66` (`cid` and `campaign()`,
+    `setCampaign` with its three layers, `newCampaign`, `newSession`, `openSession`, the main click handler,
+    `mainScreen` and `ui10`) and the new engine lines with the real campaigns store, each in its own `node:vm`
+    sandbox with the same page and `localStorage` stand-ins. 720 cases: 48 starts (three databases: three campaigns,
+    one ready campaign, none; no remembered campaign, an existing one, another, a deleted one; `localStorage` working,
+    or blocked for reads, writes or both) times 15 sequences (opening ready and unfinished campaigns and a missing one,
+    the main menu, opening sessions, the New Campaign dialog with empty, blank and Unicode titles, cancelling, deleting
+    the open or another campaign, a missing ID, adding a session, and the sessions store's entry points against
+    calling the engine functions directly). It compared, in order: every `localStorage` read and write (with the
+    engine state at that moment, so the order of the remembering and the resets shows), navigation, saves (with the
+    database), dialogs, toasts, screen props, errors thrown, and after every step the open campaign, the remembered
+    one, `sid`, `step`, the route, the reset preparation and story graph state, the database and the dialog error.
+    No difference. The other 2,383 engine lines are identical to the base. 27 planted mistakes (10 in the store, 3 in
+    the service, 4 in the record, 10 in the new engine lines) were reported, except one: calling the hook after making
+    the campaign current changes nothing the engine can see, because the hook doesn't read it. The unit test that
+    checks the hook runs first fails on it. Two other planted mistakes were replaced first, because their changes
+    can't be seen with real IDs. Five more mistakes in the getters (no copy, no dependency on the save revision) each
+    failed a unit test. The scripts live outside the repository.
+  - Lint, format check, check and `map:check` passed (673 engine bindings). `npm test` 104 of 104, unit 136 of 136 (15
+    new), build passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `68b6d66`,
+    `npm run test:electron` 3 of 3.
+  - Pushed as `0a6b828` (the remote branch was checked to point to it) and opened as #27.
+  - Not covered: the new getters and the sessions store's actions aren't used by any screen yet (pull requests 4 and
+    5), so only the unit tests run them.
+  - CI on `edb7250`, and on the review fixes at `9df8aec`: all seven jobs passed. Merged by the owner as `72a5cd5`.
+  - Review by a fresh Opus 5.5 session, read-only at `edb7250`: can be merged, no behavior difference. Its own
+    equivalence script (720 cases: three databases, one with duplicate IDs; eight starts, including `localStorage`
+    blocked when the global is read; 30 random sequences each, with HTML-special titles and view state changed before
+    reopening) found no difference, and the store getters matched direct database reads after every step. Its script
+    caught 36 of its 37 planted mistakes (the miss is the hook order, as above); the pull request's unit tests caught
+    24. It reran every local check with the same results. Findings: (1) getters copy only the top level, so a child
+    component given a nested stored record as a prop doesn't re-render after a change in place (shown in a real Vue
+    tree), while the comments said screens see changes made in place; (2) test gaps: `sessionZero` returning the
+    stored record, the `localStorage` lookup at call time, removing with duplicate IDs, and no browser test for
+    "Continue campaign" after a reload or for the resets on opening; (3) Pinia delays a promise the session actions
+    return; (4) "2,384 identical engine lines" was 2,383; (5) `ENGINE_MAP.md` gave old handler lines. All fixed as
+    listed under Done.
+  - After the review fixes, local, same machine: new unit tests for `sessionZero` through a dependent computed, the
+    `localStorage` lookup on each call (also with a global that throws when read), removing every campaign with a
+    duplicate ID, and the one-level copy; new browser tests "offers to continue the last opened campaign, also after a
+    reload" and "resets the party member and the story graph view when a campaign opens". Each was checked against a
+    planted mistake: `sessionZero` not copied, storage looked up at import time (two forms), removing only the first
+    match, no camera reset, no party member reset, no `localStorage` write, no boot read. Every one failed its test,
+    and all passed after restoring. Lint, format check, check and `map:check` passed (673 bindings), `npm test` 104
+    of 104, unit 139 of 139, build passed, `npx playwright test` 42 of 42, `npm run test:visual` 9 of 9 against
+    `68b6d66`, `npm run test:electron` 3 of 3.
+- Step 4, pull request 2, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the engine's storage lines from `d76c62f` (state, `metaRead13`,
+    `metaWrite13`, the boot lines, the save queue and `save()`, the recovery reset, the unsaved-changes prompt, the
+    close handler, the download of the unreadable data and the live-play guard) and the new engine lines with the
+    store and repository, each in its own `node:vm` sandbox with the same scripted IndexedDB, `localStorage` and page
+    stand-ins. 969 cases: 51 boots (IndexedDB data missing, valid, unreadable, invalid, `'null'`, empty or `{}`; data
+    an older version left in `localStorage` missing, valid, unreadable, empty or blocked; the database failing to open,
+    blocked, failing without a message, or failing its read) times 19 sequences (saves that commit, conflict with
+    another window, error then abort, abort with an error, without one, or with an error that has no name or message,
+    the 12-second deadline with and without a
+    refused abort, batched saves, a retry after a failure, another window upgrading the database, close requests,
+    unsaved-changes checks after editing in place, and the recovery reset cancelled, failing and succeeding). It
+    compared, in order: every `#saveStatus` text, transactions, reads and writes, the 12-second timers, diagnostic
+    events, toasts, downloads, confirmations, close results, how each promise settled, and the state after every step
+    (saved text, conflict, recovery, error message, connection, the database's JSON, `completionRevision`), and that
+    the engine's `db` stays the store's object. No difference. The other 2,337 engine lines, with the replaced reads
+    mapped back, are identical to the base. 28 planted mistakes (15 in the store, 5 in the repository, 8 in the new
+    engine lines: dropped or flipped conditions, lost state changes, changed texts and keys, a missing unsubscribe or
+    close, a wrong replacement in one live-play guard, the `completionRevision` bump dropped) were all reported. Two
+    notes: the empty-message fallback ("Metadata write failed") slipped through the first run, so the
+    error-without-name-or-message case was added (the 918 cases became 969); and the mistake in the recovery download
+    line was caught by the script's own guard, which refuses to run when the line it tests isn't in the engine, not by
+    comparing behavior. The script lives outside the repository.
+  - Lint, format check, check and `map:check` passed (676 engine bindings, 11 fewer). `npm test` 104 of 104, unit 120
+    of 120 (15 new), build passed, `npx playwright test` 40 of 40 (including the three storage-protection tests),
+    `npm run test:visual` 9 of 9 against `d76c62f`, `npm run test:electron` 3 of 3 (including the save before close).
+  - One unit run, right after regenerating the engine map, reported 14 of 16 files and 114 tests; it was not
+    reproduced in four later runs (16 files, 120 tests each), and the cause wasn't found.
+  - Pushed as `149ea0b` and opened as #26. CI on `149ea0b`, and on the review fixes at `946d2bf`: all seven jobs
+    passed. Merged by the owner as `68b6d66`.
+  - Review by a fresh Opus 5.5 session, read-only at `149ea0b`: no bugs, can be merged. Its own equivalence script
+    (396 cases, both sides in one `node:vm` context) found no difference except that code after the first database read
+    at startup runs 2 microtasks later (`repository.load()` and the store's `load()` each add an async step; no event
+    can fall in that gap). It caught all 25 of its planted mistakes and confirmed the 33 replaced reads and the reason
+    `persistence` isn't Pinia actions. It reran every local check with the same results. Findings, none blocking:
+    three test gaps (removing the `isValidDatabase` check, the `conflict` write guard or the `connected` write guard
+    failed no test), fixed by the test changes above; two wrong lines in `ENGINE_MAP.md` (the `metaRead13` and
+    `metaWrite13` wrappers said to remain; "all three" protections in the browser test), corrected; the `onEvent`
+    option missing from `load()`'s comment, added. Two remaining gaps are under "Not verified".
+  - After the review fixes, local, same machine: the three mutants each fail their new test and pass when restored.
+    Lint, format check, check and `map:check` passed (676 bindings), `npm test` 104 of 104, unit 121 of 121, build
+    passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `d76c62f`, `npm run test:electron` 3
+    of 3.
 - Step 3, pull request 4 (#22), local runs at `4eb1807`, November 30, 2026:
   - Before committing, a one-time script ran the engine code from `03ce194` (`openAssets`, `assetOp`, `pack`,
     `downloadBlob`, `exportCampaign`, `importCampaign`) and the new wrappers plus modules on the same stand-ins, and
@@ -840,6 +1288,13 @@ By feature (pull request 2):
 - Windows installer and portable builds, and the installed app.
 - Import of backups from real use. The samples are made up.
 - Everything listed under "Not covered" in `BASELINE.md`.
+- Storage store (step 4, pull request 2), covered only by one-time scripts, not by automated tests: a save whose data
+  can't be serialized, the recovery "Replace" button, and the `#saveStatus` texts. The rewritten IndexedDB write test
+  in `tests/persistence-queue.test.cjs` passes its own callbacks, so the store's wiring of them is covered by the unit
+  tests only.
+- Campaigns store (step 4, pull request 3): the browser test covers the party member and story graph camera resets
+  when a campaign opens, not the open panels, relationship focus, selected graph item or graph tool; the equivalence
+  scripts cover those.
 
 ## Known limits
 
@@ -864,17 +1319,18 @@ By feature (pull request 2):
   separate work? Step 3 moves backup code and must keep or change this knowingly.
 - The plan's figure of 855 HTML opening tags couldn't be reproduced without its pattern. Is a corrected figure wanted in
   the plan, or is the map's count enough?
-- The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`. Should it be looked
-  into (possibly the missing Vuetify base styles), and when?
-- The plan's tooling table lists JSDoc with `// @ts-check` "from step 3, new modules". None of the step 3 modules
-  (pull requests 1 to 4) has `// @ts-check`, and nothing runs a type check. Add it now (editor checking only, which
-  may need some JSDoc types first), add a type-check step, or leave it for step 14?
+- The "Relationship name" label overlap in the relationship dialog isn't caused by `arcana.css`, and it stays with the
+  Vuetify base styles loaded, so it isn't caused by them either: the compact fields sit with no space between them.
+  Should it be looked into, and when?
+- Deleting a campaign removes its metadata but leaves its attachments in `arcana.dm.assets.v002`. Step 4 keeps this.
+  Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
   shared one when Writing Studio is migrated (step 7)?
 
 ## Next task
 
-1. The owner merges #22 (`migration/step-3-assets-backup`) after CI passes on the review follow-up. That completes
-   step 3.
-2. After the owner's approval: step 4 (store pattern), starting with its plan. It must keep the conflict guard,
-   recovery mode and legacy `localStorage` loading (`tests/e2e/storage-protection.spec.js`).
+1. Step 4, pull request 6 (`migration/step-4-close`): committed locally, not pushed. After the owner approves the
+   first push of the session: push, open the pull request into `migration/vue-vuetify`, read CI, then the owner merges
+   it. It is documentation and scenes, so no review session is planned (approved step 4 plan).
+2. Step 4 is then complete. Before step 5 (shell and existing Vue), the owner decides whether to bring `main` up to
+   date, and approves a step 5 plan.

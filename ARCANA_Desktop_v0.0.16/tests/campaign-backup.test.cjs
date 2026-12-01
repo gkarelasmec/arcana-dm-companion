@@ -60,7 +60,7 @@ test('session continuity import validates legacy packages, rolls back failed wri
     object9, id9, safeTree9,
     document: { addEventListener: (_event, callback) => { click = callback } },
     session: () => session, Blob, downloadBlob: (blob, filename) => { exported = { blob, filename } },
-    cp: () => campaign, modal, $: selector => controls[selector.slice(1)], storageOK: true, conflict9: false,
+    cp: () => campaign, modal, $: selector => controls[selector.slice(1)], storage: { available: true, conflict: false },
     all4: () => [{ id: 'resource' }], roster: () => [{ id: 'pc' }], save: async () => saved,
     clone: structuredClone, render() {}, toast() {},
   })

@@ -84,10 +84,7 @@
 /src/designSystem.js
 /src/legacy/arcana-engine.js
 /src/main.js
-/src/screens/CampaignHome.vue
-/src/screens/CampaignLibrary.vue
 /src/screens/CampaignLocations.vue
-/src/screens/CampaignSessions.vue
 /src/screens/CharacterKnowledgeMatrix.vue
 /src/screens/GameLaunch.vue
 /src/screens/LocationConnections.vue
@@ -95,7 +92,6 @@
 /src/screens/RelationshipFilters.vue
 /src/screens/SessionLifecycleActions.vue
 /src/screens/SessionReport.vue
-/src/screens/SessionZeroWelcome.vue
 /src/screens/SessionZeroWorkspace.vue
 /src/screens/WorldMapAttachment.vue
 /src/screens/WritingWizard.vue

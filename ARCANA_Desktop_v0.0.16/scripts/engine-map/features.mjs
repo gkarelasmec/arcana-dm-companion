@@ -12,11 +12,10 @@ export const features = [
     step: 3,
     title: 'Rules and storage: saving, backups, validation, assets',
     names: words(`
-      storageKey storageOK db demo save completionRevision
+      storage db save completionRevision
       assetOp attachments pack saveSnapshot exportCampaign importCampaign
-      recovery8 importing8 closure8 rank8 merge8
-      savedRaw9 conflict9 pending9
-      metaDB13 storageError13 metaRead13 metaWrite13 initialRaw13 saveQueue13
+      importing8 closure8 rank8 merge8
+      pending9
     `),
   },
   {
@@ -24,7 +23,7 @@ export const features = [
     step: 4,
     title: 'Library, home and sessions',
     names: words(`
-      cid sid mainScreen campaignScreen newCampaign setCampaign sessionScreen welcomeScreen newSession openSession
+      campaigns sid mainScreen campaignScreen sessionScreen welcomeScreen newSession openSession
     `),
   },
   {

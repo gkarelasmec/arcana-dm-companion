@@ -91,6 +91,40 @@ repository module.
 - Save plain data, not Vue reactive proxies.
 - Treat any data format change as separate work, with versioning and a tested upgrade path.
 
+**Long-term target for stores and storage** (owner's decision, November 30, 2026, at the start of step 4)
+
+The direction for the finished app, which should also allow the database to move to a server later. It doesn't change
+the storage rules above: the stored format stays one JSON string during the migration, and step 13 checks this target
+against measurements before any format change is planned.
+
+1. Stores by kind of data (campaigns, sessions, then preparation, live, combat, maps, resources), each holding its
+   records in a map by stable ID, linked to other records by ID. Screens read through getters. Only store actions change
+   data; nothing outside a store changes it in place.
+2. One repository interface between the stores and storage: load, save changes, subscribe. Today's implementation is
+   IndexedDB (the step 3 services and the save queue). A server implementation would plug in behind the same interface.
+3. Saving per record or per change, with a revision number per record, instead of the whole database as one JSON
+   string. Conflicts are detected per record.
+4. Offline first: the local database stays primary. A server would come later as sync, with an outgoing queue built
+   from the save queue and conflict handling per record.
+5. Attachments stay in their own database, referenced by ID.
+6. With a server, DM-only privacy and the Player Screen's list of player-safe fields are enforced on the server.
+
+What the migration does toward it, without changing the stored format:
+
+- From step 4, the storage store reaches IndexedDB only through the step 3 services, wrapped as a minimal repository
+  interface. Nothing else writes to IndexedDB.
+- Stores offer getters and actions by ID, so screens never depend on the nested shape of the saved data. Actions
+  describe a change ("rename campaign X"), even while they still save the whole database underneath.
+- Temporary, from step 4 until each feature's slice: the storage store holds the single saved database object, not a
+  reactive copy, and the engine keeps a second name for the same object. Features still in the engine change it in
+  place and save through the store.
+
+What waits:
+
+- The per-record format and revisions: a versioned format change with an upgrade path, decided in step 13.
+- Records stored fully by ID: feature by feature, complete after step 11.
+- A server itself (accounts, sync, hosting): a project of its own, outside the migration.
+
 **Vuetify rules**
 
 - Keep Vuetify 3.13.8 during the migration. Treat an upgrade to version 4 as separate work.

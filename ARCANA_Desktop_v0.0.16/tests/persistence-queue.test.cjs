@@ -79,23 +79,30 @@ test('abort leaves the latest revision dirty and waits for rollback before takin
 })
 
 test('actual IndexedDB write waits for terminal abort after an error and acknowledges only completion', async () => {
-  const source = readFileSync(require.resolve('../src/legacy/arcana-engine.js'), 'utf8')
-  const start = source.indexOf('function metaWrite13(')
-  const end = source.indexOf("$('#saveStatus')", start)
   let tx, request, deadline, abortRequests = 0
   const events = []
-  // Since step 3, metaWrite13 is a wrapper around writeMetadata from src/services/metadataRepository.js.
-  const { writeMetadata } = await import('../src/services/metadataRepository.js')
-  const scope = { savedRaw9: 'initial', conflict9: false, storageKey: 'test', performance, writeMetadata,
-    persistenceEvent: name => events.push(name),
-    setTimeout: callback => { deadline = callback }, clearTimeout() {},
-    metaDB13: { transaction() {
-      request = { result: scope.savedRaw9 }
-      tx = { abort() { abortRequests++; throw Error('Transaction is committing') }, objectStore: () => ({ get: () => request, put() {} }) }
-      return tx
-    } },
-  }
-  const write = runInNewContext(source.slice(start, end) + '\nmetaWrite13', scope)
+  // Since step 4, the engine's metaWrite13 is the campaign repository's save (src/services/campaignRepository.js). The
+  // storage store passes it the same callbacks the engine's wrapper did; `scope` keeps the engine's names for the last
+  // saved text and the conflict flag. The repository opens its connection first, with one read.
+  const { createCampaignRepository } = await import('../src/services/campaignRepository.js')
+  const scope = { savedRaw9: 'initial', conflict9: false }
+  const connection = { transaction() {
+    request = { result: scope.savedRaw9 }
+    tx = { abort() { abortRequests++; throw Error('Transaction is committing') }, objectStore: () => ({ get: () => request, put() {} }) }
+    return tx
+  } }
+  const repository = createCampaignRepository({ key: 'test', open: async () => connection,
+    onEvent: name => events.push(name), schedule: callback => { deadline = callback }, cancel() {},
+    now: () => performance.now() })
+  const loading = repository.load()
+  while (!tx) await Promise.resolve()
+  tx.oncomplete()
+  await loading
+  const write = (raw, revision) => repository.save(raw, revision, {
+    expected: () => scope.savedRaw9,
+    onCommit: () => { scope.savedRaw9 = raw },
+    onCollision: () => { scope.conflict9 = true },
+  })
   let settled = false
   const failed = write('failed', 1)
   failed.catch(() => { settled = true })
@@ -126,7 +133,8 @@ test('close handler refuses an acknowledgement while a newer revision remains un
   runInNewContext(line, {
     desktop: createDesktop(() => ({ onPrepareClose: value => { handler = value } })),
     launchBusy13: false, session: () => null, route: 'wizard', persistenceEvent() {},
-    save: async () => true, saveQueue13: { isDirty: () => dirty },
+    // The save queue is the storage store's since step 4; the engine asks it through storage.persistence.
+    save: async () => true, storage: { persistence: { isDirty: () => dirty } },
     closePlayer13: () => { closed++ }, stopAll16() {},
   })
   assert.equal(await handler(), false)
