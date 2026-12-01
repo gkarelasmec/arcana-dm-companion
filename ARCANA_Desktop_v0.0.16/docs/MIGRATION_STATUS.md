@@ -163,7 +163,7 @@ before the next starts. None changes stored names or formats.
 | PR | Branch                              | Work                                                                                                                         | State    |
 |----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
 | 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
-| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Local    |
+| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Open, #26 |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Planned  |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Planned  |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
@@ -341,7 +341,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 2 (`migration/step-4-storage-store`, not yet pushed):**
+- **Step 4, pull request 2 ([#26](https://github.com/gkarelasmec/arcana-dm-companion/pull/26), `migration/step-4-storage-store`, open):**
   - `src/services/campaignRepository.js`: `createCampaignRepository`, the minimal repository interface (`load`,
     `loadLegacy`, `save`, `subscribe`, `connected`) over the step 3 `metadataRepository.js`. It holds the connection
     (the engine's `metaDB13`) and replaces `metaRead13` and `metaWrite13`. Database, store, key and the read-only
@@ -1010,7 +1010,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 2 (`migration/step-4-storage-store`): read CI, and have a fresh Opus 5.5 session review it
+1. Step 4, pull request 2 (#26, `migration/step-4-storage-store`): read CI, and have a fresh Opus 5.5 session review it
    before the owner merges it.
 2. After the owner's approval: step 4, pull request 3 (`migration/step-4-campaigns-store`), the `campaigns` and
    `sessions` stores. Reviewed by a fresh Opus 5.5 session before it is merged.
