@@ -164,7 +164,7 @@ before the next starts. None changes stored names or formats.
 |----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
 | 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
-| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Open     |
+| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Open, #27 |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Planned  |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
 | 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
@@ -341,7 +341,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 3 (`migration/step-4-campaigns-store`, not yet pushed):**
+- **Step 4, pull request 3 ([#27](https://github.com/gkarelasmec/arcana-dm-companion/pull/27), `migration/step-4-campaigns-store`, open):**
   - `src/stores/campaigns.js`: `useCampaignsStore`. State `currentId` (the engine's `cid`) and `recentId`
     (`ui10.recent`); getters `list`, `current`, `recent`; actions `loadRecent` (at the old boot line), `open`
     (the campaign part of `setCampaign`: remember it if it exists, run the engine hook, make it current), `create`
@@ -776,6 +776,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Lint, format check, check and `map:check` passed (673 engine bindings). `npm test` 104 of 104, unit 136 of 136 (15
     new), build passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `68b6d66`,
     `npm run test:electron` 3 of 3.
+  - Pushed as `0a6b828` (the remote branch was checked to point to it) and opened as #27.
   - Not covered: the new getters and the sessions store's actions aren't used by any screen yet (pull requests 4 and
     5), so only the unit tests run them.
 - Step 4, pull request 2, local, December 1, 2026, on Windows 11 with Node 24.14.0:
@@ -1084,7 +1085,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 3 (`migration/step-4-campaigns-store`): read CI, and have a fresh Opus 5.5 session review it
+1. Step 4, pull request 3 (#27, `migration/step-4-campaigns-store`): read CI, and have a fresh Opus 5.5 session review it
    before the owner merges it.
 2. After the owner's approval: step 4, pull request 4 (`migration/step-4-library-screens`): Home, Library and the
    Session Zero welcome on the stores, the New Campaign and Delete dialogs in Vuetify (owner approves the screenshots).
