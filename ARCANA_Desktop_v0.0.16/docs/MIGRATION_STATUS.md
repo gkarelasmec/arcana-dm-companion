@@ -341,8 +341,9 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Vuetify base styles (`migration/step-4-vuetify-base-styles`, from `72a5cd5`, not yet pushed; the owner approves
-  the screenshots first; approved by the owner as the next work after pull request 4 (#28), December 1, 2026):**
+- **Vuetify base styles (`migration/step-4-vuetify-base-styles`, from `72a5cd5`, open; approved by the owner as the
+  next work after pull request 4 (#28), and its 6 changed screenshots approved, December 1, 2026):**
+  - `tests/visual/approved.json` approves the 6 screenshots against base `72a5cd5`; delete it once this is merged.
   - `src/styles/vuetify-base.css` (new), imported in `src/main.js` before `arcana.css`: a cascade layer
     `vuetify-base` below `legacy` with what Vuetify's components need from its base styles: `--v-theme-overlay-multiplier`
     and `--v-scrollbar-offset` on `:root` (without the multiplier a hovered or focused `VBtn` turned into an opaque
@@ -788,7 +789,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     edges fixed (Session Zero step 0, relationship dialog), and the browser's grey input box gone from Location
     Connections (Session Zero step 8 and the connections graph, which moved 4px up). Every legacy-only screen matches:
     main menu, library, sessions, the New Campaign dialog (still legacy on this base), every preparation step, all live
-    sections, the report and the Player Screen.
+    sections, the report and the Player Screen. With the approval recorded, the comparison passes 9 of 9.
   - Checked in the browser: a hovered `VBtn` overlay is 0.04 (it was opaque); the built CSS declares
     `@layer vuetify-base,legacy` before `@layer legacy`.
   - Lint, format check, check and `map:check` passed; `npm test` 104 of 104, unit 139 of 139, build passed,
@@ -1155,10 +1156,9 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 4 (#28, `migration/step-4-library-screens`): read CI; the owner merges it.
-2. The Vuetify base styles fix (`migration/step-4-vuetify-base-styles`, done locally): the owner approves its 6
-   changed screenshots; then push and open the pull request. Once pull request 4 is merged, bring the integration
-   branch in (this file then needs pull request 4's entries too) and remove the dialogs' workarounds, their guide note
+1. Step 4, pull request 4 (#28, `migration/step-4-library-screens`): CI passed all seven jobs; the owner merges it.
+2. The Vuetify base styles fix (`migration/step-4-vuetify-base-styles`, screenshots approved): read CI. Once pull
+   request 4 is merged, bring the integration branch in (this file then needs pull request 4's entries too) and remove the dialogs' workarounds, their guide note
    and `approved.json`.
 3. Then step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the stores. Reviewed by a
    fresh Opus 5.5 session before it is merged.
