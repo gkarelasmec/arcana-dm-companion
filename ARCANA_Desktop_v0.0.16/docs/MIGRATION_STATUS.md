@@ -6,14 +6,14 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 4 (Store pattern), pull request 3 of 6; pull requests 1 (#24) and 2 (#26) are merged. Steps 0 to 3 are complete: step
+- **Step:** 4 (Store pattern), pull request 4 of 6; pull requests 1 (#24), 2 (#26) and 3 (#27) are merged. Steps 0 to 3 are complete: step
   3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
   owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `68b6d66` (merge of pull request #26).
-- **Work branch:** `migration/step-4-campaigns-store`.
-- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 33 commits
+- **Integration branch:** `migration/vue-vuetify`, at `72a5cd5` (merge of pull request #27).
+- **Work branch:** `migration/step-4-library-screens`.
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 37 commits
   behind the integration branch and has none of its own; bringing it up to date is the owner's call.
 
 ## Approved step 0 plan
@@ -164,8 +164,8 @@ before the next starts. None changes stored names or formats.
 |----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
 | 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
-| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Open, #27 |
-| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Planned  |
+| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
+| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Open, #28 |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
 | 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
 
@@ -341,7 +341,43 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 3 ([#27](https://github.com/gkarelasmec/arcana-dm-companion/pull/27), `migration/step-4-campaigns-store`, open):**
+- **Step 4, pull request 4 ([#28](https://github.com/gkarelasmec/arcana-dm-companion/pull/28), `migration/step-4-library-screens`, open):**
+  - Owner's decisions (December 1, 2026): the dialog screenshots are approved as they are, without the DM Guide "?"
+    markers until the help moves in step 5. The visible Vuetify glitches (field outlines, the focus ring, the label)
+    come from Vuetify's base styles not being loaded; they are fixed app-wide in a separate pull request right after
+    this one, which also removes the dialogs' local workarounds. `tests/visual/approved.json` approves
+    `new-campaign-dialog` against base `72a5cd5`; delete it once this pull request is merged.
+  - Screens: `CampaignHome.vue`, `CampaignLibrary.vue` and `SessionZeroWelcome.vue` moved from `src/screens/` to
+    `src/features/library/` and read the campaigns store instead of props: the library's `libraryList`, the main
+    menu's `homeRecent` and `list`, and the welcome's `current`. The summaries are `summarizeForLibrary` and
+    `summarizeForHome` in `src/domain/campaign.js`, with the fields and key order of the engine's old props. They
+    answer last time's open question as the plan does ("screens never depend on the nested shape of the saved data").
+  - Actions: the open buttons call `campaigns.open`; the dialogs call `campaigns.create` and `campaigns.remove`. Each
+    action finishes through an engine entry point, registered with `connectEngine`: `showCampaign` (the rest of
+    `setCampaign`: pick the session and the screen), `showNewCampaign` (set the session, save, show the welcome) and
+    `saveAndRender` (after deleting). Navigation ("Open Campaign", the welcome's "Campaigns"), "Import Campaign"
+    (backups) and "Begin Session Zero" (preparation) still go through `data-action`. `data-open-c` stays on the open
+    buttons because the DM Guide's help text and the focus move after opening (shell code) key on it.
+  - Dialogs: `NewCampaignDialog.vue` and `DeleteCampaignDialog.vue` (Vuetify `VDialog`, `VCard`, `VTextField`,
+    `VTextarea`, `VBtn`), with the same text, the browser's own check for an empty title, `maxlength` 120, the
+    "Enter a campaign title." message for a blank one, Escape to close, no closing on a click outside, and focus back
+    on the opening button (`returnFocus.js`). The ids the tests use stay (`newName`, `newDescription`,
+    `createForm`, `confirmDelete`).
+  - Engine: `setCampaign`, `newCampaign` and the delete dialog removed, with the `data-open-c`, `data-delete-c` and
+    `newCampaign` branches of the main click handler; the three screen functions call `screens.show` without props.
+    16 lines out, 5 in. Map: 671 bindings (2 fewer); one more cross-feature effect (the `connectEngine` call, whose
+    entry points reach `go`, `render` and `save`).
+  - Tests: `campaign-home.spec.js` and `campaign-library.spec.js` rewritten for the store (they mounted the screens
+    with props); `campaigns-store.spec.js` registers stand-ins for the new entry points and checks each action calls
+    its entry point with the state at that moment (its open, create and remove tests failed without them), plus the
+    summaries. Browser tests: the selectors for the New Campaign button, the Delete button, the dialogs and their
+    Cancel buttons changed, because the `data-action="newCampaign"`, `data-delete-c` and `#modal` hooks are gone
+    (`arcana.js`, `campaigns.spec.js`, `startup.spec.js`, `electron/launch.spec.js`, `visual/scenes.js`). What they
+    check is unchanged; "requires a title" now also checks a blank title, and the delete test checks Escape and focus.
+  - `.prettierignore`: the three moved screens left the list and were formatted.
+  - `FEATURE_GUIDE.md` (the library as the template, the screens channel, Vuetify dialog notes) and `ENGINE_MAP.md`
+    (step 4 items, handler lines) updated.
+- **Step 4, pull request 3 ([#27](https://github.com/gkarelasmec/arcana-dm-companion/pull/27), `migration/step-4-campaigns-store`, merged as `72a5cd5`):**
   - `src/stores/campaigns.js`: `useCampaignsStore`. State `currentId` (the engine's `cid`) and `recentId`
     (`ui10.recent`); getters `list`, `current`, `recent`; actions `loadRecent` (at the old boot line), `open`
     (the campaign part of `setCampaign`: remember it if it exists, run the engine hook, make it current), `create`
@@ -759,6 +795,31 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Step 4, pull request 4, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the base engine's library paths (from `72a5cd5`: `setCampaign`, the
+    library, main menu and welcome props, `newCampaign`, the delete dialog, the main click handler) with the base
+    campaigns store, against the new engine lines, the new store and what each Vue control now does: the store action,
+    then the same click reaching the engine's handlers, and the dialogs' submit and confirm logic. 1,088 cases: 64
+    starts (four databases, one with duplicate IDs and one with a name containing HTML; no remembered campaign, an
+    existing one, another, a deleted one; `localStorage` working or blocked for reads, writes or both) times 17
+    sequences (opening, the main menu, the library and the welcome, New Campaign with empty, blank, Unicode and
+    HTML-like titles and descriptions, cancelling, deleting the open or another campaign or the duplicate, adding and
+    opening sessions). It compared, in order, every `localStorage` read and write, navigation, saves with the database,
+    toasts, screen props, errors thrown, and after every step the state, the database, the open dialog and its error,
+    and what all three screens would show. No difference. One case was left out: the welcome screen for a campaign
+    that no longer exists, where the base threw and the new screen shows no name; the engine never routes there. The
+    other 2,374 engine lines are identical to the base. 29 planted mistakes (12 in the store, 4 in the summaries, 8 in
+    the new engine lines, 5 in the dialogs' logic) were all reported as differences, none as a crash.
+  - Planted mistakes in the Vue components, against the unit and browser tests: the dialogs not trimming the title or
+    description, not starting empty, not removing, no Escape, the open and New Campaign buttons doing nothing, and focus
+    not returned. The unit tests caught all but the last; the browser test caught that one after it was changed to wait
+    for focus to enter the dialog (before, it pressed Escape too early to tell).
+  - Lint, format check, check and `map:check` passed (671 bindings). `npm test` 104 of 104, unit 147 of 147, build
+    passed, `npx playwright test` 42 of 42, `npm run test:electron` 3 of 3. `npm run test:visual -- --base 72a5cd5`: 8
+    of 9 scenes match; "new campaign dialog" differs, as planned, and the owner approved it. Main menu, library and
+    welcome match the base. With the approval recorded, the comparison passes 9 of 9.
+  - One full browser run had two tests time out loading the page while three extra local servers were running; with
+    them stopped, all 42 passed.
 - Step 4, pull request 3, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script ran the engine's library lines from `68b6d66` (`cid` and `campaign()`,
     `setCampaign` with its three layers, `newCampaign`, `newSession`, `openSession`, the main click handler,
@@ -784,7 +845,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Pushed as `0a6b828` (the remote branch was checked to point to it) and opened as #27.
   - Not covered: the new getters and the sessions store's actions aren't used by any screen yet (pull requests 4 and
     5), so only the unit tests run them.
-  - CI on `edb7250`: all seven jobs passed.
+  - CI on `edb7250`, and on the review fixes at `9df8aec`: all seven jobs passed. Merged by the owner as `72a5cd5`.
   - Review by a fresh Opus 5.5 session, read-only at `edb7250`: can be merged, no behavior difference. Its own
     equivalence script (720 cases: three databases, one with duplicate IDs; eight starts, including `localStorage`
     blocked when the global is read; 30 random sequences each, with HTML-special titles and view state changed before
@@ -1112,13 +1173,15 @@ By feature (pull request 2):
   Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
   shared one when Writing Studio is migrated (step 7)?
-- Store getters copy only the top level (step 4, pull request 3). For pull request 4: should screens get values (or
-  objects built for the screen) from the getters, or should the getters copy deeper? Decide before the Home and
-  Library screens read them.
 
 ## Next task
 
-1. Step 4, pull request 3 (#27, `migration/step-4-campaigns-store`): reviewed, review findings fixed; read CI on the
-   fix commit, then the owner merges it.
-2. After the owner's approval: step 4, pull request 4 (`migration/step-4-library-screens`): Home, Library and the
-   Session Zero welcome on the stores, the New Campaign and Delete dialogs in Vuetify (owner approves the screenshots).
+1. Step 4, pull request 4 (#28, `migration/step-4-library-screens`): read CI; the owner merges it.
+2. Approved by the owner (December 1, 2026): the Vuetify base styles fix (`migration/step-4-vuetify-base-styles`).
+   Vuetify's base styles aren't loaded (step 2), so `--v-theme-overlay-multiplier` is unset (a hovered `VBtn` anywhere
+   turns into an opaque block, for example in the relationship dialog), outlined fields have gaps in their outline,
+   and the legacy focus outline doubles Vuetify's. Load what Vuetify's components need without changing legacy
+   screens, compare every scene, and remove the two dialogs' local workarounds and `approved.json` once pull request
+   4 is merged.
+3. Then step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the stores. Reviewed by a
+   fresh Opus 5.5 session before it is merged.

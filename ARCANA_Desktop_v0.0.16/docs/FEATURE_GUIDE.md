@@ -26,8 +26,10 @@ that builds much of the interface as HTML text. Vue parts live inside it: 7 full
 `src/screens/screenOutlet.js`, 21 kinds of "islands" mounted by `src/composables/uiBridge.js`, the session clock,
 and the header and footer. Since step 4 the storage store (`src/stores/storage.js`) holds the saved campaign database
 and saves it, and the campaigns store (`src/stores/campaigns.js`) knows which campaign is open, but **the engine still
-decides what is in it** until a feature's migration slice moves that data into the feature's store. New code must fit
-the target architecture without creating a second owner of the data.
+decides what is in it** until a feature's migration slice moves that data into the feature's store. The library's
+screens (`src/features/library/`: Home, Library, Session Zero's welcome and the New Campaign and Delete dialogs) are
+the first to read a store and call store actions; use them as the template. New code must fit the target architecture
+without creating a second owner of the data.
 
 ## Before you start
 
@@ -46,12 +48,12 @@ the target architecture without creating a second owner of the data.
 
 | Location | Holds | Today |
 |---|---|---|
-| `src/features/<feature>/` | Screens and components that belong to one feature | New. Create it for new feature code. Existing screens stay in `src/screens/` and `src/components/` until their slice moves them. |
+| `src/features/<feature>/` | Screens and components that belong to one feature | `library` since step 4. Create a folder for new feature code. Other existing screens stay in `src/screens/` and `src/components/` until their slice moves them. |
 | `src/components/` | Components several features use | Exists |
-| `src/stores/` | Pinia stores: shared state and actions | Step 4 added `storage` (the saved database, the storage state and saving), `campaigns` (the open and last opened campaign; open, create, remove) and `sessions` (the open campaign's sessions; adding and opening one through the engine). Their getters return fresh copies of the top level only after each save request; the records inside are the stored objects, so pass a child component values or an object built from them, not a nested stored record (Vue doesn't re-render a child whose prop is the same object). Read getters, change data only through actions. Don't create a store that copies engine-owned data. Outside components, pass the shared `pinia` from `src/designSystem.js`. |
+| `src/stores/` | Pinia stores: shared state and actions | Step 4 added `storage` (the saved database, the storage state and saving), `campaigns` (the open and last opened campaign, and summaries built for the library and the main menu; open, create, remove, each finishing through an engine entry point) and `sessions` (the open campaign's sessions; adding and opening one through the engine). Their getters return fresh copies of the top level only after each save request; the records inside are the stored objects, so pass a child component values or an object built from them, not a nested stored record (Vue doesn't re-render a child whose prop is the same object). Read getters, change data only through actions. Don't create a store that copies engine-owned data. Outside components, pass the shared `pinia` from `src/designSystem.js`. |
 | `src/domain/` | Rules with no Vue, page or storage access: calculations, validation, merging | New. Put any new rule here, with unit tests. |
 | `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop wrapper (`desktop.js`) | Step 3 moved the metadata and attachment storage, backup packages, browser downloads and every desktop call here. Since step 4 the storage store reaches stored campaign data only through `campaignRepository.js`. |
-| `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. The engine gets the storage and campaigns stores from it, and registers named entry points (`connectEngine`, kept in `engineEntries.js`) that stores call, such as `newSession` and `openSession`; the channels below still carry everything else. |
+| `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. The engine gets the storage and campaigns stores from it, and registers named entry points (`connectEngine`, kept in `engineEntries.js`) that stores call, such as `newSession`, `openSession` and `showCampaign`; the channels below still carry everything else. |
 | `src/composables/` | Existing shared helpers: `regionalLocale`, `notifications`, `saveQueue`, `scheduleValues` and others | Exists. Reuse them instead of writing new ones. |
 
 Keep form-only state inside its component. Keep files, audio objects and canvases out of stores.
@@ -64,8 +66,10 @@ write IndexedDB or `localStorage` itself, keep its own copy of campaign data, or
 Today's channels between the engine and Vue:
 
 1. **Screens.** The engine calls `screens.show(name, props)`. The screen receives data as props. User actions go back
-   through attributes the engine's click handlers read, such as `data-action="openLibrary"` or `data-open-c="<id>"`.
-   That is the current contract, and unit tests check it.
+   through attributes the engine's click handlers read, such as `data-action="openLibrary"` or `data-open-s="<id>"`.
+   That is the current contract for the screens not yet migrated, and unit tests check it. The library's screens take
+   no props: they read the campaigns store and call its actions. Some still carry a `data-*` attribute for the parts
+   of the engine that haven't moved (see their header comments).
 2. **Islands.** The engine writes a placeholder with `island26(kind, model)`. `uiBridge.js` mounts the registered
    component with two props: `model` (plain data) and `dispatch(action, id, value)`. `dispatch` calls the engine's
    `vueUI.start` handler, which knows 19 actions and returns a truthy value on success. See `ScheduleField.vue`.
@@ -136,7 +140,15 @@ Use Material Design Icons from `@mdi/js` through the `mdi-svg` set: `import { md
 The legacy interface uses one native `<dialog id="modal">`, opened with `showModal()`, so it sits in the browser's top
 layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dialog unless it is attached to it:
 `:attach="field?.closest('dialog[open]') || undefined"` (see `ScheduleField.vue`). In new Vue features, prefer
-`VDialog`.
+`VDialog`; `NewCampaignDialog.vue` and `DeleteCampaignDialog.vue` show how to keep the native dialog's behavior:
+
+- `persistent` and `no-click-animation`, with `@keydown.esc` closing it: the native dialog closed on Escape but not
+  on a click outside.
+- Return focus to the control that opened it (`useReturnFocus` in `src/features/library/returnFocus.js`). Vuetify
+  does this only for dialogs opened through its activator slot.
+- `scrim="#08080c"` and `opacity="0.72"` match the legacy backdrop.
+- Vuetify's base styles aren't loaded (step 2), so in scoped CSS reset `input` and `textarea` (background, border)
+  and set `--v-theme-overlay-multiplier: 1`; without it a hovered `VBtn` turns into an opaque block.
 
 ### Styles
 

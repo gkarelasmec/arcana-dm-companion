@@ -36,7 +36,10 @@ export const scenes = [
     title: 'new campaign dialog',
     async run({ page }, capture) {
       await openApp(page)
-      await page.locator('[data-action="newCampaign"]').first().click()
+      await page
+        .getByRole('button', { name: /New Campaign/ })
+        .first()
+        .click()
       await expect(page.locator('#newName')).toBeVisible()
       await capture(page, 'new-campaign-dialog', { fullPage: false })
     },

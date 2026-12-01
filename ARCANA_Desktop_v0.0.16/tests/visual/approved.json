@@ -1,0 +1,5 @@
+{
+  "base": "72a5cd573e9b69a64b951524a16407b8a548646d",
+  "reason": "step 4, pull request 4: the New Campaign dialog is Vuetify; approved by the owner on December 1, 2026, with its Vuetify base-style glitches left for the next pull request",
+  "screenshots": ["new-campaign-dialog"]
+}

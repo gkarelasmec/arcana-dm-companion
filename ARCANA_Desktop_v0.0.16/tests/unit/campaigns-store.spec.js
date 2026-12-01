@@ -5,7 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { computed, markRaw } from 'vue'
-import { createCampaignRecord } from '../../src/domain/campaign.js'
+import { createCampaignRecord, summarizeForHome, summarizeForLibrary } from '../../src/domain/campaign.js'
 import { connectEngine, engineEntry } from '../../src/legacy/engineEntries.js'
 import { RECENT_CAMPAIGN_KEY, readRecentCampaign, writeRecentCampaign } from '../../src/services/recentCampaign.js'
 import { useCampaignsStore } from '../../src/stores/campaigns.js'
@@ -29,6 +29,21 @@ const blocked = () => {
   throw Object.assign(Error('Access denied'), { name: 'SecurityError' })
 }
 
+// Stand-ins for the engine entry points the campaigns store's actions finish with (step 4, pull request 4). Each call is
+// recorded with the open and remembered campaign and the stored campaign IDs at that moment.
+function recordEngine(campaigns, storage) {
+  const calls = []
+  const state = () => [campaigns.currentId, campaigns.recentId, storage.database.campaigns.map(c => c.id).join()]
+  connectEngine({
+    showCampaign: () => calls.push(['showCampaign', ...state()]),
+    showNewCampaign: id => calls.push(['showNewCampaign', id, ...state()]),
+    saveAndRender: () => calls.push(['saveAndRender', ...state()]),
+  })
+  return calls
+}
+const disconnectEngine = () =>
+  connectEngine({ showCampaign: undefined, showNewCampaign: undefined, saveAndRender: undefined })
+
 const campaignRecord = (id, name, sessions) => ({ id, name, description: '', cover: '', sessions })
 const sessionRecord = (id, number, status) => ({ id, number, title: 'Session ' + number, status, data: {} })
 
@@ -43,6 +58,28 @@ describe('new campaign record', () => {
         '"title":"Session Zero","status":"Draft","data":{"campaignName":"Φάρος · 灯台","description":"Ένα νησί",' +
         '"edition":"D&D 2024"},"step":0,"visited":[]}]}',
     )
+  })
+})
+
+describe('what the library and the main menu show', () => {
+  const campaign = {
+    id: 'c1',
+    name: 'Φάρος · 灯台',
+    description: 'Ένα νησί',
+    cover: '',
+    sessions: [sessionRecord('s0', 0, 'Completed'), sessionRecord('s1', 1, 'Draft'), sessionRecord('s2', 2, 'Planned')],
+  }
+
+  it('builds the library summary as the engine did: sessions without Session Zero, in the same key order', () => {
+    expect(JSON.stringify(summarizeForLibrary({ ...campaign, demo: true }))).toBe(
+      '{"id":"c1","name":"Φάρος · 灯台","cover":"","description":"Ένα νησί","demo":true,"ready":true,"sessionCount":2}',
+    )
+    expect(summarizeForLibrary(campaign)).toHaveProperty('demo', undefined)
+  })
+
+  it('builds the main menu summary as the engine did: every session entry, Session Zero included', () => {
+    expect(summarizeForHome(campaign)).toEqual({ id: 'c1', name: 'Φάρος · 灯台', sessionCount: 3, ready: true })
+    expect(Object.keys(summarizeForHome(campaign))).toEqual(['id', 'name', 'sessionCount', 'ready'])
   })
 })
 
@@ -91,6 +128,7 @@ describe('last opened campaign', () => {
 describe('campaigns store', () => {
   let storage
   let campaigns
+  let engine
   beforeEach(() => {
     setActivePinia(createPinia())
     storage = useStorageStore()
@@ -101,7 +139,9 @@ describe('campaigns store', () => {
       ],
     })
     campaigns = useCampaignsStore()
+    engine = recordEngine(campaigns, storage)
   })
+  afterEach(disconnectEngine)
 
   it('starts with no open or remembered campaign, and loads the remembered one when asked', () => {
     expect([campaigns.currentId, campaigns.recentId, campaigns.current, campaigns.recent]).toEqual([
@@ -114,12 +154,13 @@ describe('campaigns store', () => {
     expect([campaigns.recentId, campaigns.recent?.name]).toEqual(['c2', 'Mire'])
   })
 
-  it('opens a campaign: remembers it, resets the engine views first, then makes it current', () => {
+  it('opens a campaign: remembers it, resets the engine views first, makes it current, then lets the engine show it', () => {
     const writes = []
     const seen = []
     campaigns.setOpenHook(id => seen.push([id, campaigns.currentId, campaigns.recentId]))
     campaigns.open('c2', { write: id => writes.push(id) })
     expect([campaigns.currentId, campaigns.recentId, writes, seen]).toEqual(['c2', 'c2', ['c2'], [['c2', null, 'c2']]])
+    expect(engine).toEqual([['showCampaign', 'c2', 'c2', 'c1,c2']])
     expect(campaigns.current.name).toBe('Mire')
   })
 
@@ -135,9 +176,10 @@ describe('campaigns store', () => {
       ['missing'],
       null,
     ])
+    expect(engine).toEqual([['showCampaign', 'missing', null, 'c1,c2']])
   })
 
-  it('creates a campaign with Session Zero and makes it current without remembering it', () => {
+  it('creates a campaign with Session Zero, makes it current without remembering it, then lets the engine show it', () => {
     const { campaign, session } = campaigns.create({ name: 'New', description: 'Short' }, { newId: counter() })
     expect(storage.database.campaigns.at(-1)).toBe(campaign)
     expect([campaign.id, session.id, session.number, campaigns.currentId, campaigns.recentId]).toEqual([
@@ -147,12 +189,14 @@ describe('campaigns store', () => {
       'id-1',
       null,
     ])
+    expect(engine).toEqual([['showNewCampaign', 'id-2', 'id-1', null, 'c1,c2,id-1']])
   })
 
-  it('removes a campaign and leaves the current and remembered IDs as they are', () => {
+  it('removes a campaign, leaves the current and remembered IDs as they are, then lets the engine save and show', () => {
     campaigns.open('c1', { write() {} })
     const database = storage.database
     campaigns.remove('c1')
+    expect(engine.at(-1)).toEqual(['saveAndRender', 'c1', 'c1', 'c2'])
     expect(storage.database).toBe(database)
     expect(storage.database.campaigns.map(campaign => campaign.id)).toEqual(['c2'])
     expect([campaigns.currentId, campaigns.recentId, campaigns.current, campaigns.recent]).toEqual([
@@ -184,6 +228,21 @@ describe('campaigns store', () => {
     expect(campaigns.list[0]).toBe(storage.database.campaigns[0])
     expect(campaigns.current.sessions).toBe(storage.database.campaigns[0].sessions)
   })
+
+  it('gives the screens summaries built from the stored records, updated after each save request', () => {
+    const library = computed(() => campaigns.libraryList.map(campaign => campaign.name + ':' + campaign.sessionCount))
+    const home = computed(() => campaigns.homeRecent)
+    expect([library.value, home.value]).toEqual([['Harbor:1', 'Mire:0'], null])
+    campaigns.loadRecent({ read: () => 'c2' })
+    expect(home.value).toEqual({ id: 'c2', name: 'Mire', sessionCount: 1, ready: false })
+    storage.database.campaigns[1].sessions[0].status = 'Completed'
+    storage.database.campaigns[1].sessions.push(sessionRecord('z1', 1, 'Draft'))
+    storage.revision++
+    expect([library.value, home.value.ready, home.value.sessionCount]).toEqual([['Harbor:1', 'Mire:1'], true, 2])
+    storage.database.campaigns = storage.database.campaigns.filter(campaign => campaign.id !== 'c2')
+    storage.revision++
+    expect([library.value, home.value]).toEqual([['Harbor:1'], null])
+  })
 })
 
 describe('sessions store', () => {
@@ -201,8 +260,12 @@ describe('sessions store', () => {
     })
     campaigns = useCampaignsStore()
     sessions = useSessionsStore()
+    recordEngine(campaigns, storage)
   })
-  afterEach(() => connectEngine({ newSession: undefined, openSession: undefined }))
+  afterEach(() => {
+    connectEngine({ newSession: undefined, openSession: undefined })
+    disconnectEngine()
+  })
 
   it("reads the open campaign's sessions, Session Zero and readiness", () => {
     expect([sessions.list, sessions.sessionZero, sessions.isReady]).toEqual([[], null, false])

@@ -172,7 +172,8 @@ ones:
 ## Step 4: library, home and sessions
 
 15 own bindings at `1a49ce3`; 14 after `ready` moved to `src/domain/campaign.js` (`isCampaignReady`, step 4, pull
-request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns store (step 4, pull request 3).
+request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns store (step 4, pull request 3); 10 after
+`setCampaign` and `newCampaign` left the engine (step 4, pull request 4).
 
 - [x] Campaign state and actions (step 4, pull request 3): the campaigns store (`src/stores/campaigns.js`) owns the open
       campaign (`currentId`, the engine's `cid`) and the last opened one (`recentId`, `ui10.recent`, key
@@ -183,14 +184,27 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
       filter. The engine keeps the dialogs, `save()`, `sid`, `step` and the routes. The sessions store
       (`src/stores/sessions.js`) has getters for the open campaign's sessions and calls `newSession` and `openSession`
       through entry points the engine registers on the adapter (`connectEngine`).
-- [ ] `setCampaign` has 1 version since step 4, pull request 3 (it had 4). `newSession` has 3; versions 0 and 1 are
-      replaced and unreachable. `openSession` has 4; version 0 is unreachable.
-- [ ] Its Vue screens (`CampaignHome`, `CampaignLibrary`, `CampaignSessions`) send `data-open-c`, `data-open-s` and
-      `data-action` to the main click handler (line 138 since step 4, pull request 3), and `data-launch13`,
-      `data-resume13`, `data-report13` to the live handler (line 1993). Both handlers must keep working for the other
-      features until they move.
-- [ ] Uses `screens.show` for the Vue screens it already has. Opening a campaign writes to `localStorage` through the
-      campaigns store (since step 4, pull request 3).
+- [x] Home, Library and Session Zero's welcome (step 4, pull request 4): the screens moved to `src/features/library/`
+      and read the campaigns store (`libraryList`, `homeRecent`, `list`, `current`; the summaries are
+      `summarizeForLibrary` and `summarizeForHome` in `src/domain/campaign.js`), not props. Opening, creating and
+      deleting a campaign are store actions (`open`, `create`, `remove`), which finish through three engine entry
+      points: `showCampaign` (what `setCampaign` did after the store part: pick the session and the screen),
+      `showNewCampaign` (set the session, save, show the welcome) and `saveAndRender`. The New Campaign and Delete
+      dialogs are Vuetify (`NewCampaignDialog.vue`, `DeleteCampaignDialog.vue`), with the same text. Removed from the
+      engine: `setCampaign`, `newCampaign`, the delete dialog, and the `data-open-c`, `data-delete-c` and
+      `newCampaign` branches of the main click handler.
+- [ ] `newSession` has 3 versions; versions 0 and 1 are replaced and unreachable. `openSession` has 4; version 0 is
+      unreachable.
+- [ ] `data-open-c` stays on the open buttons although no click handler reads it any more: the DM Guide's help text
+      (`help6Actions.openC`, line 1209) and the focus move after opening (line 1496) still key on it. Both are shell
+      code (step 5).
+- [ ] Still on `data-action` until their features move: "Open Campaign" and the welcome's "Campaigns" (navigation,
+      step 5), "Import Campaign" (backups), "Begin Session Zero" (preparation, step 6).
+- [ ] `CampaignSessions` sends `data-open-s` and `data-action` to the main click handler (line 131 since step 4,
+      pull request 4), and `data-launch13`, `data-resume13`, `data-report13` to the live handler (line 1982). Both
+      handlers must keep working for the other features until they move (pull request 5).
+- [ ] Uses `screens.show` for its Vue screens; the library's three take no props since step 4, pull request 4.
+      Opening a campaign writes to `localStorage` through the campaigns store (since step 4, pull request 3).
 
 ## Step 5: shell
 
@@ -198,7 +212,7 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
 smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
 
 - [ ] `render` and `go` chains (above). Routing moves to Vue Router in step 5.
-- [ ] `data-action` is handled in shell code as well as in the main click handler (line 138).
+- [ ] `data-action` is handled in shell code as well as in the main click handler (line 131).
 - [ ] Help and tooltips: `data-suppress-help` and `data-vue-tooltip` from five Vue components.
 - [ ] Notifications already go through `recordNotification`.
 
