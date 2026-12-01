@@ -42,13 +42,13 @@ const snapshot = {
 
 export async function resumeExampleSession(page) {
   await openCampaign(page, 'Crimson House')
-  await page.locator('[data-resume13]').click()
+  await page.getByRole('button', { name: 'Resume Session' }).click()
   await expect(page.locator('.live13')).toBeVisible()
 }
 
 export async function saveAndExit(page) {
   await page.locator('[data-l13="suspend"]').click()
-  await expect(page.locator('[data-resume13]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Resume Session' })).toBeVisible()
 }
 
 // Starts the example session, writes the seed into its saved snapshot, and resumes it.

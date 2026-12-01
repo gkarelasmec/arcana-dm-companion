@@ -1,0 +1,41 @@
+/* The parts of Vuetify's base styles (vuetify/styles) that its components need here. The full stylesheet isn't loaded:
+   its reset (ress.css) sets margins, paddings and form styles on every element and would change the legacy screens
+   (step 2). These rules sit in the lowest cascade layer, below `legacy`, so a legacy rule still wins wherever it sets
+   the same property, and every legacy screen stays as it was. Inside layers !important works in reverse, which lets
+   the one !important rule here beat the legacy focus outline. Remove this file with the legacy styles (step 11), when
+   vuetify/styles can be loaded in full.
+
+   Load it before arcana.css: the first stylesheet to name the layers fixes their order. */
+@layer vuetify-base, legacy;
+
+@layer vuetify-base {
+  /* Set on :root by vuetify/styles. Without the multiplier a hovered or focused button's overlay turns opaque. */
+  :root {
+    --v-theme-overlay-multiplier: 1;
+    --v-scrollbar-offset: 0px;
+  }
+
+  /* The reset makes pseudo-elements inherit box-sizing; the legacy styles set it on elements only. Without it the
+     notch of an outlined field draws its bottom edge 1px too low. Limited to Vuetify's classes. */
+  :where([class^='v-'], [class*=' v-'])::before,
+  :where([class^='v-'], [class*=' v-'])::after {
+    box-sizing: inherit;
+  }
+
+  /* The reset's form rules, limited to Vuetify fields: without them the browser's own input background and border show
+     inside the field. Legacy rules for fields (.field input) still win where they apply. */
+  .v-field :is(input, textarea, select) {
+    background-color: transparent;
+    border-style: none;
+    border-radius: 0;
+    color: inherit;
+  }
+
+  /* A focused Vuetify field shows focus with its own outline (in the theme's gold, see designSystem.js), so the legacy
+     focus ring around its input would draw a second one. Only while Vuetify marks the field focused: when it hasn't
+     noticed the focus (for example a native autofocus), the legacy ring stays, so focus is never invisible. Buttons
+     keep the legacy ring: Vuetify only tints them. */
+  .v-field--focused :is(input, textarea, select):focus-visible {
+    outline: none !important;
+  }
+}

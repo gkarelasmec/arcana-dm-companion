@@ -4,7 +4,7 @@ test('starts on the main menu and stores the example campaign locally', async ({
   await openApp(page)
 
   await expect(page).toHaveTitle('ARCANA — Dungeon Master Companion')
-  await expect(page.locator('[data-action]')).toHaveCount(3)
+  await expect(page.locator('.home10-grid button')).toHaveCount(3)
   await expect(page.getByText('1 local campaign(s)')).toBeVisible()
   await expect
     .poll(async () => JSON.parse((await storedMetadata(page)) || '{}').campaigns?.map(c => c.name))
