@@ -193,16 +193,27 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
       dialogs are Vuetify (`NewCampaignDialog.vue`, `DeleteCampaignDialog.vue`), with the same text. Removed from the
       engine: `setCampaign`, `newCampaign`, the delete dialog, and the `data-open-c`, `data-delete-c` and
       `newCampaign` branches of the main click handler.
+- [x] Sessions screen (step 4, pull request 5): `CampaignSessions` moved to `src/features/library/` and reads the
+      campaigns and sessions stores (`current`, `isReady`, `listSummaries`, built by `summarizeForSessionList` in
+      `src/domain/campaign.js`), not props. Its buttons call sessions store actions: `open` and `create` (as before
+      through `openSession` and `newSession`), `returnToDraft` (moved from the preparation handler: a planned session
+      goes back to Draft, then `saveAndRender`), and `start`, `resume` and `showReport`, which reach live play and the
+      report through the entry points `startSession` (`beginLaunch13`), `resumeSession` (`resume13`) and `showReport`.
+      Removed from the engine: the `openS` branch and the `newSession` case of the main click handler, the `draft5`
+      branch of the preparation handler, and the `resume13` branch of the live handler. `SessionLifecycleActions` gets a
+      fresh object each time (the summary's `lifecycle`), not the stored record.
 - [ ] `newSession` has 3 versions; versions 0 and 1 are replaced and unreachable. `openSession` has 4; version 0 is
       unreachable.
 - [ ] `data-open-c` stays on the open buttons although no click handler reads it any more: the DM Guide's help text
-      (`help6Actions.openC`, line 1209) and the focus move after opening (line 1496) still key on it. Both are shell
-      code (step 5).
-- [ ] Still on `data-action` until their features move: "Open Campaign" and the welcome's "Campaigns" (navigation,
-      step 5), "Import Campaign" (backups), "Begin Session Zero" (preparation, step 6).
-- [ ] `CampaignSessions` sends `data-open-s` and `data-action` to the main click handler (line 131 since step 4,
-      pull request 4), and `data-launch13`, `data-resume13`, `data-report13` to the live handler (line 1982). Both
-      handlers must keep working for the other features until they move (pull request 5).
+      (`help6Actions.openC`, line 1208) and the focus move after opening (line 1495) still key on it. The same holds
+      for `data-open-s` (`help6Actions.openS`, line 1209, and line 1495) and `data-draft5` (`help6Actions.draft5`,
+      line 1220) on the sessions screen. Both are shell code (step 5).
+- [ ] Still on the engine's attributes until their features move: "Open Campaign" and the welcome's and the sessions
+      screen's "Campaigns" (`data-action`, navigation, step 5), "Import Campaign" (backups), "Begin Session Zero"
+      (preparation, step 6), the sessions screen's "Export .arcana" (`data-export`, also on the preparation screens) and
+      "Import Previous Session" (`data-reporttool18`, the report).
+- [ ] The live handler (line 1981) keeps `launch13` and `report13`: the engine's own workspace screen still has those
+      buttons. They go when that screen moves (step 6 or 8).
 - [ ] Uses `screens.show` for its Vue screens; the library's three take no props since step 4, pull request 4.
       Opening a campaign writes to `localStorage` through the campaigns store (since step 4, pull request 3).
 
@@ -212,7 +223,7 @@ request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns s
 smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
 
 - [ ] `render` and `go` chains (above). Routing moves to Vue Router in step 5.
-- [ ] `data-action` is handled in shell code as well as in the main click handler (line 131).
+- [ ] `data-action` is handled in shell code as well as in the main click handler (line 130).
 - [ ] Help and tooltips: `data-suppress-help` and `data-vue-tooltip` from five Vue components.
 - [ ] Notifications already go through `recordNotification`.
 

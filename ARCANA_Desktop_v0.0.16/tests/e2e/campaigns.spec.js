@@ -44,7 +44,7 @@ test('creates a campaign that survives a reload and can only add sessions after 
   await page.locator('[data-action="beginZero"]').click()
   await page.locator('[data-action="exitWizard"]').first().click()
   await expect(page.locator('.sessionrow')).toHaveCount(1)
-  await expect(page.locator('[data-action="newSession"]')).toBeDisabled()
+  await expect(page.getByRole('button', { name: /New Session/ })).toBeDisabled()
   await expect(page.getByText('Complete Session Zero before creating Session 1.')).toBeVisible()
 })
 

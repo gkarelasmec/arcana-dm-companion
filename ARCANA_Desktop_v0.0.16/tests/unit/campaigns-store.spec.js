@@ -5,7 +5,12 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { computed, markRaw } from 'vue'
-import { createCampaignRecord, summarizeForHome, summarizeForLibrary } from '../../src/domain/campaign.js'
+import {
+  createCampaignRecord,
+  summarizeForHome,
+  summarizeForLibrary,
+  summarizeForSessionList,
+} from '../../src/domain/campaign.js'
 import { connectEngine, engineEntry } from '../../src/legacy/engineEntries.js'
 import { RECENT_CAMPAIGN_KEY, readRecentCampaign, writeRecentCampaign } from '../../src/services/recentCampaign.js'
 import { useCampaignsStore } from '../../src/stores/campaigns.js'
@@ -80,6 +85,31 @@ describe('what the library and the main menu show', () => {
   it('builds the main menu summary as the engine did: every session entry, Session Zero included', () => {
     expect(summarizeForHome(campaign)).toEqual({ id: 'c1', name: 'Φάρος · 灯台', sessionCount: 3, ready: true })
     expect(Object.keys(summarizeForHome(campaign))).toEqual(['id', 'name', 'sessionCount', 'ready'])
+  })
+
+  it('builds the sessions screen summary from the record, with what the lifecycle buttons read as a new object', () => {
+    const live = { clock: {} }
+    const snapshot = { resources: [] }
+    const history = [{}]
+    const record = sessionRecord('s2', 2, 'Paused')
+    record.data = { live13: live, playSnapshot13: snapshot, runHistory14: history, report13: { recap: '' } }
+    const summary = summarizeForSessionList(record)
+    expect(summary).toEqual({
+      id: 's2',
+      number: 2,
+      title: 'Session 2',
+      status: 'Paused',
+      live: true,
+      hasReport: true,
+      lifecycle: {
+        id: 's2',
+        status: 'Paused',
+        data: { live13: live, playSnapshot13: snapshot, runHistory14: history },
+      },
+    })
+    expect(summary.lifecycle).not.toBe(record)
+    expect(summary.lifecycle.data).not.toBe(record.data)
+    expect(summarizeForSessionList(sessionRecord('s3', 3, 'Draft'))).toMatchObject({ live: false, hasReport: false })
   })
 })
 
@@ -309,6 +339,47 @@ describe('sessions store', () => {
     connectEngine({ openSession: id => calls.push(['open again', id]) })
     sessions.open('s1')
     expect(calls).toEqual([['new'], ['open', 's1'], ['open again', 's1']])
+  })
+
+  it('starts, resumes and shows the report through the engine, passing on what the engine returns', async () => {
+    const calls = []
+    connectEngine({
+      startSession: id => calls.push(['start', id]),
+      resumeSession: async id => (calls.push(['resume', id]), 'resumed'),
+      showReport: id => calls.push(['report', id]),
+    })
+    sessions.start('s1')
+    expect(await sessions.resume('s2')).toBe('resumed')
+    sessions.showReport('s3')
+    expect(calls).toEqual([
+      ['start', 's1'],
+      ['resume', 's2'],
+      ['report', 's3'],
+    ])
+    connectEngine({ startSession: undefined, resumeSession: undefined, showReport: undefined })
+  })
+
+  it('returns only a planned session to Draft, then lets the engine save and show the screen', () => {
+    const calls = []
+    connectEngine({ saveAndRender: () => calls.push(campaigns.current.sessions.map(s => s.status).join()) })
+    campaigns.open('c1', { write() {} })
+    const harbor = storage.database.campaigns[0]
+    harbor.sessions.push(sessionRecord('s2', 2, 'Planned'))
+    sessions.returnToDraft('s1')
+    sessions.returnToDraft('missing')
+    expect(calls).toEqual([])
+    sessions.returnToDraft('s2')
+    expect(calls).toEqual(['Completed,Draft,Draft'])
+    expect(harbor.sessions[2].status).toBe('Draft')
+  })
+
+  it('lists the summaries for the sessions screen, updated after each save request', () => {
+    campaigns.open('c2', { write() {} })
+    const statuses = computed(() => sessions.listSummaries.map(s => s.id + ':' + s.status))
+    expect(statuses.value).toEqual(['z0:Draft'])
+    storage.database.campaigns[1].sessions[0].status = 'Completed'
+    storage.revision++
+    expect(statuses.value).toEqual(['z0:Completed'])
   })
 
   it("throws a clear error when the engine hasn't registered an entry point", () => {
