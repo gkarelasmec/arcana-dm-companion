@@ -341,7 +341,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Vuetify base styles (`migration/step-4-vuetify-base-styles`, from `72a5cd5`, open; approved by the owner as the
+- **Vuetify base styles ([#29](https://github.com/gkarelasmec/arcana-dm-companion/pull/29), `migration/step-4-vuetify-base-styles`, from `72a5cd5`, open; approved by the owner as the
   next work after pull request 4 (#28), and its 6 changed screenshots approved, December 1, 2026):**
   - `tests/visual/approved.json` approves the 6 screenshots against base `72a5cd5`; delete it once this is merged.
   - `src/styles/vuetify-base.css` (new), imported in `src/main.js` before `arcana.css`: a cascade layer
@@ -1157,7 +1157,7 @@ By feature (pull request 2):
 ## Next task
 
 1. Step 4, pull request 4 (#28, `migration/step-4-library-screens`): CI passed all seven jobs; the owner merges it.
-2. The Vuetify base styles fix (`migration/step-4-vuetify-base-styles`, screenshots approved): read CI. Once pull
+2. The Vuetify base styles fix (#29, `migration/step-4-vuetify-base-styles`, screenshots approved): read CI. Once pull
    request 4 is merged, bring the integration branch in (this file then needs pull request 4's entries too) and remove the dialogs' workarounds, their guide note
    and `approved.json`.
 3. Then step 4, pull request 5 (`migration/step-4-sessions-screen`), the sessions screen on the stores. Reviewed by a
