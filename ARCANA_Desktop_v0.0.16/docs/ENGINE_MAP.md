@@ -132,8 +132,8 @@ ones:
 41 own bindings, 30 called from other features. No override chains.
 
 - [x] IndexedDB access: `metaOpen13`, `metaRead13`, `metaWrite13` moved to `src/services/metadataRepository.js`
-      (`openMetadataDatabase`, `readMetadata`, `writeMetadata`) in step 3; `metaRead13` and `metaWrite13` stay as
-      engine wrappers that pass in the engine's state.
+      (`openMetadataDatabase`, `readMetadata`, `writeMetadata`) in step 3. The engine wrappers `metaRead13` and
+      `metaWrite13` were removed in step 4, pull request 2 (see the next item).
 - [x] Writers and state (step 4, pull request 2): the storage store (`src/stores/storage.js`) owns the saved database
       and the state (`database`, `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage` for the engine's
       `db`, `storageOK`, `conflict9`, `recovery8`, `savedRaw9`, `storageError13`), the boot lines that load it and decide
@@ -147,7 +147,9 @@ ones:
       single JSON string format.
 - [x] Protections kept (step 4, pull request 2): conflicting windows (`conflict`, `savedText`), refusing writes while
       the database is closed or in recovery mode, recovery mode itself, and the old `localStorage` data loading.
-      `tests/e2e/storage-protection.spec.js` covers all three in a browser.
+      `tests/e2e/storage-protection.spec.js` covers conflicting windows, recovery mode and the old `localStorage` data
+      in a browser. Writes refused while the database is closed are covered only by the unit tests
+      (`tests/unit/storage-store.spec.js`).
 - [x] Attachment storage: `assetDB` and `openAssets` moved to `src/services/attachmentRepository.js`
       (`openAttachmentDatabase`), with the transactions of `assetOp` and of the batch write in `importCampaign`
       (`attachmentOperation`, `storeAttachments`); `assetOp` stays as an engine wrapper (step 3, pull request 4).

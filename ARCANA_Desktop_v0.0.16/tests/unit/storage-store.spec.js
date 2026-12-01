@@ -224,6 +224,20 @@ describe('storage store', () => {
     ])
   })
 
+  it('opens recovery mode for data that parses but is not a valid database, and keeps it untouched', async () => {
+    // A campaigns array whose entries fail validation (an unsafe ID): only the validity check catches this.
+    const invalid = '{"campaigns":[{"id":"bad id!"}]}'
+    const db = memoryDatabase({ stored: invalid })
+    await load(db)
+    expect([store.recoveryText, store.available, store.database.campaigns[0].name]).toEqual([
+      invalid,
+      false,
+      'Crimson House',
+    ])
+    await expect(store.persistence.save()).resolves.toBe(false)
+    expect(db.stored).toBe(invalid)
+  })
+
   it('reports why storage is unavailable, including a blocked localStorage', async () => {
     await load(failing('UnknownError', 'Open failed'), { legacy: failing('SecurityError', 'Access denied') })
     expect([store.available, store.errorMessage]).toEqual([false, 'UnknownError: Open failed; Access denied'])
@@ -238,6 +252,12 @@ describe('storage store', () => {
     expect([store.conflict, store.available]).toEqual([true, false])
     await expect(store.persistence.save()).resolves.toBe(false)
     expect(db.stored).toBe('changed by another window')
+
+    // Even if the other window puts back the text this window last saved, saving stays refused.
+    db.stored = store.savedText
+    store.database.campaigns[0].name = 'Changed after the conflict'
+    await expect(store.persistence.save()).resolves.toBe(false)
+    expect([db.stored, store.errorMessage]).toEqual([sample, 'Error: Storage unavailable or conflict'])
   })
 
   it('stops saving when another window closes the database', async () => {
@@ -250,7 +270,9 @@ describe('storage store', () => {
       'Metadata database closed by version change',
       ['Metadata database closed by version change'],
     ])
+    store.database.campaigns[0].name = 'Changed after closing'
     await expect(store.persistence.save()).resolves.toBe(false)
+    expect([db.stored, store.errorMessage]).toEqual([sample, 'Error: Storage unavailable or conflict'])
   })
 
   it('tracks unsaved changes made in place, and counts save requests', async () => {

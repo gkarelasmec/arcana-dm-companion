@@ -45,6 +45,8 @@ export const useStorageStore = defineStore('storage', () => {
    * @param {(message: string) => void} options.onClosed another window closed the database
    * @param {object} [options.repository] a repository from createCampaignRepository (tests pass stand-ins)
    * @param {() => string} [options.newId] IDs for the example campaign
+   * @param {(event: string, duration?: number, revision?: number, depth?: number) => void} [options.onEvent] save
+   *   queue diagnostics, persistenceEvent by default (tests pass stand-ins)
    */
   async function load({
     onState,

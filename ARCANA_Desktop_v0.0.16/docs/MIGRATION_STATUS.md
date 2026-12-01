@@ -361,7 +361,11 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     (preparation code bumps it too, so it stays). 33 reads of `storageOK` and `conflict9` in other features' code now
     read `storage.available` and `storage.conflict`. The imports of `createSaveQueue`, `isValidDatabase` and the
     metadata functions are removed.
-  - Tests: `tests/unit/storage-store.spec.js` (14) and `legacy-adapter.spec.js` (1). Older tests, setup only:
+  - Tests: `tests/unit/storage-store.spec.js` (15) and `legacy-adapter.spec.js` (1). After the review, one test was
+    added (data that parses but fails `isValidDatabase` opens recovery mode and stays untouched) and two were extended
+    (saving stays refused after a conflict even when the other window puts back this window's last text; a save after
+    the database closed leaves the data untouched and reports "Error: Storage unavailable or conflict"). Older tests,
+    setup only:
     `persistence-queue.test.cjs` (the IndexedDB write test runs the repository's `save` with the callbacks the
     engine's wrapper passed, its assertions on `savedRaw9` unchanged; the close-handler sandbox gets
     `storage.persistence.isDirty`), `campaign-backup.test.cjs` and `game-revelation-integration.test.cjs` (their
@@ -751,6 +755,20 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:visual` 9 of 9 against `d76c62f`, `npm run test:electron` 3 of 3 (including the save before close).
   - One unit run, right after regenerating the engine map, reported 14 of 16 files and 114 tests; it was not
     reproduced in four later runs (16 files, 120 tests each), and the cause wasn't found.
+  - Pushed as `149ea0b` and opened as #26. CI on `149ea0b`: all seven jobs passed.
+  - Review by a fresh Opus 5.5 session, read-only at `149ea0b`: no bugs, can be merged. Its own equivalence script
+    (396 cases, both sides in one `node:vm` context) found no difference except that code after the first database read
+    at startup runs 2 microtasks later (`repository.load()` and the store's `load()` each add an async step; no event
+    can fall in that gap). It caught all 25 of its planted mistakes and confirmed the 33 replaced reads and the reason
+    `persistence` isn't Pinia actions. It reran every local check with the same results. Findings, none blocking:
+    three test gaps (removing the `isValidDatabase` check, the `conflict` write guard or the `connected` write guard
+    failed no test), fixed by the test changes above; two wrong lines in `ENGINE_MAP.md` (the `metaRead13` and
+    `metaWrite13` wrappers said to remain; "all three" protections in the browser test), corrected; the `onEvent`
+    option missing from `load()`'s comment, added. Two remaining gaps are under "Not verified".
+  - After the review fixes, local, same machine: the three mutants each fail their new test and pass when restored.
+    Lint, format check, check and `map:check` passed (676 bindings), `npm test` 104 of 104, unit 121 of 121, build
+    passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `d76c62f`, `npm run test:electron` 3
+    of 3.
 - Step 3, pull request 4 (#22), local runs at `4eb1807`, November 30, 2026:
   - Before committing, a one-time script ran the engine code from `03ce194` (`openAssets`, `assetOp`, `pack`,
     `downloadBlob`, `exportCampaign`, `importCampaign`) and the new wrappers plus modules on the same stand-ins, and
@@ -977,6 +995,10 @@ By feature (pull request 2):
 - Windows installer and portable builds, and the installed app.
 - Import of backups from real use. The samples are made up.
 - Everything listed under "Not covered" in `BASELINE.md`.
+- Storage store (step 4, pull request 2), covered only by one-time scripts, not by automated tests: a save whose data
+  can't be serialized, the recovery "Replace" button, and the `#saveStatus` texts. The rewritten IndexedDB write test
+  in `tests/persistence-queue.test.cjs` passes its own callbacks, so the store's wiring of them is covered by the unit
+  tests only.
 
 ## Known limits
 
@@ -1010,7 +1032,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 2 (#26, `migration/step-4-storage-store`): read CI, and have a fresh Opus 5.5 session review it
-   before the owner merges it.
+1. Step 4, pull request 2 (#26, `migration/step-4-storage-store`): reviewed, review findings fixed; read CI on the
+   fix commit, then the owner merges it.
 2. After the owner's approval: step 4, pull request 3 (`migration/step-4-campaigns-store`), the `campaigns` and
    `sessions` stores. Reviewed by a fresh Opus 5.5 session before it is merged.
