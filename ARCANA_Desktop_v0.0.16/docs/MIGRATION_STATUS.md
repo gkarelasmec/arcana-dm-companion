@@ -6,14 +6,14 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 4 (Store pattern), pull request 1 of 6. Steps 0 to 3 are complete: step 3's pull requests #18, #19, #21
-  and #22 and the feature guide's "How to move engine code" (#23) are merged. The owner's Windows check after step 3
-  went smoothly.
+- **Step:** 4 (Store pattern), pull request 2 of 6; pull request 1 (#24) is merged. Steps 0 to 3 are complete: step
+  3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
+  owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `03362f8` (merge of pull request #22).
-- **Work branch:** `migration/step-4-shared-helpers`.
-- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 26 commits
+- **Integration branch:** `migration/vue-vuetify`, at `d76c62f` (merge of pull request #24).
+- **Work branch:** `migration/step-4-storage-store`.
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 29 commits
   behind the integration branch and has none of its own; bringing it up to date is the owner's call.
 
 ## Approved step 0 plan
@@ -162,8 +162,8 @@ before the next starts. None changes stored names or formats.
 
 | PR | Branch                              | Work                                                                                                                         | State    |
 |----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
-| 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Open, #24 |
-| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Planned  |
+| 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
+| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Open, #26 |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Planned  |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Planned  |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
@@ -341,7 +341,39 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 1 ([#24](https://github.com/gkarelasmec/arcana-dm-companion/pull/24), `migration/step-4-shared-helpers`, open):**
+- **Step 4, pull request 2 ([#26](https://github.com/gkarelasmec/arcana-dm-companion/pull/26), `migration/step-4-storage-store`, open):**
+  - `src/services/campaignRepository.js`: `createCampaignRepository`, the minimal repository interface (`load`,
+    `loadLegacy`, `save`, `subscribe`, `connected`) over the step 3 `metadataRepository.js`. It holds the connection
+    (the engine's `metaDB13`) and replaces `metaRead13` and `metaWrite13`. Database, store, key and the read-only
+    `localStorage` fallback are unchanged.
+  - `src/stores/storage.js`: `useStorageStore`, the one owner of the saved database (`database`, marked raw: the same
+    object, never a reactive copy) and of `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage` (the
+    engine's `storageOK`, `conflict9`, `recovery8`, `savedRaw9`, `storageError13`), plus `revision`, which counts save
+    requests for later getters. `persistence.load()` holds the boot lines (open, version change, read, the old
+    `localStorage` fallback, recovery mode, the example campaign); `persistence.save()`, `isDirty()` and
+    `hasUnsavedChanges()` hold the save queue; `leaveRecovery()` and `restoreRecovery()` replace the recovery reset's
+    assignments. `persistence` isn't a set of Pinia actions: Pinia wraps an action's promise in two more promise
+    steps, which would delay `await save()` in the engine.
+  - `src/legacy/adapter.js` (new): `storageForEngine()`, the shared Pinia's storage store, for the engine.
+  - `src/legacy/arcana-engine.js`: the state, the wrappers, the boot lines and the queue removed; the engine gets the
+    store from the adapter, loads it where the boot lines were (passing the `#saveStatus` writers), and keeps `db` as
+    a second name for the store's object, assigned once. `save()` stays a wrapper that bumps `completionRevision`
+    (preparation code bumps it too, so it stays). 33 reads of `storageOK` and `conflict9` in other features' code now
+    read `storage.available` and `storage.conflict`. The imports of `createSaveQueue`, `isValidDatabase` and the
+    metadata functions are removed.
+  - Tests: `tests/unit/storage-store.spec.js` (15) and `legacy-adapter.spec.js` (1). After the review, one test was
+    added (data that parses but fails `isValidDatabase` opens recovery mode and stays untouched) and two were extended
+    (saving stays refused after a conflict even when the other window puts back this window's last text; a save after
+    the database closed leaves the data untouched and reports "Error: Storage unavailable or conflict"). Older tests,
+    setup only:
+    `persistence-queue.test.cjs` (the IndexedDB write test runs the repository's `save` with the callbacks the
+    engine's wrapper passed, its assertions on `savedRaw9` unchanged; the close-handler sandbox gets
+    `storage.persistence.isDirty`), `campaign-backup.test.cjs` and `game-revelation-integration.test.cjs` (their
+    sandboxes get `storage: { available: true, conflict: false }`). `import-order.test.cjs` and
+    `world-map-import.test.cjs` still pass an unused `storageOK`; left unchanged.
+  - Feature rules: the moved names removed, `storage` added. `ENGINE_MAP.md` (storage writers and protections) and
+    `FEATURE_GUIDE.md` (the store and the adapter exist) updated.
+- **Step 4, pull request 1 ([#24](https://github.com/gkarelasmec/arcana-dm-companion/pull/24), `migration/step-4-shared-helpers`, merged as `d76c62f`):**
   - `src/services/ids.js`: `createId` (the engine's `uid`; Web Crypto's `randomUUID` when the page has it, looked up
     on each call, otherwise a time-and-random ID). `src/domain/campaign.js`: `sessionZeroOf` and `isCampaignReady`
     (the engine's `zero` and `ready`). Generated from the engine's exact lines with only identifiers renamed, then
@@ -693,8 +725,50 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Lint, format check, check and `map:check` passed (687 engine bindings, 3 fewer). `npm test` 104 of 104, unit 105
     of 105 (6 new), build passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `03362f8`,
     `npm run test:electron` 3 of 3.
-  - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI hadn't started when this
-    line was written.
+  - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
+    jobs passed. Merged by the owner as `d76c62f`.
+- Step 4, pull request 2, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the engine's storage lines from `d76c62f` (state, `metaRead13`,
+    `metaWrite13`, the boot lines, the save queue and `save()`, the recovery reset, the unsaved-changes prompt, the
+    close handler, the download of the unreadable data and the live-play guard) and the new engine lines with the
+    store and repository, each in its own `node:vm` sandbox with the same scripted IndexedDB, `localStorage` and page
+    stand-ins. 969 cases: 51 boots (IndexedDB data missing, valid, unreadable, invalid, `'null'`, empty or `{}`; data
+    an older version left in `localStorage` missing, valid, unreadable, empty or blocked; the database failing to open,
+    blocked, failing without a message, or failing its read) times 19 sequences (saves that commit, conflict with
+    another window, error then abort, abort with an error, without one, or with an error that has no name or message,
+    the 12-second deadline with and without a
+    refused abort, batched saves, a retry after a failure, another window upgrading the database, close requests,
+    unsaved-changes checks after editing in place, and the recovery reset cancelled, failing and succeeding). It
+    compared, in order: every `#saveStatus` text, transactions, reads and writes, the 12-second timers, diagnostic
+    events, toasts, downloads, confirmations, close results, how each promise settled, and the state after every step
+    (saved text, conflict, recovery, error message, connection, the database's JSON, `completionRevision`), and that
+    the engine's `db` stays the store's object. No difference. The other 2,337 engine lines, with the replaced reads
+    mapped back, are identical to the base. 28 planted mistakes (15 in the store, 5 in the repository, 8 in the new
+    engine lines: dropped or flipped conditions, lost state changes, changed texts and keys, a missing unsubscribe or
+    close, a wrong replacement in one live-play guard, the `completionRevision` bump dropped) were all reported. Two
+    notes: the empty-message fallback ("Metadata write failed") slipped through the first run, so the
+    error-without-name-or-message case was added (the 918 cases became 969); and the mistake in the recovery download
+    line was caught by the script's own guard, which refuses to run when the line it tests isn't in the engine, not by
+    comparing behavior. The script lives outside the repository.
+  - Lint, format check, check and `map:check` passed (676 engine bindings, 11 fewer). `npm test` 104 of 104, unit 120
+    of 120 (15 new), build passed, `npx playwright test` 40 of 40 (including the three storage-protection tests),
+    `npm run test:visual` 9 of 9 against `d76c62f`, `npm run test:electron` 3 of 3 (including the save before close).
+  - One unit run, right after regenerating the engine map, reported 14 of 16 files and 114 tests; it was not
+    reproduced in four later runs (16 files, 120 tests each), and the cause wasn't found.
+  - Pushed as `149ea0b` and opened as #26. CI on `149ea0b`: all seven jobs passed.
+  - Review by a fresh Opus 5.5 session, read-only at `149ea0b`: no bugs, can be merged. Its own equivalence script
+    (396 cases, both sides in one `node:vm` context) found no difference except that code after the first database read
+    at startup runs 2 microtasks later (`repository.load()` and the store's `load()` each add an async step; no event
+    can fall in that gap). It caught all 25 of its planted mistakes and confirmed the 33 replaced reads and the reason
+    `persistence` isn't Pinia actions. It reran every local check with the same results. Findings, none blocking:
+    three test gaps (removing the `isValidDatabase` check, the `conflict` write guard or the `connected` write guard
+    failed no test), fixed by the test changes above; two wrong lines in `ENGINE_MAP.md` (the `metaRead13` and
+    `metaWrite13` wrappers said to remain; "all three" protections in the browser test), corrected; the `onEvent`
+    option missing from `load()`'s comment, added. Two remaining gaps are under "Not verified".
+  - After the review fixes, local, same machine: the three mutants each fail their new test and pass when restored.
+    Lint, format check, check and `map:check` passed (676 bindings), `npm test` 104 of 104, unit 121 of 121, build
+    passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `d76c62f`, `npm run test:electron` 3
+    of 3.
 - Step 3, pull request 4 (#22), local runs at `4eb1807`, November 30, 2026:
   - Before committing, a one-time script ran the engine code from `03ce194` (`openAssets`, `assetOp`, `pack`,
     `downloadBlob`, `exportCampaign`, `importCampaign`) and the new wrappers plus modules on the same stand-ins, and
@@ -921,6 +995,10 @@ By feature (pull request 2):
 - Windows installer and portable builds, and the installed app.
 - Import of backups from real use. The samples are made up.
 - Everything listed under "Not covered" in `BASELINE.md`.
+- Storage store (step 4, pull request 2), covered only by one-time scripts, not by automated tests: a save whose data
+  can't be serialized, the recovery "Replace" button, and the `#saveStatus` texts. The rewritten IndexedDB write test
+  in `tests/persistence-queue.test.cjs` passes its own callbacks, so the store's wiring of them is covered by the unit
+  tests only.
 
 ## Known limits
 
@@ -954,7 +1032,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 1 (#24, `migration/step-4-shared-helpers`): read CI; the owner merges it.
-2. After the owner's approval: step 4, pull request 2 (`migration/step-4-storage-store`), the adapter and the storage
-   store. It must keep the conflict guard, recovery mode and legacy `localStorage` loading
-   (`tests/e2e/storage-protection.spec.js`), and gets a review by a fresh Opus 5.5 session before it is merged.
+1. Step 4, pull request 2 (#26, `migration/step-4-storage-store`): reviewed, review findings fixed; read CI on the
+   fix commit, then the owner merges it.
+2. After the owner's approval: step 4, pull request 3 (`migration/step-4-campaigns-store`), the `campaigns` and
+   `sessions` stores. Reviewed by a fresh Opus 5.5 session before it is merged.

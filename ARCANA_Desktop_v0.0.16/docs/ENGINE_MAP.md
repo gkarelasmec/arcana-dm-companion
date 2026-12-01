@@ -132,15 +132,24 @@ ones:
 41 own bindings, 30 called from other features. No override chains.
 
 - [x] IndexedDB access: `metaOpen13`, `metaRead13`, `metaWrite13` moved to `src/services/metadataRepository.js`
-      (`openMetadataDatabase`, `readMetadata`, `writeMetadata`) in step 3; `metaRead13` and `metaWrite13` stay as
-      engine wrappers that pass in the engine's state.
-- [ ] Writers: `save` → `saveQueue13` (from `createSaveQueue`) → `metaWrite13` (IndexedDB `get` and `put`). The state
-      (`db`, `storageOK`, `savedRaw9`, `conflict9`, `recovery8`, `storageError13`) and the boot lines that set it stay in
-      the engine until a store owns them (step 4).
+      (`openMetadataDatabase`, `readMetadata`, `writeMetadata`) in step 3. The engine wrappers `metaRead13` and
+      `metaWrite13` were removed in step 4, pull request 2 (see the next item).
+- [x] Writers and state (step 4, pull request 2): the storage store (`src/stores/storage.js`) owns the saved database
+      and the state (`database`, `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage` for the engine's
+      `db`, `storageOK`, `conflict9`, `recovery8`, `savedRaw9`, `storageError13`), the boot lines that load it and decide
+      recovery mode, and the save queue. It reaches IndexedDB and the old `localStorage` data only through
+      `src/services/campaignRepository.js` (which holds the connection, `metaDB13`, and replaces `metaRead13` and
+      `metaWrite13`). The engine gets the store from `src/legacy/adapter.js`; `db` is a second name for the store's
+      object, assigned once at boot; `save()` stays an engine wrapper that also bumps `completionRevision`
+      (preparation code bumps it too, so it stays in the engine). 33 reads of `storageOK` and `conflict9` in other
+      features' code now read `storage.available` and `storage.conflict`.
       `exportCampaign` and `setCampaign` (library) call `localStorage.setItem`. Keep database names, keys and the
       single JSON string format.
-- [ ] Protections to keep: `conflict9` and `savedRaw9` (conflicting windows), `storageOK`, `storageError13`, recovery
-      (`recovery8`), `completionRevision`.
+- [x] Protections kept (step 4, pull request 2): conflicting windows (`conflict`, `savedText`), refusing writes while
+      the database is closed or in recovery mode, recovery mode itself, and the old `localStorage` data loading.
+      `tests/e2e/storage-protection.spec.js` covers conflicting windows, recovery mode and the old `localStorage` data
+      in a browser. Writes refused while the database is closed are covered only by the unit tests
+      (`tests/unit/storage-store.spec.js`).
 - [x] Attachment storage: `assetDB` and `openAssets` moved to `src/services/attachmentRepository.js`
       (`openAttachmentDatabase`), with the transactions of `assetOp` and of the batch write in `importCampaign`
       (`attachmentOperation`, `storeAttachments`); `assetOp` stays as an engine wrapper (step 3, pull request 4).

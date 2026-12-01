@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 44,
-  "sourceFiles": 96,
-  "testFiles": 63,
+  "sourceFiles": 99,
+  "testFiles": 65,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -314,13 +314,10 @@
     "(boot)"
    ],
    "measurePersistence": [
-    "saveQueue13",
     "wizardScreen"
    ],
    "persistenceEvent": [
-    "(boot)",
-    "metaWrite13",
-    "saveQueue13"
+    "(boot)"
    ]
   },
   "../composables/regionalLocale.js": {
@@ -348,11 +345,6 @@
   "../composables/reviewIntegrity.js": {
    "reviewReferenceIssues": [
     "reviewDashboard11"
-   ]
-  },
-  "../composables/saveQueue.js": {
-   "createSaveQueue": [
-    "saveQueue13"
    ]
   },
   "../composables/scheduleValues.js": {
@@ -421,9 +413,6 @@
     "importReport18"
    ],
    "validCampaign9": [],
-   "validDatabase9": [
-    "(boot)"
-   ],
    "validateAssets9": []
   },
   "../domain/campaign.js": {
@@ -573,7 +562,6 @@
     "combatStart18",
     "containerDialog5",
     "createSession4",
-    "demo",
     "edgeDialog4",
     "editRelationship11",
     "importCampaign",
@@ -598,15 +586,9 @@
     "writingImage11"
    ]
   },
-  "../services/metadataRepository.js": {
-   "metaOpen13": [
-    "(boot)"
-   ],
-   "readMetadata": [
-    "metaRead13"
-   ],
-   "writeMetadata": [
-    "metaWrite13"
+  "./adapter.js": {
+   "storageForEngine": [
+    "storage"
    ]
   },
   "vue": {
@@ -616,10 +598,6 @@
   }
  },
  "storageKeys": {
-  "arcana.dm.prototype.v002": [
-   "src/legacy/arcana-engine.js",
-   "src/services/metadataRepository.js"
-  ],
   "arcana.lastBackup.": [
    "src/legacy/arcana-engine.js"
   ],
@@ -642,6 +620,11 @@
    "src/services/attachmentRepository.js"
   ],
   "arcana.dm.metadata.v001": [
+   "src/services/campaignRepository.js",
+   "src/services/metadataRepository.js"
+  ],
+  "arcana.dm.prototype.v002": [
+   "src/services/campaignRepository.js",
    "src/services/metadataRepository.js"
   ]
  },
@@ -2671,7 +2654,8 @@
     "src/screens/CampaignHome.vue",
     "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
-    "src/screens/SessionReport.vue"
+    "src/screens/SessionReport.vue",
+    "src/stores/storage.js"
    ]
   },
   "active-tool": {
@@ -2909,7 +2893,7 @@
   },
   "cover": {
    "selectors": 8,
-   "engineMentions": 29,
+   "engineMentions": 28,
    "files": [
     "src/components/CampaignCoverField.vue",
     "src/components/RelationshipPortrait.vue",
@@ -2918,7 +2902,8 @@
     "src/composables/uiBridge.js",
     "src/domain/backupValidation.js",
     "src/screens/CampaignLibrary.vue",
-    "src/screens/sectionCompletion.js"
+    "src/screens/sectionCompletion.js",
+    "src/stores/storage.js"
    ]
   },
   "createoptions4": {
@@ -2962,7 +2947,7 @@
   "dot": {
    "selectors": 1,
    "engine": [
-    "saveQueue13"
+    "(boot)"
    ],
    "engineMentions": 1,
    "files": [
@@ -3042,7 +3027,8 @@
    "files": [
     "src/components/AdvancementField.vue",
     "src/components/MemberCharacterSheet.vue",
-    "src/composables/attachmentFormats.js"
+    "src/composables/attachmentFormats.js",
+    "src/stores/storage.js"
    ]
   },
   "empty10": {
@@ -3056,7 +3042,7 @@
    "engine": [
     "newCampaign"
    ],
-   "engineMentions": 35,
+   "engineMentions": 31,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -3074,7 +3060,9 @@
     "src/screens/WorldMapAttachment.vue",
     "src/screens/WritingWizard.vue",
     "src/services/attachmentRepository.js",
-    "src/services/metadataRepository.js"
+    "src/services/campaignRepository.js",
+    "src/services/metadataRepository.js",
+    "src/stores/storage.js"
    ]
   },
   "event13": {
@@ -4972,7 +4960,7 @@
   },
   "status": {
    "selectors": 7,
-   "engineMentions": 176,
+   "engineMentions": 173,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -5002,7 +4990,8 @@
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
-    "src/screens/WritingWizard.vue"
+    "src/screens/WritingWizard.vue",
+    "src/stores/storage.js"
    ]
   },
   "stepcheck": {
@@ -5287,7 +5276,8 @@
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWelcome.vue",
-    "src/screens/WritingWizard.vue"
+    "src/screens/WritingWizard.vue",
+    "src/stores/storage.js"
    ]
   },
   "wrapline": {
@@ -5453,18 +5443,15 @@
    "importing8",
    "merge8",
    "rank8",
-   "recovery8",
    "wiz8",
    "xpTable8"
   ],
   "9": [
-   "conflict9",
    "guideMode9",
    "guideSelect9",
    "guideSync9",
    "helpExamples9",
-   "pending9",
-   "savedRaw9"
+   "pending9"
   ],
   "10": [
    "focusNav10",
@@ -5594,7 +5581,6 @@
    "finish13",
    "format13",
    "helpPlace13",
-   "initialRaw13",
    "launch13",
    "launchBusy13",
    "launchNow13",
@@ -5604,9 +5590,6 @@
    "liveSave13",
    "liveScreen13",
    "log13",
-   "metaDB13",
-   "metaRead13",
-   "metaWrite13",
    "mode13",
    "nav13",
    "newLive13",
@@ -5625,10 +5608,8 @@
    "reportScreen13",
    "resources13",
    "resume13",
-   "saveQueue13",
    "scenes13",
-   "snapshotFor13",
-   "storageError13"
+   "snapshotFor13"
   ],
   "14": [
    "archiveRun14",
@@ -5976,7 +5957,6 @@
   "tests/persistence-queue.test.cjs": {
    "lineStartLookup": false,
    "names": [
-    "metaWrite13",
     "narrative",
     "save"
    ]
@@ -6040,7 +6020,8 @@
     "importCampaign",
     "importFiles",
     "save",
-    "session"
+    "session",
+    "storage"
    ]
   },
   "tests/writing-studio.test.cjs": {

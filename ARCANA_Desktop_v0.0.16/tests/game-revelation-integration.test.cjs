@@ -28,7 +28,7 @@ test('Game Mode dispatch preserves linked revelation and character state through
   let persists = false
   let contents
   const scope = {
-    db, route: 'live13', storageOK: true, conflict9: false, launchBusy13: false,
+    db, route: 'live13', storage: { available: true, conflict: false }, launchBusy13: false,
     state18: () => activeLive, snap18: () => snapshot, kind4: row => row.kind4, label4: row => row.title,
     zdata: () => foundation, knowledge18: ['Unknown', 'Known'], statuses18: { secret: ['Discovered', 'Revealed'] },
     recordRevelation, editKnowledgeState, liveSave13: async () => persists, liveScreen13() {},
