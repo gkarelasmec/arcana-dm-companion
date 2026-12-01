@@ -168,7 +168,7 @@ before the next starts. None changes stored names or formats.
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Merged, #28 |
-| 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Open     |
+| 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Open, #30 |
 | 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
 
 Each pull request that moves code (2 to 5) is checked before commit with a one-time script outside the repository that
@@ -343,7 +343,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 5 (`migration/step-4-sessions-screen`, not yet pushed):**
+- **Step 4, pull request 5 ([#30](https://github.com/gkarelasmec/arcana-dm-companion/pull/30), `migration/step-4-sessions-screen`, open):**
   - `CampaignSessions.vue` moved from `src/screens/` to `src/features/library/` and reads the campaigns and sessions
     stores instead of props: the open campaign (`current`), `isReady` and the new `listSummaries`, built by
     `summarizeForSessionList` in `src/domain/campaign.js` (id, number, title, status, `live`, `hasReport`, and
@@ -1282,7 +1282,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 5 (`migration/step-4-sessions-screen`): push and open it (push approved in this session),
-   read CI, and have a fresh Opus 5.5 session review it before the owner merges it.
+1. Step 4, pull request 5 (#30, `migration/step-4-sessions-screen`, pushed as `aa47922`): read CI, and have a fresh Opus 5.5 session review it before the owner merges it.
 2. After the owner's approval: step 4, pull request 6 (`migration/step-4-close`): checklist ticks, a "Stores and the
    adapter" section in the feature guide, screenshot scenes for the new dialogs.
