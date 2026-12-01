@@ -57,7 +57,10 @@ export async function openCampaign(page, name) {
 }
 
 export async function createCampaign(page, name) {
-  await page.locator('[data-action="newCampaign"]').first().click()
+  await page
+    .getByRole('button', { name: /New Campaign/ })
+    .first()
+    .click()
   await page.locator('#newName').fill(name)
   await page.getByRole('button', { name: /Create & Begin Session 0/ }).click()
   await expect(page.getByRole('heading', { name: 'Session Zero', level: 1 })).toBeVisible()

@@ -19,7 +19,7 @@ test('starts with an isolated profile, saves on close and reloads the data', asy
     ])
     expect(await window.evaluate(() => typeof window.require)).toBe('undefined')
 
-    await window.locator('[data-action="newCampaign"]').click()
+    await window.getByRole('button', { name: /New Campaign/ }).click()
     await window.locator('#newName').fill('Desktop Lantern')
     await window.getByRole('button', { name: /Create & Begin Session 0/ }).click()
     await expect(window.getByRole('heading', { name: 'Session Zero', level: 1 })).toBeVisible()

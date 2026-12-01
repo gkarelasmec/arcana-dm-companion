@@ -1,5 +1,6 @@
-// Campaign rules, moved from the legacy engine (zero, ready, the new campaign record) in step 4. They touch no storage
-// or page: they read the campaign passed in, or build a new one with IDs from the caller.
+// Campaign rules, moved from the legacy engine in step 4 (zero, ready, the new campaign record, and what the library
+// and the main menu show). They touch no storage or page: they read the campaign passed in, or build a new one with IDs
+// from the caller.
 
 /** The campaign's Session Zero (the session numbered 0), or undefined. */
 export const sessionZeroOf = c => c.sessions.find(s => s.number === 0)
@@ -27,3 +28,28 @@ export function createCampaignRecord({ name, description }, newId) {
   campaign.sessions.push(session)
   return { campaign, session }
 }
+
+/**
+ * What the campaign library shows for a campaign (moved from the engine's `campaignScreen` in step 4). Session Zero
+ * isn't counted as a session.
+ */
+export const summarizeForLibrary = c => ({
+  id: c.id,
+  name: c.name,
+  cover: c.cover,
+  description: c.description,
+  demo: c.demo,
+  ready: isCampaignReady(c),
+  sessionCount: c.sessions.filter(s => s.number > 0).length,
+})
+
+/**
+ * What the main menu shows for the last opened campaign (moved from the engine's `mainScreen` in step 4). Its count
+ * includes Session Zero ("recorded session entries").
+ */
+export const summarizeForHome = c => ({
+  id: c.id,
+  name: c.name,
+  sessionCount: c.sessions.length,
+  ready: isCampaignReady(c),
+})
