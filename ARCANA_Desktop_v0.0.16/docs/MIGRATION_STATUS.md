@@ -165,7 +165,7 @@ before the next starts. None changes stored names or formats.
 | 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
 | 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
-| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Open     |
+| 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Open, #28 |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
 | 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
 
@@ -341,7 +341,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 4 (`migration/step-4-library-screens`, open):**
+- **Step 4, pull request 4 ([#28](https://github.com/gkarelasmec/arcana-dm-companion/pull/28), `migration/step-4-library-screens`, open):**
   - Owner's decisions (December 1, 2026): the dialog screenshots are approved as they are, without the DM Guide "?"
     markers until the help moves in step 5. The visible Vuetify glitches (field outlines, the focus ring, the label)
     come from Vuetify's base styles not being loaded; they are fixed app-wide in a separate pull request right after
@@ -1176,7 +1176,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 4 (`migration/step-4-library-screens`): read CI; the owner merges it.
+1. Step 4, pull request 4 (#28, `migration/step-4-library-screens`): read CI; the owner merges it.
 2. Approved by the owner (December 1, 2026): the Vuetify base styles fix (`migration/step-4-vuetify-base-styles`).
    Vuetify's base styles aren't loaded (step 2), so `--v-theme-overlay-multiplier` is unset (a hovered `VBtn` anywhere
    turns into an opaque block, for example in the relationship dialog), outlined fields have gaps in their outline,
