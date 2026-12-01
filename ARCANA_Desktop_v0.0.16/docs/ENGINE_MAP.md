@@ -172,14 +172,24 @@ ones:
 ## Step 4: library, home and sessions
 
 15 own bindings at `1a49ce3`; 14 after `ready` moved to `src/domain/campaign.js` (`isCampaignReady`, step 4, pull
-request 1).
+request 1); 12 after `cid` and the `setCampaign` layers moved to the campaigns store (step 4, pull request 3).
 
-- [ ] `setCampaign` has 4 versions. `newSession` has 3; versions 0 and 1 are replaced and unreachable. `openSession`
-      has 4; version 0 is unreachable.
+- [x] Campaign state and actions (step 4, pull request 3): the campaigns store (`src/stores/campaigns.js`) owns the open
+      campaign (`currentId`, the engine's `cid`) and the last opened one (`recentId`, `ui10.recent`, key
+      `arcana.ui10.recent` unchanged, read and written through `src/services/recentCampaign.js`). `open` holds the
+      campaign part of `setCampaign` and its three layers: the recent-campaign layer, and the preparation and story graph
+      resets, which became one engine hook (`campaigns.setOpenHook`) called in the same order. `create` holds the record
+      `newCampaign` built (`createCampaignRecord` in `src/domain/campaign.js`); `remove` holds the delete dialog's
+      filter. The engine keeps the dialogs, `save()`, `sid`, `step` and the routes. The sessions store
+      (`src/stores/sessions.js`) has getters for the open campaign's sessions and calls `newSession` and `openSession`
+      through entry points the engine registers on the adapter (`connectEngine`).
+- [ ] `setCampaign` has 1 version since step 4, pull request 3 (it had 4). `newSession` has 3; versions 0 and 1 are
+      replaced and unreachable. `openSession` has 4; version 0 is unreachable.
 - [ ] Its Vue screens (`CampaignHome`, `CampaignLibrary`, `CampaignSessions`) send `data-open-c`, `data-open-s` and
       `data-action` to the main click handler (line 190), and `data-launch13`, `data-resume13`, `data-report13` to the
       live handler (line 2062). Both handlers must keep working for the other features until they move.
-- [ ] Uses `screens.show` for the Vue screens it already has. `setCampaign` writes to `localStorage`.
+- [ ] Uses `screens.show` for the Vue screens it already has. Opening a campaign writes to `localStorage` through the
+      campaigns store (since step 4, pull request 3).
 
 ## Step 5: shell
 

@@ -6,14 +6,14 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 4 (Store pattern), pull request 2 of 6; pull request 1 (#24) is merged. Steps 0 to 3 are complete: step
+- **Step:** 4 (Store pattern), pull request 3 of 6; pull requests 1 (#24) and 2 (#26) are merged. Steps 0 to 3 are complete: step
   3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
   owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `d76c62f` (merge of pull request #24).
-- **Work branch:** `migration/step-4-storage-store`.
-- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 29 commits
+- **Integration branch:** `migration/vue-vuetify`, at `68b6d66` (merge of pull request #26).
+- **Work branch:** `migration/step-4-campaigns-store`.
+- **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026). It is 33 commits
   behind the integration branch and has none of its own; bringing it up to date is the owner's call.
 
 ## Approved step 0 plan
@@ -163,8 +163,8 @@ before the next starts. None changes stored names or formats.
 | PR | Branch                              | Work                                                                                                                         | State    |
 |----|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------|----------|
 | 1  | `migration/step-4-shared-helpers`   | `uid`, `zero`, `ready` into `src/services/ids.js` and `src/domain/campaign.js`; the long-term store and storage target; this plan | Merged, #24 |
-| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Open, #26 |
-| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Planned  |
+| 2  | `migration/step-4-storage-store`    | The adapter (`src/legacy/adapter.js`) and a `storage` store: `db` and the storage state, the boot lines that load it and decide recovery mode, the save queue and `save()`, behind a minimal repository interface | Merged, #26 |
+| 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Open     |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Planned  |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Planned  |
 | 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Planned  |
@@ -341,7 +341,34 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 2 ([#26](https://github.com/gkarelasmec/arcana-dm-companion/pull/26), `migration/step-4-storage-store`, open):**
+- **Step 4, pull request 3 (`migration/step-4-campaigns-store`, not yet pushed):**
+  - `src/stores/campaigns.js`: `useCampaignsStore`. State `currentId` (the engine's `cid`) and `recentId`
+    (`ui10.recent`); getters `list`, `current`, `recent`; actions `loadRecent` (at the old boot line), `open`
+    (the campaign part of `setCampaign`: remember it if it exists, run the engine hook, make it current), `create`
+    (adds the record and makes it current, not remembered, as before) and `remove` (the delete dialog's filter; the
+    current and last opened IDs and the attachments stay, as before). Actions change the database in place and don't
+    save; the engine saves right after, as before. Getters return fresh copies (a new array, a new top-level object)
+    after each save request or when the current or last opened campaign changes, because the database object is
+    marked raw: a getter returning the same object would not tell dependent screens that it changed in place.
+  - `src/stores/sessions.js`: `useSessionsStore`, getters `list`, `sessionZero` and `isReady` for the open
+    campaign, and actions `create` and `open` that call the engine's `newSession` and `openSession` through the
+    adapter. No current session (`sid` stays in the engine).
+  - `src/legacy/engineEntries.js` (new): the engine's named entry points for stores (`connectEngine`, `engineEntry`).
+    The adapter re-exports `connectEngine` for the engine, and stores import the registry directly, so no import cycle
+    forms. Each entry looks up the engine's current function when called, so later engine layers still apply.
+  - `src/legacy/adapter.js`: `campaignsForEngine()` added.
+  - `src/services/recentCampaign.js` (new): `arcana.ui10.recent` read and written as before (a blocked
+    `localStorage` reads as nothing and skips the write). `src/domain/campaign.js`: `createCampaignRecord`, the
+    record `newCampaign` built, with the same keys in the same order.
+  - `src/legacy/arcana-engine.js`: `cid` removed (`campaign()` reads `campaigns.currentId`); `setCampaign` calls
+    `campaigns.open`; its three layers removed: the recent-campaign layer moved into `open`, and the preparation and
+    story graph resets became one hook (`campaigns.setOpenHook`, story graph first, as the layers ran); `newCampaign`
+    calls `campaigns.create`; the delete dialog calls `campaigns.remove`; the main menu reads `campaigns.recentId`;
+    `ui10` keeps only `focus`; `connectEngine` registers `newSession` and `openSession`. Screens are unchanged.
+  - Tests: `tests/unit/campaigns-store.spec.js` (13) and two more in `legacy-adapter.spec.js`. No older test changed.
+  - Feature rules: `cid` replaced by `campaigns`. Map regenerated: 673 bindings (3 fewer), 110 overrides (3 fewer).
+    `ENGINE_MAP.md` (step 4 library items) and `FEATURE_GUIDE.md` (the stores and the entry points) updated.
+- **Step 4, pull request 2 ([#26](https://github.com/gkarelasmec/arcana-dm-companion/pull/26), `migration/step-4-storage-store`, merged as `68b6d66`):**
   - `src/services/campaignRepository.js`: `createCampaignRepository`, the minimal repository interface (`load`,
     `loadLegacy`, `save`, `subscribe`, `connected`) over the step 3 `metadataRepository.js`. It holds the connection
     (the engine's `metaDB13`) and replaces `metaRead13` and `metaWrite13`. Database, store, key and the read-only
@@ -727,6 +754,30 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Step 4, pull request 3, local, December 1, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script ran the engine's library lines from `68b6d66` (`cid` and `campaign()`,
+    `setCampaign` with its three layers, `newCampaign`, `newSession`, `openSession`, the main click handler,
+    `mainScreen` and `ui10`) and the new engine lines with the real campaigns store, each in its own `node:vm`
+    sandbox with the same page and `localStorage` stand-ins. 720 cases: 48 starts (three databases: three campaigns,
+    one ready campaign, none; no remembered campaign, an existing one, another, a deleted one; `localStorage` working,
+    or blocked for reads, writes or both) times 15 sequences (opening ready and unfinished campaigns and a missing one,
+    the main menu, opening sessions, the New Campaign dialog with empty, blank and Unicode titles, cancelling, deleting
+    the open or another campaign, a missing ID, adding a session, and the sessions store's entry points against
+    calling the engine functions directly). It compared, in order: every `localStorage` read and write (with the
+    engine state at that moment, so the order of the remembering and the resets shows), navigation, saves (with the
+    database), dialogs, toasts, screen props, errors thrown, and after every step the open campaign, the remembered
+    one, `sid`, `step`, the route, the reset preparation and story graph state, the database and the dialog error.
+    No difference. The other 2,384 engine lines are identical to the base. 27 planted mistakes (10 in the store, 3 in
+    the service, 4 in the record, 10 in the new engine lines) were reported, except one: calling the hook after making
+    the campaign current changes nothing the engine can see, because the hook doesn't read it. The unit test that
+    checks the hook runs first fails on it. Two other planted mistakes were replaced first, because their changes
+    can't be seen with real IDs. Five more mistakes in the getters (no copy, no dependency on the save revision) each
+    failed a unit test. The scripts live outside the repository.
+  - Lint, format check, check and `map:check` passed (673 engine bindings). `npm test` 104 of 104, unit 136 of 136 (15
+    new), build passed, `npx playwright test` 40 of 40, `npm run test:visual` 9 of 9 against `68b6d66`,
+    `npm run test:electron` 3 of 3.
+  - Not covered: the new getters and the sessions store's actions aren't used by any screen yet (pull requests 4 and
+    5), so only the unit tests run them.
 - Step 4, pull request 2, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script ran the engine's storage lines from `d76c62f` (state, `metaRead13`,
     `metaWrite13`, the boot lines, the save queue and `save()`, the recovery reset, the unsaved-changes prompt, the
@@ -755,7 +806,8 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:visual` 9 of 9 against `d76c62f`, `npm run test:electron` 3 of 3 (including the save before close).
   - One unit run, right after regenerating the engine map, reported 14 of 16 files and 114 tests; it was not
     reproduced in four later runs (16 files, 120 tests each), and the cause wasn't found.
-  - Pushed as `149ea0b` and opened as #26. CI on `149ea0b`: all seven jobs passed.
+  - Pushed as `149ea0b` and opened as #26. CI on `149ea0b`, and on the review fixes at `946d2bf`: all seven jobs
+    passed. Merged by the owner as `68b6d66`.
   - Review by a fresh Opus 5.5 session, read-only at `149ea0b`: no bugs, can be merged. Its own equivalence script
     (396 cases, both sides in one `node:vm` context) found no difference except that code after the first database read
     at startup runs 2 microtasks later (`repository.load()` and the store's `load()` each add an async step; no event
@@ -1032,7 +1084,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 2 (#26, `migration/step-4-storage-store`): reviewed, review findings fixed; read CI on the
-   fix commit, then the owner merges it.
-2. After the owner's approval: step 4, pull request 3 (`migration/step-4-campaigns-store`), the `campaigns` and
-   `sessions` stores. Reviewed by a fresh Opus 5.5 session before it is merged.
+1. Step 4, pull request 3 (`migration/step-4-campaigns-store`): read CI, and have a fresh Opus 5.5 session review it
+   before the owner merges it.
+2. After the owner's approval: step 4, pull request 4 (`migration/step-4-library-screens`): Home, Library and the
+   Session Zero welcome on the stores, the New Campaign and Delete dialogs in Vuetify (owner approves the screenshots).

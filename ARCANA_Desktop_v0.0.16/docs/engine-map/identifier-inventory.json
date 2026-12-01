@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 44,
-  "sourceFiles": 99,
-  "testFiles": 65,
+  "sourceFiles": 103,
+  "testFiles": 66,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -568,7 +568,6 @@
     "importFiles",
     "log13",
     "mapDialog4",
-    "newCampaign",
     "newPlayerCharacter",
     "newSession",
     "nxEdgeDialog",
@@ -587,6 +586,12 @@
    ]
   },
   "./adapter.js": {
+   "campaignsForEngine": [
+    "campaigns"
+   ],
+   "connectEngine": [
+    "(boot)"
+   ],
    "storageForEngine": [
     "storage"
    ]
@@ -607,9 +612,6 @@
   "arcana.guideMode9": [
    "src/legacy/arcana-engine.js"
   ],
-  "arcana.ui10.recent": [
-   "src/legacy/arcana-engine.js"
-  ],
   "arcana.reportStudio.theme": [
    "src/components/SessionZeroReportPreview.vue"
   ],
@@ -626,6 +628,9 @@
   "arcana.dm.prototype.v002": [
    "src/services/campaignRepository.js",
    "src/services/metadataRepository.js"
+  ],
+  "arcana.ui10.recent": [
+   "src/services/recentCampaign.js"
   ]
  },
  "desktopChannels": {
@@ -2655,6 +2660,8 @@
     "src/screens/CampaignSessions.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
+    "src/stores/campaigns.js",
+    "src/stores/sessions.js",
     "src/stores/storage.js"
    ]
   },
@@ -2893,7 +2900,7 @@
   },
   "cover": {
    "selectors": 8,
-   "engineMentions": 28,
+   "engineMentions": 27,
    "files": [
     "src/components/CampaignCoverField.vue",
     "src/components/RelationshipPortrait.vue",
@@ -2901,6 +2908,7 @@
     "src/composables/coverImage.js",
     "src/composables/uiBridge.js",
     "src/domain/backupValidation.js",
+    "src/domain/campaign.js",
     "src/screens/CampaignLibrary.vue",
     "src/screens/sectionCompletion.js",
     "src/stores/storage.js"
@@ -2941,7 +2949,9 @@
     "src/App.vue",
     "src/components/ArcanaNotifications.vue",
     "src/components/ArcanaTooltip.vue",
-    "src/components/ScheduleField.vue"
+    "src/components/ScheduleField.vue",
+    "src/domain/campaign.js",
+    "src/stores/sessions.js"
    ]
   },
   "dot": {
@@ -3162,6 +3172,7 @@
     "src/composables/knowledgeMatrix.js",
     "src/composables/relationshipHistory.js",
     "src/composables/reportWriting.js",
+    "src/domain/campaign.js",
     "src/screens/GameLaunch.vue"
    ]
   },
@@ -4960,7 +4971,7 @@
   },
   "status": {
    "selectors": 7,
-   "engineMentions": 173,
+   "engineMentions": 172,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -5939,6 +5950,7 @@
    "names": [
     "attachments",
     "campaign",
+    "campaigns",
     "data",
     "importCampaign",
     "put",
