@@ -67,11 +67,13 @@ write IndexedDB or `localStorage` itself, keep its own copy of campaign data, or
 Today's channels between the engine and Vue:
 
 1. **Screens.** The engine calls `screens.show(name, props)`. The screen receives data as props. User actions go back
-   through attributes the engine's click handlers read, such as `data-action="openLibrary"` or `data-launch13="<id>"`.
-   That is the current contract for the screens not yet migrated, and unit tests check it. The library's screens take
-   no props: they read the campaigns and sessions stores and call their actions; a button that belongs to another
-   feature calls a store action that reaches the engine through a named entry point (`startSession`, `showReport`). Some still carry a `data-*` attribute for the parts
-   of the engine that haven't moved (see their header comments).
+   through attributes the engine's click handlers read, such as `data-action="openLibrary"` or
+   `data-profile13="<profile>"`. That is the current contract for the screens not yet migrated, and unit tests check
+   it. The library's screens take no props: they read the campaigns and sessions stores and call their actions; a
+   button that belongs to another feature calls a store action that reaches the engine through a named entry point
+   (`startSession`, `showReport`). Some still carry a `data-*` attribute for the parts of the engine that haven't
+   moved (see their header comments). Most of the engine's click handlers listen in the capture phase, so they run
+   before a Vue button's own handler.
 2. **Islands.** The engine writes a placeholder with `island26(kind, model)`. `uiBridge.js` mounts the registered
    component with two props: `model` (plain data) and `dispatch(action, id, value)`. `dispatch` calls the engine's
    `vueUI.start` handler, which knows 19 actions and returns a truthy value on success. See `ScheduleField.vue`.

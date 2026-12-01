@@ -858,8 +858,11 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
 - Step 4, pull request 5, local, December 1, 2026, on Windows 11 with Node 24.14.0, in the recreated worktree:
   - Before committing, a one-time script ran the base engine's sessions paths (from `c5684c6`: `sessionScreen`'s
     props, and the main, preparation and live click handlers) with the base sessions store, against the new engine
-    lines, the new store and what each Vue button now does: the store action, then the same click (with the attributes
-    the button still carries) reaching the engine's handlers in order. 225 cases: three databases (one whose Session
+    lines, the new store and what each Vue button now does, in the browser's order: the document's capture-phase
+    listeners (the preparation and live handlers are among them), then the button's own handler (the store action),
+    then the bubble-phase listeners (the main click handler), with the attributes the button still carries. (The first
+    version ran the store action first; the review of #30 pointed out the capture phase, and the results below are
+    from the corrected script.) 225 cases: three databases (one whose Session
     Zero isn't completed) times 75 sequences: every session (Session Zero, planned, paused with and without live play,
     in progress, completed with a report, a draft, a planned one with a report, another campaign's, a missing one)
     opened, returned to Draft twice, started, resumed and its report shown; New Session; switching campaigns; no
@@ -868,19 +871,35 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     errors, and after every step the state (`sid`, `step`, the route, `returnPrep4`), the database and what the
     screen shows (title, readiness, and per session the buttons, labels, classes and lifecycle buttons). No
     difference. Not compared: the live handler's `preventDefault` and `stopImmediatePropagation` for the buttons
-    that no longer reach it (no later listener acts on them and none is in a form), and the screen with no campaign
-    open (the base threw, the new one shows an empty list; the engine never routes there). The other 2,373 engine
-    lines are identical to the base.
-  - 22 planted mistakes (10 in the store, 5 in the summary, 7 in the engine lines): 20 reported as differences; the
-    other two (the removed `openS` and `draft5` branches left in) stopped at the script's guard. With the guard off,
-    the `openS` one shows 156 differences; the `draft5` one shows none, because the store has already set the session
-    to Draft, so the old branch does nothing.
+    that no longer reach it (the bubble-phase listeners those buttons now reach, lines 130, 1495 and 1793, ignore
+    them, and none is in a form), and the screen with no campaign open (the base threw, the new one shows an empty
+    list; the engine never routes there). Every other engine line is unchanged: 2,376 of the base's 2,382 lines
+    (6 removed or changed); the script compared 2,373, leaving out the 9 base lines it runs.
+  - 22 planted mistakes (10 in the store, 5 in the summary, 7 in the engine lines), with the corrected script: 20
+    of 22 reported as differences; the other two (the removed `openS` and `draft5` branches left in) stopped
+    at the script's guard. With the guard off, the `openS` one shows 156 differences; the `draft5` one shows none,
+    because the old branch, in a capture-phase listener, runs first and sets the session to Draft itself, and the
+    store action then finds nothing to do.
   - 11 planted mistakes in `CampaignSessions.vue` against its unit tests: 9 caught at first; the "in progress"
     check ignoring live play and the report button's class got through, so two sessions were added to the test, and
     both are caught now. One mistake changed nothing on purpose (copying the lifecycle object).
   - Lint, format check, check and `map:check` passed (671 bindings); `npm test` 104 of 104, unit 153 of 153, build
     passed, `npx playwright test` 43 of 43, `npm run test:visual -- --base c5684c6` 9 of 9 (the sessions screen
     unchanged), `npm run test:electron` 3 of 3.
+  - Pushed as `aa47922` and opened as #30; CI on `aaebaf8`: all seven jobs passed.
+  - Review by a fresh Opus 5.5 session, read-only at `aaebaf8`: nothing blocking. Its own script mounted the base
+    screen (with props) and the new one (with the real stores) side by side in jsdom, ran both engines' lines
+    unchanged with 14 click listeners and their capture flags, and dispatched real clicks (capture, the button,
+    bubble): 718 cases, 0 differences, 14 of its 16 planted mistakes caught (the `draft5` branch left in changes
+    nothing; making "live" depend on the play snapshot went unseen because its data never has a snapshot without live
+    play). It reran every local check with the same results, and found nothing else that depends on the removed
+    branches. Findings: (1) the docs and the pull request described the click order the wrong way round (the
+    preparation and live handlers listen in the capture phase); corrected, and this script rerun in the real order;
+    (2) for information: errors from these buttons now go through Vue's error handling (a built app logs them with
+    `console.error`, the dev server rethrows them) instead of surfacing as uncaught errors; nothing listens for window
+    errors, and the browser and desktop tests fail on either; (3) `FEATURE_GUIDE.md` gave `data-launch13` as a Vue
+    screen's attribute, now `data-profile13` (`GameLaunch`); (4) "2,373 identical engine lines" was ambiguous;
+    reworded.
 - Vuetify base styles, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - `npm run test:visual -- --base 72a5cd5`: 6 screenshots in 3 scenes differ, all in Vuetify fields: the doubled
     focus ring gone and a gold field outline instead (relationship dialog and menu, advancement menu), the 1px outline
@@ -1282,6 +1301,7 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 5 (#30, `migration/step-4-sessions-screen`, pushed as `aa47922`): read CI, and have a fresh Opus 5.5 session review it before the owner merges it.
+1. Step 4, pull request 5 (#30, `migration/step-4-sessions-screen`): reviewed, review findings fixed; read CI on the
+   fix commit, then the owner merges it.
 2. After the owner's approval: step 4, pull request 6 (`migration/step-4-close`): checklist ticks, a "Stores and the
    adapter" section in the feature guide, screenshot scenes for the new dialogs.
