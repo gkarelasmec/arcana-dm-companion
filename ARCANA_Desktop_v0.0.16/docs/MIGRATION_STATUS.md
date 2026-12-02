@@ -420,7 +420,11 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - At the owner's request, the `arcana.css` selectors that aimed at a dropdown in the header, and at controls nothing
     creates, are removed: `#guideMode9`, `#storageHelp9`, `#prepMode`, `.guide-select-fix`, `.topright select` and
     `.topright .smartselect11`. Other parts of those rules are unchanged. The file's other unused rules weren't looked for.
-  - `tests/visual/approved.json` approves the 44 screenshots against `b26f117`. Delete it after the merge.
+  - `tests/visual/approved.json` approves 47 screenshots against `b26f117`. Delete it after the merge.
+  - CI at `ff224fa`: six jobs passed; the Linux screenshot job failed on `new-campaign-dialog`,
+    `new-campaign-dialog-blank-title` and `delete-campaign-dialog`, 24 pixels each. A local pixel comparison of the three
+    found differences only at the dropdown arrow, dimmed behind the dialog (below the comparison threshold on Windows).
+    The owner approved adding them on December 3, 2026. The Linux images weren't viewed.
 - **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, merged as `5a5b1fd`):**
   - `src/stores/ui.js`: the ui store owns the route (`route`, the engine's `route`; starts at 'campaigns', as before)
     and navigation. Actions: `setRoute` (sets the route without drawing; the engine's boot line 623 calls it with
@@ -1576,6 +1580,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 3 (#36, `migration/step-5-header`): opened; read CI on it, then
-   the owner merges it. After the merge, delete `tests/visual/approved.json`.
+1. Step 5, pull request 3 (#36, `migration/step-5-header`): read CI after the screenshot approval, then the owner
+   merges it. After the merge, delete `tests/visual/approved.json`.
 2. After the owner's approval: step 5, pull request 4 (`migration/step-5-dialogs`).

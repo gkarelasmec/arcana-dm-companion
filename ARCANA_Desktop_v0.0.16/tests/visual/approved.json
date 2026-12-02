@@ -1,9 +1,10 @@
 {
   "base": "b26f1171a9186268faaa04a315d4b405d6125e33",
-  "reason": "Step 5, pull request 3: the header DM Guide level dropdown is Vuetify, so its arrow differs in every screenshot that shows the header (zero-step-8 also has anti-aliasing at card corners); approved by the owner on December 2, 2026",
+  "reason": "Step 5, pull request 3: the header DM Guide level dropdown is Vuetify, so its arrow differs in every screenshot that shows the header (zero-step-8 also has anti-aliasing at card corners); approved by the owner on December 2, 2026; the three campaign dialog screenshots, where the arrow shows behind the dialog (differing in CI on Linux), approved by the owner on December 3, 2026",
   "screenshots": [
     "campaign-sessions",
     "campaign-sessions-paused",
+    "delete-campaign-dialog",
     "launch",
     "library",
     "live-digital",
@@ -22,6 +23,8 @@
     "live-section-12",
     "live-section-13",
     "main-menu",
+    "new-campaign-dialog",
+    "new-campaign-dialog-blank-title",
     "prep-step-0",
     "prep-step-1",
     "prep-step-2",
