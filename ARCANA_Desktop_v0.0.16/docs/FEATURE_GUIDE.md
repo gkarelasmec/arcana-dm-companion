@@ -110,7 +110,7 @@ for every later feature slice: `src/features/library/`, `src/stores/`, `src/lega
 | `storage` (`src/stores/storage.js`) | The saved campaign database (`database`) and the storage state: `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage`, and `revision`, which counts save requests | `persistence.load()` and `persistence.save()` (plain functions, not Pinia actions, so `await save()` resumes exactly when the engine's did), `leaveRecovery`, `restoreRecovery` |
 | `campaigns` (`src/stores/campaigns.js`) | Which campaign is open (`currentId`) and which was opened last (`recentId`, storage key `arcana.ui10.recent`). Getters: `list`, `current`, `recent`, and the summaries `libraryList` and `homeRecent` | `open`, `create`, `remove` |
 | `sessions` (`src/stores/sessions.js`) | Nothing of its own yet: getters over the open campaign's sessions (`list`, `sessionZero`, `isReady`, and the summaries `listSummaries`) | `create`, `open`, `returnToDraft`, `start`, `resume`, `showReport` |
-| `ui` (`src/stores/ui.js`) | The shell's display preferences: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (Session Zero's focus mode, not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode` |
+| `ui` (`src/stores/ui.js`) | The shell's display preferences: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (focus mode in the Session Zero and session preparation wizards, not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode` |
 
 The campaign records themselves are still one object, the storage store's `database`, which the engine also changes in
 place. That is temporary: the long-term target in the plan gives each kind of data its own store, with records by ID.
@@ -142,9 +142,9 @@ The current session (`sid`), the preparation step and the route stay in the engi
 `src/legacy/adapter.js` is the only link between the engine and new code. It is deleted with the engine in step 11.
 
 - **Engine to stores.** The engine gets each store it needs from a `…ForEngine()` function in the adapter
-  (`storageForEngine`, `campaignsForEngine`, `uiForEngine`), once at boot. A slice that gives the engine another store adds a function
-  there.
-- **Stores to engine.** At boot the engine registers named entry points with `connectEngine({ … })` (line 119 today).
+  (`storageForEngine`, `campaignsForEngine`, `uiForEngine`), once at boot. A slice that gives the engine another store
+  adds a function there.
+- **Stores to engine.** At boot the engine registers named entry points with `connectEngine({ … })` (line 120 today).
   A store calls one with `engineEntry('name')(…)` from `src/legacy/engineEntries.js`; stores import that file, not
   the adapter, so no import cycle forms. Each entry is a thin arrow function that looks the engine function up when it
   runs (`newSession: () => newSession()`), so later engine layers that replace the function still apply. Today:

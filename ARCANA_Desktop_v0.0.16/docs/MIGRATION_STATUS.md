@@ -374,9 +374,10 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 1 (`migration/step-5-ui-store`, not pushed yet):**
+- **Step 5, pull request 1 ([#33](https://github.com/gkarelasmec/arcana-dm-companion/pull/33), `migration/step-5-ui-store`, open):**
   - `src/stores/ui.js` (new): the ui store owns the shell's display preferences: `guideOn` (the engine's `help6On`),
-    `guideMode` (`guideMode9`) and `focusMode` (`ui10.focus`). Actions: `loadGuide`, `loadGuideMode`, `toggleGuide`,
+    `guideMode` (`guideMode9`) and `focusMode` (`ui10.focus`: focus mode, shared by the Session Zero and session
+    preparation wizards). Actions: `loadGuide`, `loadGuideMode`, `toggleGuide`,
     `setGuideMode`, `setFocusMode`.
   - `src/services/uiPreferences.js` (new): reads and writes `arcana.help6` ('on' or 'off'; only 'off' turns the
     guide off) and `arcana.guideMode9` ('full', 'focused' or 'minimal'; anything else reads as 'full', and the stored
@@ -387,15 +388,30 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     DM Guide toggle's click handler calls `ui.toggleGuide()`, the guide mode select's change handler
     `ui.setGuideMode(value)`, and `setWritingFocus` `ui.setFocusMode(focused)`; each still updates the page itself, as
     before. 20 reads now use the store's names. The engine still builds the controls; they move in pull request 3.
-    7 lines changed, 1 added. Map: 669 bindings (2 fewer); `scripts/engine-map/features.mjs` assigns `ui` to the shell.
+    16 lines changed and 1 added; after renaming the three names in the base, 7 lines differ. Map: 669 bindings (2 fewer); `scripts/engine-map/features.mjs` assigns `ui` to the shell.
   - Not moved: `AdvancementField` (a preparation island) still reads the guide state from the body's class and data
     attribute that the engine sets; it can read the store in step 6. Recorded in `ENGINE_MAP.md`.
-  - Tests: `tests/e2e/shell-preferences.spec.js` (new, 5 tests), written first and passing on the unchanged app: the
-    DM Guide toggle and the guide mode remembered across a reload, unknown stored values, a blocked localStorage, and
-    focus mode lasting across Session Zero steps and screens until a reload. Nothing covered these before.
+  - Tests: `tests/e2e/shell-preferences.spec.js` (new, 8 tests), all passing on the unchanged app: the DM Guide
+    toggle and the guide mode remembered across a reload, unknown stored values, a blocked localStorage, focus mode
+    lasting across Session Zero steps and screens until a reload and shared with the session preparation wizard, the
+    DM Guide toggle stopping help tooltips, and the guide mode deciding the descriptions in the engine's dropdown
+    menus. Nothing covered these before. Not reached by a browser test: Focused mode shortening a description longer
+    than 95 characters (the tested list has none) and the dropdown menu's width; the equivalence scripts cover both.
     `tests/unit/ui-store.spec.js` (new, 11 tests): the service's reads, writes and fallbacks, and the store's actions.
     No existing test changed.
-  - `FEATURE_GUIDE.md` (the ui store in "Stores and the adapter") and `ENGINE_MAP.md` (step 5 item) updated.
+  - `FEATURE_GUIDE.md` (the ui store in "Stores and the adapter") and `ENGINE_MAP.md` (step 5 item) updated. The
+    added engine line moves every later line down by one; the current line references in both are updated.
+  - Review by a fresh Opus 5.5 session, read-only at `e00fc9f`: nothing blocking. Its own script compared the base
+    and new lines with the real store: 1,162 cases, no difference, all 9 of its planted mistakes caught. It reran
+    every check (the full browser run needed one rerun after two page-load timeouts in tests that don't touch these
+    settings) and ran the 5 browser tests against the base build: 5 of 5. Findings, all addressed in the follow-up
+    commit: (1) focus mode was described as Session Zero's, but the session preparation wizard shares it (line 941);
+    the comments and docs now say so, and a browser test covers it; (2) 17 of the 20 read sites had no test (help
+    tooltips, dropdown descriptions); two browser tests added, each fails with its sites broken (the tooltip test
+    only when both guards that check the guide are broken: the engine checks it when scheduling and when showing);
+    (3) to (5) this entry's line count, its "not pushed" state and a long line in the feature guide. For
+    information: no missed rename; the store isn't reset if the engine boots twice (it boots once); a read before
+    the boot lines now gets the default instead of throwing (none happens).
 - **Step 4, pull request 6 ([#31](https://github.com/gkarelasmec/arcana-dm-companion/pull/31), `migration/step-4-close`, merged as `a26ad90`; all seven CI jobs passed):** documentation and screenshot scenes; no app
   code changed.
   - `tests/visual/scenes.js`: a new scene, "delete campaign dialog" (the example campaign's Delete dialog, captured
@@ -943,6 +959,10 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Lint, format check, check and `map:check` passed (669 bindings); `npm test` 104 of 104, unit 164 of 164, build
     passed, `npx playwright test` 48 of 48 (the 5 new tests also passed on the unchanged app first),
     `npm run test:visual` 10 of 10 against `a26ad90`, `npm run test:electron` 3 of 3.
+  - After the review (December 2): the 3 new browser tests were checked against planted mistakes (each fails) and
+    the whole file against the base engine (8 of 8). Lint, format check, check and `map:check` passed; `npm test`
+    104 of 104, unit 164 of 164, build passed, `npx playwright test` 51 of 51, `npm run test:visual` 10 of 10.
+    `npm run test:electron` not rerun (only comments, tests and docs changed).
 - Step 4, pull request 6, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Lint, format check, check and `map:check` passed (671 bindings, no change); `npm test` 104 of 104, unit 153 of 153,
     build passed, `npx playwright test` 43 of 43.
@@ -1397,5 +1417,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 1 (`migration/step-5-ui-store`): push, open the pull request, read CI; then a fresh Opus 5.5
-   session reviews it (approved step 5 plan) before the owner merges it.
+1. Step 5, pull request 1 (#33, `migration/step-5-ui-store`): reviewed, review findings addressed; read CI on the
+   follow-up commit, then the owner merges it.
+2. After the owner's approval: step 5, pull request 2 (`migration/step-5-router`).

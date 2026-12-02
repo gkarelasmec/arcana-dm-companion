@@ -20,7 +20,7 @@ export function campaignsForEngine() {
   return useCampaignsStore(pinia)
 }
 
-/** The ui store, for the engine: the DM Guide's on/off state and detail level, and Session Zero's focus mode. */
+/** The ui store, for the engine: the DM Guide's on/off state and detail level, and the writing wizards' focus mode. */
 export function uiForEngine() {
   return useUiStore(pinia)
 }

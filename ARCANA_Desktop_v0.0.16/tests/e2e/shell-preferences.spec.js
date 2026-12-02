@@ -1,4 +1,4 @@
-// The shell's display preferences: DM Guide on or off, the guide's detail level and Session Zero's focus mode.
+// The shell's display preferences: DM Guide on or off, the guide's detail level and the writing wizards' focus mode.
 // Written before step 5, pull request 1 moved their state into the ui store, to record how they behave today.
 // Made-up data only.
 import { createCampaign, expect, openApp, openCampaign, sessionRow, test } from './arcana.js'
@@ -95,7 +95,7 @@ test('a blocked localStorage keeps the defaults and the controls still work', as
   expect(await bodyGuideMode(page)).toBe('minimal')
 })
 
-test('focus mode lasts while Session Zero is open, through other screens, until a reload', async ({ page }) => {
+test('focus mode lasts in Session Zero, through other screens, until a reload', async ({ page }) => {
   const focusButton = () => page.getByRole('button', { name: 'Focus mode' }).filter({ visible: true }).first()
 
   await openApp(page)
@@ -127,4 +127,78 @@ test('focus mode lasts while Session Zero is open, through other screens, until 
   await openCampaign(page, 'Lantern Coast')
   await expect(focusButton()).toHaveAttribute('aria-pressed', 'false')
   expect(await bodyHas(page, 'focus10')).toBe(false)
+})
+
+test('focus mode is shared by session preparation and Session Zero', async ({ page }) => {
+  const focusButton = () => page.getByRole('button', { name: 'Focus mode' }).filter({ visible: true }).first()
+
+  await openApp(page)
+  await openCampaign(page, 'Crimson House')
+  await page.getByRole('button', { name: /New Session/ }).click()
+  await page.locator('[data-create4="Create from Scratch"]').click()
+  await expect(focusButton()).toHaveAttribute('aria-pressed', 'false')
+  await focusButton().click()
+  await expect(focusButton()).toHaveAttribute('aria-pressed', 'true')
+  expect(await bodyHas(page, 'focus10')).toBe(true)
+
+  await page.locator('[data-action="exitWizard"]').filter({ visible: true }).first().click()
+  await expect(sessionRow(page, 'Session Zero')).toBeVisible()
+  expect(await bodyHas(page, 'focus10')).toBe(false)
+  await sessionRow(page, 'Session Zero').locator('[data-open-s]').click()
+  await expect(focusButton()).toHaveAttribute('aria-pressed', 'true')
+  expect(await bodyHas(page, 'focus10')).toBe(true)
+})
+
+test('turning the DM Guide off stops its help tooltips', async ({ page }) => {
+  const tooltip = page.locator('#arcanaHelp6')
+  const openCampaign = page.locator('[data-action="openLibrary"]')
+  await openApp(page)
+  await openCampaign.hover()
+  await expect(tooltip).toBeVisible()
+  await expect(tooltip).toContainText('Open Campaign')
+
+  await guideToggle(page).click()
+  await expect(tooltip).toBeHidden()
+  await page.mouse.move(0, 0)
+  await openCampaign.hover()
+  // The tooltip appears half a second after hovering; wait well past that.
+  await page.waitForTimeout(1200)
+  await expect(tooltip).toBeHidden()
+})
+
+test('the guide detail level decides the descriptions in dropdown menus', async ({ page }) => {
+  const field = page.locator('#x-genre')
+  const menu = page.locator('.smartmenu11')
+  // Scrolling closes the menu, so bring the field into view before opening it.
+  const descriptions = async () => {
+    await field.scrollIntoViewIfNeeded()
+    await expect(async () => {
+      await field.click()
+      await expect(menu).toBeVisible({ timeout: 1000 })
+    }).toPass()
+    const options = await menu.getByRole('option').count()
+    const texts = await menu.locator('.smartdesc11').allTextContents()
+    await page.keyboard.press('Escape')
+    await expect(menu).toHaveCount(0)
+    return { options, texts }
+  }
+
+  await openApp(page)
+  await createCampaign(page, 'Lantern Coast')
+  await page.locator('[data-action="beginZero"]').click()
+
+  const full = await descriptions()
+  expect(full.options).toBeGreaterThan(1)
+  expect(full.texts).toHaveLength(full.options)
+
+  // Focused mode shortens descriptions longer than 95 characters; this list has none, so they stay the same.
+  await guideSelect(page).selectOption('focused')
+  expect(await descriptions()).toEqual(full)
+
+  await guideSelect(page).selectOption('minimal')
+  expect(await descriptions()).toEqual({ options: full.options, texts: [] })
+
+  await guideSelect(page).selectOption('full')
+  await guideToggle(page).click()
+  expect(await descriptions()).toEqual({ options: full.options, texts: [] })
 })

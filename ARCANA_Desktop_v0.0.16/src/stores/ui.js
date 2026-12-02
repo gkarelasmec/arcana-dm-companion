@@ -1,6 +1,7 @@
 // The ui store: the shell's display preferences (step 5). It took over the engine's `help6On` (DM Guide on or off),
-// `guideMode9` (the guide's detail level) and `ui10.focus` (Session Zero's focus mode). The first two are remembered in
-// localStorage through src/services/uiPreferences.js, with unchanged keys and values; focus mode lasts until a reload.
+// `guideMode9` (the guide's detail level) and `ui10.focus` (focus mode, shared by the Session Zero and session
+// preparation wizards). The first two are remembered in localStorage through src/services/uiPreferences.js, with
+// unchanged keys and values; focus mode lasts until a reload.
 //
 // Temporary, while the controls and what they change are still in the engine: the engine reads this state, calls the
 // actions from its own control handlers, and updates the page itself (the toggle's label, the body's `help6-off` and
@@ -16,7 +17,7 @@ export const useUiStore = defineStore('ui', () => {
   const guideOn = ref(true)
   /** How much the DM Guide shows: 'full', 'focused' or 'minimal' (`guideMode9`). */
   const guideMode = ref('full')
-  /** Session Zero's focus mode is on (`ui10.focus`). Not stored. */
+  /** Focus mode is on in the writing wizards, Session Zero's and session preparation's (`ui10.focus`). Not stored. */
   const focusMode = ref(false)
 
   /** Reads whether the DM Guide is on. Called once at boot, at the point the engine read it. */
@@ -41,7 +42,7 @@ export const useUiStore = defineStore('ui', () => {
     write(mode)
   }
 
-  /** Turns Session Zero's focus mode on or off. */
+  /** Turns the writing wizards' focus mode on or off. */
   function setFocusMode(focused) {
     focusMode.value = focused
   }

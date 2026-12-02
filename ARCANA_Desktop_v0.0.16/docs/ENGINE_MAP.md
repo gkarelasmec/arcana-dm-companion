@@ -215,14 +215,14 @@ handler branches, not bindings.
       layers stay in the engine, and the sessions store calls them through the entry points `newSession` and
       `openSession`. Confirm the dead versions and remove them when preparation moves (step 6).
 - [ ] `data-open-c` stays on the open buttons although no click handler reads it any more: the DM Guide's help text
-      (`help6Actions.openC`, line 1208) and the focus move after opening (line 1495) still key on it. The same holds
-      for `data-open-s` (`help6Actions.openS`, line 1209, and line 1495) and `data-draft5` (`help6Actions.draft5`,
-      line 1220) on the sessions screen. Both are shell code (step 5).
+      (`help6Actions.openC`, line 1209) and the focus move after opening (line 1496) still key on it. The same holds
+      for `data-open-s` (`help6Actions.openS`, line 1210, and line 1496) and `data-draft5` (`help6Actions.draft5`,
+      line 1221) on the sessions screen. Both are shell code (step 5).
 - [ ] Still on the engine's attributes until their features move: "Open Campaign" and the welcome's and the sessions
       screen's "Campaigns" (`data-action`, navigation, step 5), "Import Campaign" (backups), "Begin Session Zero"
       (preparation, step 6), the sessions screen's "Export .arcana" (`data-export`, also on the preparation screens) and
       "Import Previous Session" (`data-reporttool18`, the report).
-- [ ] The live handler (line 1981) keeps `launch13` and `report13`: the engine's own workspace screen still has those
+- [ ] The live handler (line 1982) keeps `launch13` and `report13`: the engine's own workspace screen still has those
       buttons. They go when that screen moves (step 6 or 8).
 - [x] Uses `screens.show` for its Vue screens. The library's four screens take no props: Home, Library and the welcome
       since step 4, pull request 4, the sessions screen since pull request 5. The engine's routes still call
@@ -241,7 +241,7 @@ What is left of the library in the engine after step 4 (10 bindings):
   (`sessionScreen` also resets preparation's `returnPrep4`). They go with routing (step 5).
 - `newSession`, `openSession` and its layers `openSession7` (a completed session's read-only dialog) and
   `previousOpenSession13` (resuming live play): preparation and live behavior, reached through entry points (above).
-- The entry points themselves (`connectEngine`, line 119) and the open hook (`campaigns.setOpenHook`, line 777) stay
+- The entry points themselves (`connectEngine`, line 120) and the open hook (`campaigns.setOpenHook`, line 778) stay
   until the features they call into move.
 
 ## Step 5: shell
@@ -251,8 +251,8 @@ What is left of the library in the engine after step 4 (10 bindings):
 90 after pull request 1 (`help6On`, `guideMode9` and `ui10` out; `ui`, the engine's name for the ui store, in).
 
 - [x] Display preferences (step 5, pull request 1): the ui store (`src/stores/ui.js`) owns whether the DM Guide is on
-      (`guideOn`, the engine's `help6On`), its detail level (`guideMode`, `guideMode9`) and Session Zero's focus mode
-      (`focusMode`, `ui10.focus`). The storage keys `arcana.help6` and `arcana.guideMode9` and their values are
+      (`guideOn`, the engine's `help6On`), its detail level (`guideMode`, `guideMode9`) and the focus mode of the writing
+      wizards, Session Zero's and session preparation's (`focusMode`, `ui10.focus`). The storage keys `arcana.help6` and `arcana.guideMode9` and their values are
       unchanged, read and written through `src/services/uiPreferences.js`. The engine gets the store from the adapter
       (`uiForEngine`), loads each preference at the boot line where it read it before (`ui.loadGuide`,
       `ui.loadGuideMode`), calls the actions from its own handlers (the DM Guide toggle, the guide mode select,
@@ -263,7 +263,7 @@ What is left of the library in the engine after step 4 (10 bindings):
       `data-guide-mode9`, not from the store. It can read the ui store when preparation moves (step 6).
 
 - [ ] `render` and `go` chains (above). Routing moves to Vue Router in step 5.
-- [ ] `data-action` is handled in shell code as well as in the main click handler (line 130).
+- [ ] `data-action` is handled in shell code as well as in the main click handler (line 131).
 - [ ] Help and tooltips: `data-suppress-help` and `data-vue-tooltip` from five Vue components.
 - [ ] Notifications already go through `recordNotification`.
 
