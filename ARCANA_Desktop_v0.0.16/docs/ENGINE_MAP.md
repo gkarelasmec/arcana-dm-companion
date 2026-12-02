@@ -246,8 +246,21 @@ What is left of the library in the engine after step 4 (10 bindings):
 
 ## Step 5: shell
 
-92 own bindings: rendering, navigation, help (`help6*`), guide (`guide7`, `guideMode9`), search (`search7`),
-smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
+92 own bindings at `1a49ce3`: rendering, navigation, help (`help6*`), guide (`guide7`, `guideMode9`), search
+(`search7`), smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
+90 after pull request 1 (`help6On`, `guideMode9` and `ui10` out; `ui`, the engine's name for the ui store, in).
+
+- [x] Display preferences (step 5, pull request 1): the ui store (`src/stores/ui.js`) owns whether the DM Guide is on
+      (`guideOn`, the engine's `help6On`), its detail level (`guideMode`, `guideMode9`) and Session Zero's focus mode
+      (`focusMode`, `ui10.focus`). The storage keys `arcana.help6` and `arcana.guideMode9` and their values are
+      unchanged, read and written through `src/services/uiPreferences.js`. The engine gets the store from the adapter
+      (`uiForEngine`), loads each preference at the boot line where it read it before (`ui.loadGuide`,
+      `ui.loadGuideMode`), calls the actions from its own handlers (the DM Guide toggle, the guide mode select,
+      `setWritingFocus`), and reads the state under the store's names (12 reads of `ui.guideOn`, 5 of `ui.guideMode`,
+      3 of `ui.focusMode`). The engine still builds the controls and updates the page: the toggle's label, the body's
+      `help6-off` and `focus10` classes and `data-guide-mode9`. The controls move to Vue in pull request 3.
+- [ ] `AdvancementField` (preparation island) reads the guide state from the body's `help6-off` class and
+      `data-guide-mode9`, not from the store. It can read the ui store when preparation moves (step 6).
 
 - [ ] `render` and `go` chains (above). Routing moves to Vue Router in step 5.
 - [ ] `data-action` is handled in shell code as well as in the main click handler (line 130).

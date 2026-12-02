@@ -50,7 +50,7 @@ adapter" below). New code must fit the target architecture without creating a se
 |---|---|---|
 | `src/features/<feature>/` | Screens and components that belong to one feature | `library` since step 4. Create a folder for new feature code. Other existing screens stay in `src/screens/` and `src/components/` until their slice moves them. |
 | `src/components/` | Components several features use | Exists |
-| `src/stores/` | Pinia stores: shared state and actions | Step 4 added `storage`, `campaigns` and `sessions`. See "Stores and the adapter" for what each owns and how to use them. Don't create a store that copies engine-owned data. |
+| `src/stores/` | Pinia stores: shared state and actions | Step 4 added `storage`, `campaigns` and `sessions`; step 5 added `ui`. See "Stores and the adapter" for what each owns and how to use them. Don't create a store that copies engine-owned data. |
 | `src/domain/` | Rules with no Vue, page or storage access: calculations, validation, merging | New. Put any new rule here, with unit tests. |
 | `src/services/` | IndexedDB, files, backups, PDF and Word export, audio, the desktop wrapper (`desktop.js`) | Step 3 moved the metadata and attachment storage, backup packages, browser downloads and every desktop call here. Since step 4 the storage store reaches stored campaign data only through `campaignRepository.js`. |
 | `src/legacy/adapter.js` | The only link between new code and the engine | Step 4. The engine gets stores from it and registers named entry points that stores call (see "Stores and the adapter"); the channels below still carry everything else. |
@@ -110,10 +110,11 @@ for every later feature slice: `src/features/library/`, `src/stores/`, `src/lega
 | `storage` (`src/stores/storage.js`) | The saved campaign database (`database`) and the storage state: `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage`, and `revision`, which counts save requests | `persistence.load()` and `persistence.save()` (plain functions, not Pinia actions, so `await save()` resumes exactly when the engine's did), `leaveRecovery`, `restoreRecovery` |
 | `campaigns` (`src/stores/campaigns.js`) | Which campaign is open (`currentId`) and which was opened last (`recentId`, storage key `arcana.ui10.recent`). Getters: `list`, `current`, `recent`, and the summaries `libraryList` and `homeRecent` | `open`, `create`, `remove` |
 | `sessions` (`src/stores/sessions.js`) | Nothing of its own yet: getters over the open campaign's sessions (`list`, `sessionZero`, `isReady`, and the summaries `listSummaries`) | `create`, `open`, `returnToDraft`, `start`, `resume`, `showReport` |
+| `ui` (`src/stores/ui.js`) | The shell's display preferences: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (Session Zero's focus mode, not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode` |
 
 The campaign records themselves are still one object, the storage store's `database`, which the engine also changes in
 place. That is temporary: the long-term target in the plan gives each kind of data its own store, with records by ID.
-There is no `ui` store yet; the current session (`sid`), the preparation step and the route stay in the engine.
+The current session (`sid`), the preparation step and the route stay in the engine.
 
 ### Reading
 
@@ -141,7 +142,7 @@ There is no `ui` store yet; the current session (`sid`), the preparation step an
 `src/legacy/adapter.js` is the only link between the engine and new code. It is deleted with the engine in step 11.
 
 - **Engine to stores.** The engine gets each store it needs from a `…ForEngine()` function in the adapter
-  (`storageForEngine`, `campaignsForEngine`), once at boot. A slice that gives the engine another store adds a function
+  (`storageForEngine`, `campaignsForEngine`, `uiForEngine`), once at boot. A slice that gives the engine another store adds a function
   there.
 - **Stores to engine.** At boot the engine registers named entry points with `connectEngine({ … })` (line 119 today).
   A store calls one with `engineEntry('name')(…)` from `src/legacy/engineEntries.js`; stores import that file, not

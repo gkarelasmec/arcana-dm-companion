@@ -6,17 +6,18 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 4 (Store pattern), pull request 6 of 6, the last; pull requests 1 (#24), 2 (#26), 3 (#27), 4 (#28) and
-  5 (#30) and the Vuetify base styles fix (#29) are merged. Steps 0 to 3 are complete: step
+- **Step:** 5 (Shell and existing Vue), pull request 1 of 6. Step 4 is complete: pull requests #24, #26, #27, #28,
+  #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed on all seven jobs of #31. Steps 0 to 3 are
+  complete: step
   3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
   owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `8e75d38` (merge of pull request #30).
-- **Work branch:** `migration/step-4-close`, from `8e75d38`, in the worktree `arcana-dm-companion-claude` (the owner
+- **Integration branch:** `migration/vue-vuetify`, at `a26ad90` (merge of pull request #31).
+- **Work branch:** `migration/step-5-ui-store`, from `a26ad90`, in the worktree `arcana-dm-companion-claude` (the owner
   works in `arcana-dm-companion`).
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026; checked again
-  December 1). It has none of the integration branch's later commits and none of its own; bringing it up to date is
+  December 2). It has none of the integration branch's later commits and none of its own; bringing it up to date is
   the owner's call.
 
 ## Approved step 0 plan
@@ -170,7 +171,7 @@ before the next starts. None changes stored names or formats.
 | 3  | `migration/step-4-campaigns-store`  | `campaigns` store (current and recent campaign; open, create, remove) and `sessions` store (getters; actions through the adapter); screens unchanged | Merged, #27 |
 | 4  | `migration/step-4-library-screens`  | Home, Library and the Session Zero welcome read the stores and call store actions; New Campaign and Delete dialogs in Vuetify; their engine paths removed; screens move to `src/features/library/` | Merged, #28 |
 | 5  | `migration/step-4-sessions-screen`  | The sessions screen on the stores; other features' buttons through named engine entry points; their dead engine branches removed | Merged, #30 |
-| 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | In progress |
+| 6  | `migration/step-4-close`            | Checklist ticks, a "Stores and the adapter" section in the feature guide, screenshot scenes for the new dialogs         | Merged, #31 |
 
 Each pull request that moves code (2 to 5) is checked before commit with a one-time script outside the repository that
 runs the base commit's engine lines and the new code side by side on the same stand-ins, plus planted mistakes, as in
@@ -209,6 +210,35 @@ Decisions:
   step 4; whether it is a bug is an open question.
 - **Reviews:** a fresh Opus 5.5 session reviews pull requests 2, 3 and 5 before they are merged. Pull request 4 is
   optional, pull request 1 is mechanical and pull request 6 is documentation.
+
+## Approved step 5 plan
+
+Approved on December 2, 2026, with the recommended answers below. Done when converted components use stores where
+state is shared (plan). Each pull request starts from the integration branch and is merged before the next starts.
+None changes stored names or formats. Vue Router is the only planned new package (plan, "Recommended tools"); its
+reason and alternatives are recorded before it is added.
+
+| PR | Branch                         | Work                                                                                                                  | State       |
+|----|--------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------|
+| 1  | `migration/step-5-ui-store`    | A `ui` store for focus mode, guide mode and DM Guide on/off (keys `arcana.guideMode9` and `arcana.help6` unchanged); this plan | In progress |
+| 2  | `migration/step-5-router`      | Vue Router replaces `route` and the `go` chain (9 routes); the live play and audio layers of `go` become guards in the same order; `render` follows the route; engine screens show through one legacy route component | Planned |
+| 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | Planned |
+| 4  | `migration/step-5-dialogs`     | A Vue dialog host and the shell's own dialog (campaign search); the engine's shared dialog stays for features still in the engine | Planned |
+| 5  | `migration/step-5-controls`    | The library screens' native search field, filter and buttons in Vuetify (deferred in step 4)                        | Planned     |
+| 6  | `migration/step-5-close`       | Checklist ticks, feature guide, screenshot scenes                                                                    | Planned     |
+
+Decisions:
+
+- **Router history:** memory history. Today the URL never changes between screens and Back doesn't move between them;
+  memory history keeps that. Hash history would change behavior.
+- **Native controls:** the shell's and the library's only. Other Vue components sit inside legacy screens of later
+  features (launch, report, turn tracker, spellbook and others) and convert in their features' steps, so their
+  screenshots change once. This narrows the plan's wording ("convert remaining native controls").
+- **DM Guide help, smart dropdowns and view memory** act only on legacy HTML and stay in the engine until the screens
+  they act on move; they shrink feature by feature and go in step 11. Their controls (DM Guide toggle, guide mode) move
+  to the header and their state to the `ui` store.
+- **Reviews:** a fresh Opus 5.5 session reviews pull requests 1 and 2 before they are merged; the others on request.
+  The plan recommends Sonnet 5.5 for step 5.
 
 ## Review of the `big-bang` engine scripts
 
@@ -344,7 +374,29 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 4, pull request 6 (`migration/step-4-close`, not pushed yet):** documentation and screenshot scenes; no app
+- **Step 5, pull request 1 (`migration/step-5-ui-store`, not pushed yet):**
+  - `src/stores/ui.js` (new): the ui store owns the shell's display preferences: `guideOn` (the engine's `help6On`),
+    `guideMode` (`guideMode9`) and `focusMode` (`ui10.focus`). Actions: `loadGuide`, `loadGuideMode`, `toggleGuide`,
+    `setGuideMode`, `setFocusMode`.
+  - `src/services/uiPreferences.js` (new): reads and writes `arcana.help6` ('on' or 'off'; only 'off' turns the
+    guide off) and `arcana.guideMode9` ('full', 'focused' or 'minimal'; anything else reads as 'full', and the stored
+    value is left as it is), with the engine's fallbacks when localStorage fails. Keys and values unchanged.
+  - `src/legacy/adapter.js`: `uiForEngine()`.
+  - Engine: `const ui=uiForEngine();` after the other stores. The two boot lines that read the preferences became
+    `ui.loadGuide()` and `ui.loadGuideMode()`, at the same points, so the order of storage reads is unchanged. The
+    DM Guide toggle's click handler calls `ui.toggleGuide()`, the guide mode select's change handler
+    `ui.setGuideMode(value)`, and `setWritingFocus` `ui.setFocusMode(focused)`; each still updates the page itself, as
+    before. 20 reads now use the store's names. The engine still builds the controls; they move in pull request 3.
+    7 lines changed, 1 added. Map: 669 bindings (2 fewer); `scripts/engine-map/features.mjs` assigns `ui` to the shell.
+  - Not moved: `AdvancementField` (a preparation island) still reads the guide state from the body's class and data
+    attribute that the engine sets; it can read the store in step 6. Recorded in `ENGINE_MAP.md`.
+  - Tests: `tests/e2e/shell-preferences.spec.js` (new, 5 tests), written first and passing on the unchanged app: the
+    DM Guide toggle and the guide mode remembered across a reload, unknown stored values, a blocked localStorage, and
+    focus mode lasting across Session Zero steps and screens until a reload. Nothing covered these before.
+    `tests/unit/ui-store.spec.js` (new, 11 tests): the service's reads, writes and fallbacks, and the store's actions.
+    No existing test changed.
+  - `FEATURE_GUIDE.md` (the ui store in "Stores and the adapter") and `ENGINE_MAP.md` (step 5 item) updated.
+- **Step 4, pull request 6 ([#31](https://github.com/gkarelasmec/arcana-dm-companion/pull/31), `migration/step-4-close`, merged as `a26ad90`; all seven CI jobs passed):** documentation and screenshot scenes; no app
   code changed.
   - `tests/visual/scenes.js`: a new scene, "delete campaign dialog" (the example campaign's Delete dialog, captured
     once focus is inside it), and a second screenshot in "new campaign dialog": the "Enter a campaign title." message
@@ -875,6 +927,22 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Step 5, pull request 1, local, December 2, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script (outside the repository) compared the base engine (`a26ad90`) with the new
+    one. Text: after renaming the three names in the base, only the 7 intended lines differ (the import, the two boot
+    reads, the toggle's and the select's handlers, `ui10`'s declaration and `setWritingFocus`'s assignment). Behavior:
+    the base lines (DM Guide state, toggle, tooltip hide, sync, guide mode and its select, focus mode, the focus class
+    in `render`, and the reads in the help and smart dropdown code) against the new lines with the real store and
+    service, in `node:vm` sandboxes with the same stand-ins for the page and localStorage. 3,990 cases: 210 starts
+    (6 stored DM Guide values, including none, 'OFF' and ''; 7 stored guide modes, including none, '' and unknown
+    values; localStorage working, failing on reads, on writes, on both, or missing) times 19 sequences (toggling,
+    each guide mode, focus on and off, rendering on and off the wizard, and 12 random sequences). It compared every
+    localStorage call in order, the toggle's classes, label and attributes, the select's value and state, the body's
+    classes and data attribute, the stored values, and the values each read site sees. No difference. 14 planted
+    mistakes (5 in the engine lines, 3 in the store, 6 in the service) were all caught.
+  - Lint, format check, check and `map:check` passed (669 bindings); `npm test` 104 of 104, unit 164 of 164, build
+    passed, `npx playwright test` 48 of 48 (the 5 new tests also passed on the unchanged app first),
+    `npm run test:visual` 10 of 10 against `a26ad90`, `npm run test:electron` 3 of 3.
 - Step 4, pull request 6, local, December 1, 2026, on Windows 11 with Node 24.14.0:
   - Lint, format check, check and `map:check` passed (671 bindings, no change); `npm test` 104 of 104, unit 153 of 153,
     build passed, `npx playwright test` 43 of 43.
@@ -1329,8 +1397,5 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 4, pull request 6 (`migration/step-4-close`): committed locally, not pushed. After the owner approves the
-   first push of the session: push, open the pull request into `migration/vue-vuetify`, read CI, then the owner merges
-   it. It is documentation and scenes, so no review session is planned (approved step 4 plan).
-2. Step 4 is then complete. Before step 5 (shell and existing Vue), the owner decides whether to bring `main` up to
-   date, and approves a step 5 plan.
+1. Step 5, pull request 1 (`migration/step-5-ui-store`): push, open the pull request, read CI; then a fresh Opus 5.5
+   session reviews it (approved step 5 plan) before the owner merges it.
