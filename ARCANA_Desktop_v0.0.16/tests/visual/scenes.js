@@ -13,6 +13,7 @@ import {
   startExampleSession,
 } from '../e2e/arcana.js'
 import { openPopulatedSession, saveAndExit } from '../e2e/populated.js'
+import { openSearchablePreparation } from '../e2e/search.js'
 
 // Dates and times read a fixed instant, so recorded times and clocks match between builds. Timers still run.
 export const fixedTime = new Date('2026-01-10T18:00:00Z')
@@ -131,6 +132,18 @@ export const scenes = [
         await expect(steps.nth(i)).toHaveClass(/active/)
         await capture(page, `prep-step-${i}`)
       }
+    },
+  },
+  {
+    title: 'campaign search',
+    async run({ page }, capture) {
+      await openSearchablePreparation(page)
+      await page.getByRole('button', { name: 'Search · Ctrl+K' }).click()
+      const dialog = page.getByRole('dialog', { name: 'Campaign search' })
+      await expect(dialog.locator('.resrow4')).toHaveCount(6)
+      // Focus moves into the search field after it opens; wait for it, so the screenshot doesn't depend on timing.
+      await expect(dialog.getByRole('textbox', { name: 'Search campaign' })).toBeFocused()
+      await capture(page, 'campaign-search', { fullPage: false })
     },
   },
   {
