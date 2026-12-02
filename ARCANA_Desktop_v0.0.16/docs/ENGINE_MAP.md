@@ -251,7 +251,8 @@ What is left of the library in the engine after step 4 (10 bindings):
 92 own bindings at `1a49ce3`: rendering, navigation, help (`help6*`), guide (`guide7`, `guideMode9`), search
 (`search7`), smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
 90 after pull request 1 (`help6On`, `guideMode9` and `ui10` out; `ui`, the engine's name for the ui store, in).
-88 after pull request 2 (`route` and `previousGo13` out; live play's `baseGo16` went too, 105 to 104 there).
+88 after pull request 2 (`route` and `previousGo13` out). The audio layer's `baseGo16`, which the map assigns to live
+play, went too (105 to 104 there).
 
 - [x] Display preferences (step 5, pull request 1): the ui store (`src/stores/ui.js`) owns whether the DM Guide is on
       (`guideOn`, the engine's `help6On`), its detail level (`guideMode`, `guideMode9`) and the focus mode of the writing

@@ -116,7 +116,7 @@ for every later feature slice: `src/features/library/`, `src/stores/`, `src/lega
 
 The campaign records themselves are still one object, the storage store's `database`, which the engine also changes in
 place. That is temporary: the long-term target in the plan gives each kind of data its own store, with records by ID.
-The current session (`sid`), the preparation step and the route stay in the engine.
+The current session (`sid`) and the preparation step stay in the engine; the route is in the ui store since step 5.
 
 ### Reading
 

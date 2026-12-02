@@ -3,8 +3,8 @@
 // delete dialog's action. The campaign records stay in the storage store's database.
 //
 // Temporary, while features are still in the engine: actions change the database in place, then call the engine
-// through its entry points to save and show the next screen, as the engine's own code did. The open campaign's route,
-// session (`sid`) and step stay in the engine until step 5.
+// through its entry points to save and show the next screen, as the engine's own code did. The route is in the ui
+// store since step 5; the open campaign's session (`sid`) and step stay in the engine.
 //
 // Getters return fresh copies of the top level only (a new array, a new campaign object) each time the database is
 // saved or the current or recent campaign changes, so a screen that reads them sees changes made in place. The records

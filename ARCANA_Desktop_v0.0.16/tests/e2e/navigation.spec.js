@@ -1,5 +1,5 @@
-// Navigation between screens: what happens around it. Written before step 5, pull request 2 moved the route and the
-// `go` chain into the ui store, to record how it behaves today. Made-up data only.
+// What happens when the app moves between screens. These tests were written before step 5, pull request 2 moved the
+// route and the `go` chain into the ui store, to record how navigation behaved then. Made-up data only.
 import {
   campaignCard,
   createCampaign,
@@ -45,6 +45,37 @@ test('leaving live play for another screen pauses the session', async ({ page })
   await openCampaign(page, 'Crimson House')
   await expect(sessionRow(page, 'Shadows of the Past')).toContainText('Paused')
   await expect(sessionRow(page, 'Shadows of the Past').getByRole('button', { name: 'Resume Session' })).toBeVisible()
+})
+
+// Leaving live play stops its audio and resets the audio panel's settings (engine line 2042). Without leaving, the
+// settings would last until the page closes: the panel resets only when the live screen belongs to another session.
+test('leaving live play resets the audio panel', async ({ page }) => {
+  const dialog = page.locator('#audioDialog16')
+  await openApp(page)
+  await startExampleSession(page)
+  await page.locator('[data-audio16]').click()
+  await expect(dialog).toBeVisible()
+  await expect(page.locator('#audioVal16_0')).toHaveText('50%')
+  await page.locator('#audioLoop16_0').check()
+  await page.locator('#audioVol16_0').fill('20')
+  await expect(page.locator('#audioVal16_0')).toHaveText('20%')
+  await page.locator('#audioClose16').click()
+  await expect(dialog).toBeHidden()
+
+  // Stopping happens on leaving, not on the way back: the hidden panel is already reset on the Main Menu.
+  await page.locator('#homeBtn').click()
+  await expect(page.getByRole('heading', { name: 'Your adventure awaits.' })).toBeVisible()
+  await expect(page.locator('#audioLoop16_0')).not.toBeChecked()
+  await expect(page.locator('#audioVal16_0')).toHaveText('50%')
+
+  // Coming back finds it reset too.
+  await openCampaign(page, 'Crimson House')
+  await sessionRow(page, 'Shadows of the Past').getByRole('button', { name: 'Resume Session' }).click()
+  await expect(page.locator('.live13')).toBeVisible()
+  await page.locator('[data-audio16]').click()
+  await expect(dialog).toBeVisible()
+  await expect(page.locator('#audioLoop16_0')).not.toBeChecked()
+  await expect(page.locator('#audioVal16_0')).toHaveText('50%')
 })
 
 test('leaving a Digital session for another screen closes the Player Screen', async ({ page, context }) => {

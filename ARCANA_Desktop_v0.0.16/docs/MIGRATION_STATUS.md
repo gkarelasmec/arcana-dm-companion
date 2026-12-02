@@ -6,11 +6,10 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 5 (Shell and existing Vue), pull request 2 of 6. Pull request 1 (#33) is merged as `5d0e87a`. Step 4 is complete: pull requests #24, #26, #27, #28,
-  #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed on all seven jobs of #31. Steps 0 to 3 are
-  complete: step
-  3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
-  owner's Windows check after step 3 went smoothly.
+- **Step:** 5 (Shell and existing Vue), pull request 2 of 6. Pull request 1 (#33) is merged as `5d0e87a`. Step 4 is
+  complete: pull requests #24, #26, #27, #28, #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed
+  on all seven jobs of #31. Steps 0 to 3 are complete: step 3's pull requests #18, #19, #21 and #22 and the feature
+  guide's "How to move engine code" (#23) are merged. The owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
 - **Integration branch:** `migration/vue-vuetify`, at `5d0e87a` (merge of pull request #33).
@@ -393,12 +392,14 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - Engine: the route declaration is gone from line 66. `go` (line 73) is `ui.go(r)`. `connectEngine` (line 120)
     adds `showRoute` (`render()`, then scroll to the top: the base `go`'s other two steps). The live play layer
     (line 1980) and the audio layer (line 2042), which wrapped `go`, are `ui.beforeNavigate(...)` at the same lines
-    with the same bodies. 71 reads of `route` use `ui.route`. 6 lines changed, none added or removed. Map: 666
-    bindings (3 fewer: `route`, `previousGo13`, `baseGo16`); `go` is no longer an override chain; lines 1980 and
-    2042 are boot calls. `scripts/engine-map/features.mjs` drops `route` from the shell's names.
-  - Tests: `tests/e2e/navigation.spec.js` (new, 3 tests), all passing on the unchanged app: focus moves to the new
-    screen's heading after opening a campaign and a session; leaving live play pauses the session; leaving a Digital
-    session closes the Player Screen. `tests/unit/ui-store.spec.js`: 4 new tests for the route, the hook order, `go`
+    with the same bodies. 71 reads of `route` use `ui.route`. 58 lines changed, none added or removed; with `route`
+    renamed in the base, 6 lines differ. Map: 666 bindings (3 fewer: `route`, `previousGo13`, `baseGo16`); `go` is no
+    longer an override chain; lines 1980 and 2042 are boot calls. `scripts/engine-map/features.mjs` drops `route`
+    from the shell's names.
+  - Tests: `tests/e2e/navigation.spec.js` (new, 4 tests), all passing on the unchanged app: focus moves to the new
+    screen's heading after opening a campaign and a session; leaving live play pauses the session; leaving live play
+    stops its audio and resets the audio panel's settings (added after the review); leaving a Digital session closes
+    the Player Screen. `tests/unit/ui-store.spec.js`: 4 new tests for the route, the hook order, `go`
     finishing before it returns, and errors in a hook or in drawing.
   - Older tests changed, setup only: 5 files (`advancement-regression`, `attachment-workflows`,
     `game-revelation-integration`, `persistence-queue`, `writing-studio`) run engine slices with stand-ins; 10
@@ -995,6 +996,24 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     passed, `npx playwright test` 54 of 54, `npm run test:visual` 10 of 10 against `5d0e87a`,
     `npm run test:electron` 3 of 3.
   - Pushed as `2eb5235` (the remote branch was checked to point to it) and opened as #34.
+  - Review by a fresh Opus 5.5 session, read-only at `90a5053`: nothing blocking. Its own script ran the real lines
+    of both engines with the real store: 88,320 cases after the entry points are registered (line 120), no
+    difference; before line 120 the new `go` throws for want of `showRoute`, but nothing navigates that early. All 13
+    of its planted mistakes were caught. It reran every check (all passed) and the new browser tests against the base
+    build (3 of 3). Findings, all addressed in the follow-up commit: (1) `FEATURE_GUIDE.md` still said the route
+    stays in the engine; (2) nothing tested the audio hook (line 2042): a browser test now changes the audio panel's
+    loop and volume in live play, goes to the Main Menu, and checks that they are reset there and after resuming;
+    (3) "6 lines changed" left out the renamed reads (58 lines changed); (4) comments in `src/legacy/adapter.js` and
+    `src/stores/campaigns.js` still placed the route in the engine; (5) `ENGINE_MAP.md` called `baseGo16` live
+    play's (it is the audio layer, which the map assigns to live play); (6) a long line in this file; (7) the opening
+    comment of `navigation.spec.js`.
+  - The audio test against planted mistakes: it fails with the hook removed and with the hook not stopping audio, and
+    passes on the base engine and store (`5d0e87a`, 4 of 4 in the file). A hook that stops audio but keeps the audio
+    owner isn't caught (nothing on screen differs), and closing an open audio panel on navigation can't be reached
+    by a click (the panel is a modal dialog).
+  - After the follow-up: lint, format check, check and `map:check` passed (666 bindings, no change); `npm test` 104
+    of 104, unit 168 of 168, build passed, `npx playwright test` 55 of 55, `npm run test:visual` 10 of 10 against
+    `5d0e87a`, `npm run test:electron` 3 of 3.
 - Step 5, pull request 1, local, December 2, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script (outside the repository) compared the base engine (`a26ad90`) with the new
     one. Text: after renaming the three names in the base, only the 7 intended lines differ (the import, the two boot
@@ -1435,7 +1454,9 @@ By feature (pull request 2):
 - Synchronous navigation (step 5, pull request 2) in the running app: the browser tests pass with a `go` that finishes
   a few microtasks later, because on a real click the browser runs microtasks between event listeners. The unit test
   and the equivalence script check that `go` finishes before it returns. Code that calls `go` and then reads the
-  page in the same handler, and clicks made by script (`element.click()`), were not exercised in a browser.
+  page in the same handler, and clicks made by script (`element.click()`), were not exercised in a browser. The audio
+  hook's clearing of the audio owner and its closing of an open audio panel aren't reached by a browser test; the
+  equivalence script covers both.
 - Campaigns store (step 4, pull request 3): the browser test covers the party member and story graph camera resets
   when a campaign opens, not the open panels, relationship focus, selected graph item or graph tool; the equivalence
   scripts cover those.
@@ -1473,6 +1494,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 2 (#34, `migration/step-5-router`): pushed as `2eb5235` and opened. A fresh Opus 5.5 session
-   reviews it; address the findings; read CI; the owner merges it.
+1. Step 5, pull request 2 (#34, `migration/step-5-router`): opened; reviewed, review findings addressed in a follow-up
+   commit; read CI on it, then the owner merges it.
 2. After the owner's approval: step 5, pull request 3 (`migration/step-5-header`).
