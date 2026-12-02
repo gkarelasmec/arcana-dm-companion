@@ -384,7 +384,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 2 (`migration/step-5-router`, not pushed):**
+- **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, open):**
   - `src/stores/ui.js`: the ui store owns the route (`route`, the engine's `route`; starts at 'campaigns', as before)
     and navigation. Actions: `setRoute` (sets the route without drawing; the engine's boot line 623 calls it with
     'main'), `beforeNavigate` (registers a navigation hook) and `go` (runs the hooks newest first with the next route,
@@ -994,6 +994,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - Lint, format check, check and `map:check` passed (666 bindings); `npm test` 104 of 104, unit 168 of 168, build
     passed, `npx playwright test` 54 of 54, `npm run test:visual` 10 of 10 against `5d0e87a`,
     `npm run test:electron` 3 of 3.
+  - Pushed as `2eb5235` (the remote branch was checked to point to it) and opened as #34.
 - Step 5, pull request 1, local, December 2, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script (outside the repository) compared the base engine (`a26ad90`) with the new
     one. Text: after renaming the three names in the base, only the 7 intended lines differ (the import, the two boot
@@ -1472,6 +1473,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 2 (`migration/step-5-router`): push after the owner's approval, open the pull request, then a
-   fresh Opus 5.5 session reviews it; read CI; the owner merges it.
+1. Step 5, pull request 2 (#34, `migration/step-5-router`): pushed as `2eb5235` and opened. A fresh Opus 5.5 session
+   reviews it; address the findings; read CI; the owner merges it.
 2. After the owner's approval: step 5, pull request 3 (`migration/step-5-header`).
