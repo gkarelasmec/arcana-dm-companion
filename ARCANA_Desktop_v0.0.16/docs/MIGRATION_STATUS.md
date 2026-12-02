@@ -743,7 +743,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `tests/unit/domain-rules.spec.js`: 11 tests for edge cases the older test didn't cover.
   - Feature rules: the 4 moved names that were listed by name are removed. Feature guide: a "Names" section with the
     naming rule. `ENGINE_MAP.md`: the two items about these rules are ticked.
-- **Audit fix (`migration/step-5-cross-spawn`, local; not a plan step):** the lockfile moves `cross-spawn`, a
+- **Audit fix ([#35](https://github.com/gkarelasmec/arcana-dm-companion/pull/35), `migration/step-5-cross-spawn`, open; not a plan step):** the lockfile moves `cross-spawn`, a
   development package, from 7.0.6 to 7.1.2 to clear a critical Windows command injection finding
   (GHSA-ghv9-86vm-4v8m). `package.json` and app code are unchanged.
 
