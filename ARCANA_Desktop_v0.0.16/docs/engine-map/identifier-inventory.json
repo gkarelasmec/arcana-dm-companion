@@ -11,8 +11,8 @@
  "readme": "docs/engine-map/README.md",
  "summary": {
   "vueFiles": 46,
-  "sourceFiles": 106,
-  "testFiles": 67,
+  "sourceFiles": 108,
+  "testFiles": 69,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -589,6 +589,9 @@
    ],
    "storageForEngine": [
     "storage"
+   ],
+   "uiForEngine": [
+    "ui"
    ]
   },
   "vue": {
@@ -599,12 +602,6 @@
  },
  "storageKeys": {
   "arcana.lastBackup.": [
-   "src/legacy/arcana-engine.js"
-  ],
-  "arcana.help6": [
-   "src/legacy/arcana-engine.js"
-  ],
-  "arcana.guideMode9": [
    "src/legacy/arcana-engine.js"
   ],
   "arcana.reportStudio.theme": [
@@ -626,6 +623,12 @@
   ],
   "arcana.ui10.recent": [
    "src/services/recentCampaign.js"
+  ],
+  "arcana.help6": [
+   "src/services/uiPreferences.js"
+  ],
+  "arcana.guideMode9": [
+   "src/services/uiPreferences.js"
   ]
  },
  "desktopChannels": {
@@ -1249,7 +1252,8 @@
    ],
    "cssSelectors": 4,
    "files": [
-    "src/components/AdvancementField.vue"
+    "src/components/AdvancementField.vue",
+    "src/stores/ui.js"
    ]
   },
   "data-gzoom4": {
@@ -2605,7 +2609,8 @@
     "src/screens/SessionReport.vue",
     "src/stores/campaigns.js",
     "src/stores/sessions.js",
-    "src/stores/storage.js"
+    "src/stores/storage.js",
+    "src/stores/ui.js"
    ]
   },
   "active-tool": {
@@ -3175,7 +3180,10 @@
     "render",
     "setWritingFocus"
    ],
-   "engineMentions": 3
+   "engineMentions": 3,
+   "files": [
+    "src/stores/ui.js"
+   ]
   },
   "fogbar19": {
    "selectors": 8,
@@ -3207,10 +3215,12 @@
     "magicSetup23",
     "qtext4"
    ],
-   "engineMentions": 69,
+   "engineMentions": 65,
    "files": [
     "src/components/AdvancementField.vue",
-    "src/screens/SessionReport.vue"
+    "src/screens/SessionReport.vue",
+    "src/services/uiPreferences.js",
+    "src/stores/ui.js"
    ]
   },
   "game13": {
@@ -3404,7 +3414,8 @@
    ],
    "engineMentions": 1,
    "files": [
-    "src/components/AdvancementField.vue"
+    "src/components/AdvancementField.vue",
+    "src/stores/ui.js"
    ]
   },
   "help6-title": {
@@ -4599,7 +4610,8 @@
     "src/App.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/SessionZeroWelcome.vue",
-    "src/services/desktop.js"
+    "src/services/desktop.js",
+    "src/stores/ui.js"
    ]
   },
   "shield23": {
@@ -5422,7 +5434,6 @@
    "xpTable8"
   ],
   "9": [
-   "guideMode9",
    "guideSelect9",
    "guideSync9",
    "helpExamples9",
@@ -5434,8 +5445,7 @@
    "labelControls10",
    "skip10",
    "status10",
-   "syncStatus10",
-   "ui10"
+   "syncStatus10"
   ],
   "11": [
    "addResource11",

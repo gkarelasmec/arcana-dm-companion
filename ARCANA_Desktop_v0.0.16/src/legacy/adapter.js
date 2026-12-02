@@ -6,6 +6,7 @@
 import { pinia } from '../designSystem.js'
 import { useCampaignsStore } from '../stores/campaigns.js'
 import { useStorageStore } from '../stores/storage.js'
+import { useUiStore } from '../stores/ui.js'
 
 export { connectEngine } from './engineEntries.js'
 
@@ -17,4 +18,9 @@ export function storageForEngine() {
 /** The campaigns store, for the engine: the open and last opened campaign; opening, creating and removing campaigns. */
 export function campaignsForEngine() {
   return useCampaignsStore(pinia)
+}
+
+/** The ui store, for the engine: the DM Guide's on/off state and detail level, and the writing wizards' focus mode. */
+export function uiForEngine() {
+  return useUiStore(pinia)
 }

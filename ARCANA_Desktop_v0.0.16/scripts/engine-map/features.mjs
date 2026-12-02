@@ -31,10 +31,10 @@ export const features = [
     step: 5,
     title: 'Shell: navigation, rendering, dialogs, help, search, notifications',
     names: words(`
-      route toastTimer toast go render btn modal10Observer
+      ui route toastTimer toast go render btn modal10Observer
       helpPlace13 help7Leave search7 searchButton7 guide7
-      guideMode9 guideSelect9 guideSync9 helpExamples9
-      ui10 labelControls10 focusNav10 status10 syncStatus10 skip10 header10
+      guideSelect9 guideSync9 helpExamples9
+      labelControls10 focusNav10 status10 syncStatus10 skip10 header10
       smart11 smartSerial11 suppress11 picking11 dropdownField11 dropdownHelpTarget11 openDropdownHelp11 smartClose11
       smartPick11 smartDraw11 smartOpen11 smartKey11 enhanceSmart11 meaning11 meanings11 optionMeaning11
       smartOptions12 locationMeaning12 extraMeaning12 guideTypes12 guideFields12
