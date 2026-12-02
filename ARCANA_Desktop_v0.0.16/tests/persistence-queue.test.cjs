@@ -132,7 +132,7 @@ test('close handler refuses an acknowledgement while a newer revision remains un
   let handler, dirty = true, closed = 0
   runInNewContext(line, {
     desktop: createDesktop(() => ({ onPrepareClose: value => { handler = value } })),
-    launchBusy13: false, session: () => null, route: 'wizard', persistenceEvent() {},
+    launchBusy13: false, session: () => null, ui: { route: 'wizard' }, persistenceEvent() {},
     // The save queue is the storage store's since step 4; the engine asks it through storage.persistence.
     save: async () => true, storage: { persistence: { isDirty: () => dirty } },
     closePlayer13: () => { closed++ }, stopAll16() {},

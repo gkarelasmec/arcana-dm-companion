@@ -95,8 +95,10 @@ Adding a new channel changes the engine: a new island kind, a new `vueUI.start` 
 - Never invent new `data-*` hooks for Vue code to talk to the engine. Use props, emits and `dispatch`.
 - Run `npm run map:engine`, commit the result, and add a line to the feature's section in `ENGINE_MAP.md`.
 
-Until Vue Router arrives in step 5, the engine's routes decide which screen shows. A new top-level screen needs an
-engine route, which the owner must approve.
+Until Vue Router arrives, the engine's routes decide which screen shows. The route is in the ui store (`ui.route`,
+changed with `ui.go(name)`) since step 5, but the engine still draws each screen; Vue Router comes with the first
+screen that renders through a route component (step 6). A new top-level screen needs an engine route, which the owner
+must approve.
 
 ## Stores and the adapter
 
@@ -110,11 +112,11 @@ for every later feature slice: `src/features/library/`, `src/stores/`, `src/lega
 | `storage` (`src/stores/storage.js`) | The saved campaign database (`database`) and the storage state: `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage`, and `revision`, which counts save requests | `persistence.load()` and `persistence.save()` (plain functions, not Pinia actions, so `await save()` resumes exactly when the engine's did), `leaveRecovery`, `restoreRecovery` |
 | `campaigns` (`src/stores/campaigns.js`) | Which campaign is open (`currentId`) and which was opened last (`recentId`, storage key `arcana.ui10.recent`). Getters: `list`, `current`, `recent`, and the summaries `libraryList` and `homeRecent` | `open`, `create`, `remove` |
 | `sessions` (`src/stores/sessions.js`) | Nothing of its own yet: getters over the open campaign's sessions (`list`, `sessionZero`, `isReady`, and the summaries `listSummaries`) | `create`, `open`, `returnToDraft`, `start`, `resume`, `showReport` |
-| `ui` (`src/stores/ui.js`) | The shell's display preferences: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (focus mode in the Session Zero and session preparation wizards, not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode` |
+| `ui` (`src/stores/ui.js`) | The shell's state: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (focus mode in the Session Zero and session preparation wizards, not stored), `route` (the screen shown, not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode`, `setRoute`, `beforeNavigate`, `go` |
 
 The campaign records themselves are still one object, the storage store's `database`, which the engine also changes in
 place. That is temporary: the long-term target in the plan gives each kind of data its own store, with records by ID.
-The current session (`sid`), the preparation step and the route stay in the engine.
+The current session (`sid`) and the preparation step stay in the engine; the route is in the ui store since step 5.
 
 ### Reading
 
@@ -149,11 +151,15 @@ The current session (`sid`), the preparation step and the route stay in the engi
   the adapter, so no import cycle forms. Each entry is a thin arrow function that looks the engine function up when it
   runs (`newSession: () => newSession()`), so later engine layers that replace the function still apply. Today:
   `newSession`, `openSession`, `showCampaign`, `showNewCampaign`, `saveAndRender`, `startSession`, `resumeSession`,
-  `showReport`. `engineEntry` throws if the engine hasn't registered the name.
+  `showReport`, `showRoute`. `engineEntry` throws if the engine hasn't registered the name.
 - **Hooks.** When a store action must reset state that belongs to features still in the engine, the engine registers
   one hook at boot and the store calls it at the same point as before: `campaigns.setOpenHook` resets the Party Connections
   graph (camera, selection, tool and focused character), the open panels and the party member shown when a campaign
-  opens.
+  opens. Navigation hooks work the same way: `ui.beforeNavigate` registers code from the live play and audio features
+  (lines 1980 and 2042) that the store's `go` runs before each navigation, newest first, while `ui.route` still holds
+  the current screen.
+- **Navigation is synchronous.** `ui.go` runs the hooks, sets the route and has the engine draw the screen before it
+  returns; engine code relies on that. Don't make it wait for anything.
 - A new entry point or hook changes the engine: ask the owner, keep it to one call, and put the behavior in the store
   or `src/domain/`.
 
@@ -377,7 +383,8 @@ pull requests. Step 3 moved rules, validators and storage this way; follow the s
 Before adding a package, record why it's needed and which alternatives you considered (the Packages table in
 `MIGRATION_STATUS.md`), and pin an exact version. During the migration, don't add a second component library,
 Tailwind, Nuxt, a TypeScript conversion, Dexie or another IndexedDB layer, or new validation or translation libraries.
-Vue Router comes in step 5, not before. Keep TipTap for writing; packages are reviewed in step 14.
+Vue Router comes with the first screen that renders through a route component (step 6), not before. Keep TipTap
+for writing; packages are reviewed in step 14.
 
 ## Tests
 

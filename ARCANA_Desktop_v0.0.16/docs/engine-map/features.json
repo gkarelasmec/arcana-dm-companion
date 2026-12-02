@@ -14,12 +14,12 @@
    "combat",
    "maps"
   ],
-  "bindings": 669,
+  "bindings": 666,
   "assignedBy": {
    "callers": 20,
-   "named": 443,
-   "alias": 72,
-   "pattern": 134
+   "named": 442,
+   "alias": 71,
+   "pattern": 133
   },
   "shared": 17,
   "sharedByFeatureCount": {
@@ -32,7 +32,7 @@
    "8": 3
   },
   "unused": 0,
-  "crossFeatureEffects": 36
+  "crossFeatureEffects": 38
  },
  "problems": {
   "unknownNames": [],
@@ -1025,11 +1025,11 @@
    "step": 5,
    "title": "Shell: navigation, rendering, dialogs, help, search, notifications",
    "counts": {
-    "own": 90,
+    "own": 88,
     "shared": 14,
     "functions": 35,
     "pure": 4,
-    "overrides": 16,
+    "overrides": 14,
     "innerHTML": 8,
     "showModal": 1,
     "htmlTags": 37,
@@ -1037,11 +1037,6 @@
    },
    "entryPoints": {
     "ui": [
-     "(boot)",
-     "preparation",
-     "resources"
-    ],
-    "route": [
      "(boot)",
      "combat",
      "live",
@@ -1200,24 +1195,6 @@
     ]
    },
    "dependsOn": {
-    "maps": [
-     "closePlayer13",
-     "mapRuntime18",
-     "mapView19",
-     "mapZoomLevel18"
-    ],
-    "live": [
-     "audioDialog16",
-     "audioOwner16",
-     "baseGo16",
-     "launchScreen13",
-     "liveSave13",
-     "liveScreen13",
-     "mode13",
-     "reportScreen13",
-     "state18",
-     "stopAll16"
-    ],
     "library": [
      "campaignScreen",
      "mainScreen",
@@ -1248,22 +1225,20 @@
      "select4",
      "selected4",
      "type4"
+    ],
+    "live": [
+     "launchScreen13",
+     "liveScreen13",
+     "reportScreen13",
+     "state18"
+    ],
+    "maps": [
+     "mapRuntime18",
+     "mapView19",
+     "mapZoomLevel18"
     ]
    },
    "overrideChains": [
-    {
-     "name": "go",
-     "versions": 3,
-     "layersReach": {
-      "1": [
-       "live",
-       "maps"
-      ],
-      "2": [
-       "live"
-      ]
-     }
-    },
     {
      "name": "render",
      "versions": 10,
@@ -1318,15 +1293,6 @@
    "sharedState": {
     "toastTimer": [
      "shell"
-    ],
-    "route": [
-     "shell"
-    ],
-    "audioDialog16": [
-     "live"
-    ],
-    "audioOwner16": [
-     "live"
     ],
     "searchButton7": [
      "shell"
@@ -1574,7 +1540,7 @@
     },
     {
      "line": 623,
-     "kind": "assignment",
+     "kind": "call",
      "features": [
       "shell"
      ]
@@ -3079,6 +3045,15 @@
      ]
     },
     {
+     "line": 1980,
+     "kind": "call",
+     "features": [
+      "live",
+      "maps",
+      "shell"
+     ]
+    },
+    {
      "line": 1982,
      "kind": "listener",
      "features": [
@@ -3148,6 +3123,14 @@
      "kind": "call",
      "features": [
       "maps",
+      "shell"
+     ]
+    },
+    {
+     "line": 2042,
+     "kind": "call",
+     "features": [
+      "live",
       "shell"
      ]
     },
@@ -3271,7 +3254,6 @@
     "tests/game-revelation-integration.test.cjs": [
      "campaign",
      "data",
-     "route",
      "step"
     ],
     "tests/import-order.test.cjs": [
@@ -3305,7 +3287,6 @@
    },
    "own": [
     "ui",
-    "route",
     "toastTimer",
     "toast",
     "go",
@@ -3381,7 +3362,6 @@
     "extraMeaning12",
     "baseMeaning12",
     "previousRender13",
-    "previousGo13",
     "scrollMemory19",
     "renderedKey19",
     "layout19",
@@ -3854,7 +3834,6 @@
      "island26",
      "optionMeaning11",
      "render",
-     "route",
      "smartClose11",
      "toast",
      "ui"
@@ -4055,9 +4034,6 @@
     ],
     "returnPrep4": [
      "preparation"
-    ],
-    "route": [
-     "shell"
     ],
     "guide7": [
      "shell"
@@ -5446,7 +5422,6 @@
      "help6Hide",
      "island26",
      "render",
-     "route",
      "smartClose11",
      "toast",
      "ui"
@@ -5495,9 +5470,6 @@
    "sharedState": {
     "activeImports12": [
      "preparation"
-    ],
-    "route": [
-     "shell"
     ],
     "modal": [
      "combat",
@@ -6269,7 +6241,7 @@
    "step": 8,
    "title": "Audio and live session: launch, clock, scenes, journal, live tools, end of session",
    "counts": {
-    "own": 105,
+    "own": 104,
     "shared": 13,
     "functions": 63,
     "pure": 10,
@@ -6296,8 +6268,7 @@
      "resources"
     ],
     "mode13": [
-     "(boot)",
-     "shell"
+     "(boot)"
     ],
     "chooseScene13": [
      "(boot)"
@@ -6311,8 +6282,7 @@
     "liveSave13": [
      "(boot)",
      "maps",
-     "preparation",
-     "shell"
+     "preparation"
     ],
     "launchScreen13": [
      "(boot)",
@@ -6376,14 +6346,13 @@
      "(boot)"
     ],
     "audioOwner16": [
-     "shell"
+     "(boot)"
     ],
     "tracks16": [
      "(boot)"
     ],
     "audioDialog16": [
-     "(boot)",
-     "shell"
+     "(boot)"
     ],
     "audioEl16": [
      "(boot)"
@@ -6395,17 +6364,13 @@
      "(boot)"
     ],
     "stopAll16": [
-     "(boot)",
-     "shell"
+     "(boot)"
     ],
     "playAudio16": [
      "(boot)"
     ],
     "openAudio16": [
      "(boot)"
-    ],
-    "baseGo16": [
-     "shell"
     ],
     "statuses18": [
      "combat"
@@ -6505,10 +6470,10 @@
      "island26",
      "renderDepth19",
      "restoreView19",
-     "route",
      "saveView19",
      "smartClose11",
-     "toast"
+     "toast",
+     "ui"
     ],
     "library": [
      "sid"
@@ -6756,9 +6721,6 @@
     "liveQuery13": [
      "live"
     ],
-    "route": [
-     "shell"
-    ],
     "nav13": [
      "live"
     ],
@@ -6912,6 +6874,15 @@
      ]
     },
     {
+     "line": 1980,
+     "kind": "call",
+     "features": [
+      "live",
+      "maps",
+      "shell"
+     ]
+    },
+    {
      "line": 1982,
      "kind": "listener",
      "features": [
@@ -7044,6 +7015,14 @@
      ],
      "listeners": [
       "audioEl16('audioClose16'):click"
+     ]
+    },
+    {
+     "line": 2042,
+     "kind": "call",
+     "features": [
+      "live",
+      "shell"
      ]
     },
     {
@@ -7276,7 +7255,6 @@
     "openAudio16",
     "baseAssets16",
     "baseLive16",
-    "baseGo16",
     "miniIcons17",
     "miniIcon17",
     "mountMini17",
@@ -7562,7 +7540,7 @@
     ],
     "shell": [
      "island26",
-     "route"
+     "ui"
     ],
     "storage": [
      "assetOp"
@@ -7680,9 +7658,6 @@
      "live",
      "maps",
      "preparation",
-     "shell"
-    ],
-    "route": [
      "shell"
     ],
     "modal": [
@@ -7932,8 +7907,7 @@
    "entryPoints": {
     "closePlayer13": [
      "(boot)",
-     "live",
-     "shell"
+     "live"
     ],
     "openPlayer13": [
      "(boot)",
@@ -8056,11 +8030,11 @@
      "help6Hide",
      "layout19",
      "renderedKey19",
-     "route",
      "screenKey19",
      "scrollMemory19",
      "smartClose11",
-     "toast"
+     "toast",
+     "ui"
     ],
     "resources": [
      "docText11",
@@ -8300,9 +8274,6 @@
     "publicURL15": [
      "maps"
     ],
-    "route": [
-     "shell"
-    ],
     "selected15": [
      "maps"
     ],
@@ -8442,6 +8413,15 @@
     ]
    },
    "effects": [
+    {
+     "line": 1980,
+     "kind": "call",
+     "features": [
+      "live",
+      "maps",
+      "shell"
+     ]
+    },
     {
      "line": 1982,
      "kind": "listener",
@@ -9294,6 +9274,16 @@
    }
   },
   {
+   "line": 1980,
+   "kind": "call",
+   "features": [
+    "live",
+    "maps",
+    "shell"
+   ],
+   "summary": "ui.beforeNavigate(r=>{if(ui.route==='live13'&&r!=='live13'&&session()?.data.live"
+  },
+  {
    "line": 1982,
    "kind": "listener",
    "features": [
@@ -9336,7 +9326,7 @@
     "live",
     "shell"
    ],
-   "summary": "document.addEventListener('input',e=>{if(route!=='live13')return;let x=e.target,",
+   "summary": "document.addEventListener('input',e=>{if(ui.route!=='live13')return;let x=e.targ",
    "listeners": [
     "document:input"
    ]
@@ -9349,7 +9339,7 @@
     "shell",
     "storage"
    ],
-   "summary": "setInterval(()=>{if(route!=='live13')return;clockUI13();let l=session()?.data.li"
+   "summary": "setInterval(()=>{if(ui.route!=='live13')return;clockUI13();let l=session()?.data"
   },
   {
    "line": 1988,
@@ -9360,7 +9350,7 @@
     "shell",
     "storage"
    ],
-   "summary": "window.addEventListener('pagehide',()=>{if(route==='live13'){let s=session(),l=s",
+   "summary": "window.addEventListener('pagehide',()=>{if(ui.route==='live13'){let s=session(),",
    "listeners": [
     "window:pagehide"
    ]
@@ -9403,7 +9393,16 @@
     "maps",
     "shell"
    ],
-   "summary": "setInterval(()=>{if(route==='live13'||dialog15.open||publicAsset15)status15()},6"
+   "summary": "setInterval(()=>{if(ui.route==='live13'||dialog15.open||publicAsset15)status15()"
+  },
+  {
+   "line": 2042,
+   "kind": "call",
+   "features": [
+    "live",
+    "shell"
+   ],
+   "summary": "ui.beforeNavigate(r=>{if(r!=='live13'&&audioOwner16){stopAll16(true);audioOwner1"
   },
   {
    "line": 2140,
@@ -9438,7 +9437,7 @@
     "resources",
     "shell"
    ],
-   "summary": "document.addEventListener('change',e=>{if(route!=='live13')return;let x=e.target",
+   "summary": "document.addEventListener('change',e=>{if(ui.route!=='live13')return;let x=e.tar",
    "listeners": [
     "document:change"
    ],
@@ -9460,7 +9459,7 @@
     "maps",
     "shell"
    ],
-   "summary": "document.addEventListener('keydown',e=>{if(route==='live13'&&(e.ctrlKey||e.metaK",
+   "summary": "document.addEventListener('keydown',e=>{if(ui.route==='live13'&&(e.ctrlKey||e.me",
    "listeners": [
     "document:keydown"
    ]
@@ -9472,7 +9471,7 @@
     "preparation",
     "shell"
    ],
-   "summary": "modal.addEventListener('close',()=>{if(route==='live13')queueSheets25()});",
+   "summary": "modal.addEventListener('close',()=>{if(ui.route==='live13')queueSheets25()});",
    "listeners": [
     "modal:close"
    ]

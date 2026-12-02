@@ -6,15 +6,14 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 5 (Shell and existing Vue), pull request 1 of 6. Step 4 is complete: pull requests #24, #26, #27, #28,
-  #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed on all seven jobs of #31. Steps 0 to 3 are
-  complete: step
-  3's pull requests #18, #19, #21 and #22 and the feature guide's "How to move engine code" (#23) are merged. The
-  owner's Windows check after step 3 went smoothly.
+- **Step:** 5 (Shell and existing Vue), pull request 2 of 6. Pull request 1 (#33) is merged as `5d0e87a`. Step 4 is
+  complete: pull requests #24, #26, #27, #28, #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed
+  on all seven jobs of #31. Steps 0 to 3 are complete: step 3's pull requests #18, #19, #21 and #22 and the feature
+  guide's "How to move engine code" (#23) are merged. The owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `a26ad90` (merge of pull request #31).
-- **Work branch:** `migration/step-5-ui-store`, from `a26ad90`, in the worktree `arcana-dm-companion-claude` (the owner
+- **Integration branch:** `migration/vue-vuetify`, at `5d0e87a` (merge of pull request #33).
+- **Work branch:** `migration/step-5-router`, from `5d0e87a`, in the worktree `arcana-dm-companion-claude` (the owner
   works in `arcana-dm-companion`).
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026; checked again
   December 2). It has none of the integration branch's later commits and none of its own; bringing it up to date is
@@ -216,12 +215,13 @@ Decisions:
 Approved on December 2, 2026, with the recommended answers below. Done when converted components use stores where
 state is shared (plan). Each pull request starts from the integration branch and is merged before the next starts.
 None changes stored names or formats. Vue Router is the only planned new package (plan, "Recommended tools"); its
-reason and alternatives are recorded before it is added.
+reason and alternatives are recorded before it is added. It is deferred to step 6 (see Decisions), so step 5 adds no
+package.
 
 | PR | Branch                         | Work                                                                                                                  | State       |
 |----|--------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------|
-| 1  | `migration/step-5-ui-store`    | A `ui` store for focus mode, guide mode and DM Guide on/off (keys `arcana.guideMode9` and `arcana.help6` unchanged); this plan | In progress |
-| 2  | `migration/step-5-router`      | Vue Router replaces `route` and the `go` chain (9 routes); the live play and audio layers of `go` become guards in the same order; `render` follows the route; engine screens show through one legacy route component | Planned |
+| 1  | `migration/step-5-ui-store`    | A `ui` store for focus mode, guide mode and DM Guide on/off (keys `arcana.guideMode9` and `arcana.help6` unchanged); this plan | Merged, #33  |
+| 2  | `migration/step-5-router`      | The ui store takes over `route` and the `go` chain (9 routes), synchronously; the live play and audio layers of `go` become navigation hooks in the same order. Vue Router is deferred to step 6 (see Decisions) | In progress |
 | 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | Planned |
 | 4  | `migration/step-5-dialogs`     | A Vue dialog host and the shell's own dialog (campaign search); the engine's shared dialog stays for features still in the engine | Planned |
 | 5  | `migration/step-5-controls`    | The library screens' native search field, filter and buttons in Vuetify (deferred in step 4)                        | Planned     |
@@ -239,6 +239,15 @@ Decisions:
   to the header and their state to the `ui` store.
 - **Reviews:** a fresh Opus 5.5 session reviews pull requests 1 and 2 before they are merged; the others on request.
   The plan recommends Sonnet 5.5 for step 5.
+- **Departure from the plan's tools: Vue Router deferred** (owner's decision, December 2, 2026, asked twice). The
+  engine relies on `go` drawing the new screen before it returns: code after a `go` call in the same handler sees the
+  new screen, and a second `go` in one pass must not cancel the first. Vue Router's navigation finishes later. With
+  no screen rendering through it yet, the router would only hold a name. Pull request 2 moves the route and `go` into
+  the ui store instead, synchronously. Vue Router comes with the first screen that renders through a route component
+  (step 6), with its reason and alternatives recorded then; memory history still applies. A check with a planted
+  asynchronous `go` showed the focus move after opening a campaign or session still works on real clicks (the
+  browser runs microtasks between event listeners), so the first reason given for the decision was weaker than
+  stated; the owner kept the decision after hearing that.
 
 ## Review of the `big-bang` engine scripts
 
@@ -374,7 +383,31 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 1 ([#33](https://github.com/gkarelasmec/arcana-dm-companion/pull/33), `migration/step-5-ui-store`, open):**
+- **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, open):**
+  - `src/stores/ui.js`: the ui store owns the route (`route`, the engine's `route`; starts at 'campaigns', as before)
+    and navigation. Actions: `setRoute` (sets the route without drawing; the engine's boot line 623 calls it with
+    'main'), `beforeNavigate` (registers a navigation hook) and `go` (runs the hooks newest first with the next route,
+    while `route` still holds the current one; then sets the route; then calls the engine entry point `showRoute`).
+    Everything finishes before `go` returns. A hook that throws stops the navigation, as a throwing layer did.
+  - Engine: the route declaration is gone from line 66. `go` (line 73) is `ui.go(r)`. `connectEngine` (line 120)
+    adds `showRoute` (`render()`, then scroll to the top: the base `go`'s other two steps). The live play layer
+    (line 1980) and the audio layer (line 2042), which wrapped `go`, are `ui.beforeNavigate(...)` at the same lines
+    with the same bodies. 71 reads of `route` use `ui.route`. 58 lines changed, none added or removed; with `route`
+    renamed in the base, 6 lines differ. Map: 666 bindings (3 fewer: `route`, `previousGo13`, `baseGo16`); `go` is no
+    longer an override chain; lines 1980 and 2042 are boot calls. `scripts/engine-map/features.mjs` drops `route`
+    from the shell's names.
+  - Tests: `tests/e2e/navigation.spec.js` (new, 4 tests), all passing on the unchanged app: focus moves to the new
+    screen's heading after opening a campaign and a session; leaving live play pauses the session; leaving live play
+    stops its audio and resets the audio panel's settings (added after the review); leaving a Digital session closes
+    the Player Screen. `tests/unit/ui-store.spec.js`: 4 new tests for the route, the hook order, `go`
+    finishing before it returns, and errors in a hook or in drawing.
+  - Older tests changed, setup only: 5 files (`advancement-regression`, `attachment-workflows`,
+    `game-revelation-integration`, `persistence-queue`, `writing-studio`) run engine slices with stand-ins; 10
+    stand-ins `route: 'X'` became `ui: { route: 'X' }`, because the slices now read `ui.route`. One slice end marker
+    in `game-revelation-integration` names the line it cuts at, which now reads `ui.route`. No assertion changed.
+  - `FEATURE_GUIDE.md` (the ui store row, `showRoute`, navigation hooks, Vue Router's timing) and `ENGINE_MAP.md`
+    (the `go` chain and the step 5 route item ticked; counts) updated.
+- **Step 5, pull request 1 ([#33](https://github.com/gkarelasmec/arcana-dm-companion/pull/33), `migration/step-5-ui-store`, merged as `5d0e87a`):**
   - `src/stores/ui.js` (new): the ui store owns the shell's display preferences: `guideOn` (the engine's `help6On`),
     `guideMode` (`guideMode9`) and `focusMode` (`ui10.focus`: focus mode, shared by the Session Zero and session
     preparation wizards). Actions: `loadGuide`, `loadGuideMode`, `toggleGuide`,
@@ -943,6 +976,44 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Step 5, pull request 2, local, December 2, 2026, on Windows 11 with Node 24.14.0:
+  - Before committing, a one-time script (outside the repository) compared the base engine (`5d0e87a`) with the new
+    one. Text: eslint-scope resolved all 74 references to the base's `route` (71 reads, 3 writes; no other binding
+    of that name); with the reads replaced by `ui.route`, only the 6 intended lines differ (66, 73, 120, 623, 1980,
+    2042), and the new engine has no `route` binding or unresolved `route`. In the base, `go` is used other than
+    by calling it only in its own two layers, so no code held an older `go` that skipped later layers. Behavior: the
+    base lines (the route, `go` and both layers) against the new lines with the real store, in `node:vm` sandboxes
+    with the same stand-ins: 10,802 scenarios (3 boot stages: no layer, live play's, both; 9 starting routes; 4
+    targets; live play absent or with each of 4 clock states; audio playing or not; the audio dialog open or closed;
+    no failure or a failure in drawing, closing the Player Screen, stopping audio or saving; and a 5-step sequence).
+    It compared every call in order with the route it saw, the result or error of `go`, the route after, the session
+    status, the audio state, and the route a microtask queued before `go` sees. No difference. 12 planted mistakes
+    (7 in the store, including hooks in the wrong order, the route set before the hooks or after drawing, `go`
+    finishing in a microtask and hook errors swallowed; 5 in the engine lines) were all caught.
+  - The new browser tests were checked against planted mistakes: with no hooks, both leaving tests fail. With `go`
+    finishing two microtasks later, the focus test still passes (see "Not verified").
+  - Lint, format check, check and `map:check` passed (666 bindings); `npm test` 104 of 104, unit 168 of 168, build
+    passed, `npx playwright test` 54 of 54, `npm run test:visual` 10 of 10 against `5d0e87a`,
+    `npm run test:electron` 3 of 3.
+  - Pushed as `2eb5235` (the remote branch was checked to point to it) and opened as #34.
+  - Review by a fresh Opus 5.5 session, read-only at `90a5053`: nothing blocking. Its own script ran the real lines
+    of both engines with the real store: 88,320 cases after the entry points are registered (line 120), no
+    difference; before line 120 the new `go` throws for want of `showRoute`, but nothing navigates that early. All 13
+    of its planted mistakes were caught. It reran every check (all passed) and the new browser tests against the base
+    build (3 of 3). Findings, all addressed in the follow-up commit: (1) `FEATURE_GUIDE.md` still said the route
+    stays in the engine; (2) nothing tested the audio hook (line 2042): a browser test now changes the audio panel's
+    loop and volume in live play, goes to the Main Menu, and checks that they are reset there and after resuming;
+    (3) "6 lines changed" left out the renamed reads (58 lines changed); (4) comments in `src/legacy/adapter.js` and
+    `src/stores/campaigns.js` still placed the route in the engine; (5) `ENGINE_MAP.md` called `baseGo16` live
+    play's (it is the audio layer, which the map assigns to live play); (6) a long line in this file; (7) the opening
+    comment of `navigation.spec.js`.
+  - The audio test against planted mistakes: it fails with the hook removed and with the hook not stopping audio, and
+    passes on the base engine and store (`5d0e87a`, 4 of 4 in the file). A hook that stops audio but keeps the audio
+    owner isn't caught (nothing on screen differs), and closing an open audio panel on navigation can't be reached
+    by a click (the panel is a modal dialog).
+  - After the follow-up: lint, format check, check and `map:check` passed (666 bindings, no change); `npm test` 104
+    of 104, unit 168 of 168, build passed, `npx playwright test` 55 of 55, `npm run test:visual` 10 of 10 against
+    `5d0e87a`, `npm run test:electron` 3 of 3.
 - Step 5, pull request 1, local, December 2, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script (outside the repository) compared the base engine (`a26ad90`) with the new
     one. Text: after renaming the three names in the base, only the 7 intended lines differ (the import, the two boot
@@ -1380,6 +1451,12 @@ By feature (pull request 2):
   can't be serialized, the recovery "Replace" button, and the `#saveStatus` texts. The rewritten IndexedDB write test
   in `tests/persistence-queue.test.cjs` passes its own callbacks, so the store's wiring of them is covered by the unit
   tests only.
+- Synchronous navigation (step 5, pull request 2) in the running app: the browser tests pass with a `go` that finishes
+  a few microtasks later, because on a real click the browser runs microtasks between event listeners. The unit test
+  and the equivalence script check that `go` finishes before it returns. Code that calls `go` and then reads the
+  page in the same handler, and clicks made by script (`element.click()`), were not exercised in a browser. The audio
+  hook's clearing of the audio owner and its closing of an open audio panel aren't reached by a browser test; the
+  equivalence script covers both.
 - Campaigns store (step 4, pull request 3): the browser test covers the party member and story graph camera resets
   when a campaign opens, not the open panels, relationship focus, selected graph item or graph tool; the equivalence
   scripts cover those.
@@ -1417,6 +1494,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 1 (#33, `migration/step-5-ui-store`): reviewed, review findings addressed; read CI on the
-   follow-up commit, then the owner merges it.
-2. After the owner's approval: step 5, pull request 2 (`migration/step-5-router`).
+1. Step 5, pull request 2 (#34, `migration/step-5-router`): opened; reviewed, review findings addressed in a follow-up
+   commit; read CI on it, then the owner merges it.
+2. After the owner's approval: step 5, pull request 3 (`migration/step-5-header`).

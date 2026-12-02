@@ -31,7 +31,7 @@ export const features = [
     step: 5,
     title: 'Shell: navigation, rendering, dialogs, help, search, notifications',
     names: words(`
-      ui route toastTimer toast go render btn modal10Observer
+      ui toastTimer toast go render btn modal10Observer
       helpPlace13 help7Leave search7 searchButton7 guide7
       guideSelect9 guideSync9 helpExamples9
       labelControls10 focusNav10 status10 syncStatus10 skip10 header10

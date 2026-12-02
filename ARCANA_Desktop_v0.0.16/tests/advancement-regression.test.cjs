@@ -10,7 +10,7 @@ test('Advancement uses the existing string field and rejects stale or duplicate 
   let value = 'Milestone';
   let dispatch;
   const context = vm.createContext({
-    route: 'wizard',
+    ui: { route: 'wizard' },
     step: 3,
     currentSession: { id: 'zero', number: 0 },
     session: () => context.currentSession,
@@ -58,7 +58,7 @@ test('weekday toggles preserve other user values and reject stale sessions', asy
   const original = saved;
   const writes = [];
   vm.runInNewContext(registration, {
-    route: 'wizard',
+    ui: { route: 'wizard' },
     step: 5,
     session: () => ({ id: 'zero', number: 0 }),
     sessionZeroWeekdays: ['Monday', 'Sunday'],
