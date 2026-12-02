@@ -10,11 +10,11 @@
  ],
  "readme": "docs/engine-map/README.md",
  "summary": {
-  "vueFiles": 46,
-  "sourceFiles": 108,
-  "testFiles": 70,
+  "vueFiles": 48,
+  "sourceFiles": 110,
+  "testFiles": 72,
   "testFilesReadingEngine": 16,
-  "cssClasses": 271,
+  "cssClasses": 270,
   "cssClassesNotFoundInCode": 11,
   "dataAttributes": 181,
   "dataAttributesHandledByEngineInVue": 29,
@@ -289,7 +289,7 @@
    ]
   },
   "../composables/notifications.js": {
-   "recordNotification": [
+   "showToast": [
     "toast"
    ]
   },
@@ -542,7 +542,8 @@
     "(boot)",
     "downloadTemplate11",
     "exportCampaign",
-    "exportWord18"
+    "exportWord18",
+    "openRecovery8"
    ]
   },
   "../services/ids.js": {
@@ -759,6 +760,8 @@
   ],
   "data-suppress-help": [
    "src/components/AdvancementField.vue",
+   "src/components/ArcanaNotifications.vue",
+   "src/components/DmGuideControls.vue",
    "src/components/ScheduleField.vue",
    "src/components/WeekdayField.vue",
    "src/screens/WritingWizard.vue"
@@ -813,6 +816,7 @@
     "mapDialog4",
     "newSession",
     "nxNodeDialog",
+    "openRecovery8",
     "openSession",
     "planReport4",
     "presentMap18",
@@ -2300,6 +2304,8 @@
    ],
    "files": [
     "src/components/AdvancementField.vue",
+    "src/components/ArcanaNotifications.vue",
+    "src/components/DmGuideControls.vue",
     "src/components/ScheduleField.vue",
     "src/components/WeekdayField.vue",
     "src/screens/WritingWizard.vue"
@@ -2579,6 +2585,7 @@
     "mapDialog4",
     "newSession",
     "nxNodeDialog",
+    "openRecovery8",
     "openSession",
     "planReport4",
     "presentMap18",
@@ -2720,6 +2727,7 @@
    "selectors": 5,
    "engineMentions": 5,
    "files": [
+    "src/components/ArcanaNotifications.vue",
     "src/features/library/CampaignLibrary.vue"
    ]
   },
@@ -3215,9 +3223,10 @@
     "magicSetup23",
     "qtext4"
    ],
-   "engineMentions": 65,
+   "engineMentions": 63,
    "files": [
     "src/components/AdvancementField.vue",
+    "src/components/DmGuideControls.vue",
     "src/screens/SessionReport.vue",
     "src/services/uiPreferences.js",
     "src/stores/ui.js"
@@ -3228,7 +3237,10 @@
    "engine": [
     "render"
    ],
-   "engineMentions": 1
+   "engineMentions": 1,
+   "files": [
+    "src/components/DmGuideControls.vue"
+   ]
   },
   "ghost": {
    "selectors": 3,
@@ -3261,11 +3273,12 @@
     "workspaceScreen",
     "zeroBody"
    ],
-   "engineMentions": 63,
+   "engineMentions": 60,
    "files": [
     "src/components/ArcanaHeader.vue",
     "src/components/ArcanaNotifications.vue",
     "src/components/AudioMiniPlayer.vue",
+    "src/components/DmGuideControls.vue",
     "src/components/MapToolButtons.vue",
     "src/components/MemberCharacterSheet.vue",
     "src/components/SessionChronometer.vue",
@@ -3317,31 +3330,21 @@
   },
   "guide-indicator": {
    "selectors": 3,
-   "engine": [
-    "help6Sync"
-   ],
-   "engineMentions": 1
-  },
-  "guide-select-fix": {
-   "selectors": 1,
-   "engine": [
-    "(boot)"
-   ],
-   "engineMentions": 1
+   "files": [
+    "src/components/DmGuideControls.vue"
+   ]
   },
   "guide-state": {
    "selectors": 1,
-   "engine": [
-    "help6Sync"
-   ],
-   "engineMentions": 1
+   "files": [
+    "src/components/DmGuideControls.vue"
+   ]
   },
   "guide-toggle": {
    "selectors": 4,
-   "engine": [
-    "(boot)"
-   ],
-   "engineMentions": 1
+   "files": [
+    "src/components/DmGuideControls.vue"
+   ]
   },
   "guide7": {
    "selectors": 8,
@@ -3387,8 +3390,9 @@
    "engine": [
     "field2"
    ],
-   "engineMentions": 8,
+   "engineMentions": 6,
    "files": [
+    "src/components/DmGuideControls.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
     "src/features/library/CampaignSessions.vue"
@@ -3434,15 +3438,12 @@
   },
   "hidden": {
    "selectors": 1,
-   "engine": [
-    "toast"
-   ],
-   "engineMentions": 84,
+   "engineMentions": 79,
    "files": [
-    "src/App.vue",
     "src/components/ArcanaTooltip.vue",
     "src/components/AudioMiniPlayer.vue",
     "src/components/SessionZeroReportPreview.vue",
+    "src/composables/notifications.js",
     "src/composables/reportPreferences.js",
     "src/features/library/CampaignSessions.vue"
    ]
@@ -4291,6 +4292,7 @@
    "engineMentions": 41,
    "files": [
     "src/components/ContentBoundaries.vue",
+    "src/components/DmGuideControls.vue",
     "src/components/ScheduleField.vue",
     "src/components/SessionChronometer.vue",
     "src/components/SessionZeroReportPreview.vue",
@@ -4482,10 +4484,12 @@
    "engineMentions": 12,
    "files": [
     "src/components/AdvancementField.vue",
+    "src/components/ArcanaNotifications.vue",
     "src/components/Spellbook.vue",
     "src/components/WritingStudio.vue",
     "src/features/library/CampaignLibrary.vue",
-    "src/features/library/CampaignSessions.vue"
+    "src/features/library/CampaignSessions.vue",
+    "src/stores/ui.js"
    ]
   },
   "searchfilters8": {
@@ -4610,6 +4614,7 @@
     "desktop/main.cjs",
     "desktop/report-pdf.cjs",
     "src/App.vue",
+    "src/components/ArcanaHeader.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/SessionZeroWelcome.vue",
     "src/services/desktop.js",
@@ -4891,7 +4896,7 @@
    "engineMentions": 2
   },
   "smartselect11": {
-   "selectors": 17,
+   "selectors": 13,
    "engine": [
     "dropdownField11",
     "dropdownHelpTarget11",
@@ -4940,14 +4945,14 @@
   },
   "status": {
    "selectors": 7,
-   "engineMentions": 170,
+   "engineMentions": 169,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
     "desktop/main.cjs",
     "desktop/report-pdf.cjs",
-    "src/App.vue",
     "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaToast.vue",
     "src/components/AudioMiniPlayer.vue",
     "src/components/CampaignCoverField.vue",
     "src/components/MemberCharacterSheet.vue",
@@ -5025,11 +5030,14 @@
    "engineMentions": 2
   },
   "tabletop22": {
-   "selectors": 46,
+   "selectors": 43,
    "engine": [
     "mountSide22"
    ],
-   "engineMentions": 1
+   "engineMentions": 1,
+   "files": [
+    "src/components/DmGuideControls.vue"
+   ]
   },
   "tablewrap10": {
    "selectors": 1,
@@ -5054,9 +5062,10 @@
   },
   "toast": {
    "selectors": 1,
-   "engineMentions": 93,
+   "engineMentions": 89,
    "files": [
-    "src/App.vue"
+    "src/components/ArcanaToast.vue",
+    "src/composables/notifications.js"
    ]
   },
   "tokenDrawer22": {
@@ -5067,7 +5076,7 @@
    "engineMentions": 1
   },
   "top": {
-   "selectors": 18,
+   "selectors": 15,
    "engine": [
     "(boot)",
     "header10",
@@ -5076,6 +5085,7 @@
    "engineMentions": 34,
    "files": [
     "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaNotifications.vue",
     "src/components/ArcanaTooltip.vue",
     "src/stores/campaigns.js",
     "src/stores/sessions.js",
@@ -5083,13 +5093,12 @@
    ]
   },
   "topright": {
-   "selectors": 49,
-   "engine": [
-    "(boot)"
-   ],
-   "engineMentions": 16,
+   "selectors": 28,
+   "engineMentions": 13,
    "files": [
-    "src/components/ArcanaHeader.vue"
+    "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaNotifications.vue",
+    "src/components/DmGuideControls.vue"
    ]
   },
   "tracker21": {
@@ -5425,8 +5434,7 @@
   "7": [
    "guide7",
    "openSession7",
-   "search7",
-   "searchButton7"
+   "search7"
   ],
   "8": [
    "audioEpoch8",
@@ -5435,12 +5443,12 @@
    "coach8",
    "importing8",
    "merge8",
+   "openRecovery8",
    "rank8",
    "wiz8",
    "xpTable8"
   ],
   "9": [
-   "guideSelect9",
    "guideSync9",
    "helpExamples9",
    "pending9"

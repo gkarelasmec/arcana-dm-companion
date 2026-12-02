@@ -43,13 +43,13 @@ These affect several steps. Most belong in step 2 (foundation) or must be tracke
 
 ### The render chain and the Vue block
 
-- [ ] `render` has 10 versions (lines 188 to 2461), numbered from 0. Each wraps the one before. Version 1 adds the
+- [ ] `render` has 10 versions (lines 187 to 2460), numbered from 0. Each wraps the one before. Version 1 adds the
       main screen, 2 the search button, 3 focus mode and table wrapping, 4 the smart dropdowns, 5 Writing Studio
       links, 6 the launch, live and report routes, 7 saves and restores scroll and layout (`saveView19`,
       `renderDepth19`), 8 disposes the clock outside live play, 9 turns the preparation navigation into a Vue island.
 - [x] `go` had 3 versions. Since step 5, pull request 2 it has one, which calls the ui store's `go`; the live play and
       audio layers became navigation hooks (see step 5).
-- [ ] 14 statements run only inside `if (vueUI) { ... }` at lines 2450 to 2464: the Vue layers for the turn tracker,
+- [ ] 14 statements run only inside `if (vueUI) { ... }` at lines 2449 to 2463: the Vue layers for the turn tracker,
       turn resources, spells, audio player, map tools, preparation and live navigation, then `vueUI.start(...)`.
       `tracker21`, `economyHTML23`, `castingHTML23`, `spellCards23`, `mountMini17` and `syncMini17` replace the
       version before them; `render`, `liveScreen13` and `syncMapControls18` wrap it.
@@ -216,14 +216,14 @@ handler branches, not bindings.
       layers stay in the engine, and the sessions store calls them through the entry points `newSession` and
       `openSession`. Confirm the dead versions and remove them when preparation moves (step 6).
 - [ ] `data-open-c` stays on the open buttons although no click handler reads it any more: the DM Guide's help text
-      (`help6Actions.openC`, line 1209) and the focus move after opening (line 1496) still key on it. The same holds
-      for `data-open-s` (`help6Actions.openS`, line 1210, and line 1496) and `data-draft5` (`help6Actions.draft5`,
-      line 1221) on the sessions screen. Both are shell code (step 5).
+      (`help6Actions.openC`, line 1208) and the focus move after opening (line 1495) still key on it. The same holds
+      for `data-open-s` (`help6Actions.openS`, line 1209, and line 1495) and `data-draft5` (`help6Actions.draft5`,
+      line 1220) on the sessions screen. Both are shell code (step 5).
 - [ ] Still on the engine's attributes until their features move: "Open Campaign" and the welcome's and the sessions
       screen's "Campaigns" (`data-action`, navigation, step 5), "Import Campaign" (backups), "Begin Session Zero"
       (preparation, step 6), the sessions screen's "Export .arcana" (`data-export`, also on the preparation screens) and
       "Import Previous Session" (`data-reporttool18`, the report).
-- [ ] The live handler (line 1982) keeps `launch13` and `report13`: the engine's own workspace screen still has those
+- [ ] The live handler (line 1981) keeps `launch13` and `report13`: the engine's own workspace screen still has those
       buttons. They go when that screen moves (step 6 or 8).
 - [x] Uses `screens.show` for its Vue screens. The library's four screens take no props: Home, Library and the welcome
       since step 4, pull request 4, the sessions screen since pull request 5. The engine's routes still call
@@ -243,7 +243,7 @@ What is left of the library in the engine after step 4 (10 bindings):
   step 6).
 - `newSession`, `openSession` and its layers `openSession7` (a completed session's read-only dialog) and
   `previousOpenSession13` (resuming live play): preparation and live behavior, reached through entry points (above).
-- The entry points themselves (`connectEngine`, line 120) and the open hook (`campaigns.setOpenHook`, line 778) stay
+- The entry points themselves (`connectEngine`, line 120) and the open hook (`campaigns.setOpenHook`, line 777) stay
   until the features they call into move.
 
 ## Step 5: shell
@@ -253,6 +253,8 @@ What is left of the library in the engine after step 4 (10 bindings):
 90 after pull request 1 (`help6On`, `guideMode9` and `ui10` out; `ui`, the engine's name for the ui store, in).
 88 after pull request 2 (`route` and `previousGo13` out). The audio layer's `baseGo16`, which the map assigns to live
 play, went too (105 to 104 there).
+84 after pull request 3 (`help6Toggle`, `searchButton7`, `guideSelect9`, `toastTimer` and the recovery button
+(`btn`) out; `openRecovery8` in).
 
 - [x] Display preferences (step 5, pull request 1): the ui store (`src/stores/ui.js`) owns whether the DM Guide is on
       (`guideOn`, the engine's `help6On`), its detail level (`guideMode`, `guideMode9`) and the focus mode of the writing
@@ -267,19 +269,28 @@ play, went too (105 to 104 there).
       navigation (`go`). The engine's `go` (line 73) is one line, `ui.go(r)`. The store's `go` runs the navigation
       hooks, newest first, while `route` still holds the current screen, then sets the route, then calls the entry
       point `showRoute` (`render()` and scroll to the top, line 120), all before it returns, as the engine's chain did.
-      The two layers that wrapped `go` are hooks registered at the same boot lines: live play (line 1980: leaving live
+      The two layers that wrapped `go` are hooks registered at the same boot lines: live play (line 1979: leaving live
       play before it finishes suspends it, marks the session Paused, saves, and closes the Player Screen) and audio
-      (line 2042: going anywhere but live play stops the audio playing and closes the audio dialog). The boot line
-      that set the first route (line 623) calls `ui.setRoute('main')`. 71 reads use `ui.route`. Vue Router is not
+      (line 2041: going anywhere but live play stops the audio playing and closes the audio dialog). The boot line
+      that set the first route (line 622) calls `ui.setRoute('main')`. 71 reads use `ui.route`. Vue Router is not
       added yet: its navigation finishes later, and it would hold only a name until a screen renders through it
       (owner's decision, December 2, 2026; see `MIGRATION_STATUS.md`).
+- [x] Header, footer, toast and notifications (step 5, pull request 3): the header's controls are Vue
+      (`ArcanaHeader.vue`, `DmGuideControls.vue`), the footer, toast message (`ArcanaToast.vue`) and notification panel
+      use Vuetify. The engine no longer creates the DM Guide toggle, the guide level select, the search button or the
+      recovery button, nor sets the main menu button's text and click. It asks the ui store to show them
+      (`ui.showControls` at line 1306, `ui.setSearchAvailable` from the render layers, `ui.setRecoveryAvailable` at line
+      1469), and registers the entry points `openMainMenu`, `openSearch`, `openRecovery`, `showGuide` and
+      `showGuideMode` (line 120). The recovery dialog is now the function `openRecovery8`. `toast(t)` calls
+      `showToast`. Still the engine's: the save status text (`#saveStatus`), the body's guide classes and attribute, the
+      help itself and the Ctrl+K shortcut.
 - [ ] `AdvancementField` (preparation island) reads the guide state from the body's `help6-off` class and
       `data-guide-mode9`, not from the store. It can read the ui store when preparation moves (step 6).
 
 - [ ] `render` chain (above). Vue Router comes with the first screen that renders through a route component (step 6).
-- [ ] `data-action` is handled in shell code as well as in the main click handler (line 131).
+- [ ] `data-action` is handled in shell code as well as in the main click handler (line 130).
 - [ ] Help and tooltips: `data-suppress-help` and `data-vue-tooltip` from five Vue components.
-- [ ] Notifications already go through `recordNotification`.
+- [x] Notifications and the toast message are outside the engine (`src/composables/notifications.js`).
 
 ## Step 6: Session Zero and preparation
 
@@ -315,7 +326,7 @@ imported from new modules.
 - [ ] The live screen hosts combat and maps: its code uses 25 combat and 27 map bindings.
 - [ ] Clock: `vueClock.mount`, `update` and `dispose`. `data-l13` from `SessionChronometer`, `GameLaunch`,
       `SessionReport`; `data-section13` from `LiveNavigation`.
-- [ ] Page close (line 2068) saves live play.
+- [ ] Page close (line 2067) saves live play.
 
 ## Step 9: combat
 

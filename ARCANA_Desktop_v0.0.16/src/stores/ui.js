@@ -9,9 +9,12 @@
 // opening a campaign or session runs in the next microtask). Vue Router, whose navigation finishes later, is added
 // when the first screen renders through a route component (owner's decision, December 2, 2026).
 //
-// Temporary, while the controls and what they change are still in the engine: the engine reads this state, calls the
-// actions from its own control handlers, and updates the page itself (the toggle's label, the body's `help6-off` and
-// `focus10` classes and `data-guide-mode9`), as before. The header's controls move to Vue in step 5, pull request 3.
+// The header's controls are Vue since pull request 3 (src/components/ArcanaHeader.vue and DmGuideControls.vue). It also
+// holds which of them show: the engine sets that, since it follows features still in the engine.
+//
+// Temporary, while what the controls change is still in the engine: the engine reads this state and updates the page
+// itself (the body's `help6-off` and `focus10` classes and `data-guide-mode9`), as before. After a DM Guide change the
+// store has it do so at once, through the entry points `showGuide` and `showGuideMode`.
 // Read state; change it only through actions.
 
 import { defineStore } from 'pinia'
@@ -32,6 +35,13 @@ export const useUiStore = defineStore('ui', () => {
    */
   const route = ref('campaigns')
 
+  /** The controls the engine added to the header at boot show; the main menu button is named. Not stored. */
+  const controlsReady = ref(false)
+  /** The header's campaign search button shows: the DM is preparing a session. Not stored. */
+  const searchAvailable = ref(false)
+  /** The header's "Recover saved data" button shows: the app is in recovery mode. Not stored. */
+  const recoveryAvailable = ref(false)
+
   // Code of features still in the engine that runs before each navigation (the engine's `go` layers). Not reactive.
   const navigationHooks = []
 
@@ -45,16 +55,33 @@ export const useUiStore = defineStore('ui', () => {
     guideMode.value = read()
   }
 
-  /** Turns the DM Guide on or off and remembers it. */
+  /** Turns the DM Guide on or off, remembers it and has the engine update the page. */
   function toggleGuide({ write = writeGuideOn } = {}) {
     guideOn.value = !guideOn.value
     write(guideOn.value)
+    engineEntry('showGuide')()
   }
 
-  /** Sets the guide's detail level and remembers it. The value is the header select's, so it isn't checked. */
+  /** Sets the guide's detail level, which comes from the header's dropdown, so it isn't checked. */
   function setGuideMode(mode, { write = writeGuideMode } = {}) {
     guideMode.value = mode
     write(mode)
+    engineEntry('showGuideMode')()
+  }
+
+  /** Shows the header's controls. The engine calls it once at boot, where it added them. */
+  function showControls() {
+    controlsReady.value = true
+  }
+
+  /** Shows or hides the header's campaign search button. */
+  function setSearchAvailable(available) {
+    searchAvailable.value = available
+  }
+
+  /** Shows or hides the header's "Recover saved data" button. */
+  function setRecoveryAvailable(available) {
+    recoveryAvailable.value = available
   }
 
   /** Turns the writing wizards' focus mode on or off. */
@@ -87,11 +114,17 @@ export const useUiStore = defineStore('ui', () => {
     guideMode,
     focusMode,
     route,
+    controlsReady,
+    searchAvailable,
+    recoveryAvailable,
     loadGuide,
     loadGuideMode,
     toggleGuide,
     setGuideMode,
     setFocusMode,
+    showControls,
+    setSearchAvailable,
+    setRecoveryAvailable,
     setRoute,
     beforeNavigate,
     go,

@@ -30,5 +30,8 @@ test('Vuetify buttons and fields get the base styles they need, below the legacy
   expect(await search.evaluate(input => getComputedStyle(input).outlineStyle)).toBe('none')
 
   // Legacy rules still win over the base layer: a legacy button keeps its own border.
-  expect(await page.locator('#homeBtn').evaluate(button => getComputedStyle(button).borderTopStyle)).toBe('solid')
+  // (A button the engine still renders: the header's are Vuetify buttons since step 5.)
+  const legacy = page.locator('[data-action="nextStep"]')
+  await expect(legacy).not.toHaveClass(/v-btn/)
+  expect(await legacy.evaluate(button => getComputedStyle(button).borderTopStyle)).toBe('solid')
 })
