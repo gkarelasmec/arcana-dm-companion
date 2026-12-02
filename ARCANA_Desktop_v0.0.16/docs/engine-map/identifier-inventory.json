@@ -14,8 +14,8 @@
   "sourceFiles": 110,
   "testFiles": 72,
   "testFilesReadingEngine": 16,
-  "cssClasses": 271,
-  "cssClassesNotFoundInCode": 12,
+  "cssClasses": 270,
+  "cssClassesNotFoundInCode": 11,
   "dataAttributes": 181,
   "dataAttributesHandledByEngineInVue": 29,
   "islandKindsRegistered": 21,
@@ -3334,9 +3334,6 @@
     "src/components/DmGuideControls.vue"
    ]
   },
-  "guide-select-fix": {
-   "selectors": 1
-  },
   "guide-state": {
    "selectors": 1,
    "files": [
@@ -4899,7 +4896,7 @@
    "engineMentions": 2
   },
   "smartselect11": {
-   "selectors": 17,
+   "selectors": 13,
    "engine": [
     "dropdownField11",
     "dropdownHelpTarget11",
@@ -5033,7 +5030,7 @@
    "engineMentions": 2
   },
   "tabletop22": {
-   "selectors": 46,
+   "selectors": 43,
    "engine": [
     "mountSide22"
    ],
@@ -5079,7 +5076,7 @@
    "engineMentions": 1
   },
   "top": {
-   "selectors": 18,
+   "selectors": 15,
    "engine": [
     "(boot)",
     "header10",
@@ -5096,7 +5093,7 @@
    ]
   },
   "topright": {
-   "selectors": 49,
+   "selectors": 28,
    "engineMentions": 13,
    "files": [
     "src/components/ArcanaHeader.vue",
@@ -5324,7 +5321,6 @@
   "button10",
   "fogshape20",
   "good",
-  "guide-select-fix",
   "menugrid",
   "no-scroll10",
   "overview10",
