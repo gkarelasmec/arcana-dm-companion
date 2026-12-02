@@ -401,7 +401,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     Also new: `openMainMenu`, `openSearch`, `openRecovery`. The save status text stays with the engine.
   - Look: where it came from `arcana.css`, `all: revert-layer` removes Vuetify's styles so the legacy rules apply, with
     no copied CSS (until step 11). Only the level dropdown is styled in its component.
-  - Visible differences, for the owner's approval: the dropdown's arrow is the `@mdi/js` chevron; its open list is a
+  - Visible differences, approved by the owner on December 2, 2026: the dropdown's arrow is the `@mdi/js` chevron; its open list is a
     Vuetify menu instead of the system's; the notification panel has no DM Guide "?" marker (agreed in the plan).
   - Keyboard difference: on the closed native select the arrows changed the value; the Vuetify dropdown opens its menu,
     and the first arrow lands on the first option.
@@ -417,6 +417,10 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     test passed without the engine line it guards.
   - `FEATURE_GUIDE.md`, `ENGINE_MAP.md` (step 5 items, shifted line numbers) and the engine map (662 bindings)
     updated; three rewritten components are formatted and out of `.prettierignore`.
+  - At the owner's request, the `arcana.css` selectors that aimed at a dropdown in the header, and at controls nothing
+    creates, are removed: `#guideMode9`, `#storageHelp9`, `#prepMode`, `.guide-select-fix`, `.topright select` and
+    `.topright .smartselect11`. Other parts of those rules are unchanged. The file's other unused rules weren't looked for.
+  - `tests/visual/approved.json` approves the 44 screenshots against `b26f117`. Delete it after the merge.
 - **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, merged as `5a5b1fd`):**
   - `src/stores/ui.js`: the ui store owns the route (`route`, the engine's `route`; starts at 'campaigns', as before)
     and navigation. Actions: `setRoute` (sets the route without drawing; the engine's boot line 623 calls it with
@@ -1031,6 +1035,11 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
   - One-time measurements at widths 390 to 1400 (menu, preparation, live, toast, panel, hover and keyboard focus)
     found no differences in the header, footer, toast or panel beyond the dropdown's arrow and sub-pixel text
     rendering, and the panel's missing "?" marker.
+  - After the `arcana.css` removal: lint, format check, check, `map:check`, `npm test` 104 of 104, unit 179 of 179,
+    build, `npx playwright test` 70 of 70 and `npm run test:electron` 3 of 3 passed. The screenshot comparison with
+    the commit before the removal found every screenshot identical; the one-time measurements at widths 390 to 1400 gave
+    identical computed styles (9,504 values) and, on a second run, 48 identical images (the first had 17 pixels off by
+    one color level in the live header). `npm run test:visual` against `b26f117` passes with the approval.
   - Not run: CI, the Windows installer and portable builds, the installed app, a screen reader, Linux.
 - Step 5, pull request 2, local, December 2, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script (outside the repository) compared the base engine (`5d0e87a`) with the new
@@ -1562,13 +1571,11 @@ By feature (pull request 2):
   shared one when Writing Studio is migrated (step 7)?
 - The DM Guide's help for the Main Menu button says "Return to the Campaign Library", but the button opens the main
   menu. So was it before step 5. Fix as separate work?
-- `arcana.css` still has rules for `#guideMode9` (and for `#storageHelp9`, which nothing creates). They now match
-  nothing. Remove them with the rest of the file (step 11)?
 - The Vuetify dialogs of step 4 (New Campaign, Delete campaign) use a backdrop without the legacy 3px blur. Found while
   matching the notification panel; not changed. Intended?
 
 ## Next task
 
-1. Step 5, pull request 3 (`migration/step-5-header`): the owner approves the visible differences (then record them in
-   `tests/visual/approved.json` for base `b26f117`), approves the push, and the pull request is opened and merged.
+1. Step 5, pull request 3 (`migration/step-5-header`): push approved by the owner; read CI on the pull request, then
+   the owner merges it. After the merge, delete `tests/visual/approved.json`.
 2. After the owner's approval: step 5, pull request 4 (`migration/step-5-dialogs`).
