@@ -26,9 +26,6 @@
 /src/App.vue
 /src/characterSheets/readPDF.js
 /src/components/AdvancementField.vue
-/src/components/ArcanaFooter.vue
-/src/components/ArcanaHeader.vue
-/src/components/ArcanaNotifications.vue
 /src/components/ArcanaTooltip.vue
 /src/components/AttachmentProgress.vue
 /src/components/AudioMiniPlayer.vue

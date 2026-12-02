@@ -92,9 +92,39 @@ describe('DM Guide preferences', () => {
 
 describe('ui store', () => {
   let ui
+  // What the engine is asked to update, with the state at that moment (step 5, pull request 3).
+  let calls
   beforeEach(() => {
     setActivePinia(createPinia())
     ui = useUiStore()
+    calls = []
+    connectEngine({
+      showGuide: () => calls.push(['showGuide', ui.guideOn]),
+      showGuideMode: () => calls.push(['showGuideMode', ui.guideMode]),
+    })
+  })
+  afterEach(() => connectEngine({ showGuide: undefined, showGuideMode: undefined }))
+
+  it('has the engine update the page after each guide change, once the change is stored', () => {
+    ui.toggleGuide({ write: on => calls.push(['write', on]) })
+    ui.setGuideMode('focused', { write: mode => calls.push(['write', mode]) })
+    expect(calls).toEqual([
+      ['write', false],
+      ['showGuide', false],
+      ['write', 'focused'],
+      ['showGuideMode', 'focused'],
+    ])
+  })
+
+  it('shows no engine controls until the engine says which', () => {
+    expect([ui.controlsReady, ui.searchAvailable, ui.recoveryAvailable]).toEqual([false, false, false])
+    ui.showControls()
+    ui.setSearchAvailable(true)
+    ui.setRecoveryAvailable(true)
+    expect([ui.controlsReady, ui.searchAvailable, ui.recoveryAvailable]).toEqual([true, true, true])
+    ui.setSearchAvailable(false)
+    ui.setRecoveryAvailable(false)
+    expect([ui.controlsReady, ui.searchAvailable, ui.recoveryAvailable]).toEqual([true, false, false])
   })
 
   it('starts with the guide on, at full detail, and focus mode off', () => {

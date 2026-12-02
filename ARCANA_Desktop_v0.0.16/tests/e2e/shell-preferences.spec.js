@@ -5,6 +5,12 @@ import { createCampaign, expect, openApp, openCampaign, sessionRow, test } from 
 
 const guideToggle = page => page.locator('#help6Toggle')
 const guideSelect = page => page.getByRole('combobox', { name: 'DM Guide detail level' })
+// Since step 5, pull request 3 the level is a Vuetify dropdown: its field shows the option's text, and an option is
+// chosen from the menu it opens.
+async function chooseGuideLevel(page, name) {
+  await page.locator('.guide-level .v-field').click()
+  await page.getByRole('option', { name }).click()
+}
 const stored = (page, key) => page.evaluate(name => localStorage.getItem(name), key)
 const bodyGuideMode = page => page.evaluate(() => document.body.dataset.guideMode9)
 const bodyHas = (page, name) => page.evaluate(className => document.body.classList.contains(className), name)
@@ -38,19 +44,19 @@ test('DM Guide is on by default, and turning it off is remembered', async ({ pag
 
 test('the guide detail level is remembered', async ({ page }) => {
   await openApp(page)
-  await expect(guideSelect(page)).toHaveValue('full')
+  await expect(guideSelect(page)).toHaveValue('Guide: Full')
   expect(await bodyGuideMode(page)).toBe('full')
   expect(await stored(page, 'arcana.guideMode9')).toBeNull()
 
-  await guideSelect(page).selectOption('minimal')
+  await chooseGuideLevel(page, 'Guide: Minimal')
   expect(await bodyGuideMode(page)).toBe('minimal')
   expect(await stored(page, 'arcana.guideMode9')).toBe('minimal')
 
   await page.reload()
-  await expect(guideSelect(page)).toHaveValue('minimal')
+  await expect(guideSelect(page)).toHaveValue('Guide: Minimal')
   expect(await bodyGuideMode(page)).toBe('minimal')
 
-  await guideSelect(page).selectOption('focused')
+  await chooseGuideLevel(page, 'Guide: Focused')
   expect(await stored(page, 'arcana.guideMode9')).toBe('focused')
 })
 
@@ -65,7 +71,7 @@ test('unknown stored values read as the defaults and are left as they are', asyn
   await openApp(page)
   // Only 'off' turns the guide off.
   await expect(guideToggle(page)).toHaveAttribute('aria-pressed', 'true')
-  await expect(guideSelect(page)).toHaveValue('full')
+  await expect(guideSelect(page)).toHaveValue('Guide: Full')
   expect(await bodyGuideMode(page)).toBe('full')
   expect(await stored(page, 'arcana.help6')).toBe('no')
   expect(await stored(page, 'arcana.guideMode9')).toBe('loud')
@@ -86,12 +92,12 @@ test('a blocked localStorage keeps the defaults and the controls still work', as
   })
   await openApp(page)
   await expect(guideToggle(page)).toHaveAttribute('aria-pressed', 'true')
-  await expect(guideSelect(page)).toHaveValue('full')
+  await expect(guideSelect(page)).toHaveValue('Guide: Full')
 
   await guideToggle(page).click()
   await expect(guideToggle(page)).toHaveAttribute('aria-pressed', 'false')
   await guideToggle(page).click()
-  await guideSelect(page).selectOption('minimal')
+  await chooseGuideLevel(page, 'Guide: Minimal')
   expect(await bodyGuideMode(page)).toBe('minimal')
 })
 
@@ -192,13 +198,29 @@ test('the guide detail level decides the descriptions in dropdown menus', async 
   expect(full.texts).toHaveLength(full.options)
 
   // Focused mode shortens descriptions longer than 95 characters; this list has none, so they stay the same.
-  await guideSelect(page).selectOption('focused')
+  await chooseGuideLevel(page, 'Guide: Focused')
   expect(await descriptions()).toEqual(full)
 
-  await guideSelect(page).selectOption('minimal')
+  await chooseGuideLevel(page, 'Guide: Minimal')
   expect(await descriptions()).toEqual({ options: full.options, texts: [] })
 
-  await guideSelect(page).selectOption('full')
+  await chooseGuideLevel(page, 'Guide: Full')
   await guideToggle(page).click()
   expect(await descriptions()).toEqual({ options: full.options, texts: [] })
+})
+
+test('the guide detail level can be chosen with the keyboard', async ({ page }) => {
+  await openApp(page)
+  await page.getByRole('button', { name: 'Main Menu' }).focus()
+  await page.keyboard.press('Shift+Tab')
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('option', { name: 'Guide: Full' })).toHaveAttribute('aria-selected', 'true')
+  // The first arrow moves into the list, on the first option; the second goes to the next one.
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('option')).toHaveCount(0)
+  await expect(guideSelect(page)).toHaveValue('Guide: Focused')
+  expect(await stored(page, 'arcana.guideMode9')).toBe('focused')
+  expect(await bodyGuideMode(page)).toBe('focused')
 })

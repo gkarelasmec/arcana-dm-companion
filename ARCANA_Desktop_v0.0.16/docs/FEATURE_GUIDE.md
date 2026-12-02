@@ -24,7 +24,7 @@ If two documents disagree, or the code disagrees with one of them, stop and ask 
 Most of the app still runs on a legacy engine, `src/legacy/arcana-engine.js`: one large function, patched in layers,
 that builds much of the interface as HTML text. Vue parts live inside it: 7 full screens shown by
 `src/screens/screenOutlet.js`, 21 kinds of "islands" mounted by `src/composables/uiBridge.js`, the session clock,
-and the header and footer. Since step 4 the storage store (`src/stores/storage.js`) holds the saved campaign database
+and the shell's header, footer, toast message and notification panel (Vuetify since step 5). Since step 4 the storage store (`src/stores/storage.js`) holds the saved campaign database
 and saves it, and the campaigns store (`src/stores/campaigns.js`) knows which campaign is open, but **the engine still
 decides what is in it** until a feature's migration slice moves that data into the feature's store. The library's
 screens (`src/features/library/`: Home, Library, Session Zero's welcome, the sessions screen and the New Campaign and
@@ -112,7 +112,7 @@ for every later feature slice: `src/features/library/`, `src/stores/`, `src/lega
 | `storage` (`src/stores/storage.js`) | The saved campaign database (`database`) and the storage state: `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage`, and `revision`, which counts save requests | `persistence.load()` and `persistence.save()` (plain functions, not Pinia actions, so `await save()` resumes exactly when the engine's did), `leaveRecovery`, `restoreRecovery` |
 | `campaigns` (`src/stores/campaigns.js`) | Which campaign is open (`currentId`) and which was opened last (`recentId`, storage key `arcana.ui10.recent`). Getters: `list`, `current`, `recent`, and the summaries `libraryList` and `homeRecent` | `open`, `create`, `remove` |
 | `sessions` (`src/stores/sessions.js`) | Nothing of its own yet: getters over the open campaign's sessions (`list`, `sessionZero`, `isReady`, and the summaries `listSummaries`) | `create`, `open`, `returnToDraft`, `start`, `resume`, `showReport` |
-| `ui` (`src/stores/ui.js`) | The shell's state: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (focus mode in the Session Zero and session preparation wizards, not stored), `route` (the screen shown, not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode`, `setRoute`, `beforeNavigate`, `go` |
+| `ui` (`src/stores/ui.js`) | The shell's state: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (focus mode in the Session Zero and session preparation wizards, not stored), `route` (the screen shown, not stored), and which header controls show: `controlsReady`, `searchAvailable`, `recoveryAvailable` (not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode`, `showControls`, `setSearchAvailable`, `setRecoveryAvailable`, `setRoute`, `beforeNavigate`, `go` |
 
 The campaign records themselves are still one object, the storage store's `database`, which the engine also changes in
 place. That is temporary: the long-term target in the plan gives each kind of data its own store, with records by ID.
@@ -151,12 +151,13 @@ The current session (`sid`) and the preparation step stay in the engine; the rou
   the adapter, so no import cycle forms. Each entry is a thin arrow function that looks the engine function up when it
   runs (`newSession: () => newSession()`), so later engine layers that replace the function still apply. Today:
   `newSession`, `openSession`, `showCampaign`, `showNewCampaign`, `saveAndRender`, `startSession`, `resumeSession`,
-  `showReport`, `showRoute`. `engineEntry` throws if the engine hasn't registered the name.
+  `showReport`, `showRoute`, and the header's `openMainMenu`, `openSearch`, `openRecovery`, `showGuide` and
+  `showGuideMode`. `engineEntry` throws if the engine hasn't registered the name.
 - **Hooks.** When a store action must reset state that belongs to features still in the engine, the engine registers
   one hook at boot and the store calls it at the same point as before: `campaigns.setOpenHook` resets the Party Connections
   graph (camera, selection, tool and focused character), the open panels and the party member shown when a campaign
   opens. Navigation hooks work the same way: `ui.beforeNavigate` registers code from the live play and audio features
-  (lines 1980 and 2042) that the store's `go` runs before each navigation, newest first, while `ui.route` still holds
+  (lines 1979 and 2041) that the store's `go` runs before each navigation, newest first, while `ui.route` still holds
   the current screen.
 - **Navigation is synchronous.** `ui.go` runs the hooks, sets the route and has the engine draw the screen before it
   returns; engine code relies on that. Don't make it wait for anything.
@@ -219,6 +220,10 @@ The library's pull requests (step 4, pull requests 3 to 5) followed these steps.
 - Focused Vuetify fields outline in the theme's gold (`color: 'primary'` defaults in `designSystem.js`), and the
   legacy focus ring is turned off inside them while Vuetify marks them focused, so a field shows one focus indicator.
   A field with its own focus style must make it win over its other border rules.
+- Moving a control to Vuetify must not redesign it. Where its look comes from `arcana.css`, `all: revert-layer` on the
+  Vuetify element removes Vuetify's own styles, so the legacy rules (with their hover, focus and narrow-window
+  variants) apply without being copied; hide `.v-btn__overlay` and `.v-btn__underlay`. See `ArcanaHeader.vue` and
+  `ArcanaNotifications.vue`. Those rules move into the components when `arcana.css` goes (step 11).
 - Native elements only where Vuetify has no suitable component. Usual mapping:
 
 | Element | Vuetify |
@@ -369,7 +374,8 @@ pull requests. Step 3 moved rules, validators and storage this way; follow the s
   script, never translated or restricted.
 - Format dates, times and numbers with `Intl` and `regionalLocale()` from `src/composables/regionalLocale.js`. Store
   locale-independent values, such as ISO dates, and keep the user's time zone.
-- Report events to the user with `recordNotification(message)` from `src/composables/notifications.js`.
+- Report events to the user with `src/composables/notifications.js`: `showToast(message)` shows the toast message and
+  adds it to the notification panel; `recordNotification(message)` only adds it to the panel.
 - Keep database names, storage keys, stored values and the `.arcana` and `.arcana-session` formats. A new stored
   field or a format change needs the owner's approval, a version and a tested upgrade path. Save plain data, never
   Vue reactive proxies (`toRaw` or `structuredClone` first).

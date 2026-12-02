@@ -177,7 +177,12 @@ test('Search stays hidden on the launch and live screens', async ({ page }) => {
 test('linking a resource from the search gives the focus back to the Search button', async ({ page }) => {
   await openApp(page)
   await openPreparationWithResource(page)
-  await linkFirstResource(page)
+  // Opened with the keyboard from another control: closing the dialog alone would give the focus back to that one.
+  await mainMenu(page).focus()
+  await page.keyboard.press('Control+k')
+  await searchDialog(page).getByRole('button', { name: '+ Use' }).first().click()
+  await expect(toast(page)).toHaveText('Resource linked to this session')
+  await searchDialog(page).getByRole('button', { name: 'Close' }).click()
   await expect.poll(() => focused(search(page))).toBe(true)
 })
 
@@ -210,7 +215,8 @@ test('the header buttons have DM Guide help; the guide toggle and level dropdown
   for (const control of [guideToggle(page), guideSelect(page)]) {
     await page.mouse.move(0, 400)
     await expect(tooltip(page)).toBeHidden()
-    await control.hover()
+    // force: the dropdown draws its text over its input, which is what a pointer meets.
+    await control.hover({ force: true })
     await expectNoHelp()
   }
 
@@ -246,6 +252,8 @@ test('a toast message stays for three and a half seconds, and a new one starts t
   await page.clock.runFor(3000)
   await expect(toast(page)).toBeVisible()
   await importRefused(page, 'another.arcana')
+  // The same text is already on screen; wait until the second message has really arrived before moving the clock.
+  await expect(notificationsButton(page).getByLabel('2 unread')).toBeVisible()
   await expect(toast(page)).toHaveText(first)
   await page.clock.runFor(3000)
   await expect(toast(page)).toBeVisible()
@@ -285,8 +293,9 @@ test('the notification panel lists messages, counts unread ones and closes only 
   await expect(panel(page).locator('time').first()).toHaveText(/^\d{2}:\d{2}( [AP]M)?$/)
   await expect(panel(page).locator('time').first()).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}T/)
 
-  // A click outside leaves it open.
+  // A click outside leaves it open. A closing dialog stays on screen for a moment, so wait before looking.
   await page.mouse.click(10, 450)
+  await page.waitForTimeout(700)
   await expect(panel(page)).toBeVisible()
   await panel(page).getByRole('button', { name: 'Close' }).click()
   await expect(panel(page)).toBeHidden()
@@ -319,6 +328,8 @@ test('Ctrl+K opens the campaign search over the notification panel', async ({ pa
   await expect(page.locator('#query7')).toHaveValue('crim')
   await page.keyboard.press('Escape')
   await expect(searchDialog(page)).toBeHidden()
+  // As above: a panel that was closing too would still be on screen for a moment.
+  await page.waitForTimeout(700)
   await expect(panel(page)).toBeVisible()
 })
 
@@ -364,6 +375,26 @@ test('recovery mode adds a header button that downloads and then replaces the st
   await expect(dialog).toBeHidden()
   await expect(recover()).toHaveCount(0)
   expect(await storedMetadata(page)).toContain('Crimson House')
+})
+
+// A button's focus ring is its own outline. A component library's ring drawn as a separate layer can escape the button
+// and frame the whole header, which the screenshot comparison doesn't see (it captures no focus states).
+test('focusing a header or panel button draws no extra layer over its surroundings', async ({ page }) => {
+  const layer = control => control.evaluate(element => getComputedStyle(element, '::after').content)
+  await openApp(page)
+  await openPreparation(page)
+  await mainMenu(page).focus()
+  // Tab and back, so the browser treats the focus as the keyboard's.
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Shift+Tab')
+  for (const control of [search(page), guideToggle(page), mainMenu(page), notificationsButton(page)]) {
+    await control.focus()
+    expect(await layer(control)).toBe('none')
+  }
+  await page.keyboard.press('Enter')
+  const close = panel(page).getByRole('button', { name: 'Close' })
+  await expect.poll(() => focused(close)).toBe(true)
+  expect(await layer(close)).toBe('none')
 })
 
 test('on a narrow window the header keeps its controls on screen', async ({ page }) => {

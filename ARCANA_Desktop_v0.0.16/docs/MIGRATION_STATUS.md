@@ -6,15 +6,16 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 5 (Shell and existing Vue), pull request 2 of 6. Pull request 1 (#33) is merged as `5d0e87a`. Step 4 is
+- **Step:** 5 (Shell and existing Vue), pull request 3 of 6. Pull requests 1 (#33, `5d0e87a`) and 2 (#34, `5a5b1fd`)
+  are merged, as is the audit fix #35 (`b26f117`). Step 4 is
   complete: pull requests #24, #26, #27, #28, #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed
   on all seven jobs of #31. Steps 0 to 3 are complete: step 3's pull requests #18, #19, #21 and #22 and the feature
   guide's "How to move engine code" (#23) are merged. The owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `5d0e87a` (merge of pull request #33).
-- **Work branch:** `migration/step-5-router`, from `5d0e87a`, in the worktree `arcana-dm-companion-claude` (the owner
-  works in `arcana-dm-companion`).
+- **Integration branch:** `migration/vue-vuetify`, at `b26f117` (merge of pull request #35).
+- **Work branch:** `migration/step-5-header`, from `b26f117`, in a Claude session worktree under
+  `.claude/worktrees/` (the owner works in `arcana-dm-companion`).
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026; checked again
   December 2). It has none of the integration branch's later commits and none of its own; bringing it up to date is
   the owner's call.
@@ -221,8 +222,8 @@ package.
 | PR | Branch                         | Work                                                                                                                  | State       |
 |----|--------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-5-ui-store`    | A `ui` store for focus mode, guide mode and DM Guide on/off (keys `arcana.guideMode9` and `arcana.help6` unchanged); this plan | Merged, #33  |
-| 2  | `migration/step-5-router`      | The ui store takes over `route` and the `go` chain (9 routes), synchronously; the live play and audio layers of `go` become navigation hooks in the same order. Vue Router is deferred to step 6 (see Decisions) | In progress |
-| 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | Planned |
+| 2  | `migration/step-5-router`      | The ui store takes over `route` and the `go` chain (9 routes), synchronously; the live play and audio layers of `go` become navigation hooks in the same order. Vue Router is deferred to step 6 (see Decisions) | Merged, #34 |
+| 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | In progress |
 | 4  | `migration/step-5-dialogs`     | A Vue dialog host and the shell's own dialog (campaign search); the engine's shared dialog stays for features still in the engine | Planned |
 | 5  | `migration/step-5-controls`    | The library screens' native search field, filter and buttons in Vuetify (deferred in step 4)                        | Planned     |
 | 6  | `migration/step-5-close`       | Checklist ticks, feature guide, screenshot scenes                                                                    | Planned     |
@@ -389,7 +390,34 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, open):**
+- **Step 5, pull request 3 (`migration/step-5-header`, not yet pushed):**
+  - The header's controls are Vue and Vuetify: `ArcanaHeader.vue` and the new `DmGuideControls.vue` (DM Guide toggle
+    and detail level; the level is a `VSelect` instead of a native select). The footer is a `VFooter`. The toast message
+    is the new `ArcanaToast.vue` (`VSnackbar`), timed by `showToast` in `src/composables/notifications.js`. The
+    notification panel is a `VDialog` with a `VList`.
+  - The engine no longer creates the DM Guide toggle, the level select, the search button or the recovery button, nor
+    sets the main menu button. The ui store holds which of them show (`controlsReady`, `searchAvailable`,
+    `recoveryAvailable`; not stored), and calls the new entry points `showGuide` and `showGuideMode` after a change.
+    Also new: `openMainMenu`, `openSearch`, `openRecovery`. The save status text stays with the engine.
+  - Look: where it came from `arcana.css`, `all: revert-layer` removes Vuetify's styles so the legacy rules apply, with
+    no copied CSS (until step 11). Only the level dropdown is styled in its component.
+  - Visible differences, for the owner's approval: the dropdown's arrow is the `@mdi/js` chevron; its open list is a
+    Vuetify menu instead of the system's; the notification panel has no DM Guide "?" marker (agreed in the plan).
+  - Keyboard difference: on the closed native select the arrows changed the value; the Vuetify dropdown opens its menu,
+    and the first arrow lands on the first option.
+  - Tests: `tests/e2e/shell-header.spec.js` (new, 14 tests; 13 written and passing on the unchanged app before the
+    change, one added for a bug found while building it; two strengthened, below), `tests/unit/shell-header.spec.js`
+    (new, 9 tests), 2 new tests in `ui-store.spec.js`, and a keyboard test in `shell-preferences.spec.js`.
+  - Existing browser tests changed because the level is no longer a native select and Main Menu is now a Vuetify button:
+    `shell-preferences.spec.js` chooses the level from the menu and reads the option's text, not its value;
+    `vuetify-base.spec.js` uses the wizard's Next button as its example of a legacy button.
+  - Found and fixed before committing: Vuetify's focus ring on a button framed the whole header; the panel's backdrop had
+    lost its blur, its entries had gained side padding and it sat off center on a narrow window. In the new tests: a
+    check that a click outside leaves the panel open passed with the panel closing; the toast test had a race; the focus
+    test passed without the engine line it guards.
+  - `FEATURE_GUIDE.md`, `ENGINE_MAP.md` (step 5 items, shifted line numbers) and the engine map (662 bindings)
+    updated; three rewritten components are formatted and out of `.prettierignore`.
+- **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, merged as `5a5b1fd`):**
   - `src/stores/ui.js`: the ui store owns the route (`route`, the engine's `route`; starts at 'campaigns', as before)
     and navigation. Actions: `setRoute` (sets the route without drawing; the engine's boot line 623 calls it with
     'main'), `beforeNavigate` (registers a navigation hook) and `go` (runs the hooks newest first with the next route,
@@ -743,7 +771,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `tests/unit/domain-rules.spec.js`: 11 tests for edge cases the older test didn't cover.
   - Feature rules: the 4 moved names that were listed by name are removed. Feature guide: a "Names" section with the
     naming rule. `ENGINE_MAP.md`: the two items about these rules are ticked.
-- **Audit fix ([#35](https://github.com/gkarelasmec/arcana-dm-companion/pull/35), `migration/step-5-cross-spawn`, open; not a plan step):** the lockfile moves `cross-spawn`, a
+- **Audit fix ([#35](https://github.com/gkarelasmec/arcana-dm-companion/pull/35), `migration/step-5-cross-spawn`, merged as `b26f117`; not a plan step):** the lockfile moves `cross-spawn`, a
   development package, from 7.0.6 to 7.1.2 to clear a critical Windows command injection finding
   (GHSA-ghv9-86vm-4v8m). `package.json` and app code are unchanged.
 
@@ -985,6 +1013,25 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Step 5, pull request 3, local, December 2, 2026, on Windows 11 with Node 24.14.0:
+  - On the unchanged app (`b26f117`): lint, format check, check, `map:check` and build passed; `npm test` 104 of 104,
+    unit 168 of 168, `npx playwright test` 55 of 55, `npm run test:electron` 3 of 3. The 13 header tests first written
+    passed there; the strengthened versions and the added focus test were run against a build of it and passed.
+  - After the change: lint, format check, check and `map:check` passed (662 bindings); `npm test` 104 of 104, unit 179
+    of 179, build passed, `npx playwright test` 70 of 70, `npm run test:electron` 3 of 3.
+  - `npm run test:visual` against `b26f117` reports differences, as expected until approved: all 44 full-page
+    screenshots differ by the same 43 pixels, the dropdown's arrow; `zero-step-8` also differs by one color level in 16
+    pixels at card corners (anti-aliasing). The dialog screenshots are identical.
+  - 21 planted mistakes in the new code were each caught by a browser or unit test, after the two weak tests above were
+    strengthened.
+  - A one-time script (outside the repository) drove a build of `b26f117` and a build of the new code with the same
+    random actions and compared the body classes, guide attribute and storage keys, header controls, toast,
+    notifications, dialogs, help tooltip and focus after each, plus recovery mode: 667 states, no difference, and all 6
+    planted mistakes reported. After the later style fixes, 207 states, no difference.
+  - One-time measurements at widths 390 to 1400 (menu, preparation, live, toast, panel, hover and keyboard focus)
+    found no differences in the header, footer, toast or panel beyond the dropdown's arrow and sub-pixel text
+    rendering, and the panel's missing "?" marker.
+  - Not run: CI, the Windows installer and portable builds, the installed app, a screen reader, Linux.
 - Step 5, pull request 2, local, December 2, 2026, on Windows 11 with Node 24.14.0:
   - Before committing, a one-time script (outside the repository) compared the base engine (`5d0e87a`) with the new
     one. Text: eslint-scope resolved all 74 references to the base's `route` (71 reads, 3 writes; no other binding
@@ -1480,6 +1527,9 @@ By feature (pull request 2):
 - The `cross-spawn` update: `npm run dist:win` and `dist:portable` weren't run, and nor were the browser, screenshot
   and desktop tests (no app code uses the package). Not run on Linux.
 
+- Header, toast and notifications (step 5, pull request 3): a screen reader's announcement of the toast, the dropdown
+  and the panel; touch input; the save status texts other than saved and conflict.
+
 ## Known limits
 
 - CI runs on pushes to `migration/vue-vuetify` only, not on pushes to `main`. Pull requests into either run it.
@@ -1510,9 +1560,15 @@ By feature (pull request 2):
   Is it intended, or a bug to fix as separate work?
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
   shared one when Writing Studio is migrated (step 7)?
+- The DM Guide's help for the Main Menu button says "Return to the Campaign Library", but the button opens the main
+  menu. So was it before step 5. Fix as separate work?
+- `arcana.css` still has rules for `#guideMode9` (and for `#storageHelp9`, which nothing creates). They now match
+  nothing. Remove them with the rest of the file (step 11)?
+- The Vuetify dialogs of step 4 (New Campaign, Delete campaign) use a backdrop without the legacy 3px blur. Found while
+  matching the notification panel; not changed. Intended?
 
 ## Next task
 
-1. Step 5, pull request 2 (#34, `migration/step-5-router`): opened; reviewed, review findings addressed in a follow-up
-   commit; read CI on it, then the owner merges it.
-2. After the owner's approval: step 5, pull request 3 (`migration/step-5-header`).
+1. Step 5, pull request 3 (`migration/step-5-header`): the owner approves the visible differences (then record them in
+   `tests/visual/approved.json` for base `b26f117`), approves the push, and the pull request is opened and merged.
+2. After the owner's approval: step 5, pull request 4 (`migration/step-5-dialogs`).

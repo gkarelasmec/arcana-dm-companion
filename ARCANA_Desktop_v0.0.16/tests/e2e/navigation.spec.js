@@ -47,7 +47,7 @@ test('leaving live play for another screen pauses the session', async ({ page })
   await expect(sessionRow(page, 'Shadows of the Past').getByRole('button', { name: 'Resume Session' })).toBeVisible()
 })
 
-// Leaving live play stops its audio and resets the audio panel's settings (engine line 2042). Without leaving, the
+// Leaving live play stops its audio and resets the audio panel's settings (engine line 2041). Without leaving, the
 // settings would last until the page closes: the panel resets only when the live screen belongs to another session.
 test('leaving live play resets the audio panel', async ({ page }) => {
   const dialog = page.locator('#audioDialog16')
