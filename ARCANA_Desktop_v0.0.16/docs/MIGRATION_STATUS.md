@@ -6,16 +6,16 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 5 (Shell and existing Vue), pull request 3 of 6. Pull requests 1 (#33, `5d0e87a`) and 2 (#34, `5a5b1fd`)
-  are merged, as is the audit fix #35 (`b26f117`). Step 4 is
+- **Step:** 5 (Shell and existing Vue), pull request 4 of 6, approved by the owner on December 3, 2026. Pull requests 1
+  (#33, `5d0e87a`), 2 (#34, `5a5b1fd`) and 3 (#36, `f4502b3`) are merged, as is the audit fix #35 (`b26f117`). Step 4 is
   complete: pull requests #24, #26, #27, #28, #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed
   on all seven jobs of #31. Steps 0 to 3 are complete: step 3's pull requests #18, #19, #21 and #22 and the feature
   guide's "How to move engine code" (#23) are merged. The owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `b26f117` (merge of pull request #35).
-- **Work branch:** `migration/step-5-header`, from `b26f117`, in a Claude session worktree under
-  `.claude/worktrees/` (the owner works in `arcana-dm-companion`).
+- **Integration branch:** `migration/vue-vuetify`, at `f4502b3` (merge of pull request #36).
+- **Work branch:** `migration/step-5-dialogs`, from `f4502b3`, in the `arcana-dm-companion-claude` worktree (the owner
+  works in `arcana-dm-companion`).
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026; checked again
   December 2). It has none of the integration branch's later commits and none of its own; bringing it up to date is
   the owner's call.
@@ -223,8 +223,8 @@ package.
 |----|--------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-5-ui-store`    | A `ui` store for focus mode, guide mode and DM Guide on/off (keys `arcana.guideMode9` and `arcana.help6` unchanged); this plan | Merged, #33  |
 | 2  | `migration/step-5-router`      | The ui store takes over `route` and the `go` chain (9 routes), synchronously; the live play and audio layers of `go` become navigation hooks in the same order. Vue Router is deferred to step 6 (see Decisions) | Merged, #34 |
-| 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | In progress |
-| 4  | `migration/step-5-dialogs`     | A Vue dialog host and the shell's own dialog (campaign search); the engine's shared dialog stays for features still in the engine | Planned |
+| 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | Merged, #36 |
+| 4  | `migration/step-5-dialogs`     | A Vue dialog host and the shell's own dialog (campaign search); the engine's shared dialog stays for features still in the engine | In progress |
 | 5  | `migration/step-5-controls`    | The library screens' native search field, filter and buttons in Vuetify (deferred in step 4)                        | Planned     |
 | 6  | `migration/step-5-close`       | Checklist ticks, feature guide, screenshot scenes                                                                    | Planned     |
 
@@ -390,7 +390,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 3 ([#36](https://github.com/gkarelasmec/arcana-dm-companion/pull/36), `migration/step-5-header`, open):**
+- **Step 5, pull request 3 ([#36](https://github.com/gkarelasmec/arcana-dm-companion/pull/36), `migration/step-5-header`, merged as `f4502b3`):**
   - The header's controls are Vue and Vuetify: `ArcanaHeader.vue` and the new `DmGuideControls.vue` (DM Guide toggle
     and detail level; the level is a `VSelect` instead of a native select). The footer is a `VFooter`. The toast message
     is the new `ArcanaToast.vue` (`VSnackbar`), timed by `showToast` in `src/composables/notifications.js`. The
@@ -420,11 +420,12 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - At the owner's request, the `arcana.css` selectors that aimed at a dropdown in the header, and at controls nothing
     creates, are removed: `#guideMode9`, `#storageHelp9`, `#prepMode`, `.guide-select-fix`, `.topright select` and
     `.topright .smartselect11`. Other parts of those rules are unchanged. The file's other unused rules weren't looked for.
-  - `tests/visual/approved.json` approves 47 screenshots against `b26f117`. Delete it after the merge.
+  - `tests/visual/approved.json` approved 47 screenshots against `b26f117`; deleted after the merge, in pull request 4.
   - CI at `ff224fa`: six jobs passed; the Linux screenshot job failed on `new-campaign-dialog`,
     `new-campaign-dialog-blank-title` and `delete-campaign-dialog`, 24 pixels each. A local pixel comparison of the three
     found differences only at the dropdown arrow, dimmed behind the dialog (below the comparison threshold on Windows).
     The owner approved adding them on December 3, 2026. The Linux images weren't viewed.
+  - CI at `e835861`: all seven jobs passed. Merged by the owner.
 - **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, merged as `5a5b1fd`):**
   - `src/stores/ui.js`: the ui store owns the route (`route`, the engine's `route`; starts at 'campaigns', as before)
     and navigation. Actions: `setRoute` (sets the route without drawing; the engine's boot line 623 calls it with
@@ -1580,6 +1581,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 3 (#36, `migration/step-5-header`): read CI after the screenshot approval, then the owner
-   merges it. After the merge, delete `tests/visual/approved.json`.
-2. After the owner's approval: step 5, pull request 4 (`migration/step-5-dialogs`).
+1. Step 5, pull request 4 (`migration/step-5-dialogs`): finish it; the owner approves the first push and any screenshot
+   differences.
+2. After its merge and the owner's approval: step 5, pull request 5 (`migration/step-5-controls`).
