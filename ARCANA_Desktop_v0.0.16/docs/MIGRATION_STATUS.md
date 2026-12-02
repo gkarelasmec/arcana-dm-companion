@@ -297,8 +297,14 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
 - `eslint-plugin-vue` also requires `vue-eslint-parser` as a peer dependency. npm installed 10.4.2 (MIT) and the
   lockfile pins it; it isn't a direct dependency. This plugin can't run without it.
 - `eslint-config-prettier` isn't needed because only the plugin's `essential` rules are on.
-- `npm audit` reports 9 moderate findings, all in development packages. Six predate the migration
-  (`electron-builder`); three more come with `@vue/test-utils` (`js-beautify`, `editorconfig`, `glob`).
+- `npm audit` reports 9 moderate and 1 high finding, all in development packages (December 2, 2026). Six moderate
+  ones predate the migration (`electron-builder`); three more come with `@vue/test-utils` (`js-beautify`,
+  `editorconfig`, `glob`). `npm audit --omit=dev` reports none.
+- High, left open: `tar` 7.5.24, through `electron-builder` (`app-builder-lib`, and `node-gyp` under
+  `@electron/rebuild`). No 7.x release fixes it, and those packages still ask for `^7`. Forcing `tar` 8 would break
+  how `node-gyp` 12 streams a download into it and needs Node 22 or later, while `engines` allows Node 20. Packaging
+  uses it to unpack build tools that are checked against pinned SHA-256 values (read in the code). Recheck when
+  `electron-builder` and `node-gyp` move to `tar` 8.
 
 ## Done
 
@@ -737,6 +743,9 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `tests/unit/domain-rules.spec.js`: 11 tests for edge cases the older test didn't cover.
   - Feature rules: the 4 moved names that were listed by name are removed. Feature guide: a "Names" section with the
     naming rule. `ENGINE_MAP.md`: the two items about these rules are ticked.
+- **Audit fix ([#35](https://github.com/gkarelasmec/arcana-dm-companion/pull/35), `migration/step-5-cross-spawn`, open; not a plan step):** the lockfile moves `cross-spawn`, a
+  development package, from 7.0.6 to 7.1.2 to clear a critical Windows command injection finding
+  (GHSA-ghv9-86vm-4v8m). `package.json` and app code are unchanged.
 
 Running the tests for the first time on a machine:
 
@@ -1363,6 +1372,14 @@ The first `test:visual` run stopped while capturing the base build (1 of 9 base 
 of about 27 seconds, right after the desktop tests); no comparison ran. The rerun passed; the first run's output was
 overwritten, so its cause wasn't found. Watch for it in CI.
 
+- `cross-spawn` 7.1.2, local, December 2, 2026, on Windows 11 with Node 24.14.0:
+  - `npm ci`, lint, format check, check, `map:check`, `npm test` 104 of 104, unit 168 of 168 and build passed.
+    `npm audit`: 9 moderate, 1 high, no critical; with `--omit=dev`, none.
+  - A one-time script called `builder-util`'s `spawn` (what packaging uses) with 7.0.6 and 7.1.2. `npm --version`,
+    `npm prefix` and odd arguments to an `.exe` gave the same results; `npm prefix -w` failed with `ENOWORKSPACES`
+    under both, as it does run directly. A test batch file that forwards its arguments received them split under 7.0.6
+    and intact under 7.1.2.
+
 ## Step 2 findings: legacy CSS and Vue
 
 Measured on `migration/step-2-css` (November 30, 2026) with `npm run audit:css`, over the 50 capture points of the
@@ -1460,6 +1477,8 @@ By feature (pull request 2):
 - Campaigns store (step 4, pull request 3): the browser test covers the party member and story graph camera resets
   when a campaign opens, not the open panels, relationship focus, selected graph item or graph tool; the equivalence
   scripts cover those.
+- The `cross-spawn` update: `npm run dist:win` and `dist:portable` weren't run, and nor were the browser, screenshot
+  and desktop tests (no app code uses the package). Not run on Linux.
 
 ## Known limits
 
