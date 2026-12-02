@@ -1,8 +1,9 @@
 // @vitest-environment node
 // The ui store (src/stores/ui.js) and the DM Guide preferences (src/services/uiPreferences.js), which took over the
-// engine's `help6On`, `guideMode9` and `ui10.focus` in step 5, pull request 1.
+// engine's `help6On`, `guideMode9` and `ui10.focus` in step 5, pull request 1, and `route` with the `go` chain in pull
+// request 2.
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
   GUIDE_MODE_KEY,
   GUIDE_MODES,
@@ -12,6 +13,7 @@ import {
   writeGuideMode,
   writeGuideOn,
 } from '../../src/services/uiPreferences.js'
+import { connectEngine } from '../../src/legacy/engineEntries.js'
 import { useUiStore } from '../../src/stores/ui.js'
 
 function memoryStorage(values = {}) {
@@ -141,5 +143,64 @@ describe('ui store', () => {
     expect(ui.focusMode).toBe(true)
     ui.setFocusMode(false)
     expect(ui.focusMode).toBe(false)
+  })
+})
+
+describe('ui store navigation', () => {
+  let ui
+  let calls
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    ui = useUiStore()
+    calls = []
+    connectEngine({ showRoute: () => calls.push(['showRoute', ui.route]) })
+  })
+  afterEach(() => connectEngine({ showRoute: undefined }))
+
+  it('starts on the campaigns route, as the engine did, and setRoute only sets it', () => {
+    expect(ui.route).toBe('campaigns')
+    ui.setRoute('main')
+    expect(ui.route).toBe('main')
+    expect(calls).toEqual([])
+  })
+
+  it('runs the hooks newest first with the next route, then sets it, then has the engine show it', () => {
+    ui.setRoute('live13')
+    ui.beforeNavigate(next => calls.push(['first hook', next, ui.route]))
+    ui.beforeNavigate(next => calls.push(['second hook', next, ui.route]))
+    expect(ui.go('sessions')).toBeUndefined()
+    expect(calls).toEqual([
+      ['second hook', 'sessions', 'live13'],
+      ['first hook', 'sessions', 'live13'],
+      ['showRoute', 'sessions'],
+    ])
+    expect(ui.route).toBe('sessions')
+  })
+
+  it('finishes before it returns, as the engine did', () => {
+    let seen
+    queueMicrotask(() => (seen = ui.route))
+    ui.go('wizard')
+    expect(calls).toEqual([['showRoute', 'wizard']])
+    expect(ui.route).toBe('wizard')
+    return Promise.resolve().then(() => expect(seen).toBe('wizard'))
+  })
+
+  it('leaves the route unchanged when a hook throws, and keeps the new one when showing it throws', () => {
+    ui.setRoute('main')
+    ui.beforeNavigate(next => {
+      if (next === 'report13') throw new Error('hook failed')
+    })
+    expect(() => ui.go('report13')).toThrow('hook failed')
+    expect(ui.route).toBe('main')
+    expect(calls).toEqual([])
+
+    connectEngine({
+      showRoute: () => {
+        throw new Error('render failed')
+      },
+    })
+    expect(() => ui.go('sessions')).toThrow('render failed')
+    expect(ui.route).toBe('sessions')
   })
 })

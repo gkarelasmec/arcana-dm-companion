@@ -11,7 +11,7 @@ test('character PDF extraction begins only after the new sheet is saved', async 
   const order = [];
   let successful = false;
   const importer = vm.runInNewContext(source.find(line => line.startsWith('importFiles=async')) + '\nimportFiles', {
-    importFiles: null, session: () => session, activeImports12: new WeakMap(), route: 'wizard',
+    importFiles: null, session: () => session, activeImports12: new WeakMap(), ui: { route: 'wizard' },
     save: async () => { order.push('confirm'); return successful; },
     assetOp: async () => { order.push('store'); }, uid: () => 'new',
     readMemberSheet: async () => { order.push('extract'); }, redraw() {}, toast() {},
@@ -40,7 +40,7 @@ test('artwork reuse stores a reference to the existing attachment and rolls back
     source.find(line => line.trim().startsWith('vueUI.start(')),
     {
       vueUI: { start: handler => { dispatch = handler; } }, session: () => session,
-      route: 'wizard', step: 4, activeImports12: new WeakMap(),
+      ui: { route: 'wizard' }, step: 4, activeImports12: new WeakMap(),
       assetOp: async (mode, id) => { accesses.push([mode, id]); return true; },
       save: async () => saved, redraw() {}, toast() {},
     },
@@ -92,7 +92,7 @@ test('mixed uploads report each file and report success only after metadata comm
   const target = { data: {} }
   const progress = []
   const importer = vm.runInNewContext(source.find(line => line.startsWith('importFiles=async')) + '\nimportFiles', {
-    importFiles: null, session: () => target, activeImports12: new WeakMap(), route: 'wizard',
+    importFiles: null, session: () => target, activeImports12: new WeakMap(), ui: { route: 'wizard' },
     uid: () => 'asset', assetOp: async (_mode, _id, file) => { if (file.name === 'Broken.pdf') throw Error('Read error') },
     save: async () => { progress.push('metadata'); return true }, toast() {},
   })

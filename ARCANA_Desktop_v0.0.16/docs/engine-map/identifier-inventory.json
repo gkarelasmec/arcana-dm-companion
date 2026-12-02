@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 46,
   "sourceFiles": 108,
-  "testFiles": 69,
+  "testFiles": 70,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -3585,7 +3585,8 @@
    "engineMentions": 21,
    "files": [
     "src/screens/GameLaunch.vue",
-    "src/screens/SessionReport.vue"
+    "src/screens/SessionReport.vue",
+    "src/stores/ui.js"
    ]
   },
   "launchgrid13": {
@@ -3619,7 +3620,8 @@
    "engineMentions": 78,
    "files": [
     "src/domain/campaign.js",
-    "src/screens/SessionLifecycleActions.vue"
+    "src/screens/SessionLifecycleActions.vue",
+    "src/stores/ui.js"
    ]
   },
   "liveactions18": {
@@ -5076,7 +5078,8 @@
     "src/components/ArcanaHeader.vue",
     "src/components/ArcanaTooltip.vue",
     "src/stores/campaigns.js",
-    "src/stores/sessions.js"
+    "src/stores/sessions.js",
+    "src/stores/ui.js"
    ]
   },
   "topright": {
@@ -5152,7 +5155,8 @@
     "src/features/library/NewCampaignDialog.vue",
     "src/features/library/SessionZeroWelcome.vue",
     "src/screens/screenOutlet.js",
-    "src/stores/campaigns.js"
+    "src/stores/campaigns.js",
+    "src/stores/ui.js"
    ]
   },
   "wide19": {
@@ -5182,7 +5186,8 @@
    "files": [
     "src/features/library/SessionZeroWelcome.vue",
     "src/screens/WritingWizard.vue",
-    "src/stores/campaigns.js"
+    "src/stores/campaigns.js",
+    "src/stores/ui.js"
    ]
   },
   "workfoot": {
@@ -5231,7 +5236,8 @@
    "files": [
     "src/features/library/CampaignHome.vue",
     "src/screens/GameLaunch.vue",
-    "src/screens/WritingWizard.vue"
+    "src/screens/WritingWizard.vue",
+    "src/stores/ui.js"
    ]
   },
   "workspace10-actions": {
@@ -5583,7 +5589,6 @@
    "openPlayer13",
    "player13",
    "playerOwner13",
-   "previousGo13",
    "previousOpenSession13",
    "previousRender13",
    "privateText13",
@@ -5641,7 +5646,6 @@
    "audioOwner16",
    "audioTypes16",
    "baseAssets16",
-   "baseGo16",
    "baseLive16",
    "catalog16",
    "ensureOwner16",
@@ -5914,7 +5918,6 @@
     "pendingRevelations18",
     "relationshipDossiers11",
     "relationshipFilterModel11",
-    "route",
     "step",
     "tools18"
    ]

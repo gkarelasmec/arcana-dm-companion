@@ -47,7 +47,8 @@ These affect several steps. Most belong in step 2 (foundation) or must be tracke
       main screen, 2 the search button, 3 focus mode and table wrapping, 4 the smart dropdowns, 5 Writing Studio
       links, 6 the launch, live and report routes, 7 saves and restores scroll and layout (`saveView19`,
       `renderDepth19`), 8 disposes the clock outside live play, 9 turns the preparation navigation into a Vue island.
-- [ ] `go` has 3 versions.
+- [x] `go` had 3 versions. Since step 5, pull request 2 it has one, which calls the ui store's `go`; the live play and
+      audio layers became navigation hooks (see step 5).
 - [ ] 14 statements run only inside `if (vueUI) { ... }` at lines 2450 to 2464: the Vue layers for the turn tracker,
       turn resources, spells, audio player, map tools, preparation and live navigation, then `vueUI.start(...)`.
       `tracker21`, `economyHTML23`, `castingHTML23`, `spellCards23`, `mountMini17` and `syncMini17` replace the
@@ -226,8 +227,8 @@ handler branches, not bindings.
       buttons. They go when that screen moves (step 6 or 8).
 - [x] Uses `screens.show` for its Vue screens. The library's four screens take no props: Home, Library and the welcome
       since step 4, pull request 4, the sessions screen since pull request 5. The engine's routes still call
-      `screens.show` until Vue Router replaces them (step 5). Opening a campaign writes to `localStorage` through the
-      campaigns store (since step 4, pull request 3).
+      `screens.show` until the screens render through Vue Router (from step 6; see step 5). Opening a campaign
+      writes to `localStorage` through the campaigns store (since step 4, pull request 3).
 - [x] Step 4 closed (pull request 6): the screenshot scenes cover the New Campaign dialog with its blank-title message
       and the Delete Campaign dialog; the feature guide's "Stores and the adapter" explains the pattern for later
       slices. Map regenerated, no change.
@@ -235,10 +236,11 @@ handler branches, not bindings.
 What is left of the library in the engine after step 4 (10 bindings):
 
 - `campaigns`: the engine's name for the campaigns store (`campaignsForEngine()`), not campaign data.
-- `sid`: the current session. Like `step` and `route`, it stays in the engine: most of its writers are in preparation
-  and live play, and routes move in step 5.
+- `sid`: the current session. Like `step`, it stays in the engine: most of its writers are in preparation and live
+  play. (`route` moved to the ui store in step 5, pull request 2.)
 - `mainScreen`, `campaignScreen`, `sessionScreen`, `welcomeScreen`: one-line route functions that call `screens.show`
-  (`sessionScreen` also resets preparation's `returnPrep4`). They go with routing (step 5).
+  (`sessionScreen` also resets preparation's `returnPrep4`). They go when screens render through Vue Router (from
+  step 6).
 - `newSession`, `openSession` and its layers `openSession7` (a completed session's read-only dialog) and
   `previousOpenSession13` (resuming live play): preparation and live behavior, reached through entry points (above).
 - The entry points themselves (`connectEngine`, line 120) and the open hook (`campaigns.setOpenHook`, line 778) stay
@@ -249,6 +251,7 @@ What is left of the library in the engine after step 4 (10 bindings):
 92 own bindings at `1a49ce3`: rendering, navigation, help (`help6*`), guide (`guide7`, `guideMode9`), search
 (`search7`), smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
 90 after pull request 1 (`help6On`, `guideMode9` and `ui10` out; `ui`, the engine's name for the ui store, in).
+88 after pull request 2 (`route` and `previousGo13` out; live play's `baseGo16` went too, 105 to 104 there).
 
 - [x] Display preferences (step 5, pull request 1): the ui store (`src/stores/ui.js`) owns whether the DM Guide is on
       (`guideOn`, the engine's `help6On`), its detail level (`guideMode`, `guideMode9`) and the focus mode of the writing
@@ -259,10 +262,20 @@ What is left of the library in the engine after step 4 (10 bindings):
       `setWritingFocus`), and reads the state under the store's names (12 reads of `ui.guideOn`, 5 of `ui.guideMode`,
       3 of `ui.focusMode`). The engine still builds the controls and updates the page: the toggle's label, the body's
       `help6-off` and `focus10` classes and `data-guide-mode9`. The controls move to Vue in pull request 3.
+- [x] Route and navigation (step 5, pull request 2): the ui store owns the route (`route`, the engine's `route`) and
+      navigation (`go`). The engine's `go` (line 73) is one line, `ui.go(r)`. The store's `go` runs the navigation
+      hooks, newest first, while `route` still holds the current screen, then sets the route, then calls the entry
+      point `showRoute` (`render()` and scroll to the top, line 120), all before it returns, as the engine's chain did.
+      The two layers that wrapped `go` are hooks registered at the same boot lines: live play (line 1980: leaving live
+      play before it finishes suspends it, marks the session Paused, saves, and closes the Player Screen) and audio
+      (line 2042: going anywhere but live play stops the audio playing and closes the audio dialog). The boot line
+      that set the first route (line 623) calls `ui.setRoute('main')`. 71 reads use `ui.route`. Vue Router is not
+      added yet: its navigation finishes later, and it would hold only a name until a screen renders through it
+      (owner's decision, December 2, 2026; see `MIGRATION_STATUS.md`).
 - [ ] `AdvancementField` (preparation island) reads the guide state from the body's `help6-off` class and
       `data-guide-mode9`, not from the store. It can read the ui store when preparation moves (step 6).
 
-- [ ] `render` and `go` chains (above). Routing moves to Vue Router in step 5.
+- [ ] `render` chain (above). Vue Router comes with the first screen that renders through a route component (step 6).
 - [ ] `data-action` is handled in shell code as well as in the main click handler (line 131).
 - [ ] Help and tooltips: `data-suppress-help` and `data-vue-tooltip` from five Vue components.
 - [ ] Notifications already go through `recordNotification`.

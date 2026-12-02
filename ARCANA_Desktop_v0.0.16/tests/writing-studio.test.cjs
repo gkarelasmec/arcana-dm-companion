@@ -170,7 +170,7 @@ test('world manuscript bridge uses the existing field only in Session Zero world
   const start = engine.indexOf('function writingTarget11')
   const end = engine.indexOf('async function writingImage11', start)
   const current = { id: 'zero', number: 0, data: { worldNotes: 'Legacy world notes' } }
-  const context = { session: () => current, route: 'wizard', step: 0, privateStoryFields11: {} }
+  const context = { session: () => current, ui: { route: 'wizard' }, step: 0, privateStoryFields11: {} }
   const target = vm.runInNewContext(engine.slice(start, end) + '\nwritingTarget11', context)
   assert.equal(target('zero', 'world').owner, current.data)
   assert.equal(target('zero', 'world').field, 'worldNotes')
@@ -189,7 +189,7 @@ test('location lore, journal and briefing writes retain owner identity, links an
   const session = { id: 'zero', number: 0, data: { journalNotes: [journal], briefings: { pc: briefing } } }
   let persist = false
   const context = {
-    session: () => session, route: 'wizard', step: 7, lib4: () => [location], members: () => [{ id: 'pc' }],
+    session: () => session, ui: { route: 'wizard' }, step: 7, lib4: () => [location], members: () => [{ id: 'pc' }],
     save: async () => persist, completionRevision: { value: 0 }, privateStoryFields11: {}, briefingWritingFields11: { narration: true },
   }
   const saveWriting = vm.runInNewContext(code + '\nsaveWritingDocument11', context)
