@@ -390,7 +390,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 3 (`migration/step-5-header`, not yet pushed):**
+- **Step 5, pull request 3 ([#36](https://github.com/gkarelasmec/arcana-dm-companion/pull/36), `migration/step-5-header`, open):**
   - The header's controls are Vue and Vuetify: `ArcanaHeader.vue` and the new `DmGuideControls.vue` (DM Guide toggle
     and detail level; the level is a `VSelect` instead of a native select). The footer is a `VFooter`. The toast message
     is the new `ArcanaToast.vue` (`VSnackbar`), timed by `showToast` in `src/composables/notifications.js`. The
@@ -1576,6 +1576,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 3 (`migration/step-5-header`): push approved by the owner; read CI on the pull request, then
+1. Step 5, pull request 3 (#36, `migration/step-5-header`): opened; read CI on it, then
    the owner merges it. After the merge, delete `tests/visual/approved.json`.
 2. After the owner's approval: step 5, pull request 4 (`migration/step-5-dialogs`).
