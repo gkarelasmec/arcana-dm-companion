@@ -12,13 +12,15 @@
 // The header's controls are Vue since pull request 3 (src/components/ArcanaHeader.vue and DmGuideControls.vue). It also
 // holds which of them show: the engine sets that, since it follows features still in the engine.
 //
+// Since pull request 4 it also names the shell's own open dialog, which src/components/DialogHost.vue shows.
+//
 // Temporary, while what the controls change is still in the engine: the engine reads this state and updates the page
 // itself (the body's `help6-off` and `focus10` classes and `data-guide-mode9`), as before. After a DM Guide change the
 // store has it do so at once, through the entry points `showGuide` and `showGuideMode`.
 // Read state; change it only through actions.
 
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, shallowRef } from 'vue'
 import { engineEntry } from '../legacy/engineEntries.js'
 import { readGuideMode, readGuideOn, writeGuideMode, writeGuideOn } from '../services/uiPreferences.js'
 
@@ -41,6 +43,10 @@ export const useUiStore = defineStore('ui', () => {
   const searchAvailable = ref(false)
   /** The header's "Recover saved data" button shows: the app is in recovery mode. Not stored. */
   const recoveryAvailable = ref(false)
+
+  /** The shell's open dialog, { id, name, props }, or null. `id` tells one opening from the next. Not stored. */
+  const dialog = shallowRef(null)
+  let dialogsOpened = 0
 
   // Code of features still in the engine that runs before each navigation (the engine's `go` layers). Not reactive.
   const navigationHooks = []
@@ -84,6 +90,15 @@ export const useUiStore = defineStore('ui', () => {
     recoveryAvailable.value = available
   }
 
+  /** Opens one of the shell's dialogs, by its name in DialogHost.vue, with that dialog's properties. */
+  function openDialog(name, props) {
+    dialog.value = { id: ++dialogsOpened, name, props }
+  }
+
+  function closeDialog() {
+    dialog.value = null
+  }
+
   /** Turns the writing wizards' focus mode on or off. */
   function setFocusMode(focused) {
     focusMode.value = focused
@@ -117,6 +132,7 @@ export const useUiStore = defineStore('ui', () => {
     controlsReady,
     searchAvailable,
     recoveryAvailable,
+    dialog,
     loadGuide,
     loadGuideMode,
     toggleGuide,
@@ -125,6 +141,8 @@ export const useUiStore = defineStore('ui', () => {
     showControls,
     setSearchAvailable,
     setRecoveryAvailable,
+    openDialog,
+    closeDialog,
     setRoute,
     beforeNavigate,
     go,

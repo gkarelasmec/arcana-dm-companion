@@ -234,3 +234,21 @@ describe('ui store navigation', () => {
     expect(ui.route).toBe('sessions')
   })
 })
+
+describe('shell dialog', () => {
+  it('holds one open dialog, telling each opening from the one before', () => {
+    setActivePinia(createPinia())
+    const ui = useUiStore()
+    expect(ui.dialog).toBeNull()
+
+    const props = { rows: [] }
+    ui.openDialog('campaign-search', props)
+    const first = ui.dialog
+    expect(first).toEqual({ id: first.id, name: 'campaign-search', props })
+    expect(first.props).toBe(props)
+    ui.closeDialog()
+    expect(ui.dialog).toBeNull()
+    ui.openDialog('campaign-search', props)
+    expect(ui.dialog.id).not.toBe(first.id)
+  })
+})

@@ -6,16 +6,16 @@ Handoff between sessions. The plan is [VUE_MIGRATION_PLAN.md](VUE_MIGRATION_PLAN
 
 ## Current position
 
-- **Step:** 5 (Shell and existing Vue), pull request 3 of 6. Pull requests 1 (#33, `5d0e87a`) and 2 (#34, `5a5b1fd`)
-  are merged, as is the audit fix #35 (`b26f117`). Step 4 is
+- **Step:** 5 (Shell and existing Vue), pull request 4 of 6, approved by the owner on December 3, 2026. Pull requests 1
+  (#33, `5d0e87a`), 2 (#34, `5a5b1fd`) and 3 (#36, `f4502b3`) are merged, as is the audit fix #35 (`b26f117`). Step 4 is
   complete: pull requests #24, #26, #27, #28, #30 and #31 and the Vuetify base styles fix (#29) are merged; CI passed
   on all seven jobs of #31. Steps 0 to 3 are complete: step 3's pull requests #18, #19, #21 and #22 and the feature
   guide's "How to move engine code" (#23) are merged. The owner's Windows check after step 3 went smoothly.
 - **Repository:** `gkarelasmec/arcana-dm-companion`. Locally, `origin` now points to it (it pointed to a repository
   that no longer resolves); the older remote name `gkarelasmec` points to the same place.
-- **Integration branch:** `migration/vue-vuetify`, at `b26f117` (merge of pull request #35).
-- **Work branch:** `migration/step-5-header`, from `b26f117`, in a Claude session worktree under
-  `.claude/worktrees/` (the owner works in `arcana-dm-companion`).
+- **Integration branch:** `migration/vue-vuetify`, at `f4502b3` (merge of pull request #36).
+- **Work branch:** `migration/step-5-dialogs`, from `f4502b3`, in the `arcana-dm-companion-claude` worktree (the owner
+  works in `arcana-dm-companion`).
 - **`main`:** `7ab24b1`, unchanged since the owner fast-forwarded it after #12 (November 30, 2026; checked again
   December 2). It has none of the integration branch's later commits and none of its own; bringing it up to date is
   the owner's call.
@@ -223,8 +223,8 @@ package.
 |----|--------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------|
 | 1  | `migration/step-5-ui-store`    | A `ui` store for focus mode, guide mode and DM Guide on/off (keys `arcana.guideMode9` and `arcana.help6` unchanged); this plan | Merged, #33  |
 | 2  | `migration/step-5-router`      | The ui store takes over `route` and the `go` chain (9 routes), synchronously; the live play and audio layers of `go` become navigation hooks in the same order. Vue Router is deferred to step 6 (see Decisions) | Merged, #34 |
-| 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | In progress |
-| 4  | `migration/step-5-dialogs`     | A Vue dialog host and the shell's own dialog (campaign search); the engine's shared dialog stays for features still in the engine | Planned |
+| 3  | `migration/step-5-header`      | Header and footer in Vuetify, with the controls the engine inserts at boot (DM Guide toggle, guide mode, search); notifications as a Vuetify snackbar and list | Merged, #36 |
+| 4  | `migration/step-5-dialogs`     | A Vue dialog host and the shell's own dialog (campaign search); the engine's shared dialog stays for features still in the engine | In progress |
 | 5  | `migration/step-5-controls`    | The library screens' native search field, filter and buttons in Vuetify (deferred in step 4)                        | Planned     |
 | 6  | `migration/step-5-close`       | Checklist ticks, feature guide, screenshot scenes                                                                    | Planned     |
 
@@ -390,7 +390,44 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 3 ([#36](https://github.com/gkarelasmec/arcana-dm-companion/pull/36), `migration/step-5-header`, open):**
+- **Step 5, pull request 4 ([#37](https://github.com/gkarelasmec/arcana-dm-companion/pull/37), `migration/step-5-dialogs`, open):**
+  - `DialogHost.vue` (new) shows the shell's own dialogs, one at a time, from `ui.dialog` (`openDialog`,
+    `closeDialog`; not stored). It behaves as the native dialog did: it appears at once, closes with Escape or Close but
+    not on a click outside, and returns the focus. The engine's shared dialog is unchanged.
+  - Campaign search is the first: `CampaignSearchDialog.vue` (Vuetify field, type list and checkbox; same text) and
+    `src/domain/campaignSearch.js` (the engine's `rank8`). Engine: `search7` collects the rows and calls
+    `ui.openDialog`; the `search10` layer became `linkFromSearch7`, `searchClosed7` and `openFromSearch7`, registered
+    as the entry points `linkFromSearch`, `searchClosed` and `openFromSearch`. Line count unchanged. Map: 663 bindings.
+  - `src/styles/legacy-dialog.css` (new): the legacy look for a Vuetify dialog, shared by the host and the notification
+    panel (moved out of `ArcanaNotifications.vue`).
+  - Notification panel: `capture-focus` is off while a shell dialog is open, and its opening no longer takes the focus
+    from the search.
+  - Visible differences: no DM Guide "?" beside the title; Vuetify field, type list (now 220px wide) and checkbox; the
+    dialog is about 22px shorter; the "Resource linked" toast shows sharply above the dialog instead of blurred behind;
+    the type list no longer prints the DM Guide's caption "“Scene” is a geographic reference point." (and the like)
+    under each type.
+  - Keyboard and focus differences: Tab stays inside the dialog; after a click outside, the focus is on the page body
+    (before: the dialog), and Escape and Tab still work; the type list takes the arrow keys once its opening animation
+    ends.
+  - Approved with the plan (December 3, 2026): the visible differences above except the type list's captions and sizes,
+    and a bug fix: an editor opened from a search result now has its wide layout and can remove attachments (the old
+    dialog's late `close` event undid both).
+  - Approved after the review of the result (December 3, 2026): the `campaign-search` screenshot, in
+    `tests/visual/approved.json` against `f4502b3`; and with a native popup open (for example an attachment preview),
+    Ctrl+K now does nothing, where before the search opened over it. It stays so until those popups move.
+  - Tests: `tests/e2e/campaign-search.spec.js` (new, 21 tests; the recording part was written and passed on the unchanged
+    app first), `tests/unit/campaign-search.spec.js` (new, 11), one test in `ui-store.spec.js`, and the screenshot scene
+    `campaign-search`. Changes to recorded tests: the type list is opened with a forced click (Vuetify draws the value
+    over its input); "All types" is chosen after scrolling the virtualized list to the top; the keyboard test waits for
+    the list's opening animation; the "over the notification panel" test waits for the panel first, and the cases
+    without a wait are a new test. No test from before this pull request changed.
+  - Also: `tests/visual/approved.json` (pull request 3) deleted and pull request 3 marked as merged.
+  - CI at `1382af0`: six jobs passed; "Check, test and build (windows-latest)" failed because `shell-header.spec.js`
+    didn't load. Both components used `legacy-dialog.css` through `<style src>`, for which `@vitejs/plugin-vue` 6.0.11
+    keeps one owner, so it failed or not by the order it processed them. In the app build the same mistake had given
+    the host's copy the notification panel's scope; it looked right through the panel's own copy. Fixed by importing
+    the stylesheet in each component's script.
+- **Step 5, pull request 3 ([#36](https://github.com/gkarelasmec/arcana-dm-companion/pull/36), `migration/step-5-header`, merged as `f4502b3`):**
   - The header's controls are Vue and Vuetify: `ArcanaHeader.vue` and the new `DmGuideControls.vue` (DM Guide toggle
     and detail level; the level is a `VSelect` instead of a native select). The footer is a `VFooter`. The toast message
     is the new `ArcanaToast.vue` (`VSnackbar`), timed by `showToast` in `src/composables/notifications.js`. The
@@ -420,11 +457,12 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - At the owner's request, the `arcana.css` selectors that aimed at a dropdown in the header, and at controls nothing
     creates, are removed: `#guideMode9`, `#storageHelp9`, `#prepMode`, `.guide-select-fix`, `.topright select` and
     `.topright .smartselect11`. Other parts of those rules are unchanged. The file's other unused rules weren't looked for.
-  - `tests/visual/approved.json` approves 47 screenshots against `b26f117`. Delete it after the merge.
+  - `tests/visual/approved.json` approved 47 screenshots against `b26f117`; deleted after the merge, in pull request 4.
   - CI at `ff224fa`: six jobs passed; the Linux screenshot job failed on `new-campaign-dialog`,
     `new-campaign-dialog-blank-title` and `delete-campaign-dialog`, 24 pixels each. A local pixel comparison of the three
     found differences only at the dropdown arrow, dimmed behind the dialog (below the comparison threshold on Windows).
     The owner approved adding them on December 3, 2026. The Linux images weren't viewed.
+  - CI at `e835861`: all seven jobs passed. Merged by the owner.
 - **Step 5, pull request 2 ([#34](https://github.com/gkarelasmec/arcana-dm-companion/pull/34), `migration/step-5-router`, merged as `5a5b1fd`):**
   - `src/stores/ui.js`: the ui store owns the route (`route`, the engine's `route`; starts at 'campaigns', as before)
     and navigation. Actions: `setRoute` (sets the route without drawing; the engine's boot line 623 calls it with
@@ -1021,6 +1059,26 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
+- Step 5, pull request 4, local, December 3, 2026, on Windows 11 with Node 24.14.0, before the first push:
+  - Before the change, on `f4502b3`: lint, format check, check, `map:check` and build passed; `npm test` 104 of 104,
+    unit 179 of 179, e2e 70 of 70 (the desktop tests weren't run at this point).
+  - After: lint, format check, check, `map:check` and build passed; `npm test` 104 of 104; unit 191 of 191; e2e 91 of
+    91; `test:electron` 3 of 3. The search and header browser tests passed 175 of 175 (5 repeats, 8 workers).
+  - `test:visual` against `f4502b3`: 10 scenes matched; `campaign-search` differs, as intended (approved afterwards). With
+    zero tolerance, the other 52 of 53 screenshots are pixel-identical on Windows. Linux wasn't run.
+  - The final search spec against the old build: 18 passed; the 3 tests for what the move changed failed.
+  - One-time scripts, kept outside the repository, comparing the old and new builds: the ranking rule in 40,000 made-up
+    cases (no difference); 578 states over random actions (two differences: the focus after a click outside, listed
+    above, and a toast sampled as it expired; timed separately, it lasts the same in both); layout at 7 window sizes
+    (same width, about 22px shorter; the notification panel measures the same).
+- Step 5, pull request 4, after the fix for the CI failure, local, December 3, 2026:
+  - The failure was reproduced by processing the two components in the failing order, and no longer happens.
+  - Lint, format check, check, `map:check` and build passed; `npm test` 104 of 104; unit 191 of 191, then 8 more
+    passing runs; e2e 91 of 91; `test:electron` 3 of 3; `test:visual` 11 of 11 against `f4502b3` with the approval.
+  - Built stylesheet, before and after: the header's rules moved a few lines, and the scoped second copy of the shared
+    rules is gone.
+  - With zero tolerance, `relationship-menu`, `relationship-dialog` and `zero-connections-graph` vary between runs of
+    one build, before the fix as after it. The other screenshots matched between the two builds.
 - Step 5, pull request 3, local, December 2, 2026, on Windows 11 with Node 24.14.0:
   - On the unchanged app (`b26f117`): lint, format check, check, `map:check` and build passed; `npm test` 104 of 104,
     unit 168 of 168, `npx playwright test` 55 of 55, `npm run test:electron` 3 of 3. The 13 header tests first written
@@ -1542,6 +1600,9 @@ By feature (pull request 2):
 
 - Header, toast and notifications (step 5, pull request 3): a screen reader's announcement of the toast, the dropdown
   and the panel; touch input; the save status texts other than saved and conflict.
+- Campaign search (step 5, pull request 4): a screen reader; touch input; typing with an input method (IME), including
+  whether Enter during composition opens a result; the desktop app's own window (the Electron tests don't open the
+  search); a real campaign with many resources.
 
 ## Known limits
 
@@ -1577,9 +1638,13 @@ By feature (pull request 2):
   menu. So was it before step 5. Fix as separate work?
 - The Vuetify dialogs of step 4 (New Campaign, Delete campaign) use a backdrop without the legacy 3px blur. Found while
   matching the notification panel; not changed. Intended?
+- Campaign search: "In this session" and the "· In session" label use what was linked when the search opened, so a
+  resource linked with "+ Use" isn't counted until it is reopened. Kept in step 5; fix as separate work?
+- The DM Guide gave the search's type list captions such as "“Scene” is a geographic reference point.". The move removes
+  them there. Whether other engine dropdowns show the same wasn't checked. Look into it?
 
 ## Next task
 
-1. Step 5, pull request 3 (#36, `migration/step-5-header`): read CI after the screenshot approval, then the owner
-   merges it. After the merge, delete `tests/visual/approved.json`.
-2. After the owner's approval: step 5, pull request 4 (`migration/step-5-dialogs`).
+1. Step 5, pull request 4 ([#37](https://github.com/gkarelasmec/arcana-dm-companion/pull/37)): read its CI, then the owner reviews and merges it. After the
+   merge, delete `tests/visual/approved.json`.
+2. After its merge and the owner's approval: step 5, pull request 5 (`migration/step-5-controls`).

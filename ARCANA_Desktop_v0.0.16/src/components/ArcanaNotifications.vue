@@ -2,7 +2,7 @@
 // The header's Notifications button and the list of recent messages, newest first. The dialog behaves as the native
 // <dialog> before it did: it closes with its button or Escape, not on a click outside, and focus returns to the button.
 //
-// The dialog's look is still the legacy `.dialog` rules (`all: revert-layer` removes Vuetify's own card styles).
+// The dialog's look is still the legacy `.dialog` rules (src/styles/legacy-dialog.css, shared with DialogHost.vue).
 import { computed, ref, watch } from 'vue'
 import { mdiBellOutline } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
@@ -12,7 +12,12 @@ import { VList, VListItem } from 'vuetify/components/VList'
 import { notifications } from '../composables/notifications.js'
 import { regionalLocale } from '../composables/regionalLocale.js'
 import { useReturnFocus } from '../features/library/returnFocus.js'
+import { useUiStore } from '../stores/ui.js'
+// Imported from the script, not with `<style src>`: the Vue plugin keeps one owner for a `src` stylesheet, so a second
+// component using it can fail to build, depending on which of the two it processes last.
+import '../styles/legacy-dialog.css'
 
+const ui = useUiStore()
 const isOpen = ref(false)
 const lastRead = ref(0)
 const close = ref(null)
@@ -30,13 +35,20 @@ function closePanel() {
   isOpen.value = false
 }
 
-// Escape closes the panel only when it is on top: the campaign search (Ctrl+K) is a native dialog that opens over it.
-function onEscape() {
-  if (!document.querySelector('dialog[open]')) closePanel()
+// Escape closes the panel only when it is on top. The engine's native dialog can open over it (a resource opened from
+// the campaign search); the search itself is a Vuetify dialog, which Vuetify stacks above the panel.
+// A key press the search above has already taken is left alone.
+function onEscape(event) {
+  if (!event.defaultPrevented && !document.querySelector('dialog[open]')) closePanel()
 }
 
-function focusClose() {
-  close.value?.$el.focus()
+// The panel takes the focus once it has opened. The campaign search (Ctrl+K) can open above it, even while it is still
+// opening, and Vuetify would then move the focus back into the panel, which the native dialog didn't allow: so the panel
+// doesn't capture the focus while a shell dialog is open (`capture-focus`), and here the focus goes back to the search.
+function onAfterEnter() {
+  const search = ui.dialog ? document.activeElement : null
+  if (search) queueMicrotask(() => search.focus({ preventScroll: true }))
+  else close.value?.$el.focus()
 }
 
 watch(notifications, ([latest]) => {
@@ -55,13 +67,14 @@ watch(notifications, ([latest]) => {
     width="auto"
     persistent
     no-click-animation
+    :capture-focus="!ui.dialog"
     scrim="rgba(8, 8, 12, 0.72)"
     opacity="1"
-    class="notification-overlay"
+    class="legacy-dialog-overlay"
     aria-labelledby="notification-title"
     data-suppress-help
     @keydown.esc="onEscape"
-    @after-enter="focusClose"
+    @after-enter="onAfterEnter"
     @after-leave="restore"
   >
     <VCard class="dialog notification-panel" data-suppress-help>
@@ -114,32 +127,6 @@ watch(notifications, ([latest]) => {
 
 <!-- Not scoped: the dialog renders outside this component. -->
 <style>
-.notification-overlay .v-card.notification-panel {
-  all: revert-layer;
-  overflow: auto;
-}
-.notification-overlay > .v-overlay__scrim {
-  backdrop-filter: blur(3px);
-}
-/* No margin or limits of Vuetify's around the card: the legacy `.dialog` rules size it, as they sized the dialog. */
-.notification-overlay.v-dialog > .v-overlay__content {
-  max-width: none;
-  max-height: none;
-  margin: 0;
-}
-.notification-panel .actions .v-btn {
-  all: revert-layer;
-}
-.notification-panel .actions .v-btn__overlay,
-.notification-panel .actions .v-btn__underlay {
-  display: none;
-}
-.notification-panel .actions .v-btn__content {
-  display: contents;
-}
-.notification-panel .actions .v-btn.v-btn::after {
-  content: none;
-}
 .notification-panel .notification-list {
   all: revert-layer;
   display: block;
