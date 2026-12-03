@@ -5,6 +5,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { markRaw } from 'vue'
+import { VSelect } from 'vuetify/components/VSelect'
 import { createVuetify } from 'vuetify'
 import CampaignLibrary from '../../src/features/library/CampaignLibrary.vue'
 import { connectEngine } from '../../src/legacy/engineEntries.js'
@@ -99,6 +100,22 @@ describe('CampaignLibrary', () => {
     await search.setValue('nothing matches')
     expect(names(library)).toEqual([])
     expect(library.find('.newcard').exists()).toBe(true)
+  })
+
+  it('combines status and search and sorts without changing stored order', async () => {
+    const library = render()
+    const [status, order] = library.findAllComponents(VSelect)
+    await order.vm.$emit('update:modelValue', 'Most sessions')
+    expect(library.findAll('article')[0].text()).toContain('4 sessions')
+    expect(storage.database.campaigns.map(c => c.id)).toEqual(['a', 'b'])
+    await status.vm.$emit('update:modelValue', 'Under Preparation')
+    expect(names(library)).toEqual(['Lantern Coast'])
+    await library.get('#search').setValue('absent')
+    expect(library.get('[role="status"]').text()).toContain('No campaigns match')
+    await library.get('#search').setValue('')
+    await status.vm.$emit('update:modelValue', 'All campaigns')
+    await order.vm.$emit('update:modelValue', 'Library order')
+    expect(names(library)[0]).toBe('Lantern Coast')
   })
 
   it('opens a campaign through the store', async () => {
