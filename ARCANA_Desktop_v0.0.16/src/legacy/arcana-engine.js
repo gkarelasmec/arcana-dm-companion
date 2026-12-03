@@ -190,6 +190,7 @@ const projectedFields=new Map([
  ['themes',{step:0,kind:'multi'}],
  ['inspirations',{step:0,kind:'multi'}],
  ['balance',{step:0,kind:'multi'}],
+ ['structure',{step:7,kind:'choice'}],
  ['sources',{step:3,kind:'multi'}],
 ]);
 let pendingProjectedField=null;
@@ -443,10 +444,14 @@ function startingLocation11(target) {
   };
 }
 function campaignFrameworkFields11() {
+  const target = session();
   const type = data().campaignType || '';
   return {
     heading: campaignStoryHeadings().framework,
-    core: fields([A('campaignType','Campaign Type','Homebrew Campaign|Official Published Adventure|Modified Published Adventure|Third-Party Adventure|Combined Published Adventures|Anthology Campaign|Sequel Campaign|Prequel Campaign|One-Shot Adventure|Mini-Campaign',{refresh:true}),A('scale','Campaign Scale','Personal|Local|Regional|Kingdom|Continental|Global|Planar|Multiversal'),M('focus','Narrative Focus','Character-Driven|World-Driven|Event-Driven|Villain-Driven|Mystery-Driven|Faction-Driven'),A('structure','Story Structure','Linear Narrative|Branching Narrative|Sandbox / Open World|Chapter-Based Narrative|Episodic / Anthology|Hybrid Narrative|Mystery-Driven|West Marches|Hexcrawl|Dungeon Crawl|Political Intrigue|Hub & Spoke|Parallel Storylines|Emergent Storytelling')]),
+    structure: target.data.structure || '',
+    structures: opts('Linear Narrative|Branching Narrative|Sandbox / Open World|Chapter-Based Narrative|Episodic / Anthology|Hybrid Narrative|Mystery-Driven|West Marches|Hexcrawl|Dungeon Crawl|Political Intrigue|Hub & Spoke|Parallel Storylines|Emergent Storytelling'),
+    saveStructure: value => session() === target && saveProjectedField(target.id, {path:'structure',value}),
+    core: fields([A('campaignType','Campaign Type','Homebrew Campaign|Official Published Adventure|Modified Published Adventure|Third-Party Adventure|Combined Published Adventures|Anthology Campaign|Sequel Campaign|Prequel Campaign|One-Shot Adventure|Mini-Campaign',{refresh:true}),A('scale','Campaign Scale','Personal|Local|Regional|Kingdom|Continental|Global|Planar|Multiversal'),M('focus','Narrative Focus','Character-Driven|World-Driven|Event-Driven|Villain-Driven|Mystery-Driven|Faction-Driven')]),
     earlier: fields([M('premise','Campaign Premise','Save the World|Ancient Prophecy|Rise of an Empire|Fall of a Kingdom|Revenge|Great Expedition|Forbidden Knowledge|Lost Civilization'),T('premiseNotes','Premise Details'),M('conflict','Central Conflict','Good vs Evil|War Between Kingdoms|Divine Conflict|Political Conspiracy|Supernatural Threat|Civil War|Rebellion|Ancient Evil Awakening|Planar Invasion'),T('conflictNotes','Conflict Details'),M('stakes','Campaign Stakes',"Personal Survival|Family & Legacy|Community Survival|Kingdom's Fate|Destruction of the World|Divine Balance|Reality Itself"),T('synopsis','Story Synopsis'),T('objectives','Campaign Objectives'),T('structureNotes','Structure Notes'),...(type.includes('Published')?[type.startsWith('Combined')?M('adventureTitles','Published Adventures',adventures.join('|')):A('adventureTitle','Published Adventure',adventures.join('|'))]:[])]),
   };
 }

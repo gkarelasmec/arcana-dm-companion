@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { mdiArrowLeft, mdiCheckboxBlankOutline, mdiCheckboxMarked } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 import ArcanaButton from '../components/ArcanaButton.vue'
+import CampaignStructure from '../components/CampaignStructure.vue'
 import RulesConfiguration from './RulesConfiguration.vue'
 import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
@@ -350,6 +351,7 @@ async function toggleFocus() {
         <section v-if="campaignFramework" class="sectionpanel">
           <h2>{{ campaignFramework.heading }}</h2>
           <div v-html="campaignFramework.core"></div>
+          <CampaignStructure :model="campaignFramework" />
           <VAutocomplete v-if="startingLocation.items.length || locationId"
             label="Starting location (optional)" :items="startingLocation.items" item-title="label" item-value="id"
             :model-value="locationId" :disabled="savingLocation" variant="outlined" clearable
@@ -475,7 +477,7 @@ async function toggleFocus() {
       <div class="workfoot">
         <div>
           <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-action="backStep" :disabled="activeStep.id === 0">← Back</component>
-          <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-action="exitWizard">Save &amp; Exit</component>
+          <component :is="wizardButton" :kind="preparation ? undefined : 'secondary'" :class="preparation ? 'ghost' : undefined" data-action="exitWizard">Save &amp; Exit</component>
         </div>
         <div>
           <template v-if="activeStep.id === finalStepId">
