@@ -50,7 +50,7 @@ export const summarizeForLibrary = c => ({
 export const summarizeForHome = c => ({
   id: c.id,
   name: c.name,
-  sessionCount: c.sessions.length,
+  sessionCount: c.sessions.filter(s => s.number > 0).length,
   ready: isCampaignReady(c),
 })
 

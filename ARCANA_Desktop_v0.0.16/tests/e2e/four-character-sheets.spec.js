@@ -1,0 +1,47 @@
+import { createCampaign, expect, expectStored, openApp, openCampaign, test } from './arcana.js'
+
+const sheet = (name, value) => {
+  const fields = [
+    ['Text1', '26.1819 743.491 244.473 758.677', value],
+    ['Text6', '25.0909 722.764 143.891 735.818', 'Sage'],
+    ['Text7', '148.364 722.764 245.127 735.818', 'Wizard'],
+    ['Text8', '24.6546 701.382 143.455 714.873', 'High Elf'],
+    ['Text9', '148.364 700.727 245.564 714.873', 'Evoker'],
+    ['Text11', '262.255 726.909 289.2 748.909', '3'],
+    ['Text100', '413.018 469.236 585.272 487.309', 'Neutral'],
+  ]
+  const widgets = fields.map(
+    ([field, rect, text], index) =>
+      `${index + 1} 0 obj << /Subtype /Widget /Rect [${rect}] /T (${field}) /FT /Tx /V (${text}) >> endobj`,
+  )
+  return { name, mimeType: 'application/pdf', buffer: Buffer.from(['%PDF-1.7', ...widgets, '%%EOF'].join('\n')) }
+}
+
+test('four party members retain their own PDF and character name after reopening', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Four Lanterns')
+  await page.locator('[data-action="beginZero"]').click()
+  const party = () => page.locator('[data-step="4"]').click()
+  await party()
+  await page.getByRole('combobox', { name: /Party Size/ }).click()
+  await page.getByRole('option', { name: /^4(?: |$)/ }).click()
+  for (let index = 0; index < 4; index++) {
+    await page.locator(`[data-member="${index}"]`).first().click()
+    const [picker] = await Promise.all([
+      page.waitForEvent('filechooser'),
+      page.getByRole('button', { name: 'Upload Character Sheet' }).press('Enter'),
+    ])
+    await picker.setFiles(sheet(`member-${index}.pdf`, `Lantern ${index}`))
+    await expect(page.locator(`#x-members-${index}-name`)).toHaveValue(`Lantern ${index}`)
+  }
+  await expectStored(page, 'member-3.pdf')
+  await page.reload()
+  await openCampaign(page, 'Four Lanterns')
+  await party()
+  for (let index = 0; index < 4; index++) {
+    await page.locator(`[data-member="${index}"]`).first().click()
+    const block = page.locator('.attach').filter({ has: page.locator(`#character-sheet-${index}`) })
+    await expect(block).toContainText(`member-${index}.pdf`)
+    await expect(page.locator(`#x-members-${index}-name`)).toHaveValue(`Lantern ${index}`)
+  }
+})

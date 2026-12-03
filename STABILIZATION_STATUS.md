@@ -65,3 +65,86 @@ Installation from a private checkout or archive that includes the stabilization 
 Prioritize feedback on Campaign Story save responsiveness, toolbar clarity and keyboard operation, the Player Preparation Kit placement, report privacy, regional formatting, and recovery with synthetic attachments. STAB-001 remains open. Advancement requires maintainer visual and restore acceptance before further rollout. Break Frequency remains optional pending a decision. PDF, Word, printing and backup acceptance still apply, as do the documented build-size and packaging advisory items.
 
 Validation: 101 tests, application checks, production build and git diff validation passed. Windows visual acceptance has not been performed for this revision.
+
+## Session Zero UX review — November 30, 2026
+
+Product branch: feature/session-zero-ux-stabilization, based on synchronized main at 7ab24b15f018243b76c411ae375c00a4c8356aa9. The application behavior and migration handoff remain separate. Review & Finalize is outside this mission.
+
+| Area | Status and next acceptance |
+| --- | --- |
+| STAB-001 | Persistence hardening retained. Controlled Windows acceptance remains open. |
+| STAB-002/003 | Existing Players & Party kit placement and shared Writing Studio redesign retained. Manual visual acceptance remains open. |
+| STAB-004 | Existing tracker uses this ID for live/disposable storage verification. The Relationship Network gate is tracked separately under STAB-006. No live storage was inspected. |
+| STAB-005 | Reserved. No historical definition was found in the tracked baseline, so no existing meaning was reassigned. |
+| STAB-006 — Relationship Network repair | Fixed the dropdown overlay in the existing Vue editor by attaching it to the enclosing native dialog. A mounted browser test reproduced the missing in-dialog option before the fix and verified selection, save, reload and removal afterward. Scoped field styling keeps Vuetify's outline as the field border. |
+| STAB-008 — Shared UI defects | Legacy generic input, button, dialog and focus rules are confirmed in source. Their contribution to all reported symptoms is still to be verified screen by screen. Global scoping is already part of the Vue foundation plan and should be coordinated with TakisMa. |
+| 01 Campaign, World & Tone | Compact cover layout and map metadata disclosure implemented. Stable-ID entity collections and Theme & Tone controls remain pending. Unify locations through the existing registry. Preserve legacy prose until the DM confirms conversion. |
+| 02 Rules & Configuration | Compact presentation and Allowed Sources chips remain pending. Advancement rollout remains gated. |
+| 03 Players & Party | Kit placement is already implemented. Reconcile visible character groups and legacy dossier affordances with the four-area specification. |
+| 04 Table Agreements & Logistics | Compact boundaries and logistics remain pending. The product specification authorizes removing Break Frequency from normal editing while retaining stored data. Keep Additional Agreements & DM Notes intact. |
+| 05 Campaign Story | Progressive framework, opening, antagonist cards, Campaign Roadmap and secrets remain pending. Preserve one manuscript and the existing handoff. |
+| 06 Party Connections | Shared editor stabilization started. Graph-first layout, dossiers, history and filters require coordinated review before redesign. |
+| 07 Session Zero Journal | STAB-007: Attendance, Session Notes and Before Session 1 are the primary areas. Discussion and quick decisions are collapsed separately. Group the remaining tools and measure the two-minute target. Preserve report generation. |
+
+
+### Acceptance boundaries
+
+- STAB-006 gates UX-019 through UX-023. Verify both relationship menus, keyboard focus, graph movement, reload and dossier parity before a graph-first redesign.
+- STAB-007 tracks Journal usability separately from storage. The compact default path reuses the existing notes, task and attendance records. Legacy supplemental tools still share a collapsed panel until the engine projection can be split in an agreed slice.
+- STAB-008 tracks the styles and numbering. The confirmed relationship menu issue is separate from legacy global selectors affecting Vuetify descendants. Reproduce gray backgrounds, labels, outlines and expansion titles per component before widening a CSS fix. Reconcile numbered Journal legacy panels with Vue headings before changing the shared numbering contract.
+
+Validation: 101 Node tests, 28 Vitest tests, and 39 mounted Playwright tests passed. New browser coverage verifies cover upload and the map metadata disclosure, the Journal default layout and explicit attendance, and relationship option selection and persistence. Lint, format, source, engine-map, production build and Git diff checks passed. Windows Electron visual acceptance and the two-minute usability test remain open.
+
+## Session Zero UX requirement traceability
+
+The mission explicitly numbers UX-016 and UX-019 through UX-023 and cites UX-024 through UX-029 as a group. Other row assignments below are provisional traceability labels for approved mission text. They do not introduce additional acceptance criteria. STAB-004 retains its storage definition and STAB-005 stays reserved.
+
+| ID | Approved scope | Status and evidence | Remaining work or dependency | Manual acceptance |
+| --- | --- | --- | --- | --- |
+| UX-001 | Compact cover thumbnail with Replace and Remove | Implemented in CampaignCoverField. Mounted upload passes. | Verify replacement and removal with a restored cover. | Check layout and feedback at narrow widths. |
+| UX-002 | Significant Locations as stable-ID records | Partial. Existing Campaign Locations library is available in Campaign Story. | World & Setting integration requires agreement on engine projection. Preserve imported text. | Create and link 50 locations. |
+| UX-003 | Factions and Organizations as shared records | Pending. Existing entities remain available. | Agree how World & Setting opens the existing registry. | Import legacy prose and confirm conversion explicitly. |
+| UX-004 | Important Characters as shared records | Pending. Existing roster/NPC records retained. | Agree projection and shared creation path. | Verify no duplicate NPC on reuse. |
+| UX-005 | Hidden Truths label, preserve free text | Pending. Legacy field markup is engine-owned. | Include in approved World & Setting projection slice. | Existing and imported text remain editable. |
+| UX-006 | World Map Gallery | Partial. Compact rows, category, local file-type icons and metadata disclosure. Mounted upload and Manage flow. | Actual image thumbnails require scoped existing-asset read access from the engine. | Replace a linked map and reopen a restored backup offline. |
+| UX-007 | Five optional Theme & Tone multi-selects | Pending. Existing fields and values preserved. | Legacy migration and Advancement acceptance gate. | Search, chips, keyboard and custom values. |
+| UX-008 | Compact Rules & Configuration | Pending. Existing fields and Advancement pilot retained. | Confirm pilot acceptance before common-control rollout. | Compare original controls and restored values. |
+| UX-009 | Allowed Sources search, chips and quick groups | Pending. Legacy groups and clear action retained. | Shared multi-select contract and Advancement gate. | Verify rulesets, custom items and Clear All. |
+| UX-010 | Four character work areas and access to saved detail | Partial. Existing character dossier retains legacy data. | Agree grouping projection where engine-owned. | Import a sheet, inspect older fields and verify private notes. |
+| UX-011 | Optional Player Preparation Kit only in Players & Party | Implemented before this slice. Existing placement regression. | No further implementation identified. | Verify offline Chronicle and ruleset-specific links. |
+| UX-012 | Compact Table Agreements and consistent consent controls | Partial. Existing Vue boundaries use compact responsive rows; agreements retain their existing controls. | Agreements controls need accepted shared dropdown and projection. | Verify blank versus explicit choice and notes. |
+| UX-013 | Core logistics with optional details, remove Break Frequency editing | Blocked pending coordination. CSS-only hiding was removed. | Agree the owning logistics migration slice with TakisMa. Omit the editor there and preserve the stored value and regional display. | Check keyboard and restored old saves. |
+| UX-014 | Compact framework, one manuscript | Partial. Existing private framework context and manuscript retained. | Agree changes to legacy field projection before regrouping. | Verify rich/imported text and no duplication. |
+| UX-015 | Minimal opening and Session 1 handoff | Partial. Existing stable location and rich opening reference retained. | Compact the legacy opening controls in an agreed slice. | Verify branching starts and private handoff. |
+| UX-016 | Progressive Campaign Roadmap | Partial. Arc IDs, resources, milestones and Writing Studio exist. | Change legacy story record projection with TakisMa; keep optional developmental fields. | Empty, one and multiple arcs; never auto-advance. |
+| UX-017 | Minimal antagonists and secrets | Partial. Existing dossier lifecycle and knowledge links retained. | Agree compact legacy dossier and creation projections. | Verify minimal inputs and private defaults. |
+| UX-018 | Unified campaign Location Registry | Partial. Catalog, map links and lore exist. | Surface same IDs from World & Setting and Story. | Verify cross-workspace navigation and attachment links. |
+| UX-019 | Graph-first Relationship Network | Gated by STAB-006. Existing canvas identity retained. | Verify repairs, then obtain joint layout review. | Large graph, drag, zoom, fit and fullscreen. |
+| UX-020 | Compact Relationship Editor | Partial. Existing Vue editor corrected to keep dropdowns in the dialog. | Advanced disclosure and visual acceptance. | Tab/arrow selection and dark dialog styling. |
+| UX-021 | Compact Connection Dossiers using existing records | Partial. Shared edge editor exists. | Graph-first layout and legacy dossier projection. | Edit from both entry points and refresh. |
+| UX-022 | Preserve history and avoid inferred events | Partial. Existing history and legacy timeline retained. | Progressive presentation after STAB-006. | Inspect private history after edit and restore. |
+| UX-023 | Search toolbar and optional network filters | Partial. Existing filters available. | Graph-first placement and shared review. | Test combined filters without changing permissions. |
+| UX-024 | Compact attendance, explicit confirmation | Implemented default Journal area. Mounted test covers unconfirmed Mark All and explicit confirmation. | Keep historical roster data unchanged. | Time mixed attendance entry. |
+| UX-025 | One primary DM-only Session Notes editor | Implemented default Journal area. Mounted test verifies private note persistence. | Legacy note access remains in supplemental panel. | Verify rich notes and report isolation. |
+| UX-026 | Optional Before Session 1 checklist | Implemented default Journal area. Mounted test covers quick add and persistence. | Confirm usability with a realistic task list. | Edit, reopen and confirm deletion. |
+| UX-027 | Grouped optional Discussion Guide | Implemented grouped built-in and custom topics with separate availability and discussion state. | Verify legacy custom and excluded topics on restore. | Time optional lookup and explicit check. |
+| UX-028 | Roster-first briefings, knowledge and permissions | Partial. Existing selection and distinct private/publication controls retained. | Split shared supplemental engine projection into meaningful panels. | Verify wrong-recipient exclusion and empty roster. |
+| UX-029 | Optional details, attachments and decisions; two-minute workflow | Partial. Decisions collapsed. Legacy supplemental tools remain grouped; reports retained. | Agree how to split engine-projected sections. | Time the default flow and verify report entry. |
+
+Review & Finalize remains outside this mission. STAB-001 stays open pending controlled Windows acceptance.
+
+### Follow-up stabilization evidence
+
+Remote main still matches the product branch base. TakisMa's single-root slice is on origin/migration/vue-vuetify (PR #13), and the CSS audit and legacy cascade-layer work are on origin/migration/step-2-css. Neither was integrated into this product branch.
+
+A mounted accessibility snapshot showed the Relationship Editor's Character visibility input announced as "Filter by location." That reproduces a label association collision between separate Vue mounts. The existing dialog now supplies explicit IDs to all four inputs. The repair stays within the Vue component. Follow the single-root migration for a general solution; do not start a new app root or a global ID allocator here.
+
+The map list uses file-type icons. Real thumbnails still need an approved, scoped read of existing attachment bytes. Do not store a second image or open IndexedDB from Vue. Break Frequency remains visible in optional logistics pending an approved change to the owning projection. Product approval to remove the control remains recorded. The existing Content Boundaries controls remain explicit and now flow in responsive rows.
+
+The Vue Journal now groups discussion topics under Campaign & World, Rules & Characters, Table Agreements and Next Adventure, with unrecognized topics under Custom topics. Existing topic keys and explicit check semantics are unchanged. With TakisMa, agree a minimal thumbnail read operation, the remaining Journal panel projections, and the cross-screen CSS/numbering boundary. Preserve the Advancement gate while planning the shared multi-select work.
+
+Follow-up mounted validation: 7/7 targeted Playwright tests passed. Keyboard selection in both relationship fields, zero native input border and transparent input background, graph drag/reload, and dossier visibility parity are verified. The Journal test detected legacy help markers changing the accessible category heading names; the Vue tools region now opts out of legacy help decoration. Group headings, explicit discussion checks, blank versus chosen boundaries are verified. The earlier Break Frequency CSS workaround was subsequently removed under the architectural compliance requirement. Node 101, Vitest 28, lint, formatting and source checks passed during the slice; the final engine-map check and Playwright production build also passed. Windows visual acceptance remains open.
+
+The Architecture Coordination Report (ARCHITECTURE_COORDINATION_REPORT.md) lists blocked UX items, ownership, permitted approaches and approvals. Mounted evidence confirms the Journal 07.4 gap and Custom topic native field styling. UX-020 now keeps Status under Optional relationship details. The Journal projection and graph-first redesign remain gated.
+
+Architecture-compliant pass: 8 targeted mounted Playwright tests passed. The Custom topic field now computes transparent with a 0 px native border and retains keyboard focus. The sampled title and label defects were not reproduced. Journal number 07.4 remains open for projection coordination.

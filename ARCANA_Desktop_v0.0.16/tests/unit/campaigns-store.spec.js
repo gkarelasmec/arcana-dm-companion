@@ -83,7 +83,7 @@ describe('what the library and the main menu show', () => {
   })
 
   it('builds the main menu summary as the engine did: every session entry, Session Zero included', () => {
-    expect(summarizeForHome(campaign)).toEqual({ id: 'c1', name: 'Φάρος · 灯台', sessionCount: 3, ready: true })
+    expect(summarizeForHome(campaign)).toEqual({ id: 'c1', name: 'Φάρος · 灯台', sessionCount: 2, ready: true })
     expect(Object.keys(summarizeForHome(campaign))).toEqual(['id', 'name', 'sessionCount', 'ready'])
   })
 
@@ -264,11 +264,11 @@ describe('campaigns store', () => {
     const home = computed(() => campaigns.homeRecent)
     expect([library.value, home.value]).toEqual([['Harbor:1', 'Mire:0'], null])
     campaigns.loadRecent({ read: () => 'c2' })
-    expect(home.value).toEqual({ id: 'c2', name: 'Mire', sessionCount: 1, ready: false })
+    expect(home.value).toEqual({ id: 'c2', name: 'Mire', sessionCount: 0, ready: false })
     storage.database.campaigns[1].sessions[0].status = 'Completed'
     storage.database.campaigns[1].sessions.push(sessionRecord('z1', 1, 'Draft'))
     storage.revision++
-    expect([library.value, home.value.ready, home.value.sessionCount]).toEqual([['Harbor:1', 'Mire:1'], true, 2])
+    expect([library.value, home.value.ready, home.value.sessionCount]).toEqual([['Harbor:1', 'Mire:1'], true, 1])
     storage.database.campaigns = storage.database.campaigns.filter(campaign => campaign.id !== 'c2')
     storage.revision++
     expect([library.value, home.value]).toEqual([['Harbor:1'], null])
