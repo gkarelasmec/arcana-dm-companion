@@ -75,7 +75,7 @@ describe('CampaignHome', () => {
 
     const button = home.find('[data-open-c]')
     expect(button.attributes('data-open-c')).toBe('made-up-id')
-    expect(home.text()).toContain('1 recorded session entries · Foundation in progress')
+    expect(home.text()).toContain('0 adventure sessions · Foundation in progress')
     expect(home.text()).toContain('1 local campaign(s)')
 
     storage.database.campaigns[0].sessions[0].status = 'Completed'
