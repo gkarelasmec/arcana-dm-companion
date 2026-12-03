@@ -56,11 +56,11 @@ function choose(action) {
         <div class="eyebrow">Last opened campaign</div>
         <h2>{{ recent.name }}</h2>
         <p>
-          {{ recent.sessionCount }} recorded session entries ·
+          {{ recent.sessionCount }} adventure {{ recent.sessionCount === 1 ? 'session' : 'sessions' }} ·
           {{ recent.ready ? 'Campaign ready' : 'Foundation in progress' }}
         </p>
       </div>
-      <button class="primary" :data-open-c="recent.id" @click="campaigns.open(recent.id)">Continue campaign →</button>
+      <button class="primary" :data-open-c="recent.id" @click="campaigns.open(recent.id)">{{ recent.ready ? 'Open campaign overview' : 'Continue foundation' }} →</button>
     </section>
     <div class="headingrow">
       <h2>Your workspace</h2>
@@ -88,7 +88,6 @@ function choose(action) {
         ><small>{{ action.description }}</small>
       </button>
     </div>
-    <p class="small" style="margin-top: 28px">Offline workspace · DM only · Physical dice</p>
     <NewCampaignDialog v-model="creating" />
   </div>
 </template>
