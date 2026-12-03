@@ -12,6 +12,9 @@ import { VDialog } from 'vuetify/components/VDialog'
 import CampaignSearchDialog from './CampaignSearchDialog.vue'
 import { useReturnFocus } from '../features/library/returnFocus.js'
 import { useUiStore } from '../stores/ui.js'
+// Imported from the script, not with `<style src>`: the Vue plugin keeps one owner for a `src` stylesheet, so a second
+// component using it can fail to build, depending on which of the two it processes last.
+import '../styles/legacy-dialog.css'
 
 const dialogs = {
   'campaign-search': { component: CampaignSearchDialog, titleId: 'campaignSearchTitle' },
@@ -79,5 +82,3 @@ function onEscape(event) {
     </VCard>
   </VDialog>
 </template>
-
-<style src="../styles/legacy-dialog.css"></style>

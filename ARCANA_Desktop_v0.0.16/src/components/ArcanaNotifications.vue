@@ -13,6 +13,9 @@ import { notifications } from '../composables/notifications.js'
 import { regionalLocale } from '../composables/regionalLocale.js'
 import { useReturnFocus } from '../features/library/returnFocus.js'
 import { useUiStore } from '../stores/ui.js'
+// Imported from the script, not with `<style src>`: the Vue plugin keeps one owner for a `src` stylesheet, so a second
+// component using it can fail to build, depending on which of the two it processes last.
+import '../styles/legacy-dialog.css'
 
 const ui = useUiStore()
 const isOpen = ref(false)
@@ -122,7 +125,6 @@ watch(notifications, ([latest]) => {
 }
 </style>
 
-<style src="../styles/legacy-dialog.css"></style>
 <!-- Not scoped: the dialog renders outside this component. -->
 <style>
 .notification-panel .notification-list {

@@ -422,6 +422,11 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
     the list's opening animation; the "over the notification panel" test waits for the panel first, and the cases
     without a wait are a new test. No test from before this pull request changed.
   - Also: `tests/visual/approved.json` (pull request 3) deleted and pull request 3 marked as merged.
+  - CI at `1382af0`: six jobs passed; "Check, test and build (windows-latest)" failed because `shell-header.spec.js`
+    didn't load. Both components used `legacy-dialog.css` through `<style src>`, for which `@vitejs/plugin-vue` 6.0.11
+    keeps one owner, so it failed or not by the order it processed them. In the app build the same mistake had given
+    the host's copy the notification panel's scope; it looked right through the panel's own copy. Fixed by importing
+    the stylesheet in each component's script.
 - **Step 5, pull request 3 ([#36](https://github.com/gkarelasmec/arcana-dm-companion/pull/36), `migration/step-5-header`, merged as `f4502b3`):**
   - The header's controls are Vue and Vuetify: `ArcanaHeader.vue` and the new `DmGuideControls.vue` (DM Guide toggle
     and detail level; the level is a `VSelect` instead of a native select). The footer is a `VFooter`. The toast message
@@ -1054,7 +1059,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     `npm run test:electron` 3 of 3.
   - Pushed as `567d5ac` (the remote branch was checked to point to it) and opened as #24. CI on `8e25958`: all seven
     jobs passed. Merged by the owner as `d76c62f`.
-- Step 5, pull request 4, local, December 3, 2026, on Windows 11 with Node 24.14.0, not yet run in CI:
+- Step 5, pull request 4, local, December 3, 2026, on Windows 11 with Node 24.14.0, before the first push:
   - Before the change, on `f4502b3`: lint, format check, check, `map:check` and build passed; `npm test` 104 of 104,
     unit 179 of 179, e2e 70 of 70 (the desktop tests weren't run at this point).
   - After: lint, format check, check, `map:check` and build passed; `npm test` 104 of 104; unit 191 of 191; e2e 91 of
@@ -1066,6 +1071,14 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     cases (no difference); 578 states over random actions (two differences: the focus after a click outside, listed
     above, and a toast sampled as it expired; timed separately, it lasts the same in both); layout at 7 window sizes
     (same width, about 22px shorter; the notification panel measures the same).
+- Step 5, pull request 4, after the fix for the CI failure, local, December 3, 2026:
+  - The failure was reproduced by processing the two components in the failing order, and no longer happens.
+  - Lint, format check, check, `map:check` and build passed; `npm test` 104 of 104; unit 191 of 191, then 8 more
+    passing runs; e2e 91 of 91; `test:electron` 3 of 3; `test:visual` 11 of 11 against `f4502b3` with the approval.
+  - Built stylesheet, before and after: the header's rules moved a few lines, and the scoped second copy of the shared
+    rules is gone.
+  - With zero tolerance, `relationship-menu`, `relationship-dialog` and `zero-connections-graph` vary between runs of
+    one build, before the fix as after it. The other screenshots matched between the two builds.
 - Step 5, pull request 3, local, December 2, 2026, on Windows 11 with Node 24.14.0:
   - On the unchanged app (`b26f117`): lint, format check, check, `map:check` and build passed; `npm test` 104 of 104,
     unit 168 of 168, `npx playwright test` 55 of 55, `npm run test:electron` 3 of 3. The 13 header tests first written

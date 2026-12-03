@@ -254,7 +254,8 @@ layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dia
 - Return focus to the control that opened it (`useReturnFocus` in `src/features/library/returnFocus.js`). Vuetify
   does this only for dialogs opened through its activator slot.
 - `scrim="#08080c"` and `opacity="0.72"` match the legacy backdrop's color. For its blur and the legacy look of the card
-  and buttons, use `src/styles/legacy-dialog.css`, as the shell's dialogs do.
+  and buttons, use `src/styles/legacy-dialog.css`, as the shell's dialogs do. Import a stylesheet that components share
+  in `<script setup>`, not with `<style src>`: with two users, the Vue plugin can fail to load it.
 
 A dialog that belongs to the shell, not to one screen, goes in `src/components/DialogHost.vue` (campaign search is the
 example): add its component to the host's list and open it with `ui.openDialog(name, props)`. The host handles Escape,
