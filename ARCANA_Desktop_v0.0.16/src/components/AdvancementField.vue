@@ -137,9 +137,9 @@ async function navigateOptions(event) {
 }
 
 .arcana-advancement :deep(.v-field__outline) { display: none; }
-.arcana-advancement :deep(.v-field.v-field--focused) {
+.arcana-advancement :deep(.v-field--focused) {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(195, 165, 104, .18);
+  box-shadow: none;
 }
 .arcana-advancement :deep(input.v-field__input) {
   min-height: 40px;
@@ -152,20 +152,24 @@ async function navigateOptions(event) {
 .arcana-advancement :deep(.v-field__append-inner) {
   width: 42px;
   justify-content: center;
-  color: var(--gold2);
-  border-left: 1px solid var(--input-border10);
+  color: rgb(var(--v-theme-primary));
+  border-left: 0;
 }
 
+:global(.arcana-dropdown-menu) {
+  max-width: calc(100vw - 24px);
+}
 :global(.arcana-dropdown-menu .v-list) {
   background: rgb(var(--v-theme-surface));
   color: var(--text);
-  border: 1px solid var(--v-arcana-menu-border);
+  border: 1px solid rgb(var(--v-arcana-menu-border));
   border-radius: 10px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, .48);
   padding: 8px;
   font-family: 'Segoe UI', Arial, sans-serif;
 }
 :global(.arcana-dropdown-option.v-list-item) {
+  --v-theme-overlay-multiplier: 1;
   min-height: 42px;
   padding: 10px 12px;
   border-radius: 5px;
@@ -174,13 +178,13 @@ async function navigateOptions(event) {
   overflow-wrap: anywhere;
 }
 :global(.arcana-dropdown-option.v-list-item[aria-selected='true']) {
-  background: var(--v-arcana-menu-selected);
+  background: rgb(var(--v-arcana-selected-gold, 48, 41, 31));
 }
 :global(.arcana-dropdown-option.v-list-item:hover),
 :global(.arcana-dropdown-option-active.v-list-item),
 :global(.arcana-dropdown-option.v-list-item:focus-visible) {
-  background: var(--v-arcana-menu-active);
-  outline: 1px solid var(--v-arcana-menu-active-border);
+  background: rgb(var(--v-arcana-tonal-gold, 51, 42, 31));
+  outline: 1px solid rgb(var(--v-arcana-menu-active-border));
   outline-offset: -1px;
 }
 :global(.arcana-dropdown-check) {
@@ -196,8 +200,9 @@ async function navigateOptions(event) {
   font-size: 12px;
 }
 :global(.arcana-dropdown-check:not(:empty)) {
-  border-color: rgba(142, 175, 153, .55);
-  background: rgba(142, 175, 153, .15);
+  border-color: #806844;
+  background: #332a1f;
+  color: #e1cda8;
 }
 :global(.arcana-dropdown-description) {
   color: var(--muted);
