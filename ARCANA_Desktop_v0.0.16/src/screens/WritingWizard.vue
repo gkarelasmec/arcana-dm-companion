@@ -56,6 +56,12 @@ const navigationGroups = props.preparation
 const sectionStates = ref({})
 const savingCompletion = ref(false)
 const relationshipView = ref(null)
+// The projection identifies checks by label. Unknown or critical failures stay visible.
+const optionalPreparation = new Set(['Character names recorded', 'Character sheets present', 'No unfinished action items'])
+const reviewIssues = computed(() => (props.reviewDashboard?.checks || []).filter(
+  item => !item.ok && (item.critical || !optionalPreparation.has(item.label))
+))
+const recordedNarrative = computed(() => (props.reviewDashboard?.readiness || []).filter(item => item.ready))
 const reviewReferences = ref(null)
 watch(() => props.reviewDashboard, async (dashboard, _, cleanup) => {
   reviewReferences.value = null
@@ -270,7 +276,7 @@ async function toggleFocus() {
         <section v-if="reviewDashboard" class="sectionpanel">
           <h2>Campaign Integrity</h2>
           <p class="small">Optional preparation and section confirmations do not block finalization.</p>
-          <div v-for="item in reviewDashboard.checks.filter(item => !item.ok)" :key="item.label" class="reviewitem">
+          <div v-for="item in reviewIssues" :key="item.label" class="reviewitem">
             <span>{{ item.critical ? 'Critical' : 'Attention' }} &middot; {{ item.label }}</span>
             <VBtn variant="text" :data-step="item.step" :aria-label="'Review: ' + item.label">Review</VBtn>
           </div>
@@ -283,15 +289,15 @@ async function toggleFocus() {
             <span>Attention &middot; {{ issue.label }}</span>
             <VBtn variant="text" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
           </div>
-          <p v-if="reviewReferences && !reviewReferences.issues.length && reviewDashboard.checks.every(item => item.ok)">
-            All current integrity checks passed.
+          <p v-if="reviewReferences && !reviewReferences.issues.length && !reviewIssues.length">
+            No required corrections or broken references.
           </p>
-          <VExpansionPanels variant="accordion">
+          <VExpansionPanels v-if="recordedNarrative.length" variant="accordion">
             <VExpansionPanel>
-              <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
+              <VExpansionPanelTitle>Recorded narrative preparation</VExpansionPanelTitle>
               <VExpansionPanelText>
-                <div v-for="item in reviewDashboard.readiness" :key="item.label" class="reviewitem">
-                  <span>{{ item.label }} &middot; {{ item.ready ? 'Available' : 'Not recorded' }}</span>
+                <div v-for="item in recordedNarrative" :key="item.label" class="reviewitem">
+                  <span>{{ item.label }}</span>
                   <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
                 </div>
               </VExpansionPanelText>
