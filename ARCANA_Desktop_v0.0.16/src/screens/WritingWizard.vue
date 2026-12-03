@@ -5,6 +5,7 @@ import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
 import ArcanaTooltip from '../components/ArcanaTooltip.vue'
+import ArcanaButton from '../components/ArcanaButton.vue'
 import FocusModeButton from '../components/FocusModeButton.vue'
 import PlayerPreparationKit from '../components/PlayerPreparationKit.vue'
 import CharacterKnowledgeMatrix from './CharacterKnowledgeMatrix.vue'
@@ -181,6 +182,7 @@ async function changeStartingLocation(id) {
   }
 }
 
+const wizardButton = computed(() => props.preparation ? 'button' : ArcanaButton)
 const focused = ref(props.initialFocus)
 const sidebarDock = ref(null)
 const workspaceDock = ref(null)
@@ -436,16 +438,17 @@ async function toggleFocus() {
       </div>
       <div class="workfoot">
         <div>
-          <button class="ghost" data-action="backStep" :disabled="activeStep.id === 0">← Back</button>
-          <button class="ghost" data-action="exitWizard">Save &amp; Exit</button>
+          <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-action="backStep" :disabled="activeStep.id === 0">← Back</component>
+          <component :is="wizardButton" :kind="preparation ? undefined : 'secondary'" :class="preparation ? 'ghost' : undefined" data-action="exitWizard">Save &amp; Exit</component>
         </div>
         <div>
           <template v-if="activeStep.id === finalStepId">
-            <button class="primary" data-action="finalize">{{ preparation ? 'Finalize Session Plan' : 'Complete Session Zero' }}</button>
+            <button v-if="preparation" class="primary" data-action="finalize">Finalize Session Plan</button>
+            <ArcanaButton kind="primary" v-else data-action="finalize">Complete Session Zero</ArcanaButton>
           </template>
           <template v-else>
-            <button class="ghost" data-skip>Skip Step</button>
-            <button class="primary" data-action="nextStep">{{ activeStep.id === sections.at(-1).id ? 'Review & Finalize →' : 'Next →' }}</button>
+            <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-skip>Skip Step</component>
+            <component :is="wizardButton" :kind="preparation ? undefined : 'primary'" :class="preparation ? 'primary' : undefined" data-action="nextStep">{{ activeStep.id === sections.at(-1).id ? 'Review & Finalize →' : 'Next →' }}</component>
           </template>
         </div>
       </div>
