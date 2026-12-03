@@ -1,10 +1,11 @@
 <script setup>
 import { regionalLocale } from '../composables/regionalLocale.js'
 import { ref } from 'vue'
-import { mdiRefresh } from '@mdi/js'
+import { mdiFileUploadOutline, mdiRefresh } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 
 const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
+const sheetInput = ref(null)
 const pendingToken = ref(null)
 const savingToken = ref(false)
 const tokenError = ref('')
@@ -40,11 +41,13 @@ const fields = {
 <template>
   <div class="attach">
     <label :for="'character-sheet-' + model.index">Character Sheet — PDF</label>
-    <label class="drop">
-      <span>＋ Select or drop PDF</span>
-      <small>Official D&amp;D 2024 character sheet</small>
-      <input :id="'character-sheet-' + model.index" type="file" :data-attach="`members.${model.index}.sheet`" accept=".pdf,application/pdf">
-    </label>
+    <div class="drop">
+      <VBtn variant="tonal" color="primary" :prepend-icon="mdiFileUploadOutline" @click="sheetInput.click()">
+        {{ model.files.length ? 'Replace Character Sheet' : 'Upload Character Sheet' }}
+      </VBtn>
+      <small>Choose or drop an official D&amp;D 2024 character sheet PDF.</small>
+      <input ref="sheetInput" :id="'character-sheet-' + model.index" type="file" :data-attach="`members.${model.index}.sheet`" accept=".pdf,application/pdf" hidden>
+    </div>
     <div v-for="(file, index) in model.files" :key="file.id" class="fileline">
       <span>{{ file.name }} <small>· Stored locally<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small></span>
       <button type="button" :data-viewasset="file.id" :data-filename="file.name">Open</button>
