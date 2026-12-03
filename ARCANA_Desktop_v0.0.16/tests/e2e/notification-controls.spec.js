@@ -1,0 +1,20 @@
+import { expect, openApp, test } from './arcana.js'
+
+test('notification history returns keyboard focus to the bell and its help dismisses with Escape', async ({ page }) => {
+  await openApp(page)
+  const bell = page.getByRole('button', { name: /Notifications/ })
+  await bell.focus()
+  await bell.press('Shift+Tab')
+  await page.keyboard.press('Tab')
+  await expect(bell).toBeFocused()
+  const tip = page.getByRole('tooltip').filter({ hasText: 'Open recent notifications' })
+  await expect(tip).toBeVisible()
+  await bell.press('Escape')
+  await expect(tip).toBeHidden()
+  await bell.press('Enter')
+  const history = page.getByRole('dialog', { name: 'Notifications' })
+  await expect(history).toBeVisible()
+  await history.getByRole('button', { name: 'Close' }).press('Enter')
+  await expect(history).toBeHidden()
+  await expect(bell).toBeFocused()
+})
