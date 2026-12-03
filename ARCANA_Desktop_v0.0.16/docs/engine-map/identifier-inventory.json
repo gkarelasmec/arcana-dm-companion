@@ -820,6 +820,7 @@
     "dialog18",
     "edgeDialog4",
     "enemyDialog4",
+    "finalize",
     "importReport18",
     "linkManuscript11",
     "localDialog5",
@@ -844,7 +845,8 @@
     "workspaceScreen"
    ],
    "engineHandles": [
-    "(boot)"
+    "(boot)",
+    "finalize"
    ],
    "files": [
     "src/components/RelationshipEditor.vue",
@@ -5006,7 +5008,7 @@
   },
   "status": {
    "selectors": 7,
-   "engineMentions": 170,
+   "engineMentions": 173,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -5121,7 +5123,7 @@
   },
   "toast": {
    "selectors": 1,
-   "engineMentions": 93,
+   "engineMentions": 94,
    "files": [
     "src/App.vue"
    ]

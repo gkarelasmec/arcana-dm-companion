@@ -88,3 +88,30 @@ test('creates a session from scratch with its preparation steps', async ({ page 
   await expect(page.locator('.sessionrow').last()).toContainText('The Quiet Quay')
   await expect(page.locator('.sessionrow').last()).toContainText('Draft')
 })
+
+test('failed completion stays in Review and retries without starting an adventure', async ({ page, expectedDialogs }) => {
+  await openApp(page)
+  await createCampaign(page, 'Completion Coast')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="10"]').click()
+  expectedDialogs.push(/Complete Session Zero/)
+  const finish = page.getByRole('button', { name: 'Complete Session Zero' })
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (...args) {
+      if (this.name === 'metadata') {
+        IDBObjectStore.prototype.put = put
+        const request = put.apply(this, args)
+        queueMicrotask(() => this.transaction.abort())
+        return request
+      }
+      return put.apply(this, args)
+    }
+  })
+  await finish.click()
+  await expect(page.locator('#toast')).toContainText('could not be saved')
+  await expect(finish).toBeFocused()
+  await finish.click()
+  await expect(page.getByRole('heading', { name: 'Select your session' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'New Session' })).toBeEnabled()
+})

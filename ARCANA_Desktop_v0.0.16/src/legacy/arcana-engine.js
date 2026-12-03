@@ -739,7 +739,39 @@ screens.show('writingWizard', {
 });
 document.querySelectorAll('details.sectionpanel').forEach(e=>{if(opened.has(e.querySelector('summary').textContent))e.open=true})};
 const oldSetStep=setStep;setStep=function(i){opened.clear();oldSetStep(session().number===0?normalizeZeroStep(i):i)};
-const oldFinalize=finalize;finalize=async function(){if(session().number!==0){oldFinalize();return}let err=integrity().find(x=>!x[1]&&x[2]);if(err){toast('Resolve: '+err[0]);return}let c=campaign(),s=session();try{await saveSnapshot(c)}catch(e){toast('Backup could not be saved. Export a backup before completing.');return}c.name=data().campaignName.trim();s.status='Completed';await save();toast(storage.available?'Session Zero complete. Initial local snapshot saved.':'Session Zero in memory only — export before closing.');go('sessions')};
+const oldFinalize=finalize;
+finalize=async function(){
+  if(session().number!==0)return oldFinalize();
+  if(navigationPending)return;
+  const issue=integrity().find(check=>!check[1]&&check[2]);
+  if(issue){toast('Resolve: '+issue[0]);return}
+  if(!confirm('Complete Session Zero? You can edit the foundation later.'))return;
+  const c=campaign(), target=session(), origin=navigationRevision;
+  const active=()=>origin===navigationRevision&&campaign()===c&&session()===target;
+  navigationPending=true;
+  try {
+    try { await saveSnapshot(c); }
+    catch { toast('Backup could not be saved. Export a backup before completing.');return }
+    if(!active())return;
+    const previousName=c.name, previousStatus=target.status, name=target.data.campaignName.trim();
+    c.name=name;
+    target.status='Completed';
+    let confirmed=false;
+    try { confirmed=await save(); }
+    finally {
+      if(!confirmed){
+        if(c.name===name)c.name=previousName;
+        if(target.status==='Completed')target.status=previousStatus;
+        toast('Session Zero could not be saved. Try completing it again.');
+        if(active())document.querySelector('[data-action="finalize"]')?.focus();
+      }
+    }
+    if(confirmed&&active()&&!storage.persistence.hasUnsavedChanges()){
+      toast('Session Zero complete. Initial local snapshot saved.');
+      go('sessions');
+    }
+  } finally { navigationPending=false; }
+};
 function mainScreen() {
   screens.show('home');
 }
