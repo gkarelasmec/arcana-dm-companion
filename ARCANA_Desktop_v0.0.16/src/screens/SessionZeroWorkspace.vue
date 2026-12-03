@@ -54,6 +54,7 @@ async function run(action, payload) {
 </script>
 
 <template>
+  <slot />
   <section class="sectionpanel">
     <h2>Attendance</h2>
     <p>{{ confirmed ? 'Attendance confirmed.' : 'Attendance has not been confirmed.' }}</p>
@@ -75,7 +76,6 @@ async function run(action, payload) {
     <VBtn variant="text" :disabled="pending || !model.roster.length" @click="present = model.roster.map(pc => pc.id)">Mark all present</VBtn>
     <VBtn variant="outlined" :disabled="pending" @click="run('attendance', present)">Confirm attendance</VBtn>
   </section>
-  <slot />
   <section class="sectionpanel">
     <h2>Before Session 1</h2>
     <div v-for="task in tasks" :key="task.id">
@@ -100,10 +100,13 @@ async function run(action, payload) {
         <VBtn variant="text" :disabled="pending" @click="taskDraft = null">Cancel</VBtn>
       </form>
     </div>
-    <form @submit.prevent="run('addTask', title)">
-      <VTextField v-model="title" label="New optional task" :disabled="pending" />
-      <VBtn type="submit" variant="outlined" :disabled="pending || !title.trim()">Add task</VBtn>
-    </form>
+    <details>
+      <summary>Add a follow-up task</summary>
+      <form @submit.prevent="run('addTask', title)">
+        <VTextField v-model="title" label="New optional task" :disabled="pending" />
+        <VBtn type="submit" variant="outlined" :disabled="pending || !title.trim()">Add task</VBtn>
+      </form>
+    </details>
     <details>
       <summary>Discussion Guide</summary>
       <p>Mark topics as discussed after the conversation. Availability comes from existing preparation.</p>

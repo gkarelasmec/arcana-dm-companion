@@ -63,3 +63,34 @@ test('creates a session from scratch with its preparation steps', async ({ page 
   await expect(page.locator('.sessionrow').last()).toContainText('The Quiet Quay')
   await expect(page.locator('.sessionrow').last()).toContainText('Draft')
 })
+
+test('private journal notes come first and optional tasks and blank sheets do not demand attention', async ({
+  page,
+}) => {
+  await openApp(page)
+  await createCampaign(page, 'Quiet Coast')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="9"]').click()
+  const notes = page.getByRole('textbox', { name: 'Private Session Notes', exact: true })
+  await expect(notes).toBeVisible()
+  expect(
+    await notes.evaluate(node =>
+      Boolean(
+        node.compareDocumentPosition([...document.querySelectorAll('h2')].find(h => h.textContent === 'Attendance')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ),
+  ).toBe(true)
+  const task = page.getByLabel('New optional task')
+  await expect(task).toBeHidden()
+  await page.getByText('Add a follow-up task', { exact: true }).click()
+  await expect(task).toBeVisible()
+  await page.locator('[data-step="10"]').click()
+  const integrity = page
+    .locator('section.sectionpanel')
+    .filter({ has: page.getByRole('heading', { name: 'Campaign Integrity', exact: true }) })
+    .first()
+  await expect(integrity).toBeVisible()
+  await expect(integrity).not.toContainText('Character sheets present')
+  await expect(integrity).not.toContainText('Character names recorded')
+})
