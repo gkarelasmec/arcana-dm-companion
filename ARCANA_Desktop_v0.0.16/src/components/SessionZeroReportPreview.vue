@@ -27,6 +27,20 @@ watch(chosen, value => {
 })
 const headings = sections.map(section => section.node.querySelector('h3')?.textContent || 'Section')
 const options = ref(false)
+const previewScale = ref(null)
+const previewScales = [75, 100, 125, 150]
+const paperStyle = computed(() => previewScale.value === null
+  ? { width: 'min(100%, 210mm)' }
+  : { width: '210mm', zoom: previewScale.value / 100 })
+
+function followContents(event) {
+  const target = event.target.closest('nav a[href^="#report-section-"]')
+  if (!target) return
+  const destination = event.currentTarget.querySelector(target.hash)
+  if (!destination) return
+  event.preventDefault()
+  destination.scrollIntoView({ block: 'start', inline: 'nearest' })
+}
 const theme = ref('classic')
 const themeKey = 'arcana.reportStudio.theme'
 try { theme.value = localStorage.getItem(themeKey) || theme.value } catch {}
@@ -203,7 +217,17 @@ async function reveal(action) {
     </VRadioGroup>
     <VCheckbox v-for="(label, index) in headings" :key="index" v-model="chosen" :value="index" :label="label" hide-details />
   </div>
-  <div class="reportpreview" v-html="html"></div>
+    <div class="report-preview-controls" role="group" aria-label="Report preview scale">
+    <VBtn size="small" variant="tonal" :color="previewScale === null ? 'primary' : undefined"
+      :aria-pressed="previewScale === null" @click="previewScale = null">Fit width</VBtn>
+    <VBtn v-for="scale in previewScales" :key="scale" size="small" variant="tonal"
+      :color="previewScale === scale ? 'primary' : undefined" :aria-pressed="previewScale === scale"
+      @click="previewScale = scale">{{ scale }}%</VBtn>
+  </div>
+  <div class="reportpreview" tabindex="0" role="region" aria-label="Report document" @click="followContents">
+    <div class="report-paper" :style="paperStyle" v-html="html"></div>
+  </div>
+  <p v-if="model.audience !== 'dm' && !sections.length" role="status">No content has been released for this audience. Private material is excluded.</p>
   <p v-if="message" role="status">{{ message }}</p>
   <div class="actions">
     <VBtn v-if="receipt" :prepend-icon="mdiOpenInNew" variant="text" @click="reveal('open')">Open File</VBtn>
@@ -220,6 +244,9 @@ async function reveal(action) {
 </template>
 
 <style scoped>
+.report-preview-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.reportpreview { max-width: 100%; overflow: auto; }
+.report-paper { margin-inline: auto; }
 .reportpreview :deep(main table) { width: 100%; border-collapse: collapse; }
 .reportpreview :deep(main td), .reportpreview :deep(main th) { border: 1px solid #9d8b77; padding: 4px 8px; }
 .reportpreview :deep(main th) { font-weight: bold; }
