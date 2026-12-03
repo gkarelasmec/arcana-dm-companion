@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VTextField } from 'vuetify/components/VTextField'
 import { VTextarea } from 'vuetify/components/VTextarea'
@@ -34,7 +35,14 @@ async function save(remove = false) {
     <VCombobox v-model="draft.type" :items="model.types" label="Relationship name" autofocus />
     <VCombobox v-model="draft.visibility" :items="model.visibility" label="Character visibility" />
     <VTextField v-model="draft.status" label="Status (optional)" />
-    <VTextarea v-model="draft.notes" label="Private relationship notes" />
+    <VExpansionPanels variant="accordion">
+      <VExpansionPanel>
+        <VExpansionPanelTitle>Private relationship notes</VExpansionPanelTitle>
+        <VExpansionPanelText>
+          <VTextarea v-model="draft.notes" label="Private notes (optional)" auto-grow rows="2" />
+        </VExpansionPanelText>
+      </VExpansionPanel>
+    </VExpansionPanels>
     <p class="small">Character visibility does not authorize publication.</p>
     <details v-if="model.history.length">
       <summary>Relationship history</summary>
