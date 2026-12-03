@@ -64,7 +64,10 @@ test('creates a session from scratch with its preparation steps', async ({ page 
   await expect(page.locator('.sessionrow').last()).toContainText('Draft')
 })
 
-test('failed completion stays in Review and retries without starting an adventure', async ({ page, expectedDialogs }) => {
+test('failed completion stays in Review and retries without starting an adventure', async ({
+  page,
+  expectedDialogs,
+}) => {
   await openApp(page)
   await createCampaign(page, 'Completion Coast')
   await page.locator('[data-action="beginZero"]').click()
