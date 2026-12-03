@@ -292,12 +292,12 @@ async function toggleFocus() {
           <p v-if="reviewReferences && !reviewReferences.issues.length && !reviewIssues.length">
             No required corrections or broken references.
           </p>
-          <VExpansionPanels v-if="recordedNarrative.length" variant="accordion">
+          <VExpansionPanels v-if="reviewDashboard.readiness.length" variant="accordion">
             <VExpansionPanel>
-              <VExpansionPanelTitle>Recorded narrative preparation</VExpansionPanelTitle>
+              <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
               <VExpansionPanelText>
-                <div v-for="item in recordedNarrative" :key="item.label" class="reviewitem">
-                  <span>{{ item.label }}</span>
+                <div v-for="item in reviewDashboard.readiness" :key="item.label" class="reviewitem">
+                  <span>{{ item.label }} &middot; {{ item.ready ? 'Available' : 'Not recorded' }}</span>
                   <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
                 </div>
               </VExpansionPanelText>
