@@ -1,17 +1,45 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VCheckbox } from 'vuetify/components/VCheckbox'
 import { VTextField } from 'vuetify/components/VTextField'
 
 const props = defineProps({ model: { type: Object, required: true } })
-const present = ref(props.model.present)
+// Attendance remains a local draft until the existing owner confirms a durable save.
+const currentRosterIds = new Set(props.model.roster.map(pc => pc.id))
+const currentAttendance = ids => [...new Set(ids.filter(id => currentRosterIds.has(id)))]
+const present = ref(currentAttendance(props.model.present))
+const confirmedPresent = ref([...present.value])
 const confirmed = ref(props.model.confirmed)
+const attendanceChanged = computed(() => {
+  const selected = new Set(present.value)
+  return selected.size !== confirmedPresent.value.length || confirmedPresent.value.some(id => !selected.has(id))
+})
+const attendanceMessage = computed(() => confirmed.value
+  ? attendanceChanged.value
+    ? 'Attendance changes are not confirmed. Confirm attendance to save.'
+    : 'Attendance confirmed.'
+  : 'Attendance has not been confirmed.')
 const tasks = ref(props.model.tasks)
 const decisions = ref(props.model.decisions)
 const decision = ref('')
 const title = ref('')
 const discussion = ref(props.model.discussion)
+const discussionCategories = [
+  ['Campaign & World', ['Campaign introduction', 'World & setting presentation', 'Theme & tone discussion']],
+  ['Rules & Configuration', ['Ruleset & allowed sources', 'House rules agreed']],
+  ['Characters & Party', ['Character introductions', 'Character sheets reviewed', 'Backstories discussed', 'Party connections established', 'Starting equipment confirmed']],
+  ['Safety & Logistics', ['Player expectations discussed', 'Content boundaries established', 'Safety tools explained', 'Session schedule agreed']],
+  ['Opening & Preparation', ['Campaign premise introduced', 'Party motivation established', 'Opening scenario discussed', 'Session 1 preparation']],
+]
+const discussionGroups = computed(() => {
+  const known = new Set(discussionCategories.flatMap(([, titles]) => titles))
+  const groups = discussionCategories.map(([label, titles]) => ({
+    label, topics: discussion.value.filter(topic => titles.includes(topic.title)),
+  }))
+  groups.push({ label: 'Custom topics', topics: discussion.value.filter(topic => !known.has(topic.title)) })
+  return groups.filter(group => group.topics.length)
+})
 const taskDraft = ref(null)
 const deleteId = ref(null)
 const pending = ref(false)
@@ -43,6 +71,7 @@ async function run(action, payload) {
     if (action === 'deleteTask') deleteId.value = null
     decisions.value = updated.decisions
     if (action === 'addDecision') decision.value = ''
+    if (action === 'attendance') confirmedPresent.value = currentAttendance(payload)
     confirmed.value = updated.confirmed
     if (action === 'addTask') title.value = ''
   } catch {
@@ -57,8 +86,11 @@ async function run(action, payload) {
   <slot />
   <section class="sectionpanel">
     <h2>Attendance</h2>
-    <p>{{ confirmed ? 'Attendance confirmed.' : 'Attendance has not been confirmed.' }}</p>
-    <VCheckbox v-for="pc in model.roster" :key="pc.id" v-model="present" :value="pc.id" :label="pc.label" :disabled="pending" hide-details />
+    <p role="status" aria-live="polite">{{ attendanceMessage }}</p>
+    <p v-if="!confirmed && attendanceChanged" class="journal-attendance-hint">Selection is not saved until you confirm attendance.</p>
+    <div class="journal-roster">
+      <VCheckbox color="primary" density="compact" v-for="pc in model.roster" :key="pc.id" v-model="present" :value="pc.id" :label="pc.label" :disabled="pending" hide-details />
+    </div>
     <details v-if="model.attendanceHistory.length">
       <summary>Previously recorded attendance</summary>
       <p>These records refer to characters outside the current roster.</p>
@@ -110,10 +142,14 @@ async function run(action, payload) {
     <details>
       <summary>Discussion Guide</summary>
       <p>Mark topics as discussed after the conversation. Availability comes from existing preparation.</p>
-      <div v-for="topic in discussion" :key="topic.title">
-        <VCheckbox :label="topic.title" :model-value="topic.discussed" :disabled="pending" hide-details
-          @update:model-value="run('discuss', { title: topic.title, done: $event })" />
-        <small v-if="topic.available">Related preparation available</small>
+      <p v-if="!discussionGroups.length" class="journal-attendance-hint">No discussion topics are currently included.</p>
+      <div v-for="group in discussionGroups" :key="group.label" class="journal-discussion-group" role="group" :aria-label="group.label">
+        <h3>{{ group.label }}</h3>
+        <div v-for="topic in group.topics" :key="topic.title">
+          <VCheckbox color="primary" density="compact" :label="topic.title" :model-value="topic.discussed" :disabled="pending" hide-details
+            @update:model-value="run('discuss', { title: topic.title, done: $event })" />
+          <small v-if="topic.available" class="journal-topic-availability">Related preparation available</small>
+        </div>
       </div>
     </details>
     <details>
