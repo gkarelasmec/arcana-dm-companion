@@ -390,7 +390,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 4 (`migration/step-5-dialogs`, not yet pushed):**
+- **Step 5, pull request 4 (`migration/step-5-dialogs`):**
   - `DialogHost.vue` (new) shows the shell's own dialogs, one at a time, from `ui.dialog` (`openDialog`,
     `closeDialog`; not stored). It behaves as the native dialog did: it appears at once, closes with Escape or Close but
     not on a click outside, and returns the focus. The engine's shared dialog is unchanged.
@@ -412,8 +412,9 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - Approved with the plan (December 3, 2026): the visible differences above except the type list's captions and sizes,
     and a bug fix: an editor opened from a search result now has its wide layout and can remove attachments (the old
     dialog's late `close` event undid both).
-  - Behavior change not yet approved: with a native popup open (for example an attachment preview), Ctrl+K now does
-    nothing; before, the search opened over it. See "Open questions".
+  - Approved after the review of the result (December 3, 2026): the `campaign-search` screenshot, in
+    `tests/visual/approved.json` against `f4502b3`; and with a native popup open (for example an attachment preview),
+    Ctrl+K now does nothing, where before the search opened over it. It stays so until those popups move.
   - Tests: `tests/e2e/campaign-search.spec.js` (new, 21 tests; the recording part was written and passed on the unchanged
     app first), `tests/unit/campaign-search.spec.js` (new, 11), one test in `ui-store.spec.js`, and the screenshot scene
     `campaign-search`. Changes to recorded tests: the type list is opened with a forced click (Vuetify draws the value
@@ -1058,7 +1059,7 @@ Step 2, pull request 2, local, November 30, 2026, in the worktree after `npm ci`
     unit 179 of 179, e2e 70 of 70 (the desktop tests weren't run at this point).
   - After: lint, format check, check, `map:check` and build passed; `npm test` 104 of 104; unit 191 of 191; e2e 91 of
     91; `test:electron` 3 of 3. The search and header browser tests passed 175 of 175 (5 repeats, 8 workers).
-  - `test:visual` against `f4502b3`: 10 scenes matched; `campaign-search` differs, as intended (no approval yet). With
+  - `test:visual` against `f4502b3`: 10 scenes matched; `campaign-search` differs, as intended (approved afterwards). With
     zero tolerance, the other 52 of 53 screenshots are pixel-identical on Windows. Linux wasn't run.
   - The final search spec against the old build: 18 passed; the 3 tests for what the move changed failed.
   - One-time scripts, kept outside the repository, comparing the old and new builds: the ranking rule in 40,000 made-up
@@ -1626,15 +1627,11 @@ By feature (pull request 2):
   matching the notification panel; not changed. Intended?
 - Campaign search: "In this session" and the "· In session" label use what was linked when the search opened, so a
   resource linked with "+ Use" isn't counted until it is reopened. Kept in step 5; fix as separate work?
-- Ctrl+K while a native popup is open (attachment preview, audio dialog and the like) now does nothing, because a
-  Vuetify dialog can't show above a native modal dialog. Before, the search opened over it. Accept until those popups
-  move, or attach the search inside them (more code, tied to each popup's styles)?
 - The DM Guide gave the search's type list captions such as "“Scene” is a geographic reference point.". The move removes
   them there. Whether other engine dropdowns show the same wasn't checked. Look into it?
 
 ## Next task
 
-1. Step 5, pull request 4 (`migration/step-5-dialogs`): committed locally. Waiting for the owner: the `campaign-search`
-   screenshot (then `tests/visual/approved.json`, base `f4502b3a8d832c1a5dda8a14412c50db461cbd3e`), the Ctrl+K change
-   (open questions) and the first push.
+1. Step 5, pull request 4 (`migration/step-5-dialogs`): read its CI, then the owner reviews and merges it. After the
+   merge, delete `tests/visual/approved.json`.
 2. After its merge and the owner's approval: step 5, pull request 5 (`migration/step-5-controls`).
