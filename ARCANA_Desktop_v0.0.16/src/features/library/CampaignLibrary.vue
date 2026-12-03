@@ -1,6 +1,9 @@
 <script setup>
 // The campaign library. It reads the campaigns store; opening, creating and deleting are store actions. `data-open-c`
 // stays on the open buttons because the DM Guide's help text uses it.
+import { VSelect } from 'vuetify/components/VSelect'
+import { VTextField } from 'vuetify/components/VTextField'
+import { regionalLocale } from '../../composables/regionalLocale.js'
 import { computed, ref } from 'vue'
 import { useCampaignsStore } from '../../stores/campaigns.js'
 import DeleteCampaignDialog from './DeleteCampaignDialog.vue'
@@ -9,9 +12,19 @@ import NewCampaignDialog from './NewCampaignDialog.vue'
 const campaignsStore = useCampaignsStore()
 const campaigns = computed(() => campaignsStore.libraryList)
 const query = ref('')
+const status = ref('All campaigns')
+const order = ref('Library order')
+const byName = new Intl.Collator(regionalLocale(), { numeric: true, sensitivity: 'base' })
 const results = computed(() => {
-  const search = query.value.toLowerCase()
-  return campaigns.value.filter(campaign => campaign.name.toLowerCase().includes(search))
+  const search = query.value.trim().normalize().toLowerCase()
+  const matches = campaigns.value.filter(
+    campaign =>
+      campaign.name.normalize().toLowerCase().includes(search) &&
+      (status.value === 'All campaigns' || campaign.ready === (status.value === 'Active')),
+  )
+  if (order.value === 'Name') matches.sort((a, b) => byName.compare(a.name, b.name))
+  if (order.value === 'Most sessions') matches.sort((a, b) => b.sessionCount - a.sessionCount)
+  return matches
 })
 const creating = ref(false)
 const deleting = ref(null)
@@ -31,8 +44,34 @@ const deleting = ref(null)
         <h2>Campaign library</h2>
         <p>{{ campaigns.length }} locally stored {{ campaigns.length === 1 ? 'campaign' : 'campaigns' }}</p>
       </div>
-      <input id="search" v-model="query" class="search" placeholder="Search campaigns…" aria-label="Search campaigns" />
+      <VTextField
+        id="search"
+        v-model="query"
+        label="Search campaigns"
+        variant="outlined"
+        density="compact"
+        hide-details
+      />
     </div>
+    <div v-if="campaigns.length > 1 || status !== 'All campaigns'" class="library-options">
+      <VSelect
+        v-model="status"
+        label="Campaign status"
+        :items="['All campaigns', 'Active', 'Under Preparation']"
+        variant="outlined"
+        density="compact"
+        hide-details
+      />
+      <VSelect
+        v-model="order"
+        label="Sort by"
+        :items="['Library order', 'Name', 'Most sessions']"
+        variant="outlined"
+        density="compact"
+        hide-details
+      />
+    </div>
+    <p v-if="campaigns.length && !results.length" role="status">No campaigns match your search and filters.</p>
     <div id="campaignGrid" class="grid">
       <article v-for="campaign in results" :key="campaign.id" class="card">
         <div class="cover">
@@ -74,3 +113,12 @@ const deleting = ref(null)
     <DeleteCampaignDialog v-model="deleting" />
   </div>
 </template>
+
+<style scoped>
+.library-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 8px;
+  margin-block: 8px;
+}
+</style>

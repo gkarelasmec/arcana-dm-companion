@@ -104,7 +104,7 @@ test('offers to continue the last opened campaign, also after a reload', async (
   await expectSaved(page)
   await page.reload()
   await expect(recent).toContainText(name)
-  await recent.getByRole('button', { name: /Continue campaign/ }).click()
+  await recent.getByRole('button', { name: 'Continue foundation', exact: false }).click()
   await expect(page.locator('[data-action="beginZero"]')).toBeVisible()
 })
 
