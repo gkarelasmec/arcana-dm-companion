@@ -191,7 +191,7 @@ async function selectMaps(files) {
     <div v-for="file in stored" :key="mapKey(file)">
       <div class="fileline">
         <span>{{ file.mapName || file.name }} <small v-if="file.category">· {{ file.category }}</small></span>
-        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
+        <small v-if="readonly">{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
         <VBtn type="button" variant="text" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
         <VBtn v-if="assign && !/\.pdf$/i.test(file.name)" type="button" variant="text" :disabled="pending" @click="assignMap(file)">Use in This Session</VBtn>
         <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
@@ -206,6 +206,7 @@ async function selectMaps(files) {
         <VBtn variant="text" :disabled="pending" @click="editingLocations = null">Cancel</VBtn>
       </form>
       <div v-if="active === mapKey(file)" class="map-details">
+        <small>{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
         <VTextField v-model="name" label="Map name" density="compact" variant="outlined" :disabled="pending" />
         <VTextField v-model="category" label="Category (optional)" density="compact" variant="outlined" :disabled="pending" />
         <VBtn :disabled="pending || !name.trim()" @click="editMap(mapKey(file), { type: 'details', name, category }, 'Map details saved.')">Save details</VBtn>
