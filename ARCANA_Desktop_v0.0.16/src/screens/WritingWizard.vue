@@ -61,7 +61,6 @@ const optionalPreparation = new Set(['Character names recorded', 'Character shee
 const reviewIssues = computed(() => (props.reviewDashboard?.checks || []).filter(
   item => !item.ok && (item.critical || !optionalPreparation.has(item.label))
 ))
-const recordedNarrative = computed(() => (props.reviewDashboard?.readiness || []).filter(item => item.ready))
 const reviewReferences = ref(null)
 watch(() => props.reviewDashboard, async (dashboard, _, cleanup) => {
   reviewReferences.value = null
