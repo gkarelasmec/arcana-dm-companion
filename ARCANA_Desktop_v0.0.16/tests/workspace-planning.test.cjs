@@ -124,6 +124,7 @@ test('mounted Review and Finalize sends issue shortcuts through the wizard navig
   })
   const ids = [0, 3, 4, 5, 7, 8, 9]
   const sections = ids.map(id => ({ id, title: String(id), completion: { done: true }, completed: true, visited: true }))
+  let inspections = 0
   const app = host.createApp(Wizard, {
     sections, parts: [{ html: '' }], activeStep: { id: 10, title: 'Review & Finalize' }, finalStepId: 10,
     updateCompletion: () => assert.fail('Navigation must not change completion'), getNeedsReview: () => false,
@@ -131,7 +132,10 @@ test('mounted Review and Finalize sends issue shortcuts through the wizard navig
       lastBackup: () => null,
       checks: [{ label: 'Missing ruleset', ok: false, critical: true, step: 3 }],
       readiness: [{ label: 'Optional opening', ready: false, step: 7 }],
-      inspectReferences: async () => ({ artwork: [], issues: [{ label: 'Missing journal attachment', step: 9 }] }),
+      inspectReferences: async () => {
+        if (++inspections === 1) throw Error('Simulated read failure')
+        return { artwork: [], issues: [{ label: 'Missing journal attachment', step: 9 }] }
+      },
     },
   })
   app.mount(root)
@@ -142,6 +146,13 @@ test('mounted Review and Finalize sends issue shortcuts through the wizard navig
     yield el
     for (const child of el.children) yield* walk(child)
   }
+  assert.ok([...walk(root)].some(el => el.props.role === 'alert' && el.text === 'Local references could not be checked.'))
+  const retry = [...walk(root)].find(el => el.type === 'button' && el.children.some(child => child.text === 'Retry reference check'))
+  assert.ok(retry)
+  retry.props.onClick()
+  await new Promise(resolve => setImmediate(resolve))
+  await Vue.nextTick()
+  assert.equal(inspections, 2)
   const buttons = [...walk(root)].filter(el => el.type === 'button')
   const engine = readFileSync(require.resolve('../src/legacy/arcana-engine.js'), 'utf8')
   const action = engine.match(/if\(d.step!==undefined\)\{setStep\(Number\(d.step\)\);return\}/)?.[0]
