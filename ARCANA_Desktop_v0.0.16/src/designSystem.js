@@ -39,7 +39,7 @@ const vuetify = createVuetify({
           'arcana-panel-border': '#393B40',
           'arcana-input-border': '#77716B',
           'arcana-accent-border': '#806844',
-          'arcana-focus-ring': '#F2D49A',
+          'arcana-focus-ring': '#C6A66B',
           'arcana-tonal-gold': '#332A1F',
           'arcana-tonal-danger': '#382426',
           'arcana-selected-gold': '#30291F',

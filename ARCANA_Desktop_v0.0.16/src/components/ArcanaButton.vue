@@ -30,6 +30,8 @@ const variant = computed(() => {
 
 <style scoped>
 .arcana-button {
+  border-radius: 6px;
+  column-gap: 8px;
   --v-theme-overlay-multiplier: 1;
   color: rgb(var(--v-theme-on-surface));
   background: rgb(var(--v-theme-surface-raised, 34, 37, 43));

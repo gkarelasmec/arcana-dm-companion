@@ -46,7 +46,8 @@ watch(notifications, ([latest]) => {
 </template>
 
 <style scoped>
-.notification-button { gap: 7px; }
+.notification-button { gap: 8px; }
+.notification-button :deep(.v-icon) { color: rgb(var(--v-theme-neutral)); }
 .notification-button svg { width: 20px; height: 20px; flex: none; }
 .notification-count {
   min-width: 1.5em;
