@@ -12,6 +12,8 @@ const panel = page => page.getByRole('dialog', { name: 'Notifications' })
 const search = page => page.getByRole('dialog', { name: 'Campaign search' })
 const query = page => search(page).getByRole('textbox', { name: 'Search campaign' })
 const type = page => search(page).getByRole('combobox', { name: /^Type/ })
+// force: a Vuetify dropdown draws its chosen value over its input, which is what a pointer meets.
+const openTypes = page => type(page).click({ force: true })
 const inSession = page => search(page).getByRole('checkbox', { name: 'In this session' })
 const rows = page => search(page).locator('.resrow4')
 const names = page => rows(page).locator('b')
@@ -113,12 +115,17 @@ test('the search lists the campaign material, ranks matches and filters by type'
   await expect(search(page)).toContainText('No matching resources. Try another term or clear filters.')
   await query(page).fill('')
 
-  await type(page).click()
+  await openTypes(page)
   await page.getByRole('option', { name: 'Media' }).click()
   await expect(names(page)).toHaveText(['Drowned bell'])
   await expect(search(page)).toContainText('1 matching resource(s)')
-  await type(page).click()
-  await page.getByRole('option', { name: 'All types' }).click()
+  await openTypes(page)
+  // The list may open scrolled to the chosen type.
+  // Vuetify draws only the options in view, so scroll until the first one is there.
+  await expect(async () => {
+    await page.getByRole('listbox').evaluate(list => (list.scrollTop = 0))
+    await page.getByRole('option', { name: 'All types' }).click({ timeout: 1000 })
+  }).toPass()
   await expect(names(page)).toHaveText(allNames)
 
   await inSession(page).check()
@@ -221,7 +228,7 @@ test('a resource opened after + Use is shown, and the link is kept', async ({ pa
 test('Escape closes the type list first, then the search; the list works with the keyboard', async ({ page }) => {
   await openSearchablePreparation(page)
   await openSearch(page)
-  await type(page).click()
+  await openTypes(page)
   await expect(page.getByRole('listbox')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('listbox')).toBeHidden()
@@ -230,6 +237,8 @@ test('Escape closes the type list first, then the search; the list works with th
   await type(page).focus()
   await page.keyboard.press('ArrowDown')
   await expect(page.getByRole('listbox')).toBeVisible()
+  // The list takes its arrow keys once its opening animation has ended.
+  await page.waitForTimeout(1000)
   await page.keyboard.press('ArrowDown')
   await page.keyboard.press('Enter')
   await expect(page.getByRole('listbox')).toBeHidden()
@@ -269,10 +278,27 @@ test('Tab never reaches the page behind the search', async ({ page }) => {
   }
 })
 
+// The panel takes the focus as it opens; the search keeps it however soon Ctrl+K follows.
+test('opened while the notification panel is still opening, the search keeps the focus', async ({ page }) => {
+  await openSearchablePreparation(page)
+  for (const delay of [0, 150]) {
+    await notificationsButton(page).click()
+    await page.waitForTimeout(delay)
+    await page.keyboard.press('Control+k')
+    await page.waitForTimeout(700)
+    await expect.poll(() => focused(query(page))).toBe(true)
+    await page.keyboard.press('Escape')
+    await expect(search(page)).toBeHidden()
+    await panel(page).getByRole('button', { name: 'Close' }).click()
+    await expect(panel(page)).toBeHidden()
+  }
+})
+
 test('over the notification panel, Escape closes the search and then a resource, one at a time', async ({ page }) => {
   await openSearchablePreparation(page)
   await notificationsButton(page).click()
   await expect(panel(page)).toBeVisible()
+  await page.waitForTimeout(700)
   await page.keyboard.press('Control+k')
   await expect.poll(() => focused(query(page))).toBe(true)
   await page.keyboard.press('Escape')
@@ -289,4 +315,93 @@ test('over the notification panel, Escape closes the search and then a resource,
   await expectStaysOpen(page, panel(page))
   await page.keyboard.press('Escape')
   await expect(panel(page)).toBeHidden()
+})
+
+// The tests below record what the move to Vue (step 5, pull request 4) changed or added; the ones above passed before
+// it too.
+
+// Before, the search's late `close` event took the wide layout and the attachment controls off the editor it had just
+// opened. The owner approved the fix that comes with the move.
+test('a resource opened from the search has its wide layout and can remove an attachment', async ({ page }) => {
+  await openSearchablePreparation(page)
+  await openSearch(page)
+  await row(page, 'Drowned bell').getByRole('button', { name: 'Open' }).click()
+  const editor = page.getByRole('dialog', { name: 'Edit Media' })
+  await expect(editor).toBeVisible()
+  // The late event, where there was one, would have come by now.
+  await page.waitForTimeout(500)
+  await expect(editor).toHaveClass(/wide4/)
+  await expect(editor).toContainText('made-up-bell.wav')
+  await editor.getByRole('button', { name: '×' }).click()
+  await expect(editor).not.toContainText('made-up-bell.wav')
+})
+
+test('typing right after Ctrl+K goes into the search', async ({ page }) => {
+  await openSearchablePreparation(page)
+  await mainMenu(page).focus()
+  await page.keyboard.press('Control+k')
+  await page.keyboard.type('ember')
+  await expect(query(page)).toHaveValue('ember')
+  await expect(names(page)).toHaveText(['Ember Hall'])
+})
+
+test('Escape right after Ctrl+K closes the search every time', async ({ page }) => {
+  await openSearchablePreparation(page)
+  await mainMenu(page).focus()
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Control+k')
+    await page.keyboard.press('Escape')
+    await expect(search(page)).toBeHidden()
+    expect(await focused(mainMenu(page))).toBe(true)
+  }
+})
+
+test('each opening of the search starts empty', async ({ page }) => {
+  await openSearchablePreparation(page)
+  await openSearch(page)
+  await query(page).fill('ember')
+  await openTypes(page)
+  await page.getByRole('option', { name: 'Location' }).click()
+  await inSession(page).check()
+  await search(page).getByRole('button', { name: 'Close' }).click()
+  await openSearch(page)
+  await expect(query(page)).toHaveValue('')
+  await expect(inSession(page)).not.toBeChecked()
+  await expect(names(page)).toHaveText(allNames)
+})
+
+// A Vuetify dialog can't appear above a native one, such as the preview of a character sheet.
+test('Ctrl+K does nothing while a native popup is open', async ({ page }) => {
+  await openSearchablePreparation(page)
+  await page.evaluate(() => document.querySelector('#attachmentPreview12').showModal())
+  await page.keyboard.press('Control+k')
+  await page.evaluate(() => document.querySelector('#attachmentPreview12').close())
+  await expectNoSearch(page)
+  await openSearch(page)
+})
+
+test('the search has no DM Guide help', async ({ page }) => {
+  await openSearchablePreparation(page)
+  await openSearch(page)
+  await expect(search(page).getByRole('button', { name: /^Help for/ })).toHaveCount(0)
+  await row(page, 'Ember Hall').getByRole('button', { name: 'Open' }).hover()
+  // The tooltip appears half a second after hovering; wait well past that.
+  await page.waitForTimeout(1200)
+  await expect(page.locator('#arcanaHelp6')).toBeHidden()
+})
+
+// The page behind keeps its place.
+test('the search opens and closes without moving a scrolled page', async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 600 })
+  await openSearchablePreparation(page)
+  await page.locator('[data-step="3"]').click()
+  await page.evaluate(() => window.scrollTo(0, 300))
+  const position = () => page.evaluate(() => document.querySelector('#app').getBoundingClientRect().top)
+  const before = await position()
+  await page.keyboard.press('Control+k')
+  await expect(search(page)).toBeVisible()
+  expect(await position()).toBe(before)
+  await page.keyboard.press('Escape')
+  await expect(search(page)).toBeHidden()
+  await expect.poll(position).toBe(before)
 })

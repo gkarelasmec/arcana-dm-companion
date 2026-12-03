@@ -170,7 +170,8 @@ ones:
 - [x] Validators `validPackage8`, `assetRefs8`, `validCampaign9`, `validDatabase9`, `validateAssets9`, `safeTree9`,
       `object9`, `id9`, `base64Size9` moved to `src/domain/backupValidation.js`, and `digestAssets9`, `verifyDigests9`
       to `src/services/backupIntegrity.js` (step 3, pull request 2). `merge8`, `closure8`, `pending9` and `rank8` are
-      preparation, resource and search helpers and stay for their features' steps.
+      preparation, resource and search helpers and stay for their features' steps. (`rank8` moved to
+      `src/domain/campaignSearch.js` in step 5, pull request 4.)
 - [x] Desktop: every call goes through `src/services/desktop.js` (step 3, pull request 4), in the engine
       (`saveCampaignBackup`, and `persistenceDiagnostics` and `onPrepareClose` at boot) and in Vue (`WritingStudio`,
       `SessionZeroReportPreview`, `WritingWizard`, `regionalLocale`). The engine map records calls through it.
@@ -255,6 +256,8 @@ What is left of the library in the engine after step 4 (10 bindings):
 play, went too (105 to 104 there).
 84 after pull request 3 (`help6Toggle`, `searchButton7`, `guideSelect9`, `toastTimer` and the recovery button
 (`btn`) out; `openRecovery8` in).
+86 after pull request 4 (the `search10` layer's alias out; `linkFromSearch7`, `searchClosed7` and `openFromSearch7`
+in). `rank8`, which the map had under storage, is out too (15 to 14 there).
 
 - [x] Display preferences (step 5, pull request 1): the ui store (`src/stores/ui.js`) owns whether the DM Guide is on
       (`guideOn`, the engine's `help6On`), its detail level (`guideMode`, `guideMode9`) and the focus mode of the writing
@@ -284,6 +287,11 @@ play, went too (105 to 104 there).
       `showGuideMode` (line 120). The recovery dialog is now the function `openRecovery8`. `toast(t)` calls
       `showToast`. Still the engine's: the save status text (`#saveStatus`), the body's guide classes and attribute, the
       help itself and the Ctrl+K shortcut.
+- [x] Campaign search (step 5, pull request 4): the dialog is `CampaignSearchDialog.vue`, shown by `DialogHost.vue`;
+      the ranking is `src/domain/campaignSearch.js` (`rank8`). Still the engine's: `search7` (line 1357), which collects
+      the rows and opens the dialog; the Ctrl+K shortcut; and `linkFromSearch7`, `searchClosed7` and `openFromSearch7`
+      (line 1497), which link, redraw preparation and open the resource editor. They move with preparation and
+      resources (steps 6 and 7). `search7` no longer has a second layer.
 - [ ] `AdvancementField` (preparation island) reads the guide state from the body's `help6-off` class and
       `data-guide-mode9`, not from the store. It can read the ui store when preparation moves (step 6).
 

@@ -10,13 +10,13 @@
  ],
  "readme": "docs/engine-map/README.md",
  "summary": {
-  "vueFiles": 48,
-  "sourceFiles": 110,
-  "testFiles": 74,
+  "vueFiles": 50,
+  "sourceFiles": 113,
+  "testFiles": 75,
   "testFilesReadingEngine": 16,
   "cssClasses": 270,
   "cssClassesNotFoundInCode": 11,
-  "dataAttributes": 181,
+  "dataAttributes": 179,
   "dataAttributesHandledByEngineInVue": 29,
   "islandKindsRegistered": 21,
   "islandKindsUsedByEngine": 21,
@@ -300,7 +300,6 @@
     "candidates11",
     "linkManuscript11",
     "nxBuild",
-    "rank8",
     "resourceDialog4",
     "resources13",
     "smartDraw11",
@@ -761,6 +760,7 @@
   "data-suppress-help": [
    "src/components/AdvancementField.vue",
    "src/components/ArcanaNotifications.vue",
+   "src/components/DialogHost.vue",
    "src/components/DmGuideControls.vue",
    "src/components/ScheduleField.vue",
    "src/components/WeekdayField.vue",
@@ -827,7 +827,6 @@
     "resourceDialog4",
     "review4",
     "reviewImport11",
-    "search7",
     "sheetDialog5",
     "spellCards23",
     "variation5",
@@ -1727,14 +1726,6 @@
     "src/features/library/CampaignSessions.vue"
    ]
   },
-  "data-open7": {
-   "engine": [
-    "search7"
-   ],
-   "engineHandles": [
-    "search7"
-   ]
-  },
   "data-order4": {
    "engine": [
     "(boot)",
@@ -2305,6 +2296,7 @@
    "files": [
     "src/components/AdvancementField.vue",
     "src/components/ArcanaNotifications.vue",
+    "src/components/DialogHost.vue",
     "src/components/DmGuideControls.vue",
     "src/components/ScheduleField.vue",
     "src/components/WeekdayField.vue",
@@ -2385,14 +2377,6 @@
    ],
    "files": [
     "src/components/MemberCharacterSheet.vue"
-   ]
-  },
-  "data-use10": {
-   "engine": [
-    "search7"
-   ],
-   "engineHandles": [
-    "search7"
    ]
   },
   "data-usepreset5": {
@@ -2595,14 +2579,14 @@
     "report5",
     "resourceDialog4",
     "reviewImport11",
-    "search7",
     "sheetDialog5",
     "spellCards23",
     "variation5"
    ],
-   "engineMentions": 42,
+   "engineMentions": 41,
    "files": [
     "src/components/ArcanaNotifications.vue",
+    "src/components/CampaignSearchDialog.vue",
     "src/components/RelationshipEditor.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/components/Spellbook.vue",
@@ -2727,7 +2711,7 @@
    "selectors": 5,
    "engineMentions": 5,
    "files": [
-    "src/components/ArcanaNotifications.vue",
+    "src/components/DialogHost.vue",
     "src/features/library/CampaignLibrary.vue"
    ]
   },
@@ -2757,11 +2741,10 @@
     "report5",
     "resourceActions18",
     "resourceDialog4",
-    "search7",
     "settings19",
     "wizardScreen"
    ],
-   "engineMentions": 17
+   "engineMentions": 16
   },
   "checklist": {
    "selectors": 2,
@@ -2896,7 +2879,7 @@
    "engine": [
     "(boot)"
    ],
-   "engineMentions": 20,
+   "engineMentions": 24,
    "files": [
     "desktop/campaign-backup.cjs",
     "desktop/individual-reports.cjs",
@@ -2905,6 +2888,8 @@
     "src/App.vue",
     "src/components/ArcanaNotifications.vue",
     "src/components/ArcanaTooltip.vue",
+    "src/components/CampaignSearchDialog.vue",
+    "src/components/DialogHost.vue",
     "src/components/ScheduleField.vue",
     "src/domain/campaign.js",
     "src/features/library/CampaignHome.vue",
@@ -2912,7 +2897,8 @@
     "src/features/library/NewCampaignDialog.vue",
     "src/features/library/returnFocus.js",
     "src/stores/campaigns.js",
-    "src/stores/sessions.js"
+    "src/stores/sessions.js",
+    "src/stores/ui.js"
    ]
   },
   "dot": {
@@ -3095,6 +3081,8 @@
    "engineMentions": 166,
    "files": [
     "src/characterSheets/readPDF.js",
+    "src/components/CampaignSearchDialog.vue",
+    "src/components/DialogHost.vue",
     "src/components/MemberCharacterSheet.vue",
     "src/components/RelationshipEditor.vue",
     "src/components/ScheduleField.vue",
@@ -3125,6 +3113,7 @@
    "engineMentions": 121,
    "files": [
     "src/characterSheets/readPDF.js",
+    "src/components/CampaignSearchDialog.vue",
     "src/components/MemberCharacterSheet.vue",
     "src/components/PlayerPreparationKit.vue",
     "src/components/SessionChronometer.vue",
@@ -3392,6 +3381,7 @@
    ],
    "engineMentions": 6,
    "files": [
+    "src/components/DialogHost.vue",
     "src/components/DmGuideControls.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
@@ -3442,6 +3432,7 @@
    "files": [
     "src/components/ArcanaTooltip.vue",
     "src/components/AudioMiniPlayer.vue",
+    "src/components/DialogHost.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/composables/notifications.js",
     "src/composables/reportPreferences.js",
@@ -3542,7 +3533,6 @@
     "review4",
     "reviewImport11",
     "rulesHTML",
-    "search7",
     "story4",
     "storyHTML",
     "studio11",
@@ -3550,8 +3540,9 @@
     "worldHTML18",
     "zeroBody"
    ],
-   "engineMentions": 38,
+   "engineMentions": 37,
    "files": [
+    "src/components/CampaignSearchDialog.vue",
     "src/components/PlayerPreparationKit.vue",
     "src/components/SessionZeroReportPreview.vue",
     "src/components/TurnTracker.vue",
@@ -4291,6 +4282,7 @@
    ],
    "engineMentions": 41,
    "files": [
+    "src/components/CampaignSearchDialog.vue",
     "src/components/ContentBoundaries.vue",
     "src/components/DmGuideControls.vue",
     "src/components/ScheduleField.vue",
@@ -4404,10 +4396,12 @@
     "presets5",
     "renderManuscriptLinks11",
     "resourcePlans5",
-    "search7",
     "story4"
    ],
-   "engineMentions": 17
+   "engineMentions": 16,
+   "files": [
+    "src/components/CampaignSearchDialog.vue"
+   ]
   },
   "review": {
    "selectors": 1,
@@ -4481,12 +4475,14 @@
     "linkManuscript11",
     "resourceDialog4"
    ],
-   "engineMentions": 12,
+   "engineMentions": 11,
    "files": [
     "src/components/AdvancementField.vue",
     "src/components/ArcanaNotifications.vue",
+    "src/components/CampaignSearchDialog.vue",
     "src/components/Spellbook.vue",
     "src/components/WritingStudio.vue",
+    "src/domain/campaignSearch.js",
     "src/features/library/CampaignLibrary.vue",
     "src/features/library/CampaignSessions.vue",
     "src/stores/ui.js"
@@ -4494,17 +4490,15 @@
   },
   "searchfilters8": {
    "selectors": 2,
-   "engine": [
-    "search7"
-   ],
-   "engineMentions": 1
+   "files": [
+    "src/components/CampaignSearchDialog.vue"
+   ]
   },
   "searchrow10": {
    "selectors": 2,
-   "engine": [
-    "search7"
-   ],
-   "engineMentions": 2
+   "files": [
+    "src/components/CampaignSearchDialog.vue"
+   ]
   },
   "sectionbody": {
    "selectors": 5,
@@ -4615,6 +4609,8 @@
     "desktop/report-pdf.cjs",
     "src/App.vue",
     "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaNotifications.vue",
+    "src/components/DialogHost.vue",
     "src/features/library/CampaignHome.vue",
     "src/features/library/SessionZeroWelcome.vue",
     "src/services/desktop.js",
@@ -4798,7 +4794,6 @@
     "rowList",
     "rulesHTML",
     "rulesHTML18",
-    "search7",
     "settings19",
     "sheetDialog5",
     "spellCards23",
@@ -4808,9 +4803,10 @@
     "wizardScreen",
     "worldHTML18"
    ],
-   "engineMentions": 167,
+   "engineMentions": 165,
    "files": [
     "src/components/AttachmentProgress.vue",
+    "src/components/CampaignSearchDialog.vue",
     "src/components/ContentBoundaries.vue",
     "src/components/MemberCharacterSheet.vue",
     "src/components/PlayerPreparationKit.vue",
@@ -5265,7 +5261,7 @@
     "liveScreen13",
     "workspaceScreen"
    ],
-   "engineMentions": 18,
+   "engineMentions": 13,
    "files": [
     "src/components/ContentBoundaries.vue",
     "src/components/WeekdayField.vue",
@@ -5301,15 +5297,15 @@
     "presetDialog5",
     "resourcePlans5",
     "rulesHTML",
-    "search7",
     "story4",
     "studio11",
     "tracker21",
     "worldHTML18",
     "zeroBody"
    ],
-   "engineMentions": 31,
+   "engineMentions": 30,
    "files": [
+    "src/components/CampaignSearchDialog.vue",
     "src/components/PlayerPreparationKit.vue",
     "src/components/TurnTracker.vue",
     "src/screens/WritingWizard.vue"
@@ -5433,8 +5429,11 @@
   ],
   "7": [
    "guide7",
+   "linkFromSearch7",
+   "openFromSearch7",
    "openSession7",
-   "search7"
+   "search7",
+   "searchClosed7"
   ],
   "8": [
    "audioEpoch8",
@@ -5444,7 +5443,6 @@
    "importing8",
    "merge8",
    "openRecovery8",
-   "rank8",
    "wiz8",
    "xpTable8"
   ],

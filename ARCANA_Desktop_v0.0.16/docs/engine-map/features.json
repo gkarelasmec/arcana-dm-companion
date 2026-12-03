@@ -14,11 +14,11 @@
    "combat",
    "maps"
   ],
-  "bindings": 662,
+  "bindings": 663,
   "assignedBy": {
    "callers": 20,
-   "named": 439,
-   "alias": 71,
+   "named": 441,
+   "alias": 70,
    "pattern": 132
   },
   "shared": 17,
@@ -43,9 +43,9 @@
    "step": 3,
    "title": "Rules and storage: saving, backups, validation, assets",
    "counts": {
-    "own": 15,
+    "own": 14,
     "shared": 13,
-    "functions": 11,
+    "functions": 10,
     "pure": 3,
     "overrides": 0,
     "innerHTML": 0,
@@ -110,9 +110,6 @@
     "closure8": [
      "resources"
     ],
-    "rank8": [
-     "shell"
-    ],
     "merge8": [
      "preparation"
     ]
@@ -147,7 +144,6 @@
     "desktop",
     "downloadBlob",
     "importedCampaignName",
-    "norm8",
     "openAssets",
     "readCampaignPackage",
     "shallowRef",
@@ -552,7 +548,6 @@
     "importCampaign",
     "pending9",
     "closure8",
-    "rank8",
     "merge8"
    ],
    "shared": {
@@ -998,15 +993,15 @@
    "step": 5,
    "title": "Shell: navigation, rendering, dialogs, help, search, notifications",
    "counts": {
-    "own": 84,
+    "own": 86,
     "shared": 14,
-    "functions": 36,
+    "functions": 39,
     "pure": 4,
-    "overrides": 14,
-    "innerHTML": 8,
-    "showModal": 2,
-    "htmlTags": 40,
-    "cssClasses": 40
+    "overrides": 13,
+    "innerHTML": 6,
+    "showModal": 1,
+    "htmlTags": 19,
+    "cssClasses": 33
    },
    "entryPoints": {
     "ui": [
@@ -1088,6 +1083,15 @@
      "preparation"
     ],
     "focusNav10": [
+     "(boot)"
+    ],
+    "linkFromSearch7": [
+     "(boot)"
+    ],
+    "searchClosed7": [
+     "(boot)"
+    ],
+    "openFromSearch7": [
      "(boot)"
     ],
     "modal10Observer": [
@@ -1173,7 +1177,6 @@
      "workspaceScreen"
     ],
     "storage": [
-     "rank8",
      "save",
      "storage"
     ],
@@ -1239,16 +1242,6 @@
     {
      "name": "help6Decorate",
      "versions": 2
-    },
-    {
-     "name": "search7",
-     "versions": 2,
-     "layersReach": {
-      "1": [
-       "preparation",
-       "resources"
-      ]
-     }
     },
     {
      "name": "optionMeaning11",
@@ -1350,8 +1343,6 @@
     "prepnav"
    ],
    "listeners": [
-    "$('#kind8'):change",
-    "$('#only8'):change",
     "$('#raw8'):click",
     "$('#reset8'):click",
     "arrow:click",
@@ -1364,13 +1355,8 @@
     "marker:keydown",
     "menu:click",
     "menu:pointerdown",
-    "modal:close",
     "proxy:click",
-    "proxy:keydown",
-    "q:input",
-    "q:keydown",
-    "results:click",
-    "use:click"
+    "proxy:keydown"
    ],
    "handles": [
     "data-action",
@@ -1378,14 +1364,12 @@
     "data-i11",
     "data-open-c",
     "data-open-s",
-    "data-open7",
     "data-rfield",
     "data-search18",
     "data-smart-remove11",
     "data-smart11",
     "data-step",
     "data-suppress-help",
-    "data-use10",
     "data-vue-island",
     "data-vue-tooltip"
    ],
@@ -1412,6 +1396,7 @@
     "data-suppress-help": [
      "src/components/AdvancementField.vue",
      "src/components/ArcanaNotifications.vue",
+     "src/components/DialogHost.vue",
      "src/components/DmGuideControls.vue",
      "src/components/ScheduleField.vue",
      "src/components/WeekdayField.vue",
@@ -3080,7 +3065,9 @@
     "render10Base",
     "labelControls10",
     "focusNav10",
-    "search10Base",
+    "linkFromSearch7",
+    "searchClosed7",
+    "openFromSearch7",
     "modal10Observer",
     "status10",
     "syncStatus10",

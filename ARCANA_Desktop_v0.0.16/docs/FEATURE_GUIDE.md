@@ -24,7 +24,7 @@ If two documents disagree, or the code disagrees with one of them, stop and ask 
 Most of the app still runs on a legacy engine, `src/legacy/arcana-engine.js`: one large function, patched in layers,
 that builds much of the interface as HTML text. Vue parts live inside it: 7 full screens shown by
 `src/screens/screenOutlet.js`, 21 kinds of "islands" mounted by `src/composables/uiBridge.js`, the session clock,
-and the shell's header, footer, toast message and notification panel (Vuetify since step 5). Since step 4 the storage store (`src/stores/storage.js`) holds the saved campaign database
+and the shell's header, footer, toast message, notification panel and campaign search (Vuetify since step 5). Since step 4 the storage store (`src/stores/storage.js`) holds the saved campaign database
 and saves it, and the campaigns store (`src/stores/campaigns.js`) knows which campaign is open, but **the engine still
 decides what is in it** until a feature's migration slice moves that data into the feature's store. The library's
 screens (`src/features/library/`: Home, Library, Session Zero's welcome, the sessions screen and the New Campaign and
@@ -112,7 +112,7 @@ for every later feature slice: `src/features/library/`, `src/stores/`, `src/lega
 | `storage` (`src/stores/storage.js`) | The saved campaign database (`database`) and the storage state: `available`, `conflict`, `recoveryText`, `savedText`, `errorMessage`, and `revision`, which counts save requests | `persistence.load()` and `persistence.save()` (plain functions, not Pinia actions, so `await save()` resumes exactly when the engine's did), `leaveRecovery`, `restoreRecovery` |
 | `campaigns` (`src/stores/campaigns.js`) | Which campaign is open (`currentId`) and which was opened last (`recentId`, storage key `arcana.ui10.recent`). Getters: `list`, `current`, `recent`, and the summaries `libraryList` and `homeRecent` | `open`, `create`, `remove` |
 | `sessions` (`src/stores/sessions.js`) | Nothing of its own yet: getters over the open campaign's sessions (`list`, `sessionZero`, `isReady`, and the summaries `listSummaries`) | `create`, `open`, `returnToDraft`, `start`, `resume`, `showReport` |
-| `ui` (`src/stores/ui.js`) | The shell's state: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (focus mode in the Session Zero and session preparation wizards, not stored), `route` (the screen shown, not stored), and which header controls show: `controlsReady`, `searchAvailable`, `recoveryAvailable` (not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode`, `showControls`, `setSearchAvailable`, `setRecoveryAvailable`, `setRoute`, `beforeNavigate`, `go` |
+| `ui` (`src/stores/ui.js`) | The shell's state: `guideOn` (DM Guide on or off, key `arcana.help6`), `guideMode` (its detail level, key `arcana.guideMode9`), `focusMode` (focus mode in the Session Zero and session preparation wizards, not stored), `route` (the screen shown, not stored), and which header controls show: `controlsReady`, `searchAvailable`, `recoveryAvailable` (not stored), and the shell dialog that is open, `dialog` (not stored) | `loadGuide`, `loadGuideMode`, `toggleGuide`, `setGuideMode`, `setFocusMode`, `showControls`, `setSearchAvailable`, `setRecoveryAvailable`, `setRoute`, `beforeNavigate`, `go`, `openDialog`, `closeDialog` |
 
 The campaign records themselves are still one object, the storage store's `database`, which the engine also changes in
 place. That is temporary: the long-term target in the plan gives each kind of data its own store, with records by ID.
@@ -151,8 +151,8 @@ The current session (`sid`) and the preparation step stay in the engine; the rou
   the adapter, so no import cycle forms. Each entry is a thin arrow function that looks the engine function up when it
   runs (`newSession: () => newSession()`), so later engine layers that replace the function still apply. Today:
   `newSession`, `openSession`, `showCampaign`, `showNewCampaign`, `saveAndRender`, `startSession`, `resumeSession`,
-  `showReport`, `showRoute`, and the header's `openMainMenu`, `openSearch`, `openRecovery`, `showGuide` and
-  `showGuideMode`. `engineEntry` throws if the engine hasn't registered the name.
+  `showReport`, `showRoute`, the header's `openMainMenu`, `openSearch`, `openRecovery`, `showGuide` and
+  `showGuideMode`, and the campaign search's `linkFromSearch`, `openFromSearch` and `searchClosed`. `engineEntry` throws if the engine hasn't registered the name.
 - **Hooks.** When a store action must reset state that belongs to features still in the engine, the engine registers
   one hook at boot and the store calls it at the same point as before: `campaigns.setOpenHook` resets the Party Connections
   graph (camera, selection, tool and focused character), the open panels and the party member shown when a campaign
@@ -253,7 +253,14 @@ layer. A Vuetify menu, tooltip or dropdown list inside it renders behind the dia
   on a click outside.
 - Return focus to the control that opened it (`useReturnFocus` in `src/features/library/returnFocus.js`). Vuetify
   does this only for dialogs opened through its activator slot.
-- `scrim="#08080c"` and `opacity="0.72"` match the legacy backdrop.
+- `scrim="#08080c"` and `opacity="0.72"` match the legacy backdrop's color. For its blur and the legacy look of the card
+  and buttons, use `src/styles/legacy-dialog.css`, as the shell's dialogs do.
+
+A dialog that belongs to the shell, not to one screen, goes in `src/components/DialogHost.vue` (campaign search is the
+example): add its component to the host's list and open it with `ui.openDialog(name, props)`. The host handles Escape,
+the focus and the legacy look. The component receives the props, emits `close` (optionally with what to run after
+closing) and may expose `closed()`. A Vuetify dialog can't show above a native `<dialog>` opened with `showModal()`, so
+code that opens a shell dialog checks for one first.
 
 ### Styles
 

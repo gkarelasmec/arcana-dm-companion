@@ -14,7 +14,7 @@ export const features = [
     names: words(`
       storage db save completionRevision
       assetOp attachments pack saveSnapshot exportCampaign importCampaign
-      importing8 closure8 rank8 merge8
+      importing8 closure8 merge8
       pending9
     `),
   },
@@ -32,7 +32,7 @@ export const features = [
     title: 'Shell: navigation, rendering, dialogs, help, search, notifications',
     names: words(`
       ui toast go render modal10Observer
-      helpPlace13 help7Leave search7 guide7
+      helpPlace13 help7Leave search7 linkFromSearch7 searchClosed7 openFromSearch7 guide7
       guideSync9 openRecovery8 helpExamples9
       labelControls10 focusNav10 status10 syncStatus10 skip10 header10
       smart11 smartSerial11 suppress11 picking11 dropdownField11 dropdownHelpTarget11 openDropdownHelp11 smartClose11
