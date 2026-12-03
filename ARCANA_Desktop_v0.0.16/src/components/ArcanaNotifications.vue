@@ -1,6 +1,8 @@
 <script setup>
 import { regionalLocale } from '../composables/regionalLocale.js'
 import { mdiBellOutline } from '@mdi/js'
+import ArcanaButton from './ArcanaButton.vue'
+import ArcanaTooltip from './ArcanaTooltip.vue'
 import { computed, ref, watch } from 'vue'
 import { notifications } from '../composables/notifications.js'
 
@@ -22,11 +24,12 @@ watch(notifications, ([latest]) => {
 </script>
 
 <template>
-  <button class="ghost notification-button" type="button" aria-haspopup="dialog" @click="openPanel">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="mdiBellOutline" fill="currentColor" /></svg>
-    <span>Notifications</span>
-    <span v-if="unread" class="notification-count" :aria-label="`${unread} unread`">{{ unread }}</span>
-  </button>
+  <ArcanaTooltip v-slot="{ trigger }" tooltip-id="arcana-tip-notifications" text="Open recent notifications, including save results and warnings.">
+    <ArcanaButton v-bind="trigger" kind="secondary" class="notification-button" type="button" :prepend-icon="mdiBellOutline" aria-haspopup="dialog" data-suppress-help @click="openPanel">
+      <span>Notifications</span>
+      <span v-if="unread" class="notification-count" :aria-label="`${unread} unread`">{{ unread }}</span>
+    </ArcanaButton>
+  </ArcanaTooltip>
   <Teleport to="body">
     <dialog ref="panel" class="dialog notification-panel" aria-labelledby="notification-title" @close="isOpen = false">
       <h2 id="notification-title">Notifications</h2>
@@ -43,7 +46,8 @@ watch(notifications, ([latest]) => {
 </template>
 
 <style scoped>
-.notification-button { gap: 7px; }
+.notification-button { gap: 8px; height: 40px; }
+.notification-button :deep(.v-icon) { color: rgb(var(--v-theme-on-surface)); }
 .notification-button svg { width: 20px; height: 20px; flex: none; }
 .notification-count {
   min-width: 1.5em;
