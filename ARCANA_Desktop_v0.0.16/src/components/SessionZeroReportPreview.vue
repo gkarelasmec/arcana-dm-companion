@@ -9,7 +9,7 @@ import { VBtn } from 'vuetify/components/VBtn'
 import { mdiFilePdfBox, mdiFolderOpenOutline, mdiOpenInNew, mdiPrinterOutline } from '@mdi/js'
 import { desktop } from '../services/desktop.js'
 
-const props = defineProps({ model: Object, dispatch: Function })
+const props = defineProps({ model: Object, dispatch: Function, back: Function })
 const parsed = new DOMParser().parseFromString(props.model.html, 'text/html')
 function reportSections(document) {
   return [...document.body.children]
@@ -231,7 +231,7 @@ async function reveal(action) {
   <div class="actions">
     <VBtn v-if="receipt" :prepend-icon="mdiOpenInNew" variant="text" @click="reveal('open')">Open File</VBtn>
     <VBtn v-if="receipt" :prepend-icon="mdiFolderOpenOutline" variant="text" @click="reveal('folder')">Open File Location</VBtn>
-    <VBtn data-action="closeModal" :disabled="busy" color="#b8b5bf" variant="tonal">Close</VBtn>
+    <VBtn :data-action="back ? undefined : 'closeModal'" @click="back?.()" :disabled="busy" color="#b8b5bf" variant="tonal">{{ back ? 'Back to Review & Finalize' : 'Close' }}</VBtn>
     <VBtn :disabled="busy" color="primary" variant="tonal" @click="exportDocx">Export DOCX</VBtn>
     <VBtn v-if="desktop.has('exportIndividualReports') && model.individualCount" :disabled="busy" color="primary" variant="tonal"
       title="Exports each character's authorized information using each audience's saved section selection"

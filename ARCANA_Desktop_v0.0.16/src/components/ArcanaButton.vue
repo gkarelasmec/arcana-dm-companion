@@ -32,7 +32,7 @@ const variant = computed(() => {
 .arcana-button {
   --v-theme-overlay-multiplier: 1;
   color: rgb(var(--v-theme-on-surface));
-  background: rgb(var(--v-theme-surface));
+  background: rgb(var(--v-theme-surface-raised, 34, 37, 43));
 }
 .arcana-button--primary {
   color: rgb(var(--v-theme-on-primary));
@@ -40,11 +40,11 @@ const variant = computed(() => {
 }
 .arcana-button--secondary {
   color: rgb(var(--v-theme-secondary));
-  background: var(--v-arcana-menu-active);
+  background: rgb(var(--v-arcana-tonal-gold, 51, 42, 31));
 }
 .arcana-button--destructive {
-  color: #e4a1a5;
-  background: #382426;
+  color: rgb(var(--v-theme-error));
+  background: rgb(var(--v-arcana-tonal-danger, 56, 36, 38));
 }
 .arcana-button--primary:disabled {
   color: var(--muted);

@@ -1,6 +1,6 @@
 <script setup>
 import { regionalLocale } from '../composables/regionalLocale.js'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VFileInput } from 'vuetify/components/VFileInput'
@@ -12,6 +12,7 @@ import { isWorldMap, mapKey, worldMapAccept } from '../composables/worldMaps.js'
 const props = defineProps({
   files: { type: Array, required: true },
   upload: Function,
+  readImage: Function,
   edit: Function,
   readonly: Boolean,
   assign: Function,
@@ -146,6 +147,31 @@ async function selectMaps(files) {
     pending.value = false
   }
 }
+const thumbnails = ref({})
+watch(() => [props.readImage, ...stored.value.map(file => file.id)], async (values, _, cleanup) => {
+  const [readImage, ...ids] = values
+  const urls = new Map()
+  let active = true
+  thumbnails.value = {}
+  cleanup(() => {
+    active = false
+    for (const url of urls.values()) URL.revokeObjectURL(url)
+  })
+  if (!readImage) return
+  for (const id of new Set(ids)) {
+    try {
+      const blob = await readImage(id)
+      if (!active) return
+      if (blob) {
+        const url = URL.createObjectURL(blob)
+        urls.set(id, url)
+        thumbnails.value = { ...thumbnails.value, [id]: url }
+      }
+    } catch {
+      if (!active) return
+    }
+  }
+}, { immediate: true })
 </script>
 
 <template>
@@ -192,6 +218,7 @@ async function selectMaps(files) {
     <p v-if="error" role="alert">{{ error }}</p>
     <div v-for="file in stored" :key="mapKey(file)">
       <div class="fileline">
+        <img v-if="thumbnails[file.id]" :src="thumbnails[file.id]" alt="" class="world-map-thumbnail" @error="delete thumbnails[file.id]">
         <span>{{ file.mapName || file.name }} <small v-if="file.category">· {{ file.category }}</small></span>
 
         <VBtn type="button" size="small" variant="tonal" color="primary" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
@@ -227,6 +254,7 @@ async function selectMaps(files) {
 
 <style scoped>
 .map-details { padding: 8px 0; }
+.world-map-thumbnail { width: 72px; height: 48px; object-fit: contain; }
 </style>
 
 <style scoped src="../styles/uploadSurface.css"></style>

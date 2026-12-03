@@ -2,8 +2,11 @@ import { createCampaign, expect, openApp, openCampaign, test } from './arcana.js
 
 test('section confirmation is reversible and retains its state on reload', async ({ page }, testInfo) => {
   await openApp(page)
+  await expect(page.getByRole('button', { name: 'Main Menu' })).toHaveCSS('background-color', 'rgb(51, 42, 31)')
   await createCampaign(page, 'Button Fixture')
   await page.locator('[data-action="beginZero"]').click()
+  await expect(page.getByRole('button', { name: 'Back to Sessions' })).toHaveCSS('background-color', 'rgb(51, 42, 31)')
+  await expect(page.locator('[data-step="3"]')).toHaveCSS('color', 'rgb(184, 180, 177)')
   const row = page.locator('.wizard-title-row')
   const incomplete = row.getByRole('button', { name: 'Complete Section' })
   const completed = row.getByRole('button', { name: 'Section Completed' })
@@ -78,6 +81,8 @@ test('task actions preserve cancel and deletion confirmation', async ({ page }, 
   await remove.hover()
   await expect(remove.locator('.v-btn__overlay')).toHaveCSS('opacity', '0.04')
   await remove.screenshot({ path: testInfo.outputPath('after-destructive-hover.png') })
+  await expect(remove).toHaveCSS('color', 'rgb(228, 161, 165)')
+  await expect(remove).toHaveCSS('background-color', 'rgb(56, 36, 38)')
   await remove.click()
   await page.getByRole('button', { name: 'Cancel', exact: true }).click()
   await expect(page.getByText('Prepare a map', { exact: true })).toBeVisible()

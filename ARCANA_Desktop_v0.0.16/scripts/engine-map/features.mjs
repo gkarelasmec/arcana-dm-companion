@@ -31,7 +31,7 @@ export const features = [
     step: 5,
     title: 'Shell: navigation, rendering, dialogs, help, search, notifications',
     names: words(`
-      route toastTimer toast go render btn modal10Observer
+      route navigationRevision navigationPending saveBeforeNavigation toastTimer toast go render btn modal10Observer
       helpPlace13 help7Leave search7 searchButton7 guide7
       guideMode9 guideSelect9 guideSync9 helpExamples9
       ui10 labelControls10 focusNav10 status10 syncStatus10 skip10 header10
@@ -53,7 +53,7 @@ export const features = [
       wizardScreen updateField setStep finalize workspaceScreen
       F opts A M T X N worlds genericEras rules bookGroups safetyInfo adventures relTypes visOptions knowledgeStates
       newPlayerCharacter initZero fields panel opened memberIndex viewMode focusId zoom redraw rowList
-      worldFields themeFields rulesHTML tokenArtwork earlierCharacterDetails partyHTML agreementFields
+      projectedFields pendingProjectedField saveProjectedField worldFields themeFields rulesHTML tokenArtwork earlierCharacterDetails partyHTML agreementFields
       sessionZeroWeekdays logisticsFields storyHTML legacyRelationHTML discussion narrative checkList
       visibilityFields audiences journalHTML Twrap integrity reviewZero zeroBody readMemberSheet relationHTML
       prepSteps cp zdata roster prep isPrep prepKinds ensurePrep prefields qpanel field2
@@ -82,7 +82,7 @@ export const features = [
       decodePdfString pdfExtract importFiles setWritingFocus
       defs4 lib4 all4 kind4 label4 type4 note4 find4 select4 selected4 add4 opt4 qinput4 qtext4 qchoice4 fileRows4
       upload4 resourceDialog4 library4 planReport4
-      reportCenter reportContent reportHTML previewReport reportDocument printReport reports5 report5
+      reportCenter reportContent reportHTML reportWorkspace11 previewReport reportDocument printReport reports5 report5
       template11 docxMime11 downloadTemplate11 studioConfig11 pathFor11 privateStoryWriting11 writingTarget11
       writingImage11 linkWritingSelection11 saveWritingDocument11 studio11 docText11 parseTemplate11
       resourceFields11 candidates11 addResource11 reviewImport11 previewMarkdown11 editorHistory11 editorSet11

@@ -7,8 +7,8 @@ test('report preview fits narrow windows and explains an empty public edition', 
   await page.locator('[data-step="10"]').click()
   await page.locator('summary').filter({ hasText: 'Report Center' }).click()
   await page.locator('[data-report="public"]').click()
-  await expect(page.getByRole('heading', { name: 'Report Preview' })).toBeVisible()
-  const dialog = page.getByRole('region', { name: 'Session Zero report preview', exact: true })
+  await expect(page.getByRole('heading', { name: 'Report Studio', level: 1 })).toBeFocused()
+  const dialog = page.getByRole('region', { name: 'Report Studio', exact: true })
   await expect(
     dialog.getByText('No content has been released for this audience. Private material is excluded.'),
   ).toBeVisible()
@@ -29,7 +29,22 @@ test('report preview fits narrow windows and explains an empty public edition', 
   await expect(scale.getByRole('button', { name: 'Fit width' })).toHaveAttribute('aria-pressed', 'true')
   await dialog.getByRole('button', { name: 'Customize report' }).click()
   await expect(dialog.getByText('Print Friendly', { exact: true })).toBeVisible()
-  await dialog.getByRole('button', { name: 'Close', exact: true }).click()
+  await dialog.getByRole('button', { name: 'Back to Review & Finalize' }).click()
   await expect(dialog).toBeHidden()
   await expect(page.locator('[data-report="public"]')).toBeFocused()
+})
+
+test('leaving review invalidates a report even after returning to the same step', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Stale Report Fixture')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="10"]').click()
+  await page.locator('summary').filter({ hasText: 'Report Center' }).click()
+  await page.evaluate(() => {
+    document.querySelector('[data-report="dm"]').click()
+    document.querySelector('[data-step="0"]').click()
+    document.querySelector('[data-step="10"]').click()
+  })
+  await expect(page.getByRole('heading', { name: 'Review & Finalize', level: 1 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Report Studio' })).toHaveCount(0)
 })

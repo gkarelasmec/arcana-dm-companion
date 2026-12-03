@@ -73,17 +73,17 @@ test('campaign cover uses the native picker, preserves failed replacements and r
 
   await page.locator('[data-step="10"]').click()
   await page.locator('summary').filter({ hasText: 'Report Center' }).click()
-  const report = page.getByRole('region', { name: 'Session Zero report preview', exact: true })
+  const report = page.getByRole('region', { name: 'Report Studio', exact: true })
   await page.locator('[data-report="dm"]').click()
   await expect(report.getByRole('img', { name: 'Campaign artwork' })).toHaveAttribute(
     'src',
     `data:image/png;base64,${second}`,
   )
-  await report.getByRole('button', { name: 'Close', exact: true }).click()
+  await report.getByRole('button', { name: 'Back to Review & Finalize' }).click()
   await page.locator('[data-report="public"]').click()
   await expect(report.getByText(/Public Party Edition/).first()).toBeVisible()
   await expect(report.getByRole('img', { name: 'Campaign artwork' })).toHaveCount(0)
-  await report.getByRole('button', { name: 'Close', exact: true }).click()
+  await report.getByRole('button', { name: 'Back to Review & Finalize' }).click()
   await page.getByRole('button', { name: '01 Campaign, World & Tone', exact: true }).click()
 
   await page.setViewportSize({ width: 720, height: 900 })

@@ -37,6 +37,7 @@ test('Advancement supports keyboard selection and retains the chosen value after
   await expect(field).toHaveValue('Milestone')
   await field.click()
   await expect(list.getByRole('option', { name: /Milestone/ })).toHaveAttribute('aria-selected', 'true')
+  await expect(list.getByRole('option', { name: /Milestone/ })).toHaveCSS('background-color', 'rgb(48, 41, 31)')
   await page.screenshot({ path: testInfo.outputPath('advancement-selected-narrow.png') })
   await field.press('Escape')
   await expect(list).toBeHidden()

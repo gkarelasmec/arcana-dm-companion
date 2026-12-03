@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { mdiArrowLeft, mdiCheckboxBlankOutline, mdiCheckboxMarked } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 import ArcanaButton from '../components/ArcanaButton.vue'
+import RulesConfiguration from './RulesConfiguration.vue'
 import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
@@ -35,6 +36,7 @@ const props = defineProps({
   worldMaps: Array,
   mapLocations: Object,
   campaignFramework: Object,
+  rulesConfiguration: Object,
   startingLocation: Object,
   campaignLocations: Object,
   locationConnections: Object,
@@ -48,6 +50,7 @@ const props = defineProps({
   reviewDashboard: Object,
   exportBackup: Function,
   uploadWorldMap: Function,
+  readWorldMapImage: Function,
   assignMap: Function,
   editWorldMap: Function,
 })
@@ -435,6 +438,7 @@ async function toggleFocus() {
             <VExpansionPanelText eager><CharacterKnowledgeMatrix :model="zeroWorkspace.knowledge" /><div v-html="parts[0].html"></div></VExpansionPanelText>
           </VExpansionPanel>
         </VExpansionPanels>
+        <RulesConfiguration v-else-if="rulesConfiguration" :model="rulesConfiguration" />
         <template v-else-if="parts.length > 1">
           <section v-for="part in parts" :key="part.id" class="sectionpanel">
             <h2>{{ part.title }}</h2>
@@ -449,7 +453,7 @@ async function toggleFocus() {
               v-if="part.id === 1"
               :files="worldMaps"
               :locations="mapLocations"
-              :upload="uploadWorldMap"
+              :upload="uploadWorldMap" :read-image="readWorldMapImage"
               :edit="editWorldMap"
             />
           </section>
@@ -501,7 +505,7 @@ async function toggleFocus() {
   text-transform: none; letter-spacing: normal;
 }
 .stepnav :deep(.arcana-button--navigation) {
-  color: var(--muted);
+  color: rgb(var(--v-theme-text-secondary, 184, 180, 177));
   font-weight: 400;
   border: 1px solid transparent;
   box-shadow: none;

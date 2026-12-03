@@ -35,7 +35,7 @@
      focus ring around its input would draw a second one. Only while Vuetify marks the field focused: when it hasn't
      noticed the focus (for example a native autofocus), the legacy ring stays, so focus is never invisible. Buttons
      keep the legacy ring: Vuetify only tints them. */
-  .v-field--focused :is(input, textarea, select):focus-visible {
+  .v-field--focused :is(input, textarea, select):focus-visible:not(.arcana-projected-choice input) {
     outline: none !important;
   }
 }

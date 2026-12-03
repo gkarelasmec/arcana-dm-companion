@@ -246,6 +246,8 @@ What is left of the library in the engine after step 4 (10 bindings):
 
 ## Step 5: shell
 
+ADR-001 keeps navigation and confirmed persistence in their existing owners. Vue renders the header controls.
+
 92 own bindings: rendering, navigation, help (`help6*`), guide (`guide7`, `guideMode9`), search (`search7`),
 smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*19`), islands (`island26`).
 
@@ -255,6 +257,8 @@ smart dropdowns (`smart11*`, `meaning11`), focus mode (`ui10`), view memory (`*1
 - [ ] Notifications already go through `recordNotification`.
 
 ## Step 6: Session Zero and preparation
+
+ADR-002 through ADR-005 keep projected field writes, rules defaults, logistics ordering and authorized map reads in the session owner.
 
 The largest feature: 211 own bindings, 26 `innerHTML` writes, 11 dialogs, 637 HTML tags, 11 islands, 40 names
 imported from new modules.
@@ -268,6 +272,8 @@ imported from new modules.
 - [ ] Tests: `workspace-planning`, `game-revelation-integration`, `character-status` and others match its code.
 
 ## Step 7: resources, writing and reports
+
+ADR-006 uses the engine route and the existing Vue outlet for Report Studio. Returning clears the report projection.
 
 87 own bindings: the resource library (`*4`), import (`importFiles`, `reviewImport11`), templates, Writing Studio
 (`studio11`, `editor*11`), attachment preview (`*12`), reports, Word export (`exportWord18`).

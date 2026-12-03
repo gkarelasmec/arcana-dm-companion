@@ -142,7 +142,7 @@ export const scenes = [
       await page.locator('[data-step="10"]').click()
       await page.locator('summary').filter({ hasText: 'Report Center' }).click()
       await page.locator('[data-report="public"]').click()
-      await expect(page.getByRole('heading', { name: 'Report Preview' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Report Studio' })).toBeVisible()
       await capture(page, 'zero-public-report-preview', { fullPage: false })
     },
   },

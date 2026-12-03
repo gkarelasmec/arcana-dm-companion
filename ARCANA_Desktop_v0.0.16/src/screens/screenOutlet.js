@@ -1,3 +1,4 @@
+import ReportStudio from './ReportStudio.vue'
 import { mountInRoot } from '../designSystem.js'
 import CampaignHome from '../features/library/CampaignHome.vue'
 import CampaignLibrary from '../features/library/CampaignLibrary.vue'
@@ -13,6 +14,7 @@ const screens = {
   sessions: CampaignSessions,
   launch: GameLaunch,
   report: SessionReport,
+  reportStudio: ReportStudio,
   welcome: SessionZeroWelcome,
   writingWizard: WritingWizard,
 }

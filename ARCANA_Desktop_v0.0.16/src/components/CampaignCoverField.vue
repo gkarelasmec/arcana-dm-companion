@@ -155,10 +155,10 @@ async function save(file) {
             <span>Cover preview unavailable</span>
           </div>
         </template>
-        <VCard class="cover-preview" data-suppress-help>
+        <VCard class="cover-preview" color="surface-dialog" data-suppress-help>
           <div class="cover-preview-header">
             <h2 id="campaign-cover-preview-title">Campaign Cover</h2>
-            <VBtn ref="closePreviewButton" variant="tonal" color="grey-lighten-1" @click="previewOpen = false">Close</VBtn>
+            <VBtn ref="closePreviewButton" variant="tonal" color="neutral" @click="previewOpen = false">Close</VBtn>
           </div>
           <img
             v-if="previewSource"
@@ -172,10 +172,10 @@ async function save(file) {
       <div class="cover-actions">
         <template v-if="confirming">
           <p>Remove this campaign cover?</p>
-          <VBtn ref="cancelButton" variant="tonal" color="grey-lighten-1" :disabled="busy" @click="setConfirmation(false)">
+          <VBtn ref="cancelButton" variant="tonal" color="neutral" :disabled="busy" @click="setConfirmation(false)">
             Cancel
           </VBtn>
-          <VBtn variant="tonal" color="#e4a1a5" :prepend-icon="mdiTrashCanOutline" :disabled="busy" @click="save(null)">
+          <VBtn variant="tonal" color="error" :prepend-icon="mdiTrashCanOutline" :disabled="busy" @click="save(null)">
             Confirm removal
           </VBtn>
         </template>
@@ -192,7 +192,7 @@ async function save(file) {
           <VBtn
             ref="removeButton"
             variant="tonal"
-            color="#e4a1a5"
+            color="error"
             :prepend-icon="mdiTrashCanOutline"
             :disabled="busy"
             @click="setConfirmation(true)"
@@ -301,7 +301,6 @@ async function save(file) {
 }
 
 .cover-preview {
-  background: #1b1d22;
   padding: 1rem;
   border: 1px solid rgb(var(--v-arcana-panel-border, 57, 59, 64));
 }

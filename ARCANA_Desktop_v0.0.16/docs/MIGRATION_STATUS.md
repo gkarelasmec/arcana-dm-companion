@@ -1327,6 +1327,15 @@ By feature (pull request 2):
 - `WritingStudio.vue` has its own copy of the download helper (`download()`), the same steps as `downloadFile`. Use the
   shared one when Writing Studio is migrated (step 7)?
 
+## Local product recovery handoff (December 3, 2026)
+
+On `integration/session-zero-combined-05b`, ADR-001 through ADR-006 restore the save-before-navigation guard,
+bounded world and rules projections, logistics ordering, scoped thumbnail reads and the Report Studio route.
+The Step 4 stores and repository remain the persistence owners. The Windows acceptance distribution passed the
+11 original workflow probes. Product recovery remains local pending maintainer acceptance. See the December 3
+recovery report and architecture register under `C:/ARCANA/Recovery_Backups/Product-Recovery-ef541cd/Final-20261203`.
+This recovery does not advance the migration plan.
+
 ## Next task
 
 1. Step 4, pull request 6 (`migration/step-4-close`): committed locally, not pushed. After the owner approves the

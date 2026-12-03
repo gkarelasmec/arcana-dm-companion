@@ -10,7 +10,7 @@ test('report radio selection uses primary color and preserves report themes', as
   await page.locator('[data-step="10"]').click()
   await page.locator('summary').filter({ hasText: 'Report Center' }).click()
   await page.locator('[data-report="public"]').click()
-  const studio = page.getByRole('region', { name: 'Session Zero report preview', exact: true })
+  const studio = page.getByRole('region', { name: 'Report Studio', exact: true })
   await studio.getByRole('button', { name: 'Customize report' }).click()
   const classic = studio.getByRole('radio', { name: 'ARCANA Classic' })
   const print = studio.getByRole('radio', { name: 'Print Friendly' })

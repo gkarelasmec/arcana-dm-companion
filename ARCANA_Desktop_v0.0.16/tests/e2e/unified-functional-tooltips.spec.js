@@ -8,7 +8,7 @@ test('header functional help remains available with the DM Guide off and closes 
   const tip = page.locator('#arcana-tip-main-menu')
   await menu.hover()
   await expect(tip).toBeVisible()
-  await expect(tip).toHaveText('Return to the main menu.')
+  await expect(tip).toHaveText('Return to the main menu. Pending edits must be saved before leaving.')
   await expect(tip).toHaveCSS('background-color', 'rgb(37, 34, 30)')
   await expect(menu).toHaveAttribute('aria-describedby', 'arcana-tip-main-menu')
   await page.keyboard.press('Escape')

@@ -37,6 +37,7 @@ test('adds world maps through the keyboard picker and a multi-file drop', async 
     await expect(page.locator('.fileline').filter({ hasText: name })).toBeVisible()
   }
   const coast = page.locator('.fileline').filter({ hasText: 'Coast.png' })
+  await expect(coast.locator('.world-map-thumbnail')).toHaveJSProperty('naturalWidth', 16)
   await coast.getByRole('button', { name: 'Open' }).click()
   const preview = page.getByRole('dialog', { name: 'Coast.png' })
   await expect(preview.locator('img')).toHaveJSProperty('naturalWidth', 16)
