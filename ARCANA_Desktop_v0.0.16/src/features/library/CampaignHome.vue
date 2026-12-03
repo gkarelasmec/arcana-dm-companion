@@ -60,7 +60,9 @@ function choose(action) {
           {{ recent.ready ? 'Campaign ready' : 'Foundation in progress' }}
         </p>
       </div>
-      <button class="primary" :data-open-c="recent.id" @click="campaigns.open(recent.id)">{{ recent.ready ? 'Open campaign overview' : 'Continue foundation' }} →</button>
+      <button class="primary" :data-open-c="recent.id" @click="campaigns.open(recent.id)">
+        {{ recent.ready ? 'Open campaign overview' : 'Continue foundation' }} →
+      </button>
     </section>
     <div class="headingrow">
       <h2>Your workspace</h2>
