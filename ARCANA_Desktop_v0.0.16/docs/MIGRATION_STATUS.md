@@ -390,7 +390,7 @@ Runtime packages added by step 2, pull request 2, at exact versions in `dependen
   - `docs/FEATURE_GUIDE.md`: the layer and what it means for new styles; how to approve intended screen changes.
 - **Step 2 follow-up ([#17](https://github.com/gkarelasmec/arcana-dm-companion/pull/17), merged as `ce7b644`, all
   seven CI jobs passed):** the fixes from the review of #14, listed under Verified.
-- **Step 5, pull request 4 (`migration/step-5-dialogs`):**
+- **Step 5, pull request 4 ([#37](https://github.com/gkarelasmec/arcana-dm-companion/pull/37), `migration/step-5-dialogs`, open):**
   - `DialogHost.vue` (new) shows the shell's own dialogs, one at a time, from `ui.dialog` (`openDialog`,
     `closeDialog`; not stored). It behaves as the native dialog did: it appears at once, closes with Escape or Close but
     not on a click outside, and returns the focus. The engine's shared dialog is unchanged.
@@ -1632,6 +1632,6 @@ By feature (pull request 2):
 
 ## Next task
 
-1. Step 5, pull request 4 (`migration/step-5-dialogs`): read its CI, then the owner reviews and merges it. After the
+1. Step 5, pull request 4 ([#37](https://github.com/gkarelasmec/arcana-dm-companion/pull/37)): read its CI, then the owner reviews and merges it. After the
    merge, delete `tests/visual/approved.json`.
 2. After its merge and the owner's approval: step 5, pull request 5 (`migration/step-5-controls`).
