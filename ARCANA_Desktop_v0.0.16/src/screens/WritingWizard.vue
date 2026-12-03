@@ -190,7 +190,7 @@ async function toggleFocus() {
   props.onFocusChange(focused.value)
   await nextTick()
   const target = focused.value ? workspaceDock.value : sidebarDock.value
-  target?.$el.focus({ preventScroll: true })
+  target?.querySelector('.zero-dock, .dock-button')?.focus({ preventScroll: true })
 }
 </script>
 
@@ -198,9 +198,9 @@ async function toggleFocus() {
   <div class="wizard">
     <aside class="sidebar" data-suppress-help>
       <div class="sidebar-head wizard-sidebar-head">
-        <div class="wizard-sidebar-controls">
+        <div ref="sidebarDock" class="wizard-sidebar-controls">
           <button class="ghost wizard-back" data-action="exitWizard">← Sessions</button>
-          <FocusModeButton ref="sidebarDock" :active="focused" @toggle="toggleFocus" />
+          <FocusModeButton :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
         </div>
         <div class="eyebrow">{{ campaignName }}</div>
         <h2 class="wizard-session-title">{{ sessionLabel }}</h2>
@@ -235,8 +235,8 @@ async function toggleFocus() {
     </aside>
     <section class="workspace">
       <div class="workmain" :class="{ 'nexus-wide': wide }">
-        <div class="breadcrumb wizard-breadcrumb">
-          <FocusModeButton v-if="focused" ref="workspaceDock" :active="focused" @toggle="toggleFocus" />
+        <div ref="workspaceDock" class="breadcrumb wizard-breadcrumb">
+          <FocusModeButton v-if="focused" :active="focused" :session-zero="!preparation" @toggle="toggleFocus" />
           <span>Campaign / {{ campaignName }} / {{ sessionLabel }}</span>
         </div>
         <div class="workhead wizard-workhead">
