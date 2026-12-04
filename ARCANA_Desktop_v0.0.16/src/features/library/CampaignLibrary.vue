@@ -16,6 +16,7 @@ import NewCampaignDialog from './NewCampaignDialog.vue'
 
 const campaignsStore = useCampaignsStore()
 const campaigns = computed(() => campaignsStore.libraryList)
+const failedCovers = ref(new Map())
 const query = ref('')
 const status = ref('All campaigns')
 const order = ref('Library order')
@@ -84,7 +85,13 @@ function requestDeletion(campaign) {
     <div id="campaignGrid" class="grid">
       <article v-for="campaign in results" :key="campaign.id" class="card">
         <div class="cover">
-          <img v-if="campaign.cover" :src="campaign.cover" alt="Campaign cover" />
+          <img
+            v-if="campaign.cover && failedCovers.get(campaign.id) !== campaign.cover"
+            :key="campaign.cover"
+            :src="campaign.cover"
+            alt="Campaign cover"
+            @error="failedCovers.set(campaign.id, campaign.cover)"
+          />
           <span class="sigil" aria-hidden="true"></span>
         </div>
         <div class="cardbody">

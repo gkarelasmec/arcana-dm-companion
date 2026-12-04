@@ -87,6 +87,25 @@ describe('CampaignLibrary', () => {
     expect(second.find('[data-open-c="b"]').text()).toContain('Open Campaign')
   })
 
+  it('falls back to the ARCANA emblem for an unreadable cover and displays its replacement', async () => {
+    const campaign = storage.database.campaigns[0]
+    campaign.cover = 'data:image/png;base64,AAAA'
+    storage.revision++
+    const library = render()
+    const card = library.find('article')
+    const before = campaign.cover
+
+    await card.get('img[alt="Campaign cover"]').trigger('error')
+    expect(card.find('img').exists()).toBe(false)
+    expect(card.get('.cover .sigil').isVisible()).toBe(true)
+    expect(campaign.cover).toBe(before)
+
+    campaign.cover = 'data:image/png;base64,BBBB'
+    storage.revision++
+    await flushPromises()
+    expect(card.get('img[alt="Campaign cover"]').attributes('src')).toBe(campaign.cover)
+  })
+
   it('filters by name without regard to case, including non-Latin text', async () => {
     const library = render()
     const search = library.find('#search')
