@@ -8,6 +8,7 @@ import { docxWritingDocument, docxEmbeddedImage, privateWritingDocxEntries } fro
 import { VBtn } from 'vuetify/components/VBtn'
 import { mdiFilePdfBox, mdiFolderOpenOutline, mdiOpenInNew, mdiPrinterOutline } from '@mdi/js'
 import { desktop } from '../services/desktop.js'
+import ArcanaTooltip from './ArcanaTooltip.vue'
 
 const props = defineProps({ model: Object, dispatch: Function })
 const parsed = new DOMParser().parseFromString(props.model.html, 'text/html')
@@ -234,9 +235,11 @@ async function reveal(action) {
     <VBtn v-if="receipt" :prepend-icon="mdiFolderOpenOutline" variant="text" @click="reveal('folder')">Open File Location</VBtn>
     <VBtn data-action="closeModal" :disabled="busy" variant="text">Close</VBtn>
     <VBtn :disabled="busy" variant="outlined" @click="exportDocx">Export DOCX</VBtn>
-    <VBtn v-if="desktop.has('exportIndividualReports') && model.individualCount" :disabled="busy" variant="outlined"
-      title="Exports each character's authorized information using each audience's saved section selection"
-      @click="exportIndividualReports">Export All Individual Reports (ZIP)</VBtn>
+    <ArcanaTooltip v-if="desktop.has('exportIndividualReports') && model.individualCount" v-slot="{ trigger }"
+      text="Exports each character's authorized information using their saved report section selections.">
+      <VBtn v-bind="trigger" :disabled="busy" variant="outlined"
+        @click="exportIndividualReports">Export All Individual Reports (ZIP)</VBtn>
+    </ArcanaTooltip>
     <VBtn data-printreport @click="updateSnapshot" :disabled="busy" :prepend-icon="mdiPrinterOutline" variant="outlined">Print</VBtn>
     <VBtn v-if="desktop.has('exportReportPdf')" :loading="busy" :disabled="busy" :prepend-icon="mdiFilePdfBox"
       color="primary" variant="tonal" @click="exportPdf">Export PDF</VBtn>
