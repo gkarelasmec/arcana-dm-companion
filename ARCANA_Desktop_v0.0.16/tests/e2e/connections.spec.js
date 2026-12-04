@@ -50,6 +50,19 @@ test('adds entities and a relationship, and keeps them after a reload', async ({
   await expect(edges).toHaveCount(1)
   await expect(page.locator('#nxsvg')).toContainText('Rival')
 
+  await page.getByText('Network filters', { exact: true }).click()
+  const layout = page.getByRole('checkbox', { name: 'Preview automatic layout' })
+  await layout.check()
+  const search = page.getByRole('textbox', { name: 'Search name or entity type' })
+  await search.fill('Nonexistent entity')
+  await expect(page.getByText('No relationships match the current filters.', { exact: true })).toBeVisible()
+  await expect(edges).toHaveCount(0)
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(search).toHaveValue('')
+  await expect(layout).toBeChecked()
+  await expect(edges).toHaveCount(1)
+  await layout.uncheck()
+
   // The line is thin and curved, so send the pointer event to it directly.
   await edges.dispatchEvent('pointerdown', { button: 0, bubbles: true })
   await expect(dialog).toContainText('Edit Relationship')
