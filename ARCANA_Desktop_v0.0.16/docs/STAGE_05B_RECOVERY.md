@@ -51,6 +51,34 @@ The approved HDR-001?009 range remains active. The grouped directive supplies th
 | Saved locally and technical details in a tooltip | Architecture Approval Required | The shell owner needs a status projection that carries confirmed save state and diagnostics separately. The current callback writes both into the same DOM slot, which the wizard footer also reads. |
 | Transient previews with placement, severity and duration | Architecture Approval Required | The notification owner needs to supply typed events and retire the existing toast surface as part of the shell handoff. The current publisher sends message text to history and independently controls the live region and timer. |
 
+## Sequential product delivery
+
+All 262 IDs remain active across 22 approved ranges. The following checkpoints record verified changes by product area. The source directive gives some outcomes by group, so the feature evidence stays at group level where its individual ID assignment is unresolved.
+
+| Area | Status | Evidence |
+| --- | --- | --- |
+| BTN-001?010 | Implemented and Tested | The shared completion variant now provides the existing green confirmed state. Session Zero navigation and section controls use 40 px heights, with a 48 px final action. Footer navigation and reversible confirmation browser tests passed. |
+| DD-001?011 | Implemented and Tested | Arc resource selection uses named removable chips and keeps the list open across selections. The targeted browser test removes a Greek-named choice and verifies the surviving link after an explicit save and reload. The missing confirmed Rules, World and multi-value projections retain the ADR-002/003 gates above. |
+| FOC-001?009 | Implemented and Tested | Shared buttons and the Session Zero sidebar use the theme gold ring. The library action menu uses shared control styling and preserves the dialog focus-return path. Browser tests cover sidebar focus transfer, confirmation dialog return, and notification history. Other legacy focus surfaces remain active. |
+
+### Explicitly identified architecture dependencies
+
+| ID | Status | Owner dependency |
+| --- | --- | --- |
+| STY-006 | Architecture Approval Required | Existing confirmed structure field needs a reusable owner projection for the four illustrated selection cards. |
+| NEX-010 | Architecture Approval Required | Relationship-owned scope needs a canonical record field. |
+| NEX-011 | Architecture Approval Required | Owner must distinguish global and location-specific scope. |
+| NEX-012 | Architecture Approval Required | Owner must support multiple stable location references per relationship. |
+| NEX-013 | Architecture Approval Required | Graph and list need the same geographic filter projection. |
+| NEX-014 | Architecture Approval Required | Filter owner must support including global relationships in local results. |
+| NEX-015 | Architecture Approval Required | Visual scope indicators depend on confirmed relationship scope. |
+| NEX-016 | Architecture Approval Required | Geographic relationship links must reuse existing Location IDs through the owner. |
+| NEX-017 | Architecture Approval Required | Geographic hierarchy depends on supported location relationships from the owner. |
+| NEX-018 | Architecture Approval Required | Scope, physical presence and knowledge must remain distinct in the canonical model. |
+| NEX-019 | Architecture Approval Required | Establish compatibility for existing records, including relationships with unknown scope, before writing the new field. |
+
+These are eleven individually identified gated items. The remaining 251 IDs retain their existing evidence and group scope at this checkpoint. The count measures register coverage and carries no product completion estimate.
+
 ## Requirement register
 
 | IDs | Current disposition |
