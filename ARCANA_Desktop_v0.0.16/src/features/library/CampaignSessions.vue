@@ -7,6 +7,12 @@
 // Guide's help text (and, for `data-open-s`, the focus move after opening) key on them.
 import { computed, ref } from 'vue'
 import { VBtn } from 'vuetify/components/VBtn'
+import {
+  VExpansionPanel,
+  VExpansionPanelText,
+  VExpansionPanelTitle,
+  VExpansionPanels,
+} from 'vuetify/components/VExpansionPanel'
 import { norm8 as normalize } from '../../composables/optionSearch.js'
 import { useCampaignsStore } from '../../stores/campaigns.js'
 import { useSessionsStore } from '../../stores/sessions.js'
@@ -73,8 +79,6 @@ function openLabel(session) {
         <p>Continue your story, revisit a chapter, or prepare the next one.</p>
       </div>
       <button class="primary" :disabled="!ready" @click="sessionsStore.create()">＋ New Session</button>
-      <button class="ghost" data-export>Export .arcana</button>
-      <button class="ghost" data-reporttool18="import">Import Previous Session</button>
     </div>
     <div v-if="!ready" class="notice">Complete Session Zero before creating Session 1.</div>
     <section v-if="preparationSession" class="dash10">
@@ -109,6 +113,17 @@ function openLabel(session) {
         →
       </VBtn>
     </section>
+    <VExpansionPanels class="campaign-management" variant="accordion">
+      <VExpansionPanel>
+        <VExpansionPanelTitle>Campaign management</VExpansionPanelTitle>
+        <VExpansionPanelText>
+          <div class="actions campaign-management-actions">
+            <VBtn variant="outlined" data-export>Export .arcana</VBtn>
+            <VBtn variant="outlined" data-reporttool18="import">Import Previous Session</VBtn>
+          </div>
+        </VExpansionPanelText>
+      </VExpansionPanel>
+    </VExpansionPanels>
     <div class="sessiontools10">
       <input
         id="sessionQuery10"
@@ -165,3 +180,14 @@ function openLabel(session) {
     <p v-if="!matches.length" class="empty10">No sessions match. Clear the search or change the status filter.</p>
   </div>
 </template>
+
+<style scoped>
+.campaign-management {
+  margin-block: 0.75rem;
+}
+.campaign-management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+</style>
