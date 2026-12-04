@@ -3,7 +3,7 @@ import { createCampaign, expect, expectStored, openApp, openCampaign, test } fro
 const image =
   'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGPY0mNDEmIY1TCqYfhqAAB9KnwQNAeqFQAAAABJRU5ErkJggg=='
 
-test('adds world maps through the keyboard picker and a multi-file drop', async ({ page }) => {
+test('adds world maps through the keyboard picker and a multi-file drop', async ({ page }, testInfo) => {
   await openApp(page)
   await createCampaign(page, 'Map Coast')
   await page.locator('[data-action="beginZero"]').click()
@@ -35,7 +35,10 @@ test('adds world maps through the keyboard picker and a multi-file drop', async 
   for (const name of ['Coast.png', 'Bay.png', 'Harbor.png']) {
     await expect(page.locator('.fileline').filter({ hasText: name })).toBeVisible()
   }
-  const coast = page.locator('.fileline').filter({ hasText: 'Coast.png' })
+  const card = page.getByRole('article', { name: 'Coast.png', exact: true })
+  await expect(card).toBeVisible()
+  await expect(card.locator('.world-map-card-name svg')).toBeVisible()
+  const coast = card.locator('.fileline')
   await expect(coast).not.toContainText('KB')
   await coast.getByRole('button', { name: 'Manage' }).click()
   const details = page.locator('.map-details')
@@ -45,4 +48,8 @@ test('adds world maps through the keyboard picker and a multi-file drop', async 
   await details.getByRole('button', { name: 'Save details' }).click()
   await expect(page.locator('.fileline').filter({ hasText: 'Lantern Coast' })).toBeVisible()
   await expectStored(page, 'Lantern Coast')
+  await page.setViewportSize({ width: 720, height: 900 })
+  const renamed = page.getByRole('article', { name: 'Lantern Coast', exact: true })
+  expect((await renamed.locator('.world-map-card-name').boundingBox()).height).toBeLessThan(42)
+  await renamed.screenshot({ path: testInfo.outputPath('world-map-card-narrow.png') })
 })
