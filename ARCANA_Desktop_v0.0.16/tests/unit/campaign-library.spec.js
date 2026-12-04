@@ -81,7 +81,7 @@ describe('CampaignLibrary', () => {
     expect(first.text()).toContain('Under Preparation')
     expect(first.text()).toContain('0 sessions')
     expect(first.find('[data-open-c="a"]').text()).toContain('Continue Setup')
-    expect(first.find('button[aria-label="Delete campaign"]').exists()).toBe(true)
+    expect(first.find('button[aria-label="Actions for Lantern Coast"]').exists()).toBe(true)
     expect(second.text()).toContain('EXAMPLE CAMPAIGN')
     expect(second.text()).toContain('4 sessions')
     expect(second.find('[data-open-c="b"]').text()).toContain('Open Campaign')
@@ -126,7 +126,15 @@ describe('CampaignLibrary', () => {
 
   it('deletes a campaign only after confirmation', async () => {
     const library = render()
-    const deleteFirst = () => library.findAll('button[aria-label="Delete campaign"]')[0].trigger('click')
+    const deleteFirst = async () => {
+      await library.get('button[aria-label="Actions for Lantern Coast"]').trigger('click')
+      await flushPromises()
+      const item = [...document.querySelectorAll('[role="menuitem"]')].find(item =>
+        item.textContent.includes('Delete campaign'),
+      )
+      expect(item).toBeTruthy()
+      item.click()
+    }
 
     await deleteFirst()
     await flushPromises()

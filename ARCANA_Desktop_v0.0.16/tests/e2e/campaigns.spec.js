@@ -55,23 +55,27 @@ test('deletes a campaign only after confirmation', async ({ page }) => {
   await openLibrary(page)
   const card = campaignCard(page, name)
 
-  const deleteButton = card.getByRole('button', { name: 'Delete campaign' })
+  const actions = card.getByRole('button', { name: `Actions for ${name}` })
+  const requestDeletion = async () => {
+    await actions.press('Enter')
+    await page.getByRole('menuitem', { name: 'Delete campaign' }).click()
+  }
   const dialog = page.getByRole('dialog', { name: 'Delete campaign?' })
 
-  await deleteButton.click()
+  await requestDeletion()
   await expect(dialog).toContainText(`This removes ${name} and all of its sessions`)
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await expect(dialog).toHaveCount(0)
   await expect(card).toBeVisible()
 
   // Escape closes it too, and focus returns to the button, as with the native dialog before.
-  await deleteButton.click()
+  await requestDeletion()
   await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')))).toBe(true)
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
-  await expect(deleteButton).toBeFocused()
+  await expect(actions).toBeFocused()
 
-  await deleteButton.click()
+  await requestDeletion()
   await page.locator('#confirmDelete').click()
   await expect(card).toHaveCount(0)
   await expect.poll(() => storedMetadata(page)).not.toContain(name)

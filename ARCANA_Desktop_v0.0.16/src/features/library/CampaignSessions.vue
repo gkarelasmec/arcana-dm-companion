@@ -6,6 +6,7 @@
 // (`data-reporttool18`, the report's import). `data-open-s` and `data-draft5` stay on their buttons because the DM
 // Guide's help text (and, for `data-open-s`, the focus move after opening) key on them.
 import { computed, ref } from 'vue'
+import { VBtn } from 'vuetify/components/VBtn'
 import { norm8 as normalize } from '../../composables/optionSearch.js'
 import { useCampaignsStore } from '../../stores/campaigns.js'
 import { useSessionsStore } from '../../stores/sessions.js'
@@ -20,7 +21,14 @@ const query = ref('')
 const status = ref('')
 const statuses = ['Draft', 'Planned', 'Completed', 'Paused', 'In Progress']
 const sessions = computed(() => [...sessionsStore.listSummaries].sort((a, b) => a.number - b.number))
-const latestDraft = computed(() => sessions.value.findLast(session => session.status === 'Draft'))
+const adventures = computed(() => sessions.value.filter(session => session.number > 0))
+const preparationSession = computed(() => {
+  if (!ready.value) return sessions.value.find(session => session.number === 0)
+  return (
+    adventures.value.findLast(session => session.status === 'Draft') ||
+    adventures.value.find(session => session.status === 'Planned' && !session.hasReport)
+  )
+})
 const numberLabel = number => String(number).padStart(2, '0')
 const matches = computed(() => {
   const search = normalize(query.value)
@@ -51,7 +59,11 @@ function openLabel(session) {
       <div>
         <div class="eyebrow">Campaign {{ campaign.demo ? '· Example' : '' }}</div>
         <h1>{{ campaign.name }}</h1>
-        <p>{{ campaign.description }}</p>
+        <p v-if="campaign.description">{{ campaign.description }}</p>
+        <p>
+          {{ adventures.length }} adventure {{ adventures.length === 1 ? 'session' : 'sessions' }} ·
+          {{ ready ? 'Foundation completed' : 'Foundation in progress' }}
+        </p>
       </div>
       <span class="sigil" aria-hidden="true"></span>
     </div>
@@ -65,15 +77,37 @@ function openLabel(session) {
       <button class="ghost" data-reporttool18="import">Import Previous Session</button>
     </div>
     <div v-if="!ready" class="notice">Complete Session Zero before creating Session 1.</div>
-    <section v-if="latestDraft" class="dash10">
+    <section v-if="preparationSession" class="dash10">
       <div>
-        <div class="eyebrow">Resume preparation</div>
-        <h2>{{ latestDraft.title }}</h2>
-        <p class="small">Session {{ latestDraft.number }} · Draft</p>
+        <div class="eyebrow">
+          {{
+            preparationSession.number === 0
+              ? 'Campaign foundation'
+              : preparationSession.status === 'Planned'
+                ? 'Next planned session'
+                : 'Resume preparation'
+          }}
+        </div>
+        <h2>{{ preparationSession.title }}</h2>
+        <p v-if="preparationSession.number > 0" class="small">
+          Session {{ numberLabel(preparationSession.number) }} · {{ preparationSession.status }}
+        </p>
       </div>
-      <button class="primary" :data-open-s="latestDraft.id" @click="sessionsStore.open(latestDraft.id)">
-        Continue preparation →
-      </button>
+      <VBtn
+        color="primary"
+        variant="tonal"
+        :data-open-s="preparationSession.id"
+        @click="sessionsStore.open(preparationSession.id)"
+      >
+        {{
+          preparationSession.number === 0
+            ? 'Continue foundation'
+            : preparationSession.status === 'Planned'
+              ? 'Review session plan'
+              : 'Continue preparation'
+        }}
+        →
+      </VBtn>
     </section>
     <div class="sessiontools10">
       <input
