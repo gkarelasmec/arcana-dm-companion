@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
+import { VChip } from 'vuetify/components/VChip'
 import { VCheckbox } from 'vuetify/components/VCheckbox'
 import { VTextField } from 'vuetify/components/VTextField'
 
@@ -53,7 +54,11 @@ async function update(operation, value) {
   </section>
   <section v-if="model.kind === 'arcs'">
     <VAutocomplete v-model="arcLinks" :items="model.arcResources" item-title="label" item-value="id"
-      label="Existing arc resources (optional)" multiple :disabled="pending" />
+      label="Existing arc resources (optional)" multiple chips closable-chips :disabled="pending">
+      <template #chip="{ props: chip, item }">
+        <VChip v-bind="chip" :close-label="'Remove ' + item.title" :text="item.title" />
+      </template>
+    </VAutocomplete>
     <VBtn variant="outlined" :disabled="pending" @click="update('linkArcResources', arcLinks)">Save arc links</VBtn>
   </section>
   <section v-if="model.kind === 'secretEntries'">
