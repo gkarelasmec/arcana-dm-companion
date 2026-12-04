@@ -1,6 +1,7 @@
 // The sessions screen (src/features/library/CampaignSessions.vue). Since step 4, pull request 5, it reads the campaigns
 // and sessions stores instead of props, and its buttons call sessions store actions, which reach the engine through
 // entry points (stand-ins here). Made-up data only.
+import { createVuetify } from 'vuetify'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -56,7 +57,7 @@ afterEach(() => {
   connectEngine(Object.fromEntries(entries.map(name => [name, undefined])))
 })
 
-const render = () => (wrapper = mount(CampaignSessions))
+const render = () => (wrapper = mount(CampaignSessions, { global: { plugins: [createVuetify()] } }))
 const titles = screen => screen.findAll('.sessionrow h3').map(heading => heading.text())
 const row = (screen, title) => screen.findAll('.sessionrow').find(item => item.find('h3').text() === title)
 const button = (scope, name) => scope.findAll('button').find(item => item.text().includes(name))
@@ -93,6 +94,20 @@ describe('CampaignSessions', () => {
     expect(button(screen, 'New Session').element.disabled).toBe(false)
     await button(screen, 'New Session').trigger('click')
     expect(calls).toEqual([['newSession']])
+  })
+
+  it('shows a planned session when there is no adventure draft and never starts it on display', async () => {
+    const screen = render()
+    const campaign = storage.database.campaigns[0]
+    campaign.sessions = campaign.sessions.filter(session => session.status !== 'Draft')
+    storage.revision++
+    await flushPromises()
+    expect(screen.text()).toContain('5 adventure sessions')
+    const summary = screen.find('.dash10')
+    expect(summary.text()).toContain('Next planned session')
+    expect(summary.text()).toContain('Arrival')
+    await button(summary, 'Review session plan').trigger('click')
+    expect(calls).toContainEqual(['openSession', 's1'])
   })
 
   it('offers start, resume, report and replay according to the session state', () => {
