@@ -75,6 +75,7 @@ function choose(action) {
     <p v-if="firstCampaign" class="small">Create your first campaign or import a private ARCANA campaign package.</p>
     <div class="home10-grid">
       <VCard
+        class="workspace-card"
         tag="button"
         type="button"
         variant="flat"
@@ -83,11 +84,32 @@ function choose(action) {
         :data-action="engineActions.has(action.id) ? action.id : undefined"
         @click="choose(action)"
       >
-        <VIcon :icon="action.icon" class="ico10" aria-hidden="true" />
-        <strong>{{ action.title }}</strong>
-        <small>{{ action.description }}</small>
+        <span class="workspace-card-content">
+          <VIcon :icon="action.icon" class="ico10" aria-hidden="true" />
+          <strong>{{ action.title }}</strong>
+          <small>{{ action.description }}</small>
+        </span>
       </VCard>
     </div>
     <NewCampaignDialog v-model="creating" />
   </div>
 </template>
+
+<style scoped>
+.home10-grid .workspace-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  text-align: start;
+}
+.workspace-card-content {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+}
+.home10-grid .workspace-card:hover {
+  border-color: var(--gold);
+}
+.home10-grid .workspace-card:focus-visible {
+  outline: 2px solid rgb(var(--v-arcana-focus-ring));
+}
+</style>

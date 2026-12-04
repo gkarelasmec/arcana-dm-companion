@@ -6,6 +6,12 @@ test('starts on the main menu and stores the example campaign locally', async ({
   await expect(page).toHaveTitle('ARCANA — Dungeon Master Companion')
   await expect(page.locator('.home10-grid button')).toHaveCount(3)
   await expect(page.getByText('1 local campaign')).toBeVisible()
+  const card = page.getByRole('button', { name: /Open Campaign/ })
+  const icon = await card.locator('.ico10').boundingBox()
+  const title = await card.locator('strong').boundingBox()
+  const description = await card.locator('small').boundingBox()
+  expect(title.y).toBeGreaterThanOrEqual(icon.y + icon.height)
+  expect(description.y).toBeGreaterThanOrEqual(title.y + title.height)
   await expect
     .poll(async () => JSON.parse((await storedMetadata(page)) || '{}').campaigns?.map(c => c.name))
     .toEqual(['Crimson House'])
