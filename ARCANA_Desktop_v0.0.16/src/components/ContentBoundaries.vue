@@ -17,6 +17,18 @@ const rows = computed(() => {
   return defaults.concat(records.value.filter(row => !defaults.some(builtIn => builtIn.id === row.id)))
 })
 
+const topicKey = text => text.trim().normalize().toLowerCase()
+const matchingTopics = computed(() => rows.value.filter(row => topicKey(row.label) === topicKey(newTopic.value)))
+
+async function submitBoundary() {
+  const [existing] = matchingTopics.value
+  if (matchingTopics.value.length > 1 || !newTopic.value.trim()) return
+  const saved = await save(existing ? { ...existing, choice: newChoice.value } : {
+    label: newTopic.value, choice: newChoice.value, notes: '',
+  })
+  if (saved) newTopic.value = ''
+}
+
 async function save(change) {
   if (pending.value) return
   error.value = ''
@@ -25,7 +37,7 @@ async function save(change) {
     const next = await props.dispatch('contentBoundary', props.model.sessionId, change)
     if (!next) throw Error('Local save failed')
     records.value = next
-    if (!change.id) newTopic.value = ''
+    return true
   } catch {
     error.value = 'Could not save this boundary. The previous decision was kept.'
   } finally {
@@ -45,15 +57,18 @@ async function save(change) {
       </ul>
     </section>
   </div>
-  <form class="boundary-choices" @submit.prevent="save({ label: newTopic, choice: newChoice, notes: '' })">
+  <form class="boundary-choices" @submit.prevent="submitBoundary">
     <VTextField id="boundary-new-topic" v-model="newTopic" label="Custom topic" density="compact" variant="outlined" hide-details />
     <div class="boundary-choices" role="group" aria-label="New boundary type">
       <VBtn v-for="choice in ['Line', 'Veil']" :key="choice" type="button" density="compact" variant="tonal"
         :color="newChoice === choice ? 'primary' : 'grey-lighten-1'" :aria-pressed="newChoice === choice"
         @click="newChoice = choice">{{ choice }}</VBtn>
     </div>
-    <VBtn type="submit" :disabled="pending || !newTopic.trim()" color="primary" variant="tonal">Add boundary</VBtn>
+    <VBtn type="submit" :disabled="pending || !newTopic.trim() || matchingTopics.length > 1" color="primary" variant="tonal">
+      {{ matchingTopics.length === 1 ? 'Update existing boundary' : 'Add boundary' }}
+    </VBtn>
   </form>
+  <p v-if="matchingTopics.length > 1" class="small">Multiple topics have this name. Choose the intended topic under Review topics and notes.</p>
   <details>
     <summary>Review topics and notes</summary>
   <div v-for="row in rows" :key="row.id" class="boundary-row">
