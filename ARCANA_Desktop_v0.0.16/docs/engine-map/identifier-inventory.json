@@ -3028,6 +3028,7 @@
     "src/composables/uiBridge.js",
     "src/composables/writingExport.js",
     "src/designSystem.js",
+    "src/features/library/CampaignLibrary.vue",
     "src/features/library/DeleteCampaignDialog.vue",
     "src/features/library/NewCampaignDialog.vue",
     "src/screens/CampaignLocations.vue",
