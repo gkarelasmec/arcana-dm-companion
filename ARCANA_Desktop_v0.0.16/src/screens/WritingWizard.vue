@@ -218,11 +218,14 @@ async function toggleFocus() {
         <h2 class="wizard-session-title">{{ sessionLabel }}</h2>
         <p class="small wizard-session-mode">{{ preparation ? 'Preparation mode' : 'Campaign Foundation' }}</p>
         <div class="wizard-progress">
-          <div class="progress"><div :style="{ width: progressCount / sections.length * 100 + '%' }"></div></div>
-          <p class="small progresscopy12">{{ progressCount }} of {{ sections.length }} sections {{ updateCompletion ? 'completed' : 'reviewed' }}{{ preparation ? ' · optional' : '' }}</p>
+          <div class="progress" role="progressbar"
+            aria-labelledby="wizard-progress-label" :aria-valuenow="progressCount" :aria-valuemax="sections.length">
+            <div :style="{ width: sections.length ? progressCount / sections.length * 100 + '%' : '0%' }"></div>
+          </div>
+          <p id="wizard-progress-label" class="small progresscopy12">{{ progressCount }} of {{ sections.length }} sections {{ updateCompletion ? 'completed' : 'reviewed' }}{{ preparation ? ' · optional' : '' }}</p>
         </div>
       </div>
-      <nav class="stepnav" data-vue-writing-nav>
+      <nav class="stepnav" :aria-label="preparation ? 'Session preparation sections' : 'Session Zero sections'" data-vue-writing-nav>
         <template v-for="section in sections" :key="section.id">
           <div v-if="navigationGroups[section.id]" class="navgroup10">{{ navigationGroups[section.id] }}</div>
           <button
@@ -240,7 +243,8 @@ async function toggleFocus() {
       </nav>
       <div class="finalnav">
         <div class="eyebrow">{{ preparation ? 'Session Finalization' : 'Campaign Finalization' }}</div>
-        <button type="button" :data-step="finalStepId" :class="{ active: activeStep.id === finalStepId }">
+        <button type="button" :data-step="finalStepId" :class="{ active: activeStep.id === finalStepId }"
+          :aria-current="activeStep.id === finalStepId ? 'step' : undefined">
           <span>◇</span><span>Review &amp; Finalize</span>
         </button>
       </div>
