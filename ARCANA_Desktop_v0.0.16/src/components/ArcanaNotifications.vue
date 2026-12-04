@@ -1,6 +1,7 @@
 <script setup>
 import { regionalLocale } from '../composables/regionalLocale.js'
 import { mdiBellOutline } from '@mdi/js'
+import { VIcon } from 'vuetify/components/VIcon'
 import ArcanaButton from './ArcanaButton.vue'
 import ArcanaTooltip from './ArcanaTooltip.vue'
 import { computed, ref, watch } from 'vue'
@@ -25,9 +26,10 @@ watch(notifications, ([latest]) => {
 
 <template>
   <ArcanaTooltip v-slot="{ trigger }" tooltip-id="arcana-tip-notifications" text="Open recent notifications, including save results and warnings.">
-    <ArcanaButton v-bind="trigger" kind="secondary" class="notification-button" type="button" :prepend-icon="mdiBellOutline" aria-haspopup="dialog" data-suppress-help @click="openPanel">
-      <span>Notifications</span>
-      <span v-if="unread" class="notification-count" :aria-label="`${unread} unread`">{{ unread }}</span>
+    <ArcanaButton v-bind="trigger" kind="neutral" class="notification-button" type="button" icon
+      :aria-label="unread ? `Notifications, ${unread} unread` : 'Notifications'" aria-haspopup="dialog" data-suppress-help @click="openPanel">
+      <VIcon :icon="mdiBellOutline" size="20" aria-hidden="true" />
+      <span v-if="unread" class="notification-count" aria-hidden="true">{{ unread }}</span>
     </ArcanaButton>
   </ArcanaTooltip>
   <Teleport to="body">
@@ -46,16 +48,23 @@ watch(notifications, ([latest]) => {
 </template>
 
 <style scoped>
-.notification-button { gap: 8px; height: 40px; }
-.notification-button :deep(.v-icon) { color: rgb(var(--v-theme-on-surface)); }
-.notification-button svg { width: 20px; height: 20px; flex: none; }
+.topright .notification-button {
+  position: relative;
+  min-width: 40px;
+  width: 40px;
+  padding: 0;
+}
 .notification-count {
-  min-width: 1.5em;
-  padding-inline: 3px;
-  border: 1px solid var(--line);
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  min-width: 1.4em;
+  padding-inline: 2px;
   border-radius: 1em;
-  font-size: 12px;
-  color: var(--gold2);
+  font-size: 10px;
+  line-height: 1.4;
+  color: rgb(var(--v-theme-on-surface));
+  background: rgb(var(--v-theme-surface));
 }
 .notification-list {
   margin: 0 0 16px;

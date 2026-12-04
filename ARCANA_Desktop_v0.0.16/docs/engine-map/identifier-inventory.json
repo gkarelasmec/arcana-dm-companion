@@ -5095,7 +5095,8 @@
    ],
    "engineMentions": 16,
    "files": [
-    "src/components/ArcanaHeader.vue"
+    "src/components/ArcanaHeader.vue",
+    "src/components/ArcanaNotifications.vue"
    ]
   },
   "tracker21": {

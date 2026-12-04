@@ -18,3 +18,14 @@ import ArcanaNotifications from './ArcanaNotifications.vue'
     </div>
   </header>
 </template>
+
+<style scoped>
+.topright {
+  gap: 8px;
+}
+.topright :deep(:is(button, select, #storageHelp9)) {
+  height: 40px;
+  min-height: 40px;
+  border-radius: 6px;
+}
+</style>

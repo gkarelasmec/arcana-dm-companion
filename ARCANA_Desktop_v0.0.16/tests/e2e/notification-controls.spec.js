@@ -1,4 +1,5 @@
 import { expect, openApp, test } from './arcana.js'
+import { importSample } from './packages.js'
 
 test('notification history returns keyboard focus to the bell and its help dismisses with Escape', async ({ page }) => {
   await openApp(page)
@@ -17,4 +18,26 @@ test('notification history returns keyboard focus to the bell and its help dismi
   await history.getByRole('button', { name: 'Close' }).press('Enter')
   await expect(history).toBeHidden()
   await expect(bell).toBeFocused()
+})
+
+test('the icon-only bell stays neutral and hides the unread badge after opening history', async ({ page }) => {
+  await openApp(page)
+  const bell = page.getByRole('button', { name: /^Notifications/ })
+  await expect(bell).toHaveAccessibleName('Notifications')
+  await expect(bell).toHaveText('')
+  await expect(bell).toHaveCSS('height', '40px')
+  await expect(bell).toHaveCSS('border-radius', '6px')
+  const background = await bell.evaluate(button => getComputedStyle(button).backgroundColor)
+
+  await importSample(page, 'hotfix7', 4)
+  await expect(bell).toHaveAccessibleName('Notifications, 1 unread')
+  await expect(bell).toHaveText('1')
+  await expect(bell).toHaveCSS('background-color', background)
+  await bell.press('Enter')
+  const history = page.getByRole('dialog', { name: 'Notifications' })
+  await expect(history.getByRole('listitem')).toContainText('Attachment checksums verified.')
+  await history.getByRole('button', { name: 'Close' }).press('Enter')
+  await expect(bell).toBeFocused()
+  await expect(bell).toHaveAccessibleName('Notifications')
+  await expect(bell).toHaveText('')
 })
