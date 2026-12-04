@@ -9,6 +9,7 @@ test('Session Zero footer keeps disabled Back, secondary exit and primary forwar
   await expect(back).toBeDisabled()
   await expect(footer.getByRole('button', { name: 'Save & Exit' })).toHaveClass(/arcana-button--secondary/)
   const next = footer.getByRole('button', { name: /Next/ })
+  await expect(next).toHaveCSS('height', '40px')
   await expect(next).toHaveClass(/arcana-button--primary/)
   await next.press('Enter')
   await expect(page.getByRole('heading', { name: 'Rules & Configuration', level: 1 })).toBeVisible()

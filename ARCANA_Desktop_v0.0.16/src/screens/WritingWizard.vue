@@ -264,8 +264,9 @@ async function toggleFocus() {
                 class="section-completion"
                 data-suppress-help
               >
-                <ArcanaButton :kind="isDone(section) ? 'primary' : 'secondary'"
+                <ArcanaButton :kind="isDone(section) ? 'success' : 'secondary'"
                   class="section-completion-toggle"
+                  :control-height="40"
                   :prepend-icon="isDone(section) ? mdiCheckboxMarked : mdiCheckboxBlankOutline"
                   :aria-pressed="isDone(section)"
                   :disabled="savingCompletion"
@@ -471,17 +472,17 @@ async function toggleFocus() {
       </div>
       <div class="workfoot">
         <div>
-          <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-action="backStep" :disabled="activeStep.id === 0">← Back</component>
-          <component :is="wizardButton" :kind="preparation ? undefined : 'secondary'" :class="preparation ? 'ghost' : undefined" data-action="exitWizard">Save &amp; Exit</component>
+          <component :is="wizardButton" :control-height="preparation ? undefined : 40" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-action="backStep" :disabled="activeStep.id === 0">← Back</component>
+          <component :is="wizardButton" :control-height="preparation ? undefined : 40" :kind="preparation ? undefined : 'secondary'" :class="preparation ? 'ghost' : undefined" data-action="exitWizard">Save &amp; Exit</component>
         </div>
         <div>
           <template v-if="activeStep.id === finalStepId">
             <button v-if="preparation" class="primary" data-action="finalize">Finalize Session Plan</button>
-            <ArcanaButton kind="primary" v-else data-action="finalize">Complete Session Zero</ArcanaButton>
+            <ArcanaButton kind="primary" v-else :control-height="48" data-action="finalize">Complete Session Zero</ArcanaButton>
           </template>
           <template v-else>
-            <component :is="wizardButton" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-skip>Skip Step</component>
-            <component :is="wizardButton" :kind="preparation ? undefined : 'primary'" :class="preparation ? 'primary' : undefined" data-action="nextStep">{{ activeStep.id === sections.at(-1).id ? 'Review & Finalize →' : 'Next →' }}</component>
+            <component :is="wizardButton" :control-height="preparation ? undefined : 40" :kind="preparation ? undefined : 'neutral'" :class="preparation ? 'ghost' : undefined" :outlined="preparation ? undefined : true" data-skip>Skip Step</component>
+            <component :is="wizardButton" :control-height="preparation ? undefined : 40" :kind="preparation ? undefined : 'primary'" :class="preparation ? 'primary' : undefined" data-action="nextStep">{{ activeStep.id === sections.at(-1).id ? 'Review & Finalize →' : 'Next →' }}</component>
           </template>
         </div>
       </div>
@@ -493,7 +494,6 @@ async function toggleFocus() {
 .wizard-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .wizard-title-row h1 { margin-block: 0; }
 .section-completion .section-completion-toggle { width: 15rem; max-width: 100%; }
-.section-completion-toggle[aria-pressed="true"] { background: rgb(var(--v-theme-success)); color: rgb(var(--v-theme-on-success)); }
 
 :deep(.nexus-stage:fullscreen) { width: 100vw; height: 100vh; max-height: none; }
 .completion-actions {
