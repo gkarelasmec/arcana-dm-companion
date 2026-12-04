@@ -3,9 +3,11 @@ import { regionalLocale } from '../composables/regionalLocale.js'
 import { ref } from 'vue'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
+import { VCard } from 'vuetify/components/VCard'
+import { VIcon } from 'vuetify/components/VIcon'
 import { VFileInput } from 'vuetify/components/VFileInput'
 import { VTextField } from 'vuetify/components/VTextField'
-import { mdiCloudUploadOutline } from '@mdi/js'
+import { mdiCloudUploadOutline, mdiFilePdfBox, mdiMapOutline } from '@mdi/js'
 import { isWorldMap, mapKey, worldMapAccept } from '../composables/worldMaps.js'
 
 const props = defineProps({
@@ -188,14 +190,20 @@ async function selectMaps(files) {
     </div>
     <p v-if="pending || message" role="status">{{ pending ? 'Saving maps locally…' : message }}</p>
     <p v-if="error" role="alert">{{ error }}</p>
-    <div v-for="file in stored" :key="mapKey(file)">
+    <VCard v-for="file in stored" :key="mapKey(file)" tag="article" class="world-map-card"
+      variant="outlined" :aria-label="file.mapName || file.name">
       <div class="fileline">
-        <span>{{ file.mapName || file.name }} <small v-if="file.category">· {{ file.category }}</small></span>
+        <span class="world-map-card-name">
+          <VIcon :icon="/\.pdf$/i.test(file.name) ? mdiFilePdfBox : mdiMapOutline" size="20" aria-hidden="true" />
+          <span>{{ file.mapName || file.name }} <small v-if="file.category">· {{ file.category }}</small></span>
+        </span>
         <small v-if="readonly">{{ file.name }}<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small>
-        <VBtn type="button" variant="text" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
-        <VBtn v-if="assign && !/\.pdf$/i.test(file.name)" type="button" variant="text" :disabled="pending" @click="assignMap(file)">Use in This Session</VBtn>
-        <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
-        <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="active = null; removing = mapKey(file)">Remove</VBtn>
+        <div class="world-map-card-actions">
+          <VBtn type="button" variant="text" :data-viewasset="file.id" :data-filename="file.name">Open</VBtn>
+          <VBtn v-if="assign && !/\.pdf$/i.test(file.name)" type="button" variant="text" :disabled="pending" @click="assignMap(file)">Use in This Session</VBtn>
+          <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="beginEdit(file)">Manage</VBtn>
+          <VBtn v-if="!readonly" type="button" variant="text" :disabled="pending" @click="active = null; removing = mapKey(file)">Remove</VBtn>
+        </div>
       </div>
       <p v-if="linked(mapKey(file)).length" class="small">Locations: {{ linked(mapKey(file)).map(row => row.label).join(', ') }}</p>
       <VBtn v-if="locations" variant="text" :disabled="pending" @click="editLocations(mapKey(file))">Edit linked locations</VBtn>
@@ -220,11 +228,34 @@ async function selectMaps(files) {
         <VBtn variant="text" :disabled="pending" @click="removing = null">Cancel</VBtn>
         <VBtn variant="tonal" :disabled="pending" @click="editMap(mapKey(file), { type: 'remove' }, 'Map removed.')">Remove map</VBtn>
       </div>
-    </div>
+    </VCard>
   </div>
 </template>
 
 <style scoped>
+.world-map-card {
+  margin-block: 8px;
+  padding: 8px 12px;
+  border-color: rgb(var(--v-arcana-panel-border));
+  border-radius: 6px;
+  background: rgb(var(--v-theme-surface));
+}
+.world-map-card .fileline {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.world-map-card-name {
+  flex: 1 1 12rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.world-map-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
 .map-details { padding: 8px 0; }
 </style>
 
