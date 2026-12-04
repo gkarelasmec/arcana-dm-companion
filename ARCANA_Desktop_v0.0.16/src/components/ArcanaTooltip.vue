@@ -74,9 +74,10 @@ async function show(target) {
   const { width, height } = tip.value.getBoundingClientRect()
   const below = bounds.bottom + gap
   const above = bounds.top - height - gap
+  const top = below + height <= innerHeight - margin ? below : above
   position.value = {
     left: Math.max(margin, Math.min(bounds.left, innerWidth - width - margin)) + 'px',
-    top: Math.max(margin, Math.min(below + height <= innerHeight - margin ? below : above, innerHeight - height - margin)) + 'px',
+    top: Math.max(margin, Math.min(top, innerHeight - height - margin)) + 'px',
   }
   positioned.value = true
 }
@@ -116,6 +117,7 @@ onBeforeUnmount(hide)
   background: rgb(var(--v-theme-surface-tooltip, 37, 34, 30));
   color: rgb(var(--v-theme-on-surface, 239, 233, 223));
   border-color: rgb(var(--v-arcana-accent-border, 128, 104, 68));
+  max-width: min(260px, calc(100vw - 20px));
   max-height: calc(100dvh - 20px);
   overflow-y: auto;
 }
