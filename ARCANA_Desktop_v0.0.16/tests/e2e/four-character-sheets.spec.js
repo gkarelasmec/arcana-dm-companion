@@ -1,4 +1,4 @@
-import { createCampaign, expect, expectStored, openApp, openCampaign, test } from './arcana.js'
+import { createCampaign, expect, expectStored, openApp, openCampaign, storedMetadata, test } from './arcana.js'
 
 const sheet = (name, value) => {
   const fields = [
@@ -16,6 +16,8 @@ const sheet = (name, value) => {
   )
   return { name, mimeType: 'application/pdf', buffer: Buffer.from(['%PDF-1.7', ...widgets, '%%EOF'].join('\n')) }
 }
+
+test.use({ expectedDialogs: [/^Remove this entry\?$/] })
 
 test('four party members retain their own PDF and character name after reopening', async ({ page }) => {
   await openApp(page)
@@ -42,6 +44,16 @@ test('four party members retain their own PDF and character name after reopening
     await page.locator(`[data-member="${index}"]`).first().click()
     const block = page.locator('.attach').filter({ has: page.locator(`#character-sheet-${index}`) })
     await expect(block).toContainText(`member-${index}.pdf`)
+    const open = block.getByRole('button', { name: `Open member-${index}.pdf`, exact: true })
+    await expect(open).toBeVisible()
+    await expect(open).toHaveAttribute('data-filename', `member-${index}.pdf`)
     await expect(page.locator(`#x-members-${index}-name`)).toHaveValue(`Lantern ${index}`)
   }
+
+  const confirmation = page.waitForEvent('dialog')
+  await page.getByRole('button', { name: 'Remove member-3.pdf', exact: true }).press('Enter')
+  expect((await confirmation).message()).toBe('Remove this entry?')
+  await expect.poll(() => storedMetadata(page)).not.toContain('member-3.pdf')
+  await expectStored(page, 'member-2.pdf')
+  await expect(page.locator('#x-members-3-name')).toHaveValue('Lantern 3')
 })
