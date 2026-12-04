@@ -131,7 +131,7 @@ test('mounted Review and Finalize sends issue shortcuts through the wizard navig
     reviewDashboard: {
       lastBackup: () => null,
       checks: [{ label: 'Missing ruleset', ok: false, critical: true, step: 3 }],
-      readiness: [{ label: 'Optional opening', ready: false, step: 7 }],
+      readiness: [{ label: 'Optional opening', ready: false, step: 7 }, { label: 'Campaign premise', ready: true, step: 7 }],
       inspectReferences: async () => {
         if (++inspections === 1) throw Error('Simulated read failure')
         return { artwork: [], issues: [{ label: 'Missing journal attachment', step: 9 }] }
@@ -153,6 +153,9 @@ test('mounted Review and Finalize sends issue shortcuts through the wizard navig
   await new Promise(resolve => setImmediate(resolve))
   await Vue.nextTick()
   assert.equal(inspections, 2)
+  const summary = [...walk(root)].find(el => el.type === 'ul' && el.props['aria-label'] === 'Recorded narrative preparation')
+  assert.ok(summary)
+  assert.deepEqual(summary.children.filter(el => el.type === 'li').map(el => el.text), ['Campaign premise'])
   const buttons = [...walk(root)].filter(el => el.type === 'button')
   const engine = readFileSync(require.resolve('../src/legacy/arcana-engine.js'), 'utf8')
   const action = engine.match(/if\(d.step!==undefined\)\{setStep\(Number\(d.step\)\);return\}/)?.[0]

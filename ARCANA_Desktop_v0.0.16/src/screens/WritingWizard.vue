@@ -63,6 +63,7 @@ const optionalPreparation = new Set(['Character names recorded', 'Character shee
 const reviewIssues = computed(() => (props.reviewDashboard?.checks || []).filter(
   item => !item.ok && (item.critical || !optionalPreparation.has(item.label))
 ))
+const recordedPreparation = computed(() => (props.reviewDashboard?.readiness || []).filter(item => item.ready))
 const reviewReferences = ref(null)
 const referenceCheckAttempt = ref(0)
 const referenceCheckFailed = ref(false)
@@ -320,13 +321,18 @@ async function toggleFocus() {
           <p v-if="reviewReferences && !reviewReferences.issues.length && !reviewIssues.length">
             No required corrections or broken references.
           </p>
+          <div v-if="recordedPreparation.length">
+            <h3>Recorded narrative preparation</h3>
+            <ul aria-label="Recorded narrative preparation">
+              <li v-for="item in recordedPreparation" :key="item.label">{{ item.label }}</li>
+            </ul>
+          </div>
           <VExpansionPanels v-if="reviewDashboard.readiness.length" variant="accordion">
             <VExpansionPanel>
               <VExpansionPanelTitle>Optional narrative preparation</VExpansionPanelTitle>
               <VExpansionPanelText>
                 <div v-for="item in reviewDashboard.readiness" :key="item.label" class="reviewitem">
-                  <span>{{ item.label }} &middot; {{ item.ready ? 'Available' : 'Not recorded' }}</span>
-                  <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">Open section</VBtn>
+                  <VBtn variant="text" :data-step="item.step" :aria-label="'Open: ' + item.label">{{ item.label }}</VBtn>
                 </div>
               </VExpansionPanelText>
             </VExpansionPanel>
