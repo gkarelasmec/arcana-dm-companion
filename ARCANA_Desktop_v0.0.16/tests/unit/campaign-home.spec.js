@@ -60,7 +60,8 @@ describe('CampaignHome', () => {
 
     const actions = home.findAll('.home10-grid button').map(button => button.attributes('data-action'))
     expect(actions).toEqual(['openLibrary', undefined, 'importCampaign'])
-    expect(home.text()).toContain('0 local campaign(s)')
+    expect(home.text()).toContain('0 local campaigns')
+    expect(home.text()).toContain('Create your first campaign')
     expect(home.find('.home10-recent').exists()).toBe(false)
 
     await home.findAll('.home10-grid button')[1].trigger('click')
@@ -76,7 +77,8 @@ describe('CampaignHome', () => {
     const button = home.find('[data-open-c]')
     expect(button.attributes('data-open-c')).toBe('made-up-id')
     expect(home.text()).toContain('0 adventure sessions · Foundation in progress')
-    expect(home.text()).toContain('1 local campaign(s)')
+    expect(home.text()).toContain('1 local campaign')
+    expect(home.text()).not.toContain('Create your first campaign')
 
     storage.database.campaigns[0].sessions[0].status = 'Completed'
     storage.revision++
