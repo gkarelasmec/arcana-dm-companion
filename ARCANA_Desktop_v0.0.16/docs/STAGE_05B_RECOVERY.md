@@ -36,6 +36,8 @@ The integrated tree differs from tested Main Menu head `213fa23` only in the rep
 
 For architecture review, the product three-dot diff against migration `ea5f6dc` has zero frozen engine or monolithic HTML changes. At the application checkpoint Git reports conflicts in `ArcanaNotifications.vue` and `ArcanaFooter.vue`. Retain migration ownership of dialog and focus coordination when integrating the product bell and tooltip. Keep its Vuetify footer and use the package version for the label. The refreshed inventory adds three generated conflicts in `FEATURES.md`, `features.json` and `identifier-inventory.json`. Regenerate them on the eventual integrated source. The failed-write Main Menu navigation and deferred Session Zero finalization remain separate in the register above.
 
+[Review PR 65](https://github.com/gkarelasmec/arcana-dm-companion/pull/65) uses the existing readiness projection to summarize recorded narrative preparation. All optional section shortcuts remain available. On application commit `88e7a6b`, the original DM Guide test passed and the other ten original probes failed. All ten visual scenarios still differed from the original baseline (49 screenshots).
+
 ## Requirement register
 
 | IDs | Current disposition |

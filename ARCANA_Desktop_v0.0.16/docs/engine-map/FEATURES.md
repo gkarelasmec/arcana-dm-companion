@@ -306,7 +306,7 @@ Session Zero and preparation: wizard, workspace, party, relationships, locations
 - `tests/report-pdf.test.cjs`: `audiences`, `data`, `fields`, `integrity`, `members`, `session`
 - `tests/stabilization-ui.test.cjs`: `data`, `step`
 - `tests/story-records.test.cjs`: `updateStoryRecord11`
-- `tests/workspace-planning.test.cjs`: `campaign`, `data`, `discussion`, `fields`, `integrity`, `reviewDashboard11`, `reviewZero`, `sessionZeroWorkspace11`, `setStep`, `step`
+- `tests/workspace-planning.test.cjs`: `campaign`, `data`, `discussion`, `fields`, `integrity`, `narrative`, `reviewDashboard11`, `reviewZero`, `sessionZeroWorkspace11`, `setStep`, `step`
 - `tests/world-map-import.test.cjs`: `campaign`, `data`, `session`
 - `tests/writing-studio.test.cjs`: `data`
 
