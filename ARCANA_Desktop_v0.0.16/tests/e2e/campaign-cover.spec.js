@@ -108,3 +108,49 @@ test('campaign cover uses the native picker, preserves failed replacements and r
   await openCampaign(page, 'Lantern Cover')
   await expect(add).toBeVisible()
 })
+
+test('dropping a replacement keeps the old cover on failure and saves a valid replacement', async ({
+  page,
+}, testInfo) => {
+  await openApp(page)
+  await createCampaign(page, 'Cove of Lanterns')
+  await page.locator('[data-action="beginZero"]').click()
+  const field = page.locator('.campaign-cover')
+  await field.locator('#x-cover').setInputFiles(png(first))
+  const cover = field.getByRole('button', { name: 'Preview campaign cover' }).locator('img')
+  await expect(cover).toHaveAttribute('src', `data:image/png;base64,${first}`)
+  await expectStored(page, first)
+
+  const row = field.locator('.cover-row')
+  async function drop(data, mimeType) {
+    const dataTransfer = await page.evaluateHandle(
+      ({ data, mimeType }) => {
+        const transfer = new DataTransfer()
+        const bytes = Uint8Array.from(atob(data), character => character.charCodeAt(0))
+        transfer.items.add(new File([bytes], mimeType === 'image/png' ? 'cover.png' : 'notes.txt', { type: mimeType }))
+        return transfer
+      },
+      { data, mimeType },
+    )
+    try {
+      await row.dispatchEvent('dragover', { dataTransfer })
+      await expect(row).toHaveClass(/cover-row-dragging/)
+      if (mimeType === 'image/png') await field.screenshot({ path: testInfo.outputPath('cover-replacement.png') })
+      await row.dispatchEvent('drop', { dataTransfer })
+      await expect(row).not.toHaveClass(/cover-row-dragging/)
+    } finally {
+      await dataTransfer.dispose()
+    }
+  }
+
+  await drop('bm90IGFuIGltYWdl', 'text/plain')
+  await expect(field.getByRole('alert')).toContainText('The existing cover was kept.')
+  await expect(cover).toHaveAttribute('src', `data:image/png;base64,${first}`)
+  await expectStored(page, first)
+  await drop(second, 'image/png')
+  await expect(field.getByRole('status')).toHaveText('Cover saved.')
+  await expectStored(page, second)
+  await page.reload()
+  await openCampaign(page, 'Cove of Lanterns')
+  await expect(cover).toHaveAttribute('src', `data:image/png;base64,${second}`)
+})
