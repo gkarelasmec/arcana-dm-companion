@@ -1,10 +1,10 @@
-﻿# Stage 05B product recovery review
+# Stage 05B product recovery review
 
 All 262 requirement IDs remain active. Product reference `e9f0954`, architecture `2e0ca5c`, recovery reference `de6af1f`. The direct [architecture review](https://github.com/gkarelasmec/arcana-dm-companion/pull/40) follows the shared product branch. The engine and monolithic HTML are frozen.
 
 ## Historical workflows
 
-All 11 original probes failed at `7346de5`. On `7a9e35f` the unchanged suite passed one and failed ten. A missing control can prevent later assertions from running. The table identifies the observed failure separately from the owner interface needed for recovery.
+All 11 original probes failed at `7346de5`. On `7a9e35f` and `517e257` the unchanged suite passed one and failed ten. A missing control can prevent later assertions from running. The table identifies the observed failure separately from the owner interface needed for recovery.
 
 | Original workflow | Product evidence and classification | Remaining dependency for Takis |
 | --- | --- | --- |
@@ -28,14 +28,22 @@ All 11 original probes failed at `7346de5`. On `7a9e35f` the unchanged suite pas
 - Failed-persistence finalization is deferred by maintainer decision until persistence migration. Preserve [diagnostic Draft PR 39](https://github.com/gkarelasmec/arcana-dm-companion/pull/39), its failing regression, and the combined reference. Normal finalization passed manual acceptance. This separate failure path remains open.
 - The full lockfile audit found nine moderate, one high and one critical issue. The production-only audit found zero advisories. Windows batch-process handling in cross-spawn and archive extraction in tar concern the development and packaging graph. Build provenance, inputs and Electron runtime assessment remain release concerns. Dependencies were unchanged.
 
+## December 4 integrated product checkpoint
+
+Product `fc048aaa13a24bcf4eee9f6437b479605d505fd1` includes [Main Menu correction #62](https://github.com/gkarelasmec/arcana-dm-companion/pull/62) and [report privacy regression #63](https://github.com/gkarelasmec/arcana-dm-companion/pull/63). The workspace cards keep their icon, title and description on separate rows. The report test opens both exported DOCX files and verifies that the private Greek note survives locally, appears in the DM document and is absent from the public document. Both PR heads passed five CI checks. The product workflow skipped its conditional screenshot job.
+
+The integrated tree differs from tested Main Menu head `213fa23` only in the report privacy test. On that application the eleven original probes recorded **one pass (DM Guide) and ten failures**. All ten visual scenarios ran against captured `e9f0954` baselines and produced **49 screenshot differences**. The pre-menu product `b6cc146` independently produced the same counts. Visual inspection confirmed the corrected workspace card layout. Original-product visual acceptance and the ten historical workflows remain open. No baselines were updated.
+
+For architecture review, the product three-dot diff against migration `ea5f6dc` has zero frozen engine or monolithic HTML changes. At the application checkpoint Git reports conflicts in `ArcanaNotifications.vue` and `ArcanaFooter.vue`. Retain migration ownership of dialog and focus coordination when integrating the product bell and tooltip. Keep its Vuetify footer and use the package version for the label. The refreshed inventory adds three generated conflicts in `FEATURES.md`, `features.json` and `identifier-inventory.json`. Regenerate them on the eventual integrated source. The failed-write Main Menu navigation and deferred Session Zero finalization remain separate in the register above.
+
 ## Requirement register
 
 | IDs | Current disposition |
 | --- | --- |
 | HDR-001–009, BTN-001–010, DD-001–011, FOC-001–009, TIP-001–012 | Partial. PRs 45, 49, 50 and 51 cover notification help, keyboard focus, Advancement and wizard footer. Main Menu ownership, guide management and additional field projections remain open. |
-| UPL-001–014 | Partial. PRs 42, 48 and 52 cover per-character PDFs, batch maps and map details. Gallery read requires ADR-005. Other upload surfaces remain active. |
-| MM-001–011, LIB-001–007, DSH-001–009 | Partial. PRs 38 and 41 cover real session counts, entry actions, filters and sorting. Archive semantics need an owner decision. |
-| SZ-001–013, CWT-001–014, RUL-001–013, PTY-001–014, LOG-001–014 | Partial. See rows 1–7 and 9–11. PR 44 covers the two explicit restart fields. Field and save ownership remain with the engine. |
+| UPL-001–014 | Partial. PRs 42, 48, 52 and 55 cover per-character PDFs, batch maps, map details and the recoverable campaign cover workflow. Gallery read requires ADR-005. Other upload surfaces remain active. |
+| MM-001–011, LIB-001–007, DSH-001–009 | Partial. PRs 38, 41, 60, 61 and 62 cover adventure counts, foundation status, preparation entry points, filters, sorting and the confirmed campaign actions menu and Main Menu workspace cards. Archive semantics need an owner decision. |
+| SZ-001–013, CWT-001–014, RUL-001–013, PTY-001–014, LOG-001–014 | Partial. See rows 1–7 and 9–11. PR 44 covers the two explicit restart fields. PRs 58 and 59 restore reversible section confirmation and Lines and Veils entry. Field and save ownership remain with the engine. |
 | STY-001–018 | Six-section story projection and illustrated STY-006 cards remain available on combined. The product owner interface for confirmed structure selection is gated. |
 | NEX-001–019, KNW-001–005, CON-001–006 | Partial. PR 47 preserves optional private notes and Unicode. Direction, geographic scope, and publication semantics need data-owner review. |
-| JRN-001–012, UX-001–010, REV-001–014, RPT-001–018 | Partial. PRs 43 and 46 cover notes-first Journal, optional tasks, integrity review, retained shortcuts and report preview. ADR-006 and the deferred finalizer remain open. |
+| JRN-001–012, UX-001–010, REV-001–014, RPT-001–018 | Partial. PRs 43, 46, 56, 57 and 63 cover notes-first Journal, optional tasks, attendance reconfirmation, discussion prompts, integrity review, reference-check retry and private/public report preview and export. ADR-006 and the deferred finalizer remain open. |
