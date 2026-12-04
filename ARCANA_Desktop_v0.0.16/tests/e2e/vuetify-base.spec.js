@@ -9,7 +9,7 @@ test('Vuetify buttons and fields get the base styles they need, below the legacy
   await page.locator('[data-step="8"]').click()
 
   // A hovered button is tinted, not covered by an opaque overlay (--v-theme-overlay-multiplier).
-  const done = page.locator('.v-btn').filter({ hasText: 'Mark as Done' })
+  const done = page.locator('.v-btn').filter({ hasText: 'Complete Section' })
   await done.hover()
   await expect
     .poll(() => done.locator('.v-btn__overlay').evaluate(overlay => Number(getComputedStyle(overlay).opacity)))

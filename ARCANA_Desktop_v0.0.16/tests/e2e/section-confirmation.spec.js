@@ -1,0 +1,20 @@
+import { createCampaign, expect, openApp, openCampaign, test } from './arcana.js'
+
+test('a DM can confirm, reopen and verify section status after restarting the wizard', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Evening Council')
+  await page.locator('[data-action="beginZero"]').click()
+  const confirm = page.getByRole('button', { name: 'Complete Section', exact: true })
+  const completed = page.getByRole('button', { name: 'Section Completed', exact: true })
+  await expect(confirm).toHaveAttribute('aria-pressed', 'false')
+  const initial = await confirm.boundingBox()
+  await confirm.press('Enter')
+  await expect(completed).toHaveAttribute('aria-pressed', 'true')
+  expect((await completed.boundingBox()).width).toBe(initial.width)
+  await page.reload()
+  await openCampaign(page, 'Evening Council')
+  await expect(completed).toHaveAttribute('aria-pressed', 'true')
+  await completed.press('Enter')
+  await expect(confirm).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByText('0 of 7 sections completed')).toBeVisible()
+})
