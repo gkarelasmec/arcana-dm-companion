@@ -1502,8 +1502,12 @@
     ],
     "data-suppress-help": [
      "src/components/AdvancementField.vue",
+     "src/components/ArcanaNotifications.vue",
+     "src/components/CampaignCoverField.vue",
+     "src/components/FocusModeButton.vue",
      "src/components/ScheduleField.vue",
      "src/components/WeekdayField.vue",
+     "src/screens/WorldMapAttachment.vue",
      "src/screens/WritingWizard.vue"
     ],
     "data-vue-tooltip": [
