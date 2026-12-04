@@ -38,6 +38,19 @@ For architecture review, the product three-dot diff against migration `ea5f6dc` 
 
 [Review PR 65](https://github.com/gkarelasmec/arcana-dm-companion/pull/65) uses the existing readiness projection to summarize recorded narrative preparation. All optional section shortcuts remain available. On application commit `88e7a6b`, the original DM Guide test passed and the other ten original probes failed. All ten visual scenarios still differed from the original baseline (49 screenshots).
 
+## Global Header implementation
+
+The approved HDR-001?009 range remains active. The grouped directive supplies the approved behaviors. Their individual ID assignments are unresolved.
+
+| Approved behavior | Status | Evidence or dependency |
+| --- | --- | --- |
+| Icon-only MDI notification bell, neutral unread badge, accessible name and tooltip, keyboard history | Implemented and Tested | `ArcanaNotifications.vue`. A browser import increments the unread count without changing button color. Opening history resets the badge and closing restores keyboard focus. |
+| Header spacing and dimensions | Implemented ? Manual Acceptance Pending | `ArcanaHeader.vue` sets 8 px spacing and 40 px controls with 6 px radii. Browser coverage verifies bell height and radius. The live tabletop retains its existing compact header rules. |
+| Unified Full, Essential, Minimal and Off selection | Architecture Approval Required | The shell owner needs to expose the current guide setting and a single update operation across the two engine-backed preferences. The frozen engine creates the two controls and owns their state. |
+| Main Menu icon and safe navigation | Architecture Approval Required | The shell owner must let Vue retain the button contents and provide the ADR-001 navigation operation that waits for the current save. The engine overwrites the button text and owns the click handler. |
+| Saved locally and technical details in a tooltip | Architecture Approval Required | The shell owner needs a status projection that carries confirmed save state and diagnostics separately. The current callback writes both into the same DOM slot, which the wizard footer also reads. |
+| Transient previews with placement, severity and duration | Architecture Approval Required | The notification owner needs to supply typed events and retire the existing toast surface as part of the shell handoff. The current publisher sends message text to history and independently controls the live region and timer. |
+
 ## Requirement register
 
 | IDs | Current disposition |
