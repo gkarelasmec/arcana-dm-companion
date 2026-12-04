@@ -99,7 +99,7 @@ function requestDeletion(campaign) {
           <h3>{{ campaign.name }}</h3>
           <p>{{ campaign.description || 'No description yet.' }}</p>
           <div class="meta">
-            <span>{{ campaign.sessionCount }} sessions</span>
+            <span>{{ campaign.sessionCount }} {{ campaign.sessionCount === 1 ? 'session' : 'sessions' }}</span>
             <span class="pill" :class="{ done: campaign.ready }">{{
               campaign.ready ? 'Active' : 'Under Preparation'
             }}</span>
