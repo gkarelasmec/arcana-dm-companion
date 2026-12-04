@@ -37,6 +37,7 @@ const variant = computed(() => {
 <style scoped>
 .arcana-button {
   border-radius: 6px;
+  --focus10: rgb(var(--v-arcana-focus-ring, 198, 166, 107));
   column-gap: 8px;
   --v-theme-overlay-multiplier: 1;
   color: rgb(var(--v-theme-on-surface));
@@ -79,7 +80,7 @@ const variant = computed(() => {
   color: rgb(var(--v-theme-secondary));
 }
 .arcana-button:focus-visible {
-  outline: 2px solid rgb(var(--v-arcana-focus-ring, 242, 212, 154));
+  outline: 2px solid var(--focus10);
   outline-offset: 3px;
 }
 </style>

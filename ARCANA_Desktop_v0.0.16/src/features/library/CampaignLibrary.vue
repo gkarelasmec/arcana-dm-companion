@@ -2,7 +2,7 @@
 // The campaign library. It reads the campaigns store; opening, creating and deleting are store actions. `data-open-c`
 // stays on the open buttons because the DM Guide's help text uses it.
 import { mdiDotsVertical } from '@mdi/js'
-import { VBtn } from 'vuetify/components/VBtn'
+import ArcanaButton from '../../components/ArcanaButton.vue'
 import { VIcon } from 'vuetify/components/VIcon'
 import { VMenu } from 'vuetify/components/VMenu'
 import { VList, VListItem } from 'vuetify/components/VList'
@@ -103,15 +103,15 @@ function requestDeletion(campaign) {
             </button>
             <VMenu location="bottom end">
               <template #activator="{ props }">
-                <VBtn
+                <ArcanaButton
                   v-bind="props"
                   :id="'campaign-actions-' + campaign.id"
                   :aria-label="'Actions for ' + campaign.name"
                   icon
-                  variant="text"
+                  kind="utility"
                 >
                   <VIcon :icon="mdiDotsVertical" />
-                </VBtn>
+                </ArcanaButton>
               </template>
               <VList density="compact" role="menu" :aria-label="'Actions for ' + campaign.name">
                 <VListItem role="menuitem" title="Delete campaign" @click="requestDeletion(campaign)" />
