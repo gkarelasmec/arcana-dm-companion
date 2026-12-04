@@ -41,9 +41,13 @@ function chooseCover() {
   picker.value?.querySelector('input[type="file"]')?.click()
 }
 
+function dragCover(event) {
+  dragging.value = !busy.value && !confirming.value && !previewOpen.value && event.dataTransfer?.types.includes('Files')
+}
+
 function dropCover(event) {
   dragging.value = false
-  if (busy.value || cover.value) return
+  if (busy.value || confirming.value || previewOpen.value) return
   const files = Array.from(event.dataTransfer?.files || [])
   if (!files.length) return
   if (files.length !== 1) {
@@ -115,7 +119,7 @@ async function save(file) {
     </div>
     <div v-if="!cover" class="cover-upload arcana-upload-surface"
       :class="{ 'arcana-upload-dragging': dragging && !busy }"
-      @dragover.prevent="dragging = !busy" @dragleave="dragging = false" @drop.prevent="dropCover">
+      @dragover.prevent="dragCover" @dragleave="dragging = false" @drop.prevent="dropCover">
       <VBtn
         ref="addButton"
         variant="tonal"
@@ -129,7 +133,14 @@ async function save(file) {
       </VBtn>
       <span class="cover-muted">Drag and drop one image or browse</span>
     </div>
-    <div v-else class="cover-row">
+    <div
+      v-else
+      class="cover-row"
+      :class="{ 'cover-row-dragging': dragging }"
+      @dragover.prevent="dragCover"
+      @dragleave="dragging = false"
+      @drop.prevent="dropCover"
+    >
       <VDialog
         v-model="previewOpen"
         aria-labelledby="campaign-cover-preview-title"
@@ -203,6 +214,7 @@ async function save(file) {
       </div>
     </div>
     <p id="campaign-cover-formats" class="cover-muted">
+      <template v-if="cover">Drop one image on the cover or choose Replace. </template>
       PNG, JPEG, WebP, or GIF. Oversized static images are optimized locally.
     </p>
     <p v-if="busy || message" role="status">{{ busy ? 'Saving cover locally…' : message }}</p>
@@ -227,6 +239,11 @@ async function save(file) {
 
 .cover-row {
   gap: 0.75rem;
+}
+
+.cover-row-dragging {
+  outline: 2px dashed rgb(var(--v-theme-primary));
+  outline-offset: 3px;
 }
 
 .cover-thumbnail.v-btn,
