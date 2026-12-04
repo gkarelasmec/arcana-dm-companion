@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 47,
   "sourceFiles": 107,
-  "testFiles": 82,
+  "testFiles": 83,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -4834,6 +4834,7 @@
     "src/features/library/CampaignSessions.vue",
     "src/features/library/SessionZeroWelcome.vue",
     "src/screens/CampaignLocations.vue",
+    "src/screens/CharacterKnowledgeMatrix.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWorkspace.vue",
