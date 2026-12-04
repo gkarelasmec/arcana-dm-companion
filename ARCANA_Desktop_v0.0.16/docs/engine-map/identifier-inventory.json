@@ -12,7 +12,7 @@
  "summary": {
   "vueFiles": 47,
   "sourceFiles": 107,
-  "testFiles": 81,
+  "testFiles": 82,
   "testFilesReadingEngine": 16,
   "cssClasses": 271,
   "cssClassesNotFoundInCode": 11,
@@ -2775,7 +2775,10 @@
     "field2",
     "smartPick11"
    ],
-   "engineMentions": 3
+   "engineMentions": 3,
+   "files": [
+    "src/components/StoryRecordActions.vue"
+   ]
   },
   "chips": {
    "selectors": 2,
@@ -2783,7 +2786,10 @@
     "enhanceSmart11",
     "field2"
    ],
-   "engineMentions": 13
+   "engineMentions": 13,
+   "files": [
+    "src/components/StoryRecordActions.vue"
+   ]
   },
   "chosen13": {
    "selectors": 1,
