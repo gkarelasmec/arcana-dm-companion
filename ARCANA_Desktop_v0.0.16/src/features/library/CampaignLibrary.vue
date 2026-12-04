@@ -1,6 +1,11 @@
 <script setup>
 // The campaign library. It reads the campaigns store; opening, creating and deleting are store actions. `data-open-c`
 // stays on the open buttons because the DM Guide's help text uses it.
+import { mdiDotsVertical } from '@mdi/js'
+import { VBtn } from 'vuetify/components/VBtn'
+import { VIcon } from 'vuetify/components/VIcon'
+import { VMenu } from 'vuetify/components/VMenu'
+import { VList, VListItem } from 'vuetify/components/VList'
 import { VSelect } from 'vuetify/components/VSelect'
 import { VTextField } from 'vuetify/components/VTextField'
 import { regionalLocale } from '../../composables/regionalLocale.js'
@@ -28,6 +33,10 @@ const results = computed(() => {
 })
 const creating = ref(false)
 const deleting = ref(null)
+function requestDeletion(campaign) {
+  document.getElementById('campaign-actions-' + campaign.id)?.focus({ preventScroll: true })
+  deleting.value = { id: campaign.id, name: campaign.name }
+}
 </script>
 
 <template>
@@ -92,13 +101,22 @@ const deleting = ref(null)
             <button class="primary" :data-open-c="campaign.id" @click="campaignsStore.open(campaign.id)">
               {{ campaign.ready ? 'Open Campaign' : 'Continue Setup' }} →
             </button>
-            <button
-              class="ghost"
-              aria-label="Delete campaign"
-              @click="deleting = { id: campaign.id, name: campaign.name }"
-            >
-              Delete
-            </button>
+            <VMenu location="bottom end">
+              <template #activator="{ props }">
+                <VBtn
+                  v-bind="props"
+                  :id="'campaign-actions-' + campaign.id"
+                  :aria-label="'Actions for ' + campaign.name"
+                  icon
+                  variant="text"
+                >
+                  <VIcon :icon="mdiDotsVertical" />
+                </VBtn>
+              </template>
+              <VList density="compact" role="menu" :aria-label="'Actions for ' + campaign.name">
+                <VListItem role="menuitem" title="Delete campaign" @click="requestDeletion(campaign)" />
+              </VList>
+            </VMenu>
           </div>
         </div>
       </article>
