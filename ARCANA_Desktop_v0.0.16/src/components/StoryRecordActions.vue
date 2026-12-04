@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VChip } from 'vuetify/components/VChip'
@@ -15,6 +15,10 @@ const editingItem = ref(null)
 const itemTitle = ref('')
 const removingItem = ref(null)
 const arcLinks = ref([...props.model.arcLinks || []])
+const arcLinksChanged = computed(() => {
+  const saved = props.model.arcLinks || []
+  return arcLinks.value.length !== saved.length || arcLinks.value.some(id => !saved.includes(id))
+})
 const npc = ref(props.model.npcId)
 const knowledge = ref(props.model.knowledgeId)
 
@@ -59,7 +63,8 @@ async function update(operation, value) {
         <VChip v-bind="chip" :close-label="'Remove ' + item.title" :text="item.title" />
       </template>
     </VAutocomplete>
-    <VBtn variant="outlined" :disabled="pending" @click="update('linkArcResources', arcLinks)">Save arc links</VBtn>
+    <VBtn variant="outlined" :disabled="pending || !arcLinksChanged" @click="update('linkArcResources', arcLinks)">Save arc links</VBtn>
+    <p v-if="arcLinksChanged && !pending" class="small" role="status">Link changes are waiting to be saved.</p>
   </section>
   <section v-if="model.kind === 'secretEntries'">
     <VAutocomplete v-model="knowledge" :items="model.knowledgeChoices" item-title="label" item-value="id"
