@@ -1,4 +1,4 @@
-import { createCampaign, expect, expectSaved, openApp, openCampaign, test } from './arcana.js'
+import { createCampaign, database, expect, expectSaved, openApp, openCampaign, test } from './arcana.js'
 
 test('attendance displays an unconfirmed draft after editing a confirmed roster', async ({ page }) => {
   await openApp(page)
@@ -72,4 +72,38 @@ test('Discussion Guide groups built-in topics and persists an explicit discussio
   await guide.click()
   await expect(topic).toBeChecked()
   await expect(page.locator('.journal-discussion-group').getByRole('checkbox')).toHaveCount(18)
+})
+
+test('the journal retains the attendance draft and offers retry after a refused write', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Attendance Retry')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="9"]').click()
+  await expectSaved(page)
+  const attendance = page.getByRole('region', { name: 'Attendance', exact: true })
+  const first = attendance.getByRole('checkbox').first()
+  await first.press('Space')
+  await expect(first).toBeChecked()
+  await page.evaluate(({ name, store }) => {
+    const original = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (...args) {
+      const request = original.apply(this, args)
+      if (this.name === store && this.transaction.db.name === name) {
+        IDBObjectStore.prototype.put = original
+        this.transaction.abort()
+      }
+      return request
+    }
+  }, database)
+
+  const confirm = attendance.getByRole('button', { name: 'Confirm attendance', exact: true })
+  const alert = attendance.getByRole('alert')
+  await confirm.click()
+  await expect(alert).toContainText('Attendance could not be saved.')
+  await expect(first).toBeChecked()
+  await expect(attendance.getByText('Attendance confirmed.', { exact: true })).toHaveCount(0)
+  await confirm.click()
+  await expect(alert).toHaveCount(0)
+  await expect(attendance.getByText('Attendance confirmed.', { exact: true })).toBeVisible()
+  await expectSaved(page)
 })
