@@ -3274,7 +3274,6 @@
     "src/components/ArcanaHeader.vue",
     "src/components/AudioMiniPlayer.vue",
     "src/components/MapToolButtons.vue",
-    "src/components/MemberCharacterSheet.vue",
     "src/components/SessionChronometer.vue",
     "src/components/SpellResources.vue",
     "src/components/Spellbook.vue",

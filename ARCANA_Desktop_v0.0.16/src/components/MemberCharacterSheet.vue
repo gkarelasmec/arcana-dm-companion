@@ -1,7 +1,7 @@
 <script setup>
 import { regionalLocale } from '../composables/regionalLocale.js'
 import { ref } from 'vue'
-import { mdiFileUploadOutline, mdiRefresh } from '@mdi/js'
+import { mdiFilePdfBox, mdiFileUploadOutline, mdiRefresh, mdiTrashCanOutline } from '@mdi/js'
 import { VBtn } from 'vuetify/components/VBtn'
 
 const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
@@ -50,8 +50,12 @@ const fields = {
     </div>
     <div v-for="(file, index) in model.files" :key="file.id" class="fileline">
       <span>{{ file.name }} <small>· Stored locally<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small></span>
-      <button type="button" :data-viewasset="file.id" :data-filename="file.name">Open</button>
-      <button type="button" class="ghost" :data-delrow="`members.${model.index}.sheet`" :data-index="index" aria-label="Remove character sheet">×</button>
+      <VBtn variant="text" size="small" :prepend-icon="mdiFilePdfBox"
+        :data-viewasset="file.id" :data-filename="file.name" :aria-label="'Open ' + file.name">Open PDF</VBtn>
+      <VBtn variant="text" size="small" :prepend-icon="mdiTrashCanOutline"
+        :data-delrow="`members.${model.index}.sheet`" :data-index="index" :aria-label="'Remove ' + file.name">
+        Remove sheet
+      </VBtn>
     </div>
   </div>
   <details v-if="model.tokenArtwork?.length">
