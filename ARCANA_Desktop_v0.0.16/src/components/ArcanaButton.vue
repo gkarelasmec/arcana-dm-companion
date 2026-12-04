@@ -4,14 +4,19 @@ import { VBtn } from 'vuetify/components/VBtn'
 
 const props = defineProps({
   outlined: Boolean,
+  controlHeight: {
+    type: Number,
+    validator: value => [32, 40, 48].includes(value),
+  },
   kind: {
     type: String,
     default: 'neutral',
-    validator: value => ['primary', 'secondary', 'neutral', 'destructive', 'utility', 'navigation'].includes(value),
+    validator: value =>
+      ['primary', 'secondary', 'neutral', 'destructive', 'success', 'utility', 'navigation'].includes(value),
   },
 })
 const variant = computed(() => {
-  if (props.kind === 'primary') return 'flat'
+  if (props.kind === 'primary' || props.kind === 'success') return 'flat'
   if (props.kind === 'navigation') return 'text'
   if (props.kind === 'neutral' && props.outlined) return 'outlined'
   return 'tonal'
@@ -23,6 +28,7 @@ const variant = computed(() => {
     class="arcana-button"
     :class="[`arcana-button--${kind}`, { 'arcana-button--outlined': kind === 'neutral' && outlined }]"
     :variant="variant"
+    :style="controlHeight ? { height: controlHeight + 'px', minHeight: controlHeight + 'px' } : undefined"
     :ripple="false"
     ><slot
   /></VBtn>
@@ -47,6 +53,10 @@ const variant = computed(() => {
 .arcana-button--destructive {
   color: rgb(var(--v-theme-error));
   background: rgb(var(--v-arcana-tonal-danger, 56, 36, 38));
+}
+.arcana-button--success {
+  color: rgb(var(--v-theme-on-success));
+  background: rgb(var(--v-theme-success));
 }
 .arcana-button--primary:disabled {
   color: var(--muted);
