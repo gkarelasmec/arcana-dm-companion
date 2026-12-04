@@ -67,7 +67,9 @@ export const scenes = [
       const dialog = page.getByRole('dialog', { name: 'Delete campaign?' })
       await expect(dialog).toContainText('This removes Crimson House and all of its sessions')
       // Focus moves into the dialog after it opens; wait for it, so the screenshot doesn't depend on timing.
-      await expect.poll(() => page.evaluate(() => Boolean(document.activeElement?.closest('[role=dialog]')))).toBe(true)
+      await expect
+        .poll(() => dialog.evaluate(element => element.contains(element.ownerDocument.activeElement)))
+        .toBe(true)
       await capture(page, 'delete-campaign-dialog', { fullPage: false })
     },
   },
