@@ -135,3 +135,15 @@ test('resets the party member and the story graph view when a campaign opens', a
   await page.locator('[data-step="4"]').click()
   await expect(previous).toBeDisabled()
 })
+
+test('the recent campaign shows its next session and opens the overview without starting play', async ({ page }) => {
+  await openApp(page)
+  await openCampaign(page, 'Crimson House')
+  await page.locator('#homeBtn').click()
+  const recent = page.locator('.home10-recent')
+  await expect(recent).toContainText('Shadows of the Past')
+  await expect(recent).toContainText('Planned')
+  await recent.getByRole('button', { name: /Open campaign overview/ }).click()
+  await expect(page.getByRole('heading', { name: 'Select your session' })).toBeVisible()
+  await expect(page.locator('.sessionrow').filter({ hasText: 'Shadows of the Past' })).toContainText('Planned')
+})

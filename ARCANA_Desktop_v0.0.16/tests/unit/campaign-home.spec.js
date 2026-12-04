@@ -81,9 +81,20 @@ describe('CampaignHome', () => {
     expect(home.text()).not.toContain('Create your first campaign')
 
     storage.database.campaigns[0].sessions[0].status = 'Completed'
+    storage.database.campaigns[0].sessions.push({
+      id: 'planned',
+      number: 1,
+      title: 'The Lantern Council',
+      status: 'Planned',
+      data: {},
+    })
     storage.revision++
     await flushPromises()
     expect(home.text()).toContain('Campaign ready')
+    expect(home.text()).toContain('Session 01 The Lantern Council')
+    expect(home.text()).toContain('Planned')
+    expect(button.text()).toContain('Open campaign overview')
+    expect(calls).toEqual([])
 
     await button.trigger('click')
     expect(calls).toEqual([['showCampaign', 'made-up-id']])
