@@ -10,11 +10,21 @@ import {
   storedMetadata,
   test,
 } from './arcana.js'
-import { asUpload, download, exportCampaign, importSample, openImported, storedCampaigns, toast } from './packages.js'
+import {
+  asUpload,
+  download,
+  exportCampaign,
+  importSample,
+  openCampaignManagement,
+  openImported,
+  storedCampaigns,
+  toast,
+} from './packages.js'
 
 const status = page => page.locator('#importStatus18')
 
 async function chooseReport(page, content) {
+  await openCampaignManagement(page)
   await page.locator('[data-reporttool18="import"]').click()
   await page.locator('#import18').setInputFiles(asUpload('report.arcana-session', content))
 }

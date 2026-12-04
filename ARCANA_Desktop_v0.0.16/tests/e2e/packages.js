@@ -37,9 +37,17 @@ export async function download(page, button) {
   return { name: file.suggestedFilename(), content: JSON.parse(readFileSync(await file.path(), 'utf8')) }
 }
 
+export async function openCampaignManagement(page) {
+  const panel = page.getByRole('button', { name: 'Campaign management', exact: true })
+  await expect(panel).toBeVisible()
+  if ((await panel.getAttribute('aria-expanded')) !== 'true') await panel.click()
+  await expect(panel).toHaveAttribute('aria-expanded', 'true')
+}
+
 export async function exportCampaign(page, name = campaignName) {
   await page.locator('#homeBtn').click()
   await openCampaign(page, name)
+  await openCampaignManagement(page)
   return download(page, page.locator('[data-export]'))
 }
 
