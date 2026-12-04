@@ -56,10 +56,6 @@ defineEmits(['toggle'])
   background-color: transparent;
   --v-theme-overlay-multiplier: 1;
 }
-.zero-dock.v-btn:focus-visible {
-  outline: 2px solid rgb(var(--v-theme-primary));
-  outline-offset: 2px;
-}
 .dock-button {
   display: inline-grid;
   place-items: center;
@@ -83,8 +79,9 @@ defineEmits(['toggle'])
 }
 
 .dock-button:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  --focus10: rgb(var(--v-arcana-focus-ring));
+  outline: 2px solid var(--focus10);
+  outline-offset: 3px;
 }
 
 .dock-button svg {
