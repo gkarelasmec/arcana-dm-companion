@@ -34,7 +34,7 @@ Product `fc048aaa13a24bcf4eee9f6437b479605d505fd1` includes [Main Menu correctio
 
 The integrated tree differs from tested Main Menu head `213fa23` only in the report privacy test. On that application the eleven original probes recorded **one pass (DM Guide) and ten failures**. All ten visual scenarios ran against captured `e9f0954` baselines and produced **49 screenshot differences**. The pre-menu product `b6cc146` independently produced the same counts. Visual inspection confirmed the corrected workspace card layout. Original-product visual acceptance and the ten historical workflows remain open. No baselines were updated.
 
-For architecture review, the product three-dot diff against migration `ea5f6dc` has zero frozen engine or monolithic HTML changes. Git reports a content conflict in `ArcanaNotifications.vue`. Retain migration ownership of dialog and focus coordination when integrating the product bell and tooltip. The failed-write Main Menu navigation and deferred Session Zero finalization remain separate in the register above.
+For architecture review, the product three-dot diff against migration `ea5f6dc` has zero frozen engine or monolithic HTML changes. At the application checkpoint Git reports conflicts in `ArcanaNotifications.vue` and `ArcanaFooter.vue`. Retain migration ownership of dialog and focus coordination when integrating the product bell and tooltip. Keep its Vuetify footer and use the package version for the label. The refreshed inventory adds three generated conflicts in `FEATURES.md`, `features.json` and `identifier-inventory.json`. Regenerate them on the eventual integrated source. The failed-write Main Menu navigation and deferred Session Zero finalization remain separate in the register above.
 
 ## Requirement register
 
