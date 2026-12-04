@@ -4835,6 +4835,7 @@
     "src/features/library/SessionZeroWelcome.vue",
     "src/screens/CampaignLocations.vue",
     "src/screens/GameLaunch.vue",
+    "src/screens/RelationshipFilters.vue",
     "src/screens/SessionReport.vue",
     "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",

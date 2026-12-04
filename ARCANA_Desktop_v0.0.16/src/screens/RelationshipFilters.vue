@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VCheckbox } from 'vuetify/components/VCheckbox'
@@ -8,12 +8,20 @@ import { VTextField } from 'vuetify/components/VTextField'
 const props = defineProps({ model: Object })
 const filters = reactive({ ...props.model.value })
 const emit = defineEmits(['dossiers'])
+const matches = ref(null)
+const hasFilters = computed(() => Boolean(filters.query?.trim()) ||
+  ['type', 'status', 'visibility', 'location', 'arc', 'entityType', 'entity'].some(key => filters[key]))
 watch(filters, value => {
   const rows = props.model.apply({ ...value })
-  if (rows) emit('dossiers', rows)
+  if (rows) {
+    matches.value = rows.length
+    emit('dossiers', rows)
+  }
 })
 function reset() {
-  for (const key of Object.keys(filters)) delete filters[key]
+  for (const key of Object.keys(filters)) {
+    if (key !== 'autoLayout') delete filters[key]
+  }
 }
 </script>
 
@@ -23,7 +31,10 @@ function reset() {
     <VCheckbox v-model="filters.autoLayout" label="Preview automatic layout" hide-details />
     <VAutocomplete v-for="[field, label] in [['type', 'Relationship type'], ['status', 'Relationship status'], ['visibility', 'Character visibility']]"
       :key="field" v-model="filters[field]" :items="model.edgeOptions[field]" :label="label" clearable />
-    <VBtn variant="text" @click="reset">Clear filters</VBtn>
+    <VBtn variant="text" :disabled="!hasFilters" @click="reset">Clear filters</VBtn>
+    <p v-if="hasFilters && matches !== null" class="small" role="status">
+      {{ matches ? matches + (matches === 1 ? ' matching relationship' : ' matching relationships') : 'No relationships match the current filters.' }}
+    </p>
     <VTextField v-model="filters.query" label="Search name or entity type" />
     <VAutocomplete v-model="filters.location" :items="model.locations" item-title="label" item-value="id"
       label="Location" clearable />
