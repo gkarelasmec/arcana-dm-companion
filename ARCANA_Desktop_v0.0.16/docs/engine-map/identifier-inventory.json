@@ -4974,6 +4974,7 @@
     "src/composables/workspacePlanning.js",
     "src/domain/backupValidation.js",
     "src/domain/campaign.js",
+    "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
     "src/features/library/CampaignSessions.vue",
     "src/screens/CharacterKnowledgeMatrix.vue",

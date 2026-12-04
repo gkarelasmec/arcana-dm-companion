@@ -82,9 +82,22 @@ describe('what the library and the main menu show', () => {
     expect(summarizeForLibrary(campaign)).toHaveProperty('demo', undefined)
   })
 
-  it('builds the main menu summary as the engine did: every session entry, Session Zero included', () => {
-    expect(summarizeForHome(campaign)).toEqual({ id: 'c1', name: 'Φάρος · 灯台', sessionCount: 2, ready: true })
-    expect(Object.keys(summarizeForHome(campaign))).toEqual(['id', 'name', 'sessionCount', 'ready'])
+  it('builds the main menu summary from adventure sessions and exposes only the relevant session context', () => {
+    const summary = summarizeForHome(campaign)
+    expect(summary).toEqual({
+      id: 'c1',
+      name: campaign.name,
+      sessionCount: 2,
+      ready: true,
+      nextSession: { number: 1, title: campaign.sessions[1].title, status: 'Draft' },
+    })
+    expect(Object.keys(summary)).toEqual(['id', 'name', 'sessionCount', 'ready', 'nextSession'])
+    const paused = { ...sessionRecord('s3', 3, 'Paused'), data: { live13: { elapsed: 10 } } }
+    expect(summarizeForHome({ ...campaign, sessions: [...campaign.sessions, paused] }).nextSession).toEqual({
+      number: 3,
+      title: paused.title,
+      status: 'Paused',
+    })
   })
 
   it('builds the sessions screen summary from the record, with what the lifecycle buttons read as a new object', () => {

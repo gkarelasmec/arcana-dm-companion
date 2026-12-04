@@ -43,16 +43,23 @@ export const summarizeForLibrary = c => ({
   sessionCount: c.sessions.filter(s => s.number > 0).length,
 })
 
-/**
- * What the main menu shows for the last opened campaign (moved from the engine's `mainScreen` in step 4). Its count
- * includes Session Zero ("recorded session entries").
- */
-export const summarizeForHome = c => ({
-  id: c.id,
-  name: c.name,
-  sessionCount: c.sessions.filter(s => s.number > 0).length,
-  ready: isCampaignReady(c),
-})
+/** Campaign readiness and the most relevant adventure from the saved campaign record. */
+export function summarizeForHome(campaign) {
+  const adventures = campaign.sessions.filter(session => session.number > 0).sort((a, b) => a.number - b.number)
+  const ready = isCampaignReady(campaign)
+  const next =
+    ready &&
+    (adventures.findLast(session => session.data?.live13 && ['In Progress', 'Paused'].includes(session.status)) ||
+      adventures.findLast(session => session.status === 'Draft') ||
+      adventures.find(session => session.status === 'Planned' && !session.data?.report13))
+  return {
+    id: campaign.id,
+    name: campaign.name,
+    sessionCount: adventures.length,
+    ready,
+    ...(next && { nextSession: { number: next.number, title: next.title, status: next.status } }),
+  }
+}
 
 /**
  * What the sessions screen shows for a session (step 4; the screen read the stored record before). `live` and

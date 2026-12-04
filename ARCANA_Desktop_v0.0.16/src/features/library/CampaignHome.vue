@@ -63,6 +63,10 @@ function choose(action) {
           {{ recent.sessionCount }} adventure {{ recent.sessionCount === 1 ? 'session' : 'sessions' }} ·
           {{ recent.ready ? 'Campaign ready' : 'Foundation in progress' }}
         </p>
+        <p v-if="recent.nextSession" class="small">
+          Session {{ String(recent.nextSession.number).padStart(2, '0') }} {{ recent.nextSession.title }} &middot;
+          {{ recent.nextSession.status }}
+        </p>
       </div>
       <button class="primary" :data-open-c="recent.id" @click="campaigns.open(recent.id)">
         {{ recent.ready ? 'Open campaign overview' : 'Continue foundation' }} →
