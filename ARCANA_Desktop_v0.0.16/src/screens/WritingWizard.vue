@@ -63,13 +63,20 @@ const reviewIssues = computed(() => (props.reviewDashboard?.checks || []).filter
   item => !item.ok && (item.critical || !optionalPreparation.has(item.label))
 ))
 const reviewReferences = ref(null)
-watch(() => props.reviewDashboard, async (dashboard, _, cleanup) => {
+const referenceCheckAttempt = ref(0)
+const referenceCheckFailed = ref(false)
+watch([() => props.reviewDashboard, referenceCheckAttempt], async ([dashboard], _, cleanup) => {
+  referenceCheckFailed.value = false
   reviewReferences.value = null
   if (!dashboard) return
   let active = true
   cleanup(() => { active = false })
-  const result = await dashboard.inspectReferences()
-  if (active) reviewReferences.value = result
+  try {
+    const result = await dashboard.inspectReferences()
+    if (active) reviewReferences.value = result
+  } catch {
+    if (active) referenceCheckFailed.value = true
+  }
 }, { immediate: true })
 const briefingId = ref(null)
 const selectedBriefing = computed(() => briefingId.value && props.zeroWorkspace?.briefing(briefingId.value))
@@ -285,7 +292,11 @@ async function toggleFocus() {
             <img v-for="image in reviewReferences.artwork" :key="image.label" :src="image.src" :alt="image.label"
               :width="image.portrait ? 72 : 160" style="max-width:100%;max-height:110px;object-fit:contain" />
           </div>
-          <p v-if="!reviewReferences" role="status">Checking local references…</p>
+          <div v-if="referenceCheckFailed">
+            <p role="alert">Local references could not be checked.</p>
+            <VBtn variant="outlined" @click="referenceCheckAttempt++">Retry reference check</VBtn>
+          </div>
+          <p v-else-if="!reviewReferences" role="status">Checking local references…</p>
           <div v-for="issue in reviewReferences?.issues" :key="issue.label" class="reviewitem">
             <span>Attention &middot; {{ issue.label }}</span>
             <VBtn variant="text" :data-step="issue.step" :aria-label="'Review: ' + issue.label">Review</VBtn>
