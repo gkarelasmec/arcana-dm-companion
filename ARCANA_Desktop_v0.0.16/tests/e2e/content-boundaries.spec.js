@@ -24,4 +24,22 @@ test('records an optional veil and keeps the full legacy topic editor available'
   await expect(
     page.getByRole('group', { name: 'Unseen storms' }).getByRole('button', { name: 'Veil' }),
   ).toHaveAttribute('aria-pressed', 'true')
+
+  const customRow = page.locator('.boundary-row').filter({
+    has: page.getByRole('group', { name: 'Unseen storms', exact: true }),
+  })
+  await customRow.locator('summary').click()
+  const notes = customRow.getByRole('textbox', { name: 'Optional notes' })
+  await notes.fill('Keep the scene off-screen during the opening.')
+  await notes.press('Tab')
+  await expectStored(page, 'Keep the scene off-screen during the opening.')
+  await topic.fill('  unseen STORMS  ')
+  await page.getByRole('group', { name: 'New boundary type' }).getByRole('button', { name: 'Line' }).click()
+  await page.getByRole('button', { name: 'Update existing boundary' }).click()
+  const lines = page.locator('.boundary-overview section').filter({ hasText: 'Excluded Content' })
+  await expect(lines.getByText('Unseen storms', { exact: true })).toBeVisible()
+  await expect(veils.getByText('Unseen storms', { exact: true })).toHaveCount(0)
+  await expect(customRow).toHaveCount(1)
+  await expect(notes).toHaveValue('Keep the scene off-screen during the opening.')
+  await expectStored(page, 'Keep the scene off-screen during the opening.')
 })
