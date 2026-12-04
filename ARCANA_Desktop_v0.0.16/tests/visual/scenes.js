@@ -56,7 +56,14 @@ export const scenes = [
     async run({ page }, capture) {
       await openApp(page)
       await openLibrary(page)
-      await campaignCard(page, 'Crimson House').getByRole('button', { name: 'Delete campaign' }).click()
+      const card = campaignCard(page, 'Crimson House')
+      const actions = card.getByRole('button', { name: 'Actions for Crimson House' })
+      if (await actions.isVisible()) {
+        await actions.click()
+        await page.getByRole('menuitem', { name: 'Delete campaign' }).click()
+      } else {
+        await card.getByRole('button', { name: 'Delete campaign' }).click()
+      }
       const dialog = page.getByRole('dialog', { name: 'Delete campaign?' })
       await expect(dialog).toContainText('This removes Crimson House and all of its sessions')
       // Focus moves into the dialog after it opens; wait for it, so the screenshot doesn't depend on timing.
