@@ -5,6 +5,7 @@ import { desktop } from '../services/desktop.js'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
 import ArcanaTooltip from '../components/ArcanaTooltip.vue'
+import { mdiCheckboxBlankOutline, mdiCheckboxMarked } from '@mdi/js'
 import ArcanaButton from '../components/ArcanaButton.vue'
 import FocusModeButton from '../components/FocusModeButton.vue'
 import PlayerPreparationKit from '../components/PlayerPreparationKit.vue'
@@ -157,6 +158,7 @@ const progressCount = computed(() => props.updateCompletion
   : props.visitedCount)
 
 async function updateSection(section, done) {
+  if (savingCompletion.value) return
   savingCompletion.value = true
   try {
     if (await props.updateCompletion(section.id, done)) sectionStates.value[section.id] = done
@@ -243,19 +245,33 @@ async function toggleFocus() {
         </div>
         <div class="workhead wizard-workhead">
           <div class="eyebrow">{{ activeStep.id === finalStepId ? (preparation ? 'SESSION FINALIZATION' : 'CAMPAIGN FINALIZATION') : `STEP ${activeStep.number} / ${sections.length}` }}</div>
-          <ArcanaTooltip v-slot="{ trigger }" :text="activeStep.description">
-            <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
-          </ArcanaTooltip>
-          <template v-if="updateCompletion && activeStep.id !== finalStepId">
-            <div v-for="section in sections.filter(section => section.id === activeStep.id)" :key="section.id" class="completion-actions">
-              <span v-if="isDone(section)">Completed</span>
-              <span v-if="needsReview(section)" class="small muted">Edited since confirmation</span>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" @click="updateSection(section, !isDone(section))">
-                {{ isDone(section) ? 'Reopen' : 'Mark as Done' }}
-              </VBtn>
-            </div>
-          </template>
+          <div class="wizard-title-row">
+            <ArcanaTooltip v-slot="{ trigger }" tooltip-id="arcana-tip-wizard-title" :text="activeStep.description">
+              <h1 v-bind="trigger" class="wizard-step-title" tabindex="-1">{{ activeStep.title }}</h1>
+            </ArcanaTooltip>
+            <template v-if="updateCompletion && activeStep.id !== finalStepId">
+              <div
+                v-for="section in sections.filter(section => section.id === activeStep.id)"
+                :key="section.id"
+                class="section-completion"
+                data-suppress-help
+              >
+                <ArcanaButton :kind="isDone(section) ? 'primary' : 'secondary'"
+                  class="section-completion-toggle"
+                  :prepend-icon="isDone(section) ? mdiCheckboxMarked : mdiCheckboxBlankOutline"
+                  :aria-pressed="isDone(section)"
+                  :disabled="savingCompletion"
+                  @click="updateSection(section, !isDone(section))"
+                >
+                  {{ isDone(section) ? 'Section Completed' : 'Complete Section' }}
+                </ArcanaButton>
+                <div v-if="needsReview(section)" class="completion-actions">
+                  <span class="small muted">Edited since confirmation</span>
+                  <ArcanaButton kind="neutral" :disabled="savingCompletion" @click="updateSection(section, true)">Confirm Again</ArcanaButton>
+                </div>
+              </div>
+            </template>
+          </div>
         </div>
         <section v-if="updateCompletion && activeStep.id === finalStepId" class="sectionpanel">
           <h2>Section Completion</h2>
@@ -457,6 +473,11 @@ async function toggleFocus() {
 </template>
 
 <style scoped>
+.wizard-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.wizard-title-row h1 { margin-block: 0; }
+.section-completion .section-completion-toggle { width: 15rem; max-width: 100%; }
+.section-completion-toggle[aria-pressed="true"] { background: rgb(var(--v-theme-success)); color: rgb(var(--v-theme-on-success)); }
+
 :deep(.nexus-stage:fullscreen) { width: 100vw; height: 100vh; max-height: none; }
 .completion-actions {
   display: flex;
