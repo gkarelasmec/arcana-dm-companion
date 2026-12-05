@@ -21,8 +21,7 @@ test('the Knowledge Matrix distinguishes an unrecorded state from saved Unknown'
     const matrix = heading.locator('..')
     await matrix.getByRole('combobox', { name: 'Information entry' }).click()
     await page.getByRole('option', { name: 'Hidden signal', exact: true }).click()
-    await matrix.getByRole('combobox', { name: 'Character', exact: true }).click()
-    await page.getByRole('option', { name: 'Mira Vale', exact: true }).click()
+    await matrix.getByRole('button', { name: 'Edit knowledge for Mira Vale', exact: true }).press('Enter')
     return matrix
   }
 
@@ -46,4 +45,9 @@ test('the Knowledge Matrix distinguishes an unrecorded state from saved Unknown'
   const saved = await selectCell()
   await expect(saved.getByText('Recorded state: Unknown', { exact: true })).toBeVisible()
   await expect(saved.getByRole('button', { name: 'Save knowledge' })).toBeDisabled()
+  const roster = saved.getByRole('list', { name: 'Character knowledge by roster' })
+  const mira = roster.getByRole('button', { name: 'Edit knowledge for Mira Vale', exact: true })
+  await expect(mira).toHaveAccessibleDescription('Unknown')
+  await expect(mira).toHaveAttribute('aria-pressed', 'true')
+  await expect(roster.getByText('Not recorded', { exact: true }).first()).toBeVisible()
 })

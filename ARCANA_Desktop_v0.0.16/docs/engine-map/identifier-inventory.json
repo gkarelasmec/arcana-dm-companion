@@ -3321,6 +3321,7 @@
     "src/features/library/CampaignHome.vue",
     "src/features/library/CampaignLibrary.vue",
     "src/features/library/NewCampaignDialog.vue",
+    "src/screens/CharacterKnowledgeMatrix.vue",
     "src/screens/WritingWizard.vue"
    ]
   },
