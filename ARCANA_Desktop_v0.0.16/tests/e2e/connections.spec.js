@@ -63,6 +63,20 @@ test('adds entities and a relationship, and keeps them after a reload', async ({
   await expect(edges).toHaveCount(1)
   await layout.uncheck()
 
+  const dossiers = page.getByRole('button', { name: 'Relationship dossiers', exact: true })
+  const locations = page.getByRole('button', { name: 'Location connections', exact: true })
+  await expect(dossiers).toHaveAttribute('aria-expanded', 'false')
+  await expect(locations).toHaveAttribute('aria-expanded', 'false')
+  const graphEndsBeforeDossiers = await dossiers.evaluate(control =>
+    Boolean(document.querySelector('#nxsvg').compareDocumentPosition(control) & Node.DOCUMENT_POSITION_FOLLOWING),
+  )
+  expect(graphEndsBeforeDossiers).toBe(true)
+  await dossiers.press('Enter')
+  await page.getByRole('button', { name: 'Edit Rival: Baron Vale to Sister Mara' }).click()
+  await expect(dialog).toContainText('Edit Relationship')
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
+  await expect(edges).toHaveCount(1)
+
   // The line is thin and curved, so send the pointer event to it directly.
   await edges.dispatchEvent('pointerdown', { button: 0, bubbles: true })
   await expect(dialog).toContainText('Edit Relationship')

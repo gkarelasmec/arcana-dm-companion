@@ -377,13 +377,6 @@ async function toggleFocus() {
           <VBtn variant="outlined" :loading="applyingAttendance" :disabled="applyingAttendance" @click="applyAttendance">Use for planned attendance</VBtn>
           <p v-if="attendanceMessage" role="alert">{{ attendanceMessage }}</p>
         </section>
-        <section v-if="(filteredDossiers ?? relationshipDossiers)?.length" class="sectionpanel">
-          <h2>Relationship Dossiers</h2>
-          <div v-for="edge in (filteredDossiers ?? relationshipDossiers)" :key="edge.id" class="fileline">
-            <span>{{ edge.from }} &rarr; {{ edge.to }} &middot; {{ edge.type }}</span>
-            <VBtn variant="text" :aria-label="'Edit ' + edge.type + ': ' + edge.from + ' to ' + edge.to" @click="edge.edit">Edit</VBtn>
-          </div>
-        </section>
         <CharacterKnowledgeMatrix v-if="preparationKnowledge" :model="preparationKnowledge" />
         <VExpansionPanels v-if="openingBriefings?.length" variant="accordion">
           <VExpansionPanel>
@@ -399,7 +392,6 @@ async function toggleFocus() {
             </VExpansionPanelText>
           </VExpansionPanel>
         </VExpansionPanels>
-        <LocationConnections v-if="locationConnections" :model="locationConnections" />
         <SessionZeroWorkspace v-if="zeroWorkspace" :model="zeroWorkspace">
           <section class="sectionpanel" v-html="zeroWorkspace.notes"></section>
         </SessionZeroWorkspace>
@@ -472,6 +464,22 @@ async function toggleFocus() {
           <p v-if="networkError" role="status">{{ networkError }}</p>
           <div v-html="parts[0].html"></div>
         </div>
+        <VExpansionPanels v-if="relationshipDossiers || locationConnections" variant="accordion">
+          <VExpansionPanel v-if="relationshipDossiers">
+            <VExpansionPanelTitle>Relationship dossiers</VExpansionPanelTitle>
+            <VExpansionPanelText>
+              <p v-if="!(filteredDossiers ?? relationshipDossiers).length">No matching relationship dossiers.</p>
+              <div v-for="edge in (filteredDossiers ?? relationshipDossiers)" :key="edge.id" class="fileline">
+                <span>{{ edge.from }} &rarr; {{ edge.to }} &middot; {{ edge.type }}</span>
+                <VBtn variant="text" :aria-label="'Edit ' + edge.type + ': ' + edge.from + ' to ' + edge.to" @click="edge.edit">Edit</VBtn>
+              </div>
+            </VExpansionPanelText>
+          </VExpansionPanel>
+          <VExpansionPanel v-if="locationConnections">
+            <VExpansionPanelTitle>Location connections</VExpansionPanelTitle>
+            <VExpansionPanelText><LocationConnections :model="locationConnections" /></VExpansionPanelText>
+          </VExpansionPanel>
+        </VExpansionPanels>
         <CampaignLocations v-if="campaignLocations" :model="campaignLocations" />
         <section v-if="preparation && activeStep.id === 4 && worldMaps?.length" class="sectionpanel">
           <h2>Campaign map references</h2>
