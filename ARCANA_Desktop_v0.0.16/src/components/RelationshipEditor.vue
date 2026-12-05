@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { VExpansionPanel, VExpansionPanels, VExpansionPanelText, VExpansionPanelTitle } from 'vuetify/components/VExpansionPanel'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VTextField } from 'vuetify/components/VTextField'
@@ -11,6 +11,15 @@ const draft = ref({ ...props.model.values })
 const pending = ref(false)
 const error = ref('')
 const confirm = ref(false)
+const removeLink = ref(null)
+const keepLink = ref(null)
+
+async function setRemovalRequested(requested) {
+  confirm.value = requested
+  await nextTick()
+  const button = requested ? keepLink.value : removeLink.value
+  button?.$el.focus()
+}
 
 async function save(remove = false) {
   if (pending.value) return
@@ -65,9 +74,13 @@ async function save(remove = false) {
     <p v-if="error" role="alert">{{ error }}</p>
     <div class="actions">
       <VBtn data-action="closeModal" variant="text" :disabled="pending">Cancel</VBtn>
-      <VBtn v-if="model.existing && !confirm" variant="text" :disabled="pending" @click="confirm = true">Remove link</VBtn>
-      <VBtn v-if="confirm" variant="outlined" :disabled="pending" @click="save(true)">Confirm removal</VBtn>
-      <VBtn type="submit" variant="tonal" :disabled="pending || !draft.type?.trim()">Save Relationship</VBtn>
+      <VBtn v-if="model.existing && !confirm" ref="removeLink" variant="text" :disabled="pending" @click="setRemovalRequested(true)">Remove link</VBtn>
+      <template v-if="confirm">
+        <p>Remove the relationship between {{ model.from }} and {{ model.to }}?</p>
+        <VBtn ref="keepLink" variant="text" :disabled="pending" @click="setRemovalRequested(false)">Keep link</VBtn>
+        <VBtn variant="outlined" color="error" :disabled="pending" @click="save(true)">Confirm removal</VBtn>
+      </template>
+      <VBtn type="submit" variant="tonal" :disabled="pending || confirm || !draft.type?.trim()">Save Relationship</VBtn>
     </div>
   </form>
 </template>
