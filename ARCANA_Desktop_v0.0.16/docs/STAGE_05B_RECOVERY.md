@@ -55,12 +55,6 @@ The approved HDR-001?009 range remains active. The grouped directive supplies th
 
 All 262 IDs remain active across 22 approved ranges. The following checkpoints record verified changes by product area. The source directive gives some outcomes by group, so the feature evidence stays at group level where its individual ID assignment is unresolved.
 
-| Area | Status | Evidence |
-| --- | --- | --- |
-| BTN-001?010 | Implemented and Tested | The shared completion variant now provides the existing green confirmed state. Session Zero navigation and section controls use 40 px heights, with a 48 px final action. Footer navigation and reversible confirmation browser tests passed. |
-| DD-001?011 | Implemented and Tested | Arc resource selection uses named removable chips and keeps the list open across selections. The targeted browser test removes a Greek-named choice and verifies the surviving link after an explicit save and reload. The missing confirmed Rules, World and multi-value projections retain the ADR-002/003 gates above. |
-| FOC-001?009 | Implemented and Tested | Shared buttons and the Session Zero sidebar use the theme gold ring. The library action menu uses shared control styling and preserves the dialog focus-return path. Browser tests cover sidebar focus transfer, confirmation dialog return, and notification history. Other legacy focus surfaces remain active. |
-
 ### Explicitly identified architecture dependencies
 
 | ID | Status | Owner dependency |
@@ -81,12 +75,29 @@ These are eleven individually identified gated items. The remaining 251 IDs reta
 
 ## Requirement register
 
-| IDs | Current disposition |
-| --- | --- |
-| HDR-001–009, BTN-001–010, DD-001–011, FOC-001–009, TIP-001–012 | Partial. PRs 45, 49, 50 and 51 cover notification help, keyboard focus, Advancement and wizard footer. Main Menu ownership, guide management and additional field projections remain open. |
-| UPL-001–014 | Partial. PRs 42, 48, 52 and 55 cover per-character PDFs, batch maps, map details and the recoverable campaign cover workflow. Gallery read requires ADR-005. Other upload surfaces remain active. |
-| MM-001–011, LIB-001–007, DSH-001–009 | Partial. PRs 38, 41, 60, 61 and 62 cover adventure counts, foundation status, preparation entry points, filters, sorting and the confirmed campaign actions menu and Main Menu workspace cards. Archive semantics need an owner decision. |
-| SZ-001–013, CWT-001–014, RUL-001–013, PTY-001–014, LOG-001–014 | Partial. See rows 1–7 and 9–11. PR 44 covers the two explicit restart fields. PRs 58 and 59 restore reversible section confirmation and Lines and Veils entry. Field and save ownership remain with the engine. |
-| STY-001–018 | Six-section story projection and illustrated STY-006 cards remain available on combined. The product owner interface for confirmed structure selection is gated. |
-| NEX-001–019, KNW-001–005, CON-001–006 | Partial. PR 47 preserves optional private notes and Unicode. Direction, geographic scope, and publication semantics need data-owner review. |
-| JRN-001–012, UX-001–010, REV-001–014, RPT-001–018 | Partial. PRs 43, 46, 56, 57 and 63 cover notes-first Journal, optional tasks, attendance reconfirmation, discussion prompts, integrity review, reference-check retry and private/public report preview and export. ADR-006 and the deferred finalizer remain open. |
+| Approved IDs | Status of the listed change | Reference and remaining scope |
+| --- | --- | --- |
+| HDR-001?009 | Implemented and Tested | #66 neutral bell, unread badge and header sizing. See the Global Header section for four owner dependencies. |
+| BTN-001?010 | Implemented and Tested | #67 shared confirmed state and 40 px or 48 px wizard controls. #58 reversible confirmation. |
+| DD-001?011 | Implemented and Tested | #68 removable arc resource choices. ADR-002/003 still gates the confirmed Rules, World and multi-value projections. |
+| FOC-001?009 | Implemented and Tested | #69 shared gold ring, sidebar focus and library actions. Additional legacy controls need their owners. |
+| TIP-001?012 | Implemented and Tested | #70 bounded functional tooltip and ZIP help. The unified guide setting and registry remain with the shell owner. |
+| UPL-001?014 | Implemented and Tested | #71 safely replaces covers by drop. #42, #48, #52, #55 cover sheets, maps and cover operations. Portrait and thumbnail work remains active. |
+| MM-001?011 | Implemented and Tested | #72 shows the relevant saved adventure without starting it. #62 workspace and first-run state. Header navigation safety remains separately gated. |
+| LIB-001?007 | Implemented and Tested | #73 unreadable cover fallback, #41 filters and sorting, #61 confirmed campaign actions. Non-destructive archive needs a canonical owner decision. |
+| DSH-001?009 | Implemented and Tested | #74 groups backup and continuity actions, including a real Electron backup round-trip. #38 and #60 show foundation and next-session state. |
+| SZ-001?013 | Implemented and Tested | #75 accessible confirmed progress and current step. #44 exact restart persistence and #58 reversible sections. Sticky footer remains on the existing navigation contract. |
+| CWT-001?014 | Implemented and Tested | #76 labeled, responsive map and PDF cards. Thumbnails require ADR-005. Cover beside title and compact manuscript mode controls require Vue-owned layout for those legacy sections. |
+| RUL-001?013 | Architecture Approval Required | Existing #49 Advancement pilot is available. Allowed Sources layout, group updates, rollback and atomic ruleset transitions still need ADR-002/003 interfaces. |
+| PTY-001?014 | Implemented and Tested | #77 named PDF actions retain native confirmation and verify removal of only the selected sheet. Party Size and character status remain under the approved owner. |
+| LOG-001?014 | Implemented and Tested | #78 updates existing Lines and Veils topics without losing notes. Common and optional logistics ordering still needs the ADR-004 fragment. |
+| STY-001?018 | Implemented and Tested | #79 separates draft arc links from a saved selection. The approved visual structure cards remain individually gated under STY-006. |
+| NEX-001?019 | Implemented and Tested | #80 result feedback and filter reset with the chosen layout preserved. See the ten individually identified geographic dependencies. |
+| KNW-001?005 | Implemented and Tested | #81 distinguishes no record from the owner's saved Unknown state. New state semantics require a separate compatibility decision. |
+| CON-001?006 | Implemented and Tested | #82 names the endpoints in relationship confirmation and restores focus on cancel. Direction and publication remain with their current owner. |
+| JRN-001?012 | Implemented and Tested | #83 preserves an unconfirmed attendance draft after a rejected write and lets the DM retry. #43 and #63 preserve notes-first entry and export privacy. |
+| UX-001?010 | Implemented and Tested | #85 makes required review information easier to reach and keeps optional confirmations on demand. Product-wide natural completion still needs manual acceptance. |
+| REV-001?014 | Implemented and Tested | #65 and #85 summarize recorded preparation and keep integrity checks actionable. Failed-save finalizer remains deferred in #39. |
+| RPT-001?018 | Implemented and Tested | #84 prevents a delayed DOCX from the old preview after switching audience. #63 verifies privacy in actual DOCX files. Standalone routing, stale route work and focus handoff require ADR-006. |
+
+The individual specifications for earlier batches remain authoritative. Where a group defines several outcomes without assigning them to IDs, the row records tested evidence for the named change. It does not declare the entire ID range complete.
