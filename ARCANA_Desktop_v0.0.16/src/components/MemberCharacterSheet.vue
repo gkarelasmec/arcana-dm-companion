@@ -6,6 +6,41 @@ import { VBtn } from 'vuetify/components/VBtn'
 
 const props = defineProps({ model: { type: Object, required: true }, dispatch: Function })
 const sheetInput = ref(null)
+const dragging = ref(false)
+const checkingDrop = ref(false)
+const sheetError = ref('')
+
+async function dropSheet(event) {
+  dragging.value = false
+  if (checkingDrop.value) return
+  const files = Array.from(event.dataTransfer?.files || [])
+  if (!files.length) return
+  const [file] = files
+  if (files.length !== 1 || !/\.pdf$/i.test(file.name)) {
+    sheetError.value = 'Drop one character sheet PDF at a time.'
+    return
+  }
+
+  const input = sheetInput.value
+  sheetError.value = ''
+  checkingDrop.value = true
+  try {
+    const header = await file.slice(0, 1024).text()
+    if (!header.includes('%PDF-')) {
+      sheetError.value = 'This file is not a readable PDF. Any existing sheet was kept.'
+      return
+    }
+    if (!input?.isConnected) return
+    const transfer = new DataTransfer()
+    transfer.items.add(file)
+    input.files = transfer.files
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  } catch {
+    sheetError.value = 'This sheet could not be opened from the drop. Use the file picker.'
+  } finally {
+    checkingDrop.value = false
+  }
+}
 const pendingToken = ref(null)
 const savingToken = ref(false)
 const tokenError = ref('')
@@ -41,13 +76,16 @@ const fields = {
 <template>
   <div class="attach">
     <label :for="'character-sheet-' + model.index">Character Sheet — PDF</label>
-    <div class="drop">
-      <VBtn variant="tonal" color="primary" :prepend-icon="mdiFileUploadOutline" @click="sheetInput.click()">
+    <div class="drop arcana-upload-surface" :class="{ 'arcana-upload-dragging': dragging }"
+      @dragover.prevent="dragging = !checkingDrop && $event.dataTransfer?.types.includes('Files')"
+      @dragleave="dragging = false" @drop.prevent="dropSheet">
+      <VBtn variant="tonal" color="primary" :prepend-icon="mdiFileUploadOutline" :disabled="checkingDrop" @click="sheetError = ''; sheetInput.click()">
         {{ model.files.length ? 'Replace Character Sheet' : 'Upload Character Sheet' }}
       </VBtn>
       <small>Choose or drop an official D&amp;D 2024 character sheet PDF.</small>
       <input ref="sheetInput" :id="'character-sheet-' + model.index" type="file" :data-attach="`members.${model.index}.sheet`" accept=".pdf,application/pdf" hidden>
     </div>
+    <p v-if="sheetError" role="alert">{{ sheetError }}</p>
     <div v-for="(file, index) in model.files" :key="file.id" class="fileline">
       <span>{{ file.name }} <small>· Stored locally<template v-if="Number.isFinite(file.size)"> · {{ Math.ceil(file.size / 1024).toLocaleString(regionalLocale()) }} KB</template></small></span>
       <VBtn variant="text" size="small" :prepend-icon="mdiFilePdfBox"
@@ -104,3 +142,5 @@ const fields = {
   </div>
   <p v-if="model.values.status && model.values.status !== 'Active'" class="small">Saved character status: {{ model.values.status }}</p>
 </template>
+
+<style scoped src="../styles/uploadSurface.css"></style>
