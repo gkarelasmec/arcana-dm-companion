@@ -175,23 +175,6 @@ async function updateSection(section, done) {
   }
 }
 
-const locationId = ref(props.startingLocation?.id)
-const savingLocation = ref(false)
-const locationError = ref('')
-async function changeStartingLocation(id) {
-  if (savingLocation.value) return
-  savingLocation.value = true
-  locationError.value = ''
-  try {
-    if (await props.startingLocation.update(id)) locationId.value = id
-    else locationError.value = 'The starting location could not be saved.'
-  } catch {
-    locationError.value = 'The starting location could not be saved.'
-  } finally {
-    savingLocation.value = false
-  }
-}
-
 const wizardButton = computed(() => props.preparation ? 'button' : ArcanaButton)
 const focused = ref(props.initialFocus)
 const sidebarDock = ref(null)
@@ -358,11 +341,6 @@ async function toggleFocus() {
         <section v-if="campaignFramework" class="sectionpanel">
           <h2>{{ campaignFramework.heading }}</h2>
           <div v-html="campaignFramework.core"></div>
-          <VAutocomplete v-if="startingLocation.items.length || locationId"
-            label="Starting location (optional)" :items="startingLocation.items" item-title="label" item-value="id"
-            :model-value="locationId" :disabled="savingLocation" variant="outlined" clearable
-            @update:model-value="changeStartingLocation" />
-          <p v-if="locationError" role="alert">{{ locationError }}</p>
           <VExpansionPanels variant="accordion">
             <VExpansionPanel>
               <VExpansionPanelTitle>Earlier planning and source details</VExpansionPanelTitle>
@@ -472,7 +450,7 @@ async function toggleFocus() {
           <p v-if="networkError" role="status">{{ networkError }}</p>
           <div v-html="parts[0].html"></div>
         </div>
-        <CampaignLocations v-if="campaignLocations" :model="campaignLocations" />
+        <CampaignLocations v-if="campaignLocations" :model="campaignLocations" :starting-location="startingLocation" />
         <section v-if="preparation && activeStep.id === 4 && worldMaps?.length" class="sectionpanel">
           <h2>Campaign map references</h2>
           <WorldMapAttachment :files="worldMaps" :locations="mapLocations" :assign="assignMap" readonly />
