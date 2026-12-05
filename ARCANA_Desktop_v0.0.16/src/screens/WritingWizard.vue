@@ -286,22 +286,6 @@ async function toggleFocus() {
             </template>
           </div>
         </div>
-        <section v-if="updateCompletion && activeStep.id === finalStepId" class="sectionpanel">
-          <h2>Section Completion</h2>
-          <div v-for="section in sections" :key="section.id" class="reviewitem">
-            <div>
-              <h3>{{ section.number }} {{ section.title }}</h3>
-              <p>{{ isDone(section) ? 'Completed' : 'Pending confirmation' }}<span v-if="needsReview(section)"> (edited since confirmation)</span></p>
-            </div>
-            <div class="completion-actions">
-              <VBtn variant="text" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
-              <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
-              <VBtn variant="outlined" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
-                {{ isDone(section) ? 'Reopen' : 'Confirm' }}
-              </VBtn>
-            </div>
-          </div>
-        </section>
         <PlayerPreparationKit v-if="playerKit && activeStep.id === 4" v-bind="playerKit" />
         <section v-if="reviewDashboard" class="sectionpanel">
           <h2>Campaign Integrity</h2>
@@ -343,6 +327,26 @@ async function toggleFocus() {
             </VExpansionPanel>
           </VExpansionPanels>
         </section>
+        <VExpansionPanels v-if="updateCompletion && activeStep.id === finalStepId" variant="accordion">
+          <VExpansionPanel>
+            <VExpansionPanelTitle>Section confirmations (optional)</VExpansionPanelTitle>
+            <VExpansionPanelText>
+              <div v-for="section in sections" :key="section.id" class="reviewitem">
+                <div>
+                  <h3>{{ section.number }} {{ section.title }}</h3>
+                  <p>{{ isDone(section) ? 'Completed' : 'Pending confirmation' }}<span v-if="needsReview(section)"> (edited since confirmation)</span></p>
+                </div>
+                <div class="completion-actions">
+                  <VBtn variant="text" :data-step="section.id" :aria-label="'Edit ' + section.title">Edit</VBtn>
+                  <VBtn v-if="needsReview(section)" variant="text" :disabled="savingCompletion" :aria-label="'Confirm again: ' + section.title" @click="updateSection(section, true)">Confirm Again</VBtn>
+                  <VBtn variant="outlined" :disabled="savingCompletion" :aria-label="(isDone(section) ? 'Reopen ' : 'Confirm ') + section.title" @click="updateSection(section, !isDone(section))">
+                    {{ isDone(section) ? 'Reopen' : 'Confirm' }}
+                  </VBtn>
+                </div>
+              </div>
+            </VExpansionPanelText>
+          </VExpansionPanel>
+        </VExpansionPanels>
         <section v-if="reviewDashboard" class="sectionpanel">
           <h2>Optional campaign backup</h2>
           <p>This private backup includes campaign attachments and DM-only information.</p>
