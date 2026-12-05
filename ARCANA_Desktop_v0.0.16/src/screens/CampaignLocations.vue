@@ -7,7 +7,7 @@ import { VTextarea } from 'vuetify/components/VTextarea'
 import { norm8 } from '../composables/optionSearch.js'
 import { validLocationParent } from '../composables/campaignLocations.js'
 
-const props = defineProps({ model: { type: Object, required: true } })
+const props = defineProps({ model: { type: Object, required: true }, startingLocation: Object })
 const rows = ref(props.model.rows)
 const entry = ref(null)
 const pending = ref(false)
@@ -16,6 +16,29 @@ const confirmDelete = ref(null)
 const showArchived = ref(false)
 const query = ref('')
 const locationName = ref(null)
+const startingId = ref(props.startingLocation?.id ?? null)
+const startingOptions = computed(() => {
+  const options = rows.value.filter(row => row.id && (!row.archived || row.id === startingId.value))
+    .map(row => ({ id: row.id, label: row.name }))
+  if (startingId.value && !options.some(row => row.id === startingId.value)) {
+    const saved = props.startingLocation?.items.find(row => row.id === startingId.value)
+    options.unshift(saved ?? { id: startingId.value, label: 'Unavailable location' })
+  }
+  return options
+})
+async function changeStartingLocation(id) {
+  if (pending.value || id === startingId.value) return
+  pending.value = true
+  error.value = ''
+  try {
+    if (!await props.startingLocation.update(id)) throw Error('Save failed')
+    startingId.value = id
+  } catch {
+    error.value = 'The starting location could not be saved.'
+  } finally {
+    pending.value = false
+  }
+}
 const byId = computed(() => new Map(rows.value.map(row => [row.id, row])))
 const visibleRows = computed(() => {
   const search = norm8(query.value).trim()
@@ -72,6 +95,10 @@ async function save() {
 <template>
   <section class="sectionpanel">
     <h2>Campaign Locations</h2>
+    <VAutocomplete v-if="startingLocation && startingOptions.length"
+      label="Starting location (optional)" :items="startingOptions" item-title="label" item-value="id"
+      :model-value="startingId" :disabled="pending" variant="outlined" density="compact"
+      clearable @update:model-value="changeStartingLocation" />
     <VBtn variant="outlined" :disabled="pending" @click="edit()">Add location</VBtn>
     <VBtn variant="text" @click="showArchived = !showArchived">{{ showArchived ? 'Hide archived' : 'Show archived' }}</VBtn>
     <p v-if="error" role="alert">{{ error }}</p>
@@ -92,7 +119,7 @@ async function save() {
         :label="'Location role for ' + (model.resources.find(row => row.id === id)?.label || 'linked resource')"
         clearable :disabled="pending" />
     </form>
-    <VTextField v-if="rows.length" v-model="query" label="Search locations" density="compact" variant="outlined" />
+    <VTextField v-if="rows.length" v-model="query" label="Search locations" class="location-search" density="compact" variant="outlined" />
     <p v-if="query.trim() && !visibleRows.length" role="status">No locations match your search.</p>
     <div v-for="row in visibleRows" :key="row.id" class="fileline" role="group" :aria-label="row.name">
       <span>
@@ -102,6 +129,9 @@ async function save() {
         <small v-if="row.archived"> · Archived</small>
       </span>
       <VBtn variant="text" :disabled="pending" @click="edit(row)">Edit</VBtn>
+      <span v-if="startingLocation && startingId === row.id" class="small">Starting location</span>
+      <VBtn v-else-if="startingLocation && row.id && !row.archived" variant="text"
+        :disabled="pending || !!entry" @click="changeStartingLocation(row.id)">Use as starting location</VBtn>
       <VBtn variant="text" :disabled="pending || !!entry" @click="lifecycle(row, 'duplicate')">Duplicate</VBtn>
       <VBtn variant="text" :disabled="pending || !!entry" @click="model.openLore(row.id)">Edit lore</VBtn>
       <VBtn variant="text" :disabled="pending" @click="lifecycle(row, row.archived ? 'restore' : 'archive')">{{ row.archived ? 'Restore' : 'Archive' }}</VBtn>
@@ -113,3 +143,7 @@ async function save() {
     </div>
   </section>
 </template>
+
+<style scoped>
+.location-search { margin-block-start: 12px; }
+</style>
