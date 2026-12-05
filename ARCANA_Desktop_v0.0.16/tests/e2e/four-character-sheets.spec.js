@@ -57,3 +57,43 @@ test('four party members retain their own PDF and character name after reopening
   await expectStored(page, 'member-2.pdf')
   await expect(page.locator('#x-members-3-name')).toHaveValue('Lantern 3')
 })
+
+test('a PDF can be dropped on a character and an invalid replacement keeps the saved sheet', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Lantern Sheets')
+  await page.locator('[data-action="beginZero"]').click()
+  await page.locator('[data-step="4"]').click()
+  const block = page.locator('.attach').filter({ has: page.locator('#character-sheet-0') })
+  const dropZone = block.locator('.arcana-upload-surface')
+  async function drop(name, contents) {
+    const transfer = await page.evaluateHandle(
+      ({ name, contents }) => {
+        const transfer = new DataTransfer()
+        transfer.items.add(new File([contents], name, { type: 'application/pdf' }))
+        return transfer
+      },
+      { name, contents },
+    )
+    try {
+      await dropZone.dispatchEvent('dragover', { dataTransfer: transfer })
+      await expect(dropZone).toHaveClass(/arcana-upload-dragging/)
+      await dropZone.dispatchEvent('drop', { dataTransfer: transfer })
+    } finally {
+      await transfer.dispose()
+    }
+  }
+
+  const first = sheet('Lantern.pdf', 'Lantern Keeper')
+  await drop(first.name, first.buffer.toString())
+  await expectStored(page, first.name)
+  await expect(block.getByRole('button', { name: 'Open Lantern.pdf', exact: true })).toBeVisible()
+  await expect(page.locator('#x-members-0-name')).toHaveValue('Lantern Keeper')
+
+  await drop('damaged.pdf', 'This file has no PDF header.')
+  await expect(block.getByRole('alert')).toContainText('Any existing sheet was kept.')
+  await expect(block.getByRole('button', { name: 'Open Lantern.pdf', exact: true })).toBeVisible()
+  await page.reload()
+  await openCampaign(page, 'Lantern Sheets')
+  await page.locator('[data-step="4"]').click()
+  await expect(block.getByRole('button', { name: 'Open Lantern.pdf', exact: true })).toBeVisible()
+})
