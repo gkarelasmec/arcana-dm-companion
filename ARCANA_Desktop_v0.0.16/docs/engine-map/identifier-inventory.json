@@ -761,6 +761,7 @@
    "src/components/FocusModeButton.vue",
    "src/components/ScheduleField.vue",
    "src/components/WeekdayField.vue",
+   "src/screens/SessionZeroWorkspace.vue",
    "src/screens/WorldMapAttachment.vue",
    "src/screens/WritingWizard.vue"
   ],
@@ -2305,6 +2306,7 @@
     "src/components/FocusModeButton.vue",
     "src/components/ScheduleField.vue",
     "src/components/WeekdayField.vue",
+    "src/screens/SessionZeroWorkspace.vue",
     "src/screens/WorldMapAttachment.vue",
     "src/screens/WritingWizard.vue"
    ]

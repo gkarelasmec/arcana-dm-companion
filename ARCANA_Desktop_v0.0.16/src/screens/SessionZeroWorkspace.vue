@@ -1,5 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { mdiDotsVertical } from '@mdi/js'
+import { VList, VListItem } from 'vuetify/components/VList'
+import { VMenu } from 'vuetify/components/VMenu'
 import { VBtn } from 'vuetify/components/VBtn'
 import { VCheckbox } from 'vuetify/components/VCheckbox'
 import { VTextField } from 'vuetify/components/VTextField'
@@ -121,14 +124,25 @@ async function run(action, payload) {
       {{ showCompleted ? 'Hide' : 'Show' }} completed tasks ({{ completedCount }})
     </VBtn>
     <div v-for="task in visibleTasks" :key="task.id">
-      <VCheckbox :label="task.title" :model-value="task.status === 'Completed'" :disabled="pending" hide-details
-        @update:model-value="run('toggleTask', { id: task.id, done: $event })" />
-      <VBtn variant="text" :disabled="pending" @click="taskDraft = { ...task }">Edit task</VBtn>
-      <VBtn v-if="deleteId !== task.id" variant="text" :disabled="pending" @click="deleteId = task.id">Delete task</VBtn>
-      <template v-else>
-        <VBtn variant="outlined" :disabled="pending" @click="run('deleteTask', task)">Confirm deletion</VBtn>
+      <div class="follow-up-row">
+        <VCheckbox :label="task.title" :model-value="task.status === 'Completed'" :disabled="pending" hide-details
+          @update:model-value="run('toggleTask', { id: task.id, done: $event })" />
+        <VMenu location="bottom end">
+          <template #activator="{ props: activator }">
+            <VBtn v-bind="activator" :icon="mdiDotsVertical" variant="text" size="small"
+              :aria-label="'Actions for ' + task.title" :disabled="pending" data-suppress-help />
+          </template>
+          <VList density="compact" role="menu" :aria-label="'Actions for ' + task.title">
+            <VListItem role="menuitem" title="Edit task" @click="taskDraft = { ...task }; deleteId = null" />
+            <VListItem role="menuitem" title="Delete task" @click="deleteId = task.id; taskDraft = null" />
+          </VList>
+        </VMenu>
+      </div>
+      <div v-if="deleteId === task.id" role="group" :aria-label="'Delete ' + task.title + '?'">
+        <p>Delete {{ task.title }}?</p>
+        <VBtn variant="outlined" color="error" :disabled="pending" @click="run('deleteTask', task)">Confirm deletion</VBtn>
         <VBtn variant="text" :disabled="pending" @click="deleteId = null">Cancel</VBtn>
-      </template>
+      </div>
       <form v-if="taskDraft?.id === task.id" @submit.prevent="run('editTask', taskDraft)">
         <VTextField v-model="taskDraft.title" label="Task title" :disabled="pending" />
         <details>
@@ -173,3 +187,15 @@ async function run(action, payload) {
     <p v-if="error" role="alert">{{ error }}</p>
   </section>
 </template>
+
+<style scoped>
+.follow-up-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.follow-up-row :deep(.v-checkbox) {
+  flex: 1;
+  min-width: 0;
+}
+</style>
