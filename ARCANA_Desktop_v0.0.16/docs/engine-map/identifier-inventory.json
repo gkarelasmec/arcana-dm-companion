@@ -2907,6 +2907,7 @@
     "src/components/ArcanaNotifications.vue",
     "src/components/ArcanaTooltip.vue",
     "src/components/ScheduleField.vue",
+    "src/components/SessionZeroReportPreview.vue",
     "src/domain/campaign.js",
     "src/features/library/CampaignHome.vue",
     "src/features/library/DeleteCampaignDialog.vue",

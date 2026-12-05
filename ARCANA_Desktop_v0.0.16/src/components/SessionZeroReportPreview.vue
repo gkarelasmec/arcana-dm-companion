@@ -11,6 +11,15 @@ import { desktop } from '../services/desktop.js'
 import ArcanaTooltip from './ArcanaTooltip.vue'
 
 const props = defineProps({ model: Object, dispatch: Function })
+const reportRegion = ref(null)
+const { sessionId, audience } = props.model
+
+function isCurrentPreview() {
+  const region = reportRegion.value
+  const dialog = region?.closest('dialog')
+  return region?.isConnected && (!dialog || dialog.open) &&
+    props.model.sessionId === sessionId && props.model.audience === audience
+}
 const parsed = new DOMParser().parseFromString(props.model.html, 'text/html')
 function reportSections(document) {
   return [...document.body.children]
@@ -98,7 +107,8 @@ async function exportDocx() {
   busy.value = true
   message.value = ''
   try {
-    props.dispatch('downloadSessionZeroDocx', null, await docxEntries(html.value, props.model.richDocuments, props.model.richImages))
+    const entries = await docxEntries(html.value, props.model.richDocuments, props.model.richImages)
+    if (isCurrentPreview()) props.dispatch('downloadSessionZeroDocx', null, entries)
   } catch {
     message.value = 'Could not export the DOCX with its artwork.'
   } finally {
@@ -164,10 +174,13 @@ async function exportIndividualReports() {
       const doc = new DOMParser().parseFromString(snapshot.html, 'text/html')
       const hidden = readReportExclusions(localStorage, props.model.sessionId, snapshot.audience)
       const allowed = selectedReportSections(reportSections(doc), hidden).map(section => section.node)
-      reports.push({ filename: snapshot.filename, entries: await docxEntries(compose(doc, allowed, [])) })
+      const entries = await docxEntries(compose(doc, allowed, []))
+      if (!isCurrentPreview()) return
+      reports.push({ filename: snapshot.filename, entries })
     }
     if (!reports.length) throw Error('No eligible reports')
     const bytes = await props.dispatch('packageIndividualReports', null, reports)
+    if (!isCurrentPreview()) return
     const result = await desktop.exportIndividualReports(bytes)
     if (result.status === 'saved') message.value = 'Saved ' + reports.length + ' individual reports in ' + result.filename + '.'
     else if (result.status !== 'canceled') throw Error('Save failed')
@@ -225,7 +238,7 @@ async function reveal(action) {
       :color="previewScale === scale ? 'primary' : undefined" :aria-pressed="previewScale === scale"
       @click="previewScale = scale">{{ scale }}%</VBtn>
   </div>
-  <div class="reportpreview" tabindex="0" role="region" aria-label="Report document" @click="followContents">
+  <div ref="reportRegion" class="reportpreview" tabindex="0" role="region" aria-label="Report document" @click="followContents">
     <div class="report-paper" :style="paperStyle" v-html="html"></div>
   </div>
   <p v-if="model.audience !== 'dm' && !sections.length" role="status">No content has been released for this audience. Private material is excluded.</p>
