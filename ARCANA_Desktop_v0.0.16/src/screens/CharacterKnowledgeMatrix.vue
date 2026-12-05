@@ -10,11 +10,12 @@ const state = ref(null)
 const message = ref('')
 const pending = ref(false)
 const entries = ref(props.model.entries)
+const savedState = computed(() => entries.value.find(entry => entry.id === topic.value)?.states?.[character.value]?.state || null)
 const secrets = computed(() => props.model.secrets?.filter(row => row.knowledgeId === topic.value) || [])
 const revelations = computed(() => props.model.revelations?.filter(event => event.ref === topic.value) || [])
 
 function syncState() {
-  state.value = entries.value.find(entry => entry.id === topic.value)?.states?.[character.value]?.state || null
+  state.value = savedState.value
   message.value = ''
 }
 
@@ -44,8 +45,11 @@ async function save() {
     </ul>
     <VAutocomplete v-model="character" :items="model.roster" item-title="label" item-value="id" label="Character"
       :disabled="pending" @update:model-value="syncState" />
+    <p v-if="topic && character" class="small">
+      {{ savedState ? 'Recorded state: ' + savedState : 'No knowledge state recorded for this character.' }}
+    </p>
     <VAutocomplete v-model="state" :items="model.states" label="Knowledge state" :disabled="pending || !topic || !character" />
-    <VBtn variant="outlined" :disabled="pending || !topic || !character || !state" @click="save">Save knowledge</VBtn>
+    <VBtn variant="outlined" :disabled="pending || !topic || !character || !state || state === savedState" @click="save">Save knowledge</VBtn>
     <p v-if="message" role="status">{{ message }}</p>
   </section>
 </template>
