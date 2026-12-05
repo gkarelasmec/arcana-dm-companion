@@ -13,6 +13,8 @@ import {
   VExpansionPanelTitle,
   VExpansionPanels,
 } from 'vuetify/components/VExpansionPanel'
+import { regionalLocale } from '../../composables/regionalLocale.js'
+import { localCalendarDate, parseScheduleValue } from '../../composables/scheduleValues.js'
 import { norm8 as normalize } from '../../composables/optionSearch.js'
 import { useCampaignsStore } from '../../stores/campaigns.js'
 import { useSessionsStore } from '../../stores/sessions.js'
@@ -36,6 +38,20 @@ const preparationSession = computed(() => {
     adventures.value.findLast(session => session.status === 'Draft') ||
     adventures.value.find(session => session.status === 'Planned' && !session.hasReport)
   )
+})
+const dateFormatter = new Intl.DateTimeFormat(regionalLocale(), { dateStyle: 'medium' })
+const timeFormatter = new Intl.DateTimeFormat(regionalLocale(), { timeStyle: 'short', timeZone: 'UTC' })
+const plannedSchedule = computed(() => {
+  const schedule = preparationSession.value?.schedule
+  if (!schedule) return ''
+  const date = typeof schedule.date === 'string' && localCalendarDate(schedule.date)
+  const time = typeof schedule.time === 'string' && parseScheduleValue('time', schedule.time)
+  // The saved time is a wall-clock value. Use a fixed UTC date to format its hour and minute in the user's locale.
+  const clock = time && new Date('2000-01-01T' + time + 'Z')
+  const duration = typeof schedule.duration === 'string' && schedule.duration.trim()
+  return [date && dateFormatter.format(date), clock && timeFormatter.format(clock), duration]
+    .filter(Boolean)
+    .join(' · ')
 })
 const numberLabel = number => String(number).padStart(2, '0')
 const matches = computed(() => {
@@ -106,6 +122,7 @@ function openLabel(session) {
         <p v-if="preparationSession.number > 0" class="small">
           Session {{ numberLabel(preparationSession.number) }} · {{ preparationSession.status }}
         </p>
+        <p v-if="plannedSchedule" class="small">{{ plannedSchedule }}</p>
       </div>
       <VBtn
         color="primary"

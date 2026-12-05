@@ -73,6 +73,10 @@ export const summarizeForSessionList = s => ({
   status: s.status,
   live: Boolean(s.data.live13),
   hasReport: Boolean(s.data.report13),
+  ...(s.number > 0 &&
+    (s.data.date || s.data.startTime || s.data.duration) && {
+      schedule: { date: s.data.date, time: s.data.startTime, duration: s.data.duration },
+    }),
   lifecycle: {
     id: s.id,
     status: s.status,
