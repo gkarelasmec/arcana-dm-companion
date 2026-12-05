@@ -5288,6 +5288,7 @@
     "src/features/library/DeleteCampaignDialog.vue",
     "src/features/library/NewCampaignDialog.vue",
     "src/features/library/SessionZeroWelcome.vue",
+    "src/screens/CampaignLocations.vue",
     "src/screens/GameLaunch.vue",
     "src/screens/SessionReport.vue",
     "src/screens/WorldMapAttachment.vue",

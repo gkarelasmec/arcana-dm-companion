@@ -146,4 +146,6 @@ async function save() {
 
 <style scoped>
 .location-search { margin-block-start: 12px; }
+.fileline { flex-wrap: wrap; }
+.fileline > span:first-child { flex: 1 1 11rem; min-width: 0; overflow-wrap: anywhere; }
 </style>
