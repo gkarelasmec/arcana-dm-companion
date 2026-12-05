@@ -55,3 +55,54 @@ test('the public report excludes private journal text after a DM preview', async
   expect((await exportedReport()).includes(Buffer.from(privateNote))).toBe(false)
   await expectStored(page, privateNote)
 })
+
+test('closing a DM preview cancels its pending DOCX before a public preview opens', async ({ page }) => {
+  await openApp(page)
+  await createCampaign(page, 'Export Lifetime')
+  await page.locator('[data-action="beginZero"]').click()
+  const cover =
+    'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGPY0mNDEmIY1TCqYfhqAAB9KnwQNAeqFQAAAABJRU5ErkJggg=='
+  await page.locator('#x-cover').setInputFiles({
+    name: 'cover.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(cover, 'base64'),
+  })
+  await expectStored(page, cover)
+  await page.locator('[data-step="10"]').click()
+  await page.getByText('Report Center', { exact: true }).click()
+  await page.locator('[data-report="dm"]').click()
+  const dialog = page.getByRole('dialog', { name: 'Report Preview' })
+  await expect(dialog.getByRole('img', { name: 'Campaign artwork' })).toBeVisible()
+
+  await page.evaluate(() => {
+    const decode = HTMLImageElement.prototype.decode
+    HTMLImageElement.prototype.decode = async function (...args) {
+      HTMLImageElement.prototype.decode = decode
+      window.reportDecodeStarted = true
+      await new Promise(resolve => {
+        window.resumeReportDecode = resolve
+      })
+      await decode.apply(this, args)
+      window.reportDecodeFinished = true
+    }
+  })
+  const downloads = []
+  page.on('download', download => downloads.push(download))
+  await dialog.getByRole('button', { name: 'Export DOCX', exact: true }).click()
+  await expect.poll(() => page.evaluate(() => window.reportDecodeStarted)).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+
+  await page.locator('[data-report="public"]').click()
+  await expect(dialog.getByText(/Public Party Edition/).first()).toBeVisible()
+  await page.evaluate(() => window.resumeReportDecode())
+  await expect.poll(() => page.evaluate(() => window.reportDecodeFinished)).toBe(true)
+
+  const [publicDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('button', { name: 'Export DOCX', exact: true }).click(),
+  ])
+  expect(downloads).toEqual([publicDownload])
+  const bytes = await readFile(await publicDownload.path())
+  expect(bytes.includes(Buffer.from('Public Party Edition'))).toBe(true)
+})
