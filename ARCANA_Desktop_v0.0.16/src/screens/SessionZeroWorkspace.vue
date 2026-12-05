@@ -44,15 +44,16 @@ const taskDraft = ref(null)
 const deleteId = ref(null)
 const pending = ref(false)
 const error = ref('')
+const attendanceError = ref('')
 
 async function applyLogistics() {
   if (pending.value) return
   pending.value = true
-  error.value = ''
+  attendanceError.value = ''
   try {
     if (!await props.model.applyLogistics()) throw Error('Save failed')
   } catch {
-    error.value = 'Planned logistics could not be applied. Try again.'
+    attendanceError.value = 'Planned logistics could not be applied. Try again.'
   } finally {
     pending.value = false
   }
@@ -61,7 +62,8 @@ async function applyLogistics() {
 async function run(action, payload) {
   if (pending.value) return
   pending.value = true
-  error.value = ''
+  const failure = action === 'attendance' ? attendanceError : error
+  failure.value = ''
   try {
     const updated = await props.model.update(action, payload)
     if (!updated) throw Error('Save failed')
@@ -75,7 +77,7 @@ async function run(action, payload) {
     confirmed.value = updated.confirmed
     if (action === 'addTask') title.value = ''
   } catch {
-    error.value = 'The change could not be saved. Try again.'
+    failure.value = action === 'attendance' ? 'Attendance could not be saved. Confirm attendance to try again.' : 'The change could not be saved. Try again.'
   } finally {
     pending.value = false
   }
@@ -84,8 +86,8 @@ async function run(action, payload) {
 
 <template>
   <slot />
-  <section class="sectionpanel">
-    <h2>Attendance</h2>
+  <section class="sectionpanel" aria-labelledby="journal-attendance-title">
+    <h2 id="journal-attendance-title">Attendance</h2>
     <p role="status" aria-live="polite">{{ attendanceMessage }}</p>
     <p v-if="!confirmed && attendanceChanged" class="journal-attendance-hint">Selection is not saved until you confirm attendance.</p>
     <div class="journal-roster">
@@ -107,6 +109,7 @@ async function run(action, payload) {
     </details>
     <VBtn variant="text" :disabled="pending || !model.roster.length" @click="present = model.roster.map(pc => pc.id)">Mark all present</VBtn>
     <VBtn variant="outlined" :disabled="pending" @click="run('attendance', present)">Confirm attendance</VBtn>
+    <p v-if="attendanceError" role="alert">{{ attendanceError }}</p>
   </section>
   <section class="sectionpanel">
     <h2>Before Session 1</h2>
