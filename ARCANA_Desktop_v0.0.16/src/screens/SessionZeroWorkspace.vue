@@ -21,6 +21,9 @@ const attendanceMessage = computed(() => confirmed.value
     : 'Attendance confirmed.'
   : 'Attendance has not been confirmed.')
 const tasks = ref(props.model.tasks)
+const showCompleted = ref(false)
+const completedCount = computed(() => tasks.value.filter(task => task.status === 'Completed').length)
+const visibleTasks = computed(() => tasks.value.filter(task => showCompleted.value || task.status !== 'Completed'))
 const decisions = ref(props.model.decisions)
 const decision = ref('')
 const title = ref('')
@@ -113,7 +116,11 @@ async function run(action, payload) {
   </section>
   <section class="sectionpanel">
     <h2>Before Session 1</h2>
-    <div v-for="task in tasks" :key="task.id">
+    <VBtn v-if="completedCount" variant="text"
+      :aria-expanded="showCompleted" @click="showCompleted = !showCompleted">
+      {{ showCompleted ? 'Hide' : 'Show' }} completed tasks ({{ completedCount }})
+    </VBtn>
+    <div v-for="task in visibleTasks" :key="task.id">
       <VCheckbox :label="task.title" :model-value="task.status === 'Completed'" :disabled="pending" hide-details
         @update:model-value="run('toggleTask', { id: task.id, done: $event })" />
       <VBtn variant="text" :disabled="pending" @click="taskDraft = { ...task }">Edit task</VBtn>
