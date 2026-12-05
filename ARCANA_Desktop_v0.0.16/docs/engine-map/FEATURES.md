@@ -222,7 +222,7 @@ Shell: navigation, rendering, dialogs, help, search, notifications.
 - `data-open-c`: `src/features/library/CampaignHome.vue`, `src/features/library/CampaignLibrary.vue`
 - `data-open-s`: `src/features/library/CampaignSessions.vue`
 - `data-step`: `src/screens/WritingWizard.vue`
-- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/ArcanaNotifications.vue`, `src/components/CampaignCoverField.vue`, `src/components/FocusModeButton.vue`, `src/components/ScheduleField.vue`, `src/components/WeekdayField.vue`, `src/screens/WorldMapAttachment.vue`, `src/screens/WritingWizard.vue`
+- `data-suppress-help`: `src/components/AdvancementField.vue`, `src/components/ArcanaNotifications.vue`, `src/components/CampaignCoverField.vue`, `src/components/FocusModeButton.vue`, `src/components/ScheduleField.vue`, `src/components/WeekdayField.vue`, `src/screens/SessionZeroWorkspace.vue`, `src/screens/WorldMapAttachment.vue`, `src/screens/WritingWizard.vue`
 - `data-vue-tooltip`: `src/components/ArcanaTooltip.vue`
 
 **Tests that read its engine code:**
