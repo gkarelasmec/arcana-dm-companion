@@ -29,6 +29,11 @@ function reportSections(document) {
 const sections = reportSections(parsed)
 const hidden = readReportExclusions(localStorage, props.model.sessionId, props.model.audience)
 const chosen = ref(selectedReportSections(sections, hidden).map(section => sections.indexOf(section)))
+const standardSections = computed(() => chosen.value.length === sections.length)
+
+function restoreStandardSections() {
+  chosen.value = sections.map((_, index) => index)
+}
 watch(chosen, value => {
   try {
     const excluded = sections.flatMap((section, index) => section.key && !value.includes(index) ? [section.key] : [])
@@ -229,6 +234,9 @@ async function reveal(action) {
       <VRadio label="Adventurer's Journal" value="journal" />
       <VRadio label="Print Friendly" value="print" />
     </VRadioGroup>
+    <VBtn v-if="headings.length && !standardSections" variant="text" @click="restoreStandardSections">
+      Restore standard sections
+    </VBtn>
     <VCheckbox v-for="(label, index) in headings" :key="index" v-model="chosen" :value="index" :label="label" hide-details />
   </div>
     <div class="report-preview-controls" role="group" aria-label="Report preview scale">
