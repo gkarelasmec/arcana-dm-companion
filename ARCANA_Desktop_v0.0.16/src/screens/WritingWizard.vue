@@ -401,7 +401,7 @@ async function toggleFocus() {
         </VExpansionPanels>
         <LocationConnections v-if="locationConnections" :model="locationConnections" />
         <SessionZeroWorkspace v-if="zeroWorkspace" :model="zeroWorkspace">
-          <section class="sectionpanel" v-html="zeroWorkspace.notes"></section>
+          <section class="sectionpanel primary-journal" v-html="zeroWorkspace.notes"></section>
         </SessionZeroWorkspace>
         <VExpansionPanels v-if="zeroWorkspace" variant="accordion">
           <VExpansionPanel>
@@ -499,6 +499,7 @@ async function toggleFocus() {
 </template>
 
 <style scoped>
+.primary-journal :deep(.tiptap) { min-height: clamp(14rem, 32vh, 23rem); }
 .wizard-title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .wizard-title-row h1 { margin-block: 0; }
 .section-completion .section-completion-toggle { width: 15rem; max-width: 100%; }
