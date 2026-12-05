@@ -28,6 +28,8 @@ const status = ref('')
 const statuses = ['Draft', 'Planned', 'Completed', 'Paused', 'In Progress']
 const sessions = computed(() => [...sessionsStore.listSummaries].sort((a, b) => a.number - b.number))
 const adventures = computed(() => sessions.value.filter(session => session.number > 0))
+const inProgress = session => session.live && ['In Progress', 'Paused'].includes(session.status)
+const currentPlay = computed(() => adventures.value.findLast(inProgress))
 const preparationSession = computed(() => {
   if (!ready.value) return sessions.value.find(session => session.number === 0)
   return (
@@ -44,8 +46,6 @@ const matches = computed(() => {
       normalize(`${session.number} ${numberLabel(session.number)} ${session.title}`).includes(search),
   )
 })
-
-const inProgress = session => session.live && ['In Progress', 'Paused'].includes(session.status)
 
 function openLabel(session) {
   if (session.number === 0) return session.status === 'Completed' ? 'Review Foundation →' : 'Continue Setup →'
@@ -81,7 +81,17 @@ function openLabel(session) {
       <button class="primary" :disabled="!ready" @click="sessionsStore.create()">＋ New Session</button>
     </div>
     <div v-if="!ready" class="notice">Complete Session Zero before creating Session 1.</div>
-    <section v-if="preparationSession" class="dash10">
+    <section v-if="currentPlay" class="dash10" aria-labelledby="dashboard-current-play">
+      <div>
+        <div class="eyebrow">Current play</div>
+        <h2 id="dashboard-current-play">{{ currentPlay.title }}</h2>
+        <p class="small">Session {{ numberLabel(currentPlay.number) }} · {{ currentPlay.status }}</p>
+      </div>
+      <VBtn color="primary" variant="tonal" @click="sessionsStore.resume(currentPlay.id)">
+        Resume current session →
+      </VBtn>
+    </section>
+    <section v-if="preparationSession" class="dash10" aria-label="Session preparation summary">
       <div>
         <div class="eyebrow">
           {{

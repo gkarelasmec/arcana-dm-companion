@@ -103,7 +103,7 @@ describe('CampaignSessions', () => {
     storage.revision++
     await flushPromises()
     expect(screen.text()).toContain('5 adventure sessions')
-    const summary = screen.find('.dash10')
+    const summary = screen.get('[aria-label="Session preparation summary"]')
     expect(summary.text()).toContain('Next planned session')
     expect(summary.text()).toContain('Arrival')
     await button(summary, 'Review session plan').trigger('click')
@@ -137,7 +137,7 @@ describe('CampaignSessions', () => {
   it('opens, returns to Draft, starts, resumes and shows the report through the sessions store', async () => {
     const screen = render()
     await button(row(screen, 'The Last Lamp'), 'Continue Preparation').trigger('click')
-    await button(screen.find('.dash10'), 'Continue preparation').trigger('click')
+    await button(screen.get('[aria-label="Session preparation summary"]'), 'Continue preparation').trigger('click')
     await button(row(screen, 'Arrival'), 'Start Session').trigger('click')
     await button(row(screen, 'Low Tide'), 'Resume Session').trigger('click')
     await button(row(screen, 'Ebb'), 'Session Report').trigger('click')
