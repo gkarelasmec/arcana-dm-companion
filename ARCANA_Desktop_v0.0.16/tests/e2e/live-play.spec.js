@@ -1,7 +1,7 @@
 // Play in a populated live session. The flows come from the `big-bang` scripts live-interactions.mjs and
 // session-history.mjs, rewritten with checks of today's behavior on main.
 import { readSample } from '../fixtures/packages.js'
-import { expect, expectSaved, openApp, sessionRow, startExampleSession, test } from './arcana.js'
+import { expect, expectSaved, openApp, openCampaign, sessionRow, startExampleSession, test } from './arcana.js'
 import { download } from './packages.js'
 import { openPopulatedSession, resumeExampleSession, saveAndExit } from './populated.js'
 
@@ -144,4 +144,18 @@ test('keeps the report of an earlier run after a session is reopened', async ({ 
   const archived = await download(page, page.locator('[data-archive14]').first())
   expect(archived.name).toBe('Session_2_Archived_1.arcana-session')
   expect(Object.keys(archived.content).sort()).toEqual(Object.keys(readSample('1a49ce3.arcana-session')).sort())
+})
+
+test('the campaign dashboard resumes a saved live session without starting another plan', async ({ page }) => {
+  await openApp(page)
+  await startExampleSession(page)
+  await saveAndExit(page)
+  await expectSaved(page)
+  await page.reload()
+  await openCampaign(page, 'Crimson House')
+  const current = page.getByRole('region', { name: 'Shadows of the Past' })
+  await expect(current).toContainText('Paused')
+  await expect(work(page)).toHaveCount(0)
+  await current.getByRole('button', { name: /Resume current session/ }).click()
+  await expect(work(page)).toBeVisible()
 })
