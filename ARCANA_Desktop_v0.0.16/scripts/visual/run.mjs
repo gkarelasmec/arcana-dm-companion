@@ -8,7 +8,7 @@
 // The base is built from its own sources with this checkout's node_modules, so it must not need a package this
 // branch removed. Output: test-results/visual/ (base and head builds, base screenshots, the run's diffs).
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, rmSync, symlinkSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -49,6 +49,22 @@ console.log(
   `Base: ${base} (${baseCommit.slice(0, 7)}). Head: working tree at ${headCommit.slice(0, 7)}${dirty ? ', with local changes' : ''}.`,
 )
 
+// Approved differences: tests/visual/approved.json lists screenshots the owner approved to differ from one exact base
+// commit. They are captured but not compared; everything else still is. An approval for another base is ignored.
+const approvalFile = join(app, 'tests', 'visual', 'approved.json')
+let approved = []
+if (existsSync(approvalFile)) {
+  const approval = JSON.parse(readFileSync(approvalFile, 'utf8'))
+  if (approval.base === baseCommit) {
+    approved = approval.screenshots
+    console.log(
+      `Approved to differ from ${baseCommit.slice(0, 7)}: ${approved.length} screenshots (${approval.reason}).`,
+    )
+  } else if (approval.screenshots?.length) {
+    console.warn(`tests/visual/approved.json is for base ${String(approval.base).slice(0, 7)}, not this one; ignored.`)
+  }
+}
+
 // 1. The base app's sources, extracted from git, sharing this checkout's packages. A temporary index keeps the
 // checkout's own index and working tree untouched.
 rmSync(out, { recursive: true, force: true })
@@ -70,7 +86,10 @@ must(process.execPath, [playwright, ...config, '--update-snapshots=all', '--repo
   env: env('base'),
 })
 if (!existsSync(join(out, 'snapshots'))) throw new Error('The base run produced no screenshots.')
-const status = run(process.execPath, [playwright, ...config], { cwd: app, env: env('head') })
+const status = run(process.execPath, [playwright, ...config], {
+  cwd: app,
+  env: { ...env('head'), VISUAL_APPROVED: approved.join(',') },
+})
 if (status !== 0) {
   console.error(
     'Screens differ from the base, or a scene failed. Report: npx playwright show-report test-results/visual/report',

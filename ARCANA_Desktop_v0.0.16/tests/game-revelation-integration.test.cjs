@@ -22,29 +22,34 @@ test('Game Mode dispatch preserves linked revelation and character state through
   let activeLive = live
   let foundation = zero.data
   const listeners = new Map()
+  // Desktop calls go through src/services/desktop.js since step 3; the sandbox gets it over a stand-in bridge.
+  const { createDesktop } = await import('../src/services/desktop.js')
   let nextId = 0
   let persists = false
   let contents
   const scope = {
-    db, route: 'live13', storageOK: true, conflict9: false, launchBusy13: false,
+    db, ui: { route: 'live13' }, storage: { available: true, conflict: false }, launchBusy13: false,
     state18: () => activeLive, snap18: () => snapshot, kind4: row => row.kind4, label4: row => row.title,
     zdata: () => foundation, knowledge18: ['Unknown', 'Known'], statuses18: { secret: ['Discovered', 'Revealed'] },
     recordRevelation, editKnowledgeState, liveSave13: async () => persists, liveScreen13() {},
     uid: () => 'new-' + ++nextId, toast() {}, go() {}, save: async () => persists,
     campaign: () => campaign, clone: structuredClone, preserveMapKeys, Blob, crypto: webcrypto, TextEncoder,
-    window: { arcanaDesktop: { async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } } },
+    desktop: createDesktop(() => ({ async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } })),
     document: { addEventListener: (type, handler) => listeners.set(type, handler) },
   }
+  // The backup validators moved out of the engine in step 3; the sandbox gets them under their engine names.
+  const { movedEngineCode } = await import('./support/moved-engine-code.mjs')
+  Object.assign(scope, await movedEngineCode())
   const slice = (start, end) => engine.slice(engine.indexOf(start), engine.indexOf(end, engine.indexOf(start)))
   const helpers = engine.split(/\r?\n/).filter(line =>
-    /^(?:async )?function (object9|id9|safeTree9|validCampaign9|base64Size9|validateAssets9|digestAssets9|verifyDigests9|assetRefs8|validPackage8|tools18|log13)\(/.test(line))
+    /^(?:async )?function (tools18|log13)\(/.test(line))
   const api = runInNewContext([
     ...helpers,
     slice('async function pack(c)', '\n'),
     slice('async function exportCampaign()', 'let importing8='),
     'let importing8=false;',
     engine.split(/\r?\n/).find(line => line.startsWith('async function importCampaign(')),
-    slice('const pendingRevelations18', "document.addEventListener('input',e=>{if(route!=='live13')"),
+    slice('const pendingRevelations18', "document.addEventListener('input',e=>{if(ui.route!=='live13')"),
     '({ action18, exportCampaign, importCampaign })',
   ].join('\n'), scope)
   const reveal = () => api.action18({ tool18: 'resource', ref18: 'secret', value18: 'Revealed' })
@@ -108,9 +113,11 @@ test('five-node graph and dossier share private edge edits through campaign reco
   let nextId = 0, contents, model, persists = true, metadataWrites = 0
   const files = new Map([['art', new Blob(['png'], { type: 'image/png' })]])
   const listeners = new Map()
+  // Desktop calls go through src/services/desktop.js since step 3; the sandbox gets it over a stand-in bridge.
+  const { createDesktop } = await import('../src/services/desktop.js')
   const modal = { open: false, showModal() { this.open = true }, close() { this.open = false } }
   const scope = {
-    db, modal, route: 'wizard', step: 8, vueUI: { flush() {} }, relTypes: [],
+    db, modal, ui: { route: 'wizard' }, step: 8, vueUI: { flush() {} }, relTypes: [],
     session: () => current, members: () => current.data.members, data: () => current.data,
     array: key => current.data[key] || [], lib4: () => [], cname: row => row.name, nxEntityKind: () => 'NPC',
     relationshipHistory, relationshipPortraitId, networkFilters11: new WeakMap(), viewMode: 'Campaign View',
@@ -127,11 +134,14 @@ test('five-node graph and dossier share private edge edits through campaign reco
       queueMicrotask(() => tx.oncomplete())
       return tx
     } }),
-    window: { arcanaDesktop: { async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } } },
+    desktop: createDesktop(() => ({ async saveCampaignBackup(_name, value) { contents = value; return { status: 'saved' } } })),
     document: { addEventListener: (type, listener) => listeners.set(type, listener) },
   }
+  // The backup validators moved out of the engine in step 3; the sandbox gets them under their engine names.
+  const { movedEngineCode } = await import('./support/moved-engine-code.mjs')
+  Object.assign(scope, await movedEngineCode())
   const helpers = lines.filter(line =>
-    /^(?:async )?function (object9|id9|safeTree9|validCampaign9|base64Size9|validateAssets9|digestAssets9|verifyDigests9|assetRefs8|validPackage8|pack|importCampaign)\(/.test(line))
+    /^(?:async )?function (pack|importCampaign)\(/.test(line))
   const dossier = lines.find(line => line.includes("relationshipDossiers: step === 8")).trim()
   const api = runInNewContext([
     ...helpers, 'let importing8=false;',

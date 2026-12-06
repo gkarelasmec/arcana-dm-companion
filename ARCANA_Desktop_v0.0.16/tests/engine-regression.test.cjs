@@ -1,14 +1,20 @@
-const {test}=require('node:test');
+const {test,before}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const source=fs.readFileSync('src/legacy/arcana-engine.js','utf8');
-// Load the actual pure one-line domain functions from the retained engine, not copies.
-const names=['sorted18','nextCombat21','resetTurn23','advanceTurn24','damageCalc23','mergePools25','mergeSheet25','clockTick13','timeView13','mode13'];
-const functions=names.map(name=>{let matches=source.split('\n').filter(l=>l.startsWith('function '+name+'('));assert.equal(matches.length,1,name);return matches[0]}).join('\n');
-const ctx=vm.createContext({clone:v=>structuredClone(v),log13:()=>{}});
-vm.runInContext(functions+'\nthis.api={'+names.join(',')+'}',ctx);
-const a=ctx.api;
+// The rules the app runs: since step 3 of the Vue migration, all but mode13 live in src/domain and the engine imports
+// them under the names below. mode13 is still in the engine; it is loaded from its line and given the moved clock rule.
+let a;
+before(async()=>{
+ const clock=await import('../src/domain/sessionClock.js');
+ const combat=await import('../src/domain/combat.js');
+ const sheet=await import('../src/domain/characterSheet.js');
+ const matches=source.split('\n').filter(l=>l.startsWith('function mode13('));assert.equal(matches.length,1,'mode13');
+ const ctx=vm.createContext({clockTick13:clock.advanceSessionClock,log13:()=>{}});
+ vm.runInContext(matches[0]+'\nthis.mode13=mode13',ctx);
+ a={sorted18:combat.sortByInitiative,nextCombat21:combat.findNextCombatant,resetTurn23:combat.resetTurnEconomy,advanceTurn24:combat.advanceTurn,damageCalc23:combat.applyHitPointChange,mergePools25:sheet.mergeSlotPools,mergeSheet25:sheet.mergeImportedSheet,clockTick13:clock.advanceSessionClock,timeView13:clock.sessionClockTotals,mode13:ctx.mode13};
+});
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('temporary hit points absorb damage, healing leaves temporary HP unchanged',()=>{
  assert.deepEqual(plain(a.damageCalc23({hp:12,maxHP:20,temp:10},7,true)),{hp:12,temp:3});

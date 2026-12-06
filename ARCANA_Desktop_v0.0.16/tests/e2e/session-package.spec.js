@@ -113,7 +113,7 @@ for (const [problem, { message, change }] of Object.entries(refused)) {
 // Records current behavior, listed as a known limitation in docs/BASELINE.md. A fix would change this test.
 test('current behavior: a restored campaign refuses its own earlier session report', async ({ page }) => {
   const campaign = await restore(page, '1a49ce3', 5)
-  await sessionRow(page, 'The Bell Below').locator('[data-report13]').click()
+  await sessionRow(page, 'The Bell Below').getByRole('button', { name: 'Session Report' }).click()
   const report = await download(page, page.locator('[data-l13="reportExport"]'))
 
   // The report keeps the IDs from before the restore, which no longer match the campaign or its session.

@@ -12,12 +12,10 @@ export const features = [
     step: 3,
     title: 'Rules and storage: saving, backups, validation, assets',
     names: words(`
-      storageKey storageOK db demo save completionRevision
-      assetDB openAssets assetOp attachments pack saveSnapshot downloadBlob exportCampaign importCampaign
-      recovery8 importing8 closure8 rank8 merge8 assetRefs8 validPackage8
-      savedRaw9 conflict9 object9 id9 safeTree9 validCampaign9 validDatabase9 base64Size9 validateAssets9 pending9
-      digestAssets9 verifyDigests9
-      metaDB13 storageError13 metaOpen13 metaRead13 metaWrite13 initialRaw13 saveQueue13
+      storage db save completionRevision
+      assetOp attachments pack saveSnapshot exportCampaign importCampaign
+      importing8 closure8 merge8
+      pending9
     `),
   },
   {
@@ -25,7 +23,7 @@ export const features = [
     step: 4,
     title: 'Library, home and sessions',
     names: words(`
-      cid sid mainScreen campaignScreen newCampaign setCampaign sessionScreen welcomeScreen newSession openSession
+      campaigns sid mainScreen campaignScreen sessionScreen welcomeScreen newSession openSession
     `),
   },
   {
@@ -33,10 +31,10 @@ export const features = [
     step: 5,
     title: 'Shell: navigation, rendering, dialogs, help, search, notifications',
     names: words(`
-      route toastTimer toast go render btn modal10Observer
-      helpPlace13 help7Leave search7 searchButton7 guide7
-      guideMode9 guideSelect9 guideSync9 helpExamples9
-      ui10 labelControls10 focusNav10 status10 syncStatus10 skip10 header10
+      ui toast go render modal10Observer
+      helpPlace13 help7Leave search7 linkFromSearch7 searchClosed7 openFromSearch7 guide7
+      guideSync9 openRecovery8 helpExamples9
+      labelControls10 focusNav10 status10 syncStatus10 skip10 header10
       smart11 smartSerial11 suppress11 picking11 dropdownField11 dropdownHelpTarget11 openDropdownHelp11 smartClose11
       smartPick11 smartDraw11 smartOpen11 smartKey11 enhanceSmart11 meaning11 meanings11 optionMeaning11
       smartOptions12 locationMeaning12 extraMeaning12 guideTypes12 guideFields12
@@ -101,7 +99,7 @@ export const features = [
     step: 8,
     title: 'Audio and live session: launch, clock, scenes, journal, live tools, end of session',
     names: words(`
-      profiles13 liveKinds13 snapshotFor13 scenes13 log13 newLive13 clockTick13 timeView13 format13 mode13
+      profiles13 liveKinds13 snapshotFor13 scenes13 log13 newLive13 format13 mode13
       chooseScene13 recover13 launch13 liveQuery13 liveSave13 launchScreen13 beginLaunch13 launchBusy13 launchNow13
       resume13 clockUI13 assetButtons13 privateText13 details13 resources13 card13 nav13 content13 liveScreen13
       report13 finish13 reportScreen13
@@ -117,10 +115,10 @@ export const features = [
     step: 9,
     title: 'Combat: initiative, turns, hit points, conditions, resources, spells',
     names: words(`
-      conditions18 hpHTML18 combatant18 syncPC18 healthChange18 combatStart18 sorted18 combatHTML18
+      conditions18 hpHTML18 combatant18 syncPC18 healthChange18 combatStart18 combatHTML18
       resourceActions18 targetOptions18 hpDrag18 hpDraw18 hpPosition18
       condText20 implied20 effective20 conditionCards20
-      nextCombat21 tracker21 addCombat21
+      tracker21 addCombat21
     `),
     patterns: [/23$/, /24$/],
   },

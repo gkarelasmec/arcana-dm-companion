@@ -1,11 +1,11 @@
-import { createArcanaApp } from '../designSystem.js'
-import CampaignHome from './CampaignHome.vue'
-import CampaignLibrary from './CampaignLibrary.vue'
-import CampaignSessions from './CampaignSessions.vue'
+import { mountInRoot } from '../designSystem.js'
+import CampaignHome from '../features/library/CampaignHome.vue'
+import CampaignLibrary from '../features/library/CampaignLibrary.vue'
+import CampaignSessions from '../features/library/CampaignSessions.vue'
 import GameLaunch from './GameLaunch.vue'
 import SessionReport from './SessionReport.vue'
 import WritingWizard from './WritingWizard.vue'
-import SessionZeroWelcome from './SessionZeroWelcome.vue'
+import SessionZeroWelcome from '../features/library/SessionZeroWelcome.vue'
 
 const screens = {
   home: CampaignHome,
@@ -30,8 +30,7 @@ export function createScreenOutlet(element) {
     show(screen, props) {
       clear()
       element.replaceChildren()
-      app = createArcanaApp(screens[screen], props)
-      app.mount(element)
+      app = mountInRoot(screens[screen], props, element)
     },
     showLegacy(html) {
       clear()

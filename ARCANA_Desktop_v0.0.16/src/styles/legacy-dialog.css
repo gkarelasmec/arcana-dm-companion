@@ -1,0 +1,32 @@
+/* A Vuetify dialog that looks as the legacy `.dialog` did, for the shell's dialogs (step 5). Put the class
+   `legacy-dialog-overlay` on the VDialog and `dialog` on its VCard: the card and its buttons then take the legacy
+   rules of src/styles/arcana.css. Not scoped, because dialogs render outside their component. Remove with the legacy
+   styles (step 11). */
+
+.legacy-dialog-overlay .v-card.dialog {
+  all: revert-layer;
+  overflow: auto;
+}
+.legacy-dialog-overlay > .v-overlay__scrim {
+  backdrop-filter: blur(3px);
+}
+/* No margin or limits of Vuetify's around the card: the legacy `.dialog` rules size it, as they sized the dialog. */
+.legacy-dialog-overlay.v-dialog > .v-overlay__content {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+.legacy-dialog-overlay .v-card.dialog .v-btn {
+  all: revert-layer;
+}
+.legacy-dialog-overlay .v-card.dialog .v-btn__overlay,
+.legacy-dialog-overlay .v-card.dialog .v-btn__underlay {
+  display: none;
+}
+.legacy-dialog-overlay .v-card.dialog .v-btn__content {
+  display: contents;
+}
+/* Vuetify's focus ring (`::after`) needs its positioning, which is gone; the legacy focus ring applies. */
+.legacy-dialog-overlay .v-card.dialog .v-btn.v-btn::after {
+  content: none;
+}

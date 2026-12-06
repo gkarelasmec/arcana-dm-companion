@@ -50,7 +50,7 @@ test('keeps Session Zero fields and Writing Studio text after a reload', async (
 test('creates a session from scratch with its preparation steps', async ({ page }) => {
   await openApp(page)
   await openCampaign(page, 'Crimson House')
-  await page.locator('[data-action="newSession"]').click()
+  await page.getByRole('button', { name: /New Session/ }).click()
 
   await page.locator('[data-create4="Create from Scratch"]').click()
 

@@ -41,7 +41,7 @@ test('saves and exits, then resumes after a reload without counting the time awa
   await page.clock.fastForward('01:00:00')
   await page.reload()
   await openCampaign(page, 'Crimson House')
-  await page.locator('[data-resume13]').click()
+  await page.getByRole('button', { name: 'Resume Session' }).click()
 
   await expect(page.locator('#scratch13')).toHaveValue(note)
   await expect(page.locator('.livefoot13')).toHaveText(times('08', '08', '00'), { useInnerText: true })

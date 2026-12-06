@@ -60,15 +60,18 @@ test('map rename, replacement and removal preserve other maps and keep old attac
   assert.equal(bytes.get('replacement'), 'new bytes');
 });
 test('backup import keeps map identity while remapping shared attachment IDs in the new campaign', async () => {
-  const { preserveMapKeys, mapKey } = await import('../src/composables/worldMaps.js');
+  const { mapKey } = await import('../src/composables/worldMaps.js');
+  // Since step 3 the package is read by src/services/campaignBackup.js, which validates it with the real validators
+  // (previously stubbed here) and keeps the map keys itself.
+  const { movedEngineCode } = await import('./support/moved-engine-code.mjs');
   const engine = readFileSync('src/legacy/arcana-engine.js', 'utf8');
   const implementation = engine.split('\n').find(line => line.startsWith('async function importCampaign'));
   const db = { campaigns: [] };
   const stored = new Map();
   let id = 0;
   const importer = vm.runInNewContext(implementation + '\nimportCampaign', {
-    importing8: false, validPackage8: data => data.campaign, verifyDigests9: async () => {},
-    preserveMapKeys, db, uid: () => 'new-' + ++id, save: async () => true, storageOK: true,
+    ...await movedEngineCode(),
+    importing8: false, db, uid: () => 'new-' + ++id, save: async () => true, storageOK: true,
     toast(message) { assert.doesNotMatch(message, /^Import failed/); }, go() {},
     fetch,
     openAssets: async () => ({ transaction: () => {
@@ -77,14 +80,14 @@ test('backup import keeps map identity while remapping shared attachment IDs in 
     } }),
   });
   const attachment = { id: 'old-file', name: 'Old Map.png', size: 5 };
-  const campaign = { id: 'old-campaign', sessions: [{ id: 'old-session', data: {
+  const campaign = { id: 'old-campaign', name: 'Made-up Map Campaign', sessions: [{ id: 'old-session', number: 0, status: 'Completed', data: {
     worldMapFiles: [attachment], members: [{ artwork: [attachment], token: [attachment],
       writingDocuments: { backstory: { version: 1, doc: { type: 'doc', content: [
         { type: 'localImage', attrs: { asset: attachment } },
       ] } } },
     }],
   } }] };
-  await importer({ text: async () => JSON.stringify({ campaign, assets: { 'old-file': 'data:image/png;base64,AAAAAAA=' } }) });
+  await importer({ text: async () => JSON.stringify({ format: 'ARCANA-DM', version: 2, campaign, assets: { 'old-file': 'data:image/png;base64,AAAAAAA=' } }) });
   const { worldMapFiles, members } = db.campaigns[0].sessions[0].data;
   assert.equal(mapKey(worldMapFiles[0]), 'old-file');
   assert.notEqual(worldMapFiles[0].id, 'old-file');

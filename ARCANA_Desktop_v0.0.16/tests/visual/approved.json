@@ -1,0 +1,5 @@
+{
+  "base": "f4502b3a8d832c1a5dda8a14412c50db461cbd3e",
+  "reason": "Step 5, pull request 4: the campaign search is a Vue dialog with a Vuetify search field, type list and checkbox, no DM Guide marker, and is about 22px shorter; approved by the owner on December 3, 2026",
+  "screenshots": ["campaign-search"]
+}
